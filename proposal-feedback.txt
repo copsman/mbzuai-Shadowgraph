@@ -1,0 +1,2 @@
+professor grade: 9.75 (97.50 %)
+professor feedback: Nice overall and an interesting focus on metadata rather than content. The GPT-to-SQL question answering and response generation need more detail and might need their own evaluation. 
