@@ -1,0 +1,17 @@
+node_modules/
+.pnpm-store/
+.next/
+out/
+dist/
+coverage/
+.data/
+*.log
+.env
+.env.*
+!.env.example
+.vercel/
+playwright-report/
+test-results/
+.DS_Store
+*.tsbuildinfo
+report/build/

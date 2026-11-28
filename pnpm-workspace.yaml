@@ -1,0 +1,8 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+onlyBuiltDependencies:
+  - esbuild
+  - libpg-query
+  - sharp
+  - unrs-resolver

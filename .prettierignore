@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+eval/cache/
+eval/results/
+data/
+coverage/
+.next/
+*.md

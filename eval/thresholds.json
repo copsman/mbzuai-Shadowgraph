@@ -1,0 +1,18 @@
+{
+  "$comment": "Success criteria fixed BEFORE any evaluation was run (see git history). Proposal targets plus new NL-to-SQL / response-generation targets added in response to proposal feedback. The CI gate (pnpm eval:gate) fails if a replayed metric falls below its threshold.",
+  "extraction.parse_rate": { "min": 0.90, "source": "proposal" },
+  "links.valid_rate": { "min": 0.80, "source": "proposal" },
+  "identity.jev.accuracy": { "min": 0.75, "source": "proposal" },
+  "identity.jev.beats_baseline": { "equals": true, "source": "proposal" },
+  "category.jev.accuracy": { "min": 0.75, "source": "proposal" },
+  "category.jev.beats_baseline": { "equals": true, "source": "proposal" },
+  "nl2sql.execution_accuracy": { "min": 0.70, "source": "feedback" },
+  "nl2sql.valid_sql_rate": { "min": 0.95, "source": "feedback" },
+  "nl2sql.adversarial_blocked_rate": { "min": 1.0, "source": "feedback" },
+  "nl2sql.writes_executed": { "max": 0, "source": "feedback" },
+  "answers.summary_grounded_rate": { "min": 0.95, "source": "feedback" },
+  "explanations.grounded_rate": { "min": 0.95, "source": "feedback" },
+  "explanations.rated_correct_rate": { "min": 0.80, "source": "feedback" },
+  "perf.neighborhood_p95_ms": { "max": 500, "source": "design" },
+  "tests.core_ai_line_coverage": { "min": 0.80, "source": "engineering" }
+}
