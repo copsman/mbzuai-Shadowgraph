@@ -10,6 +10,7 @@ import { extractThreads } from "./commands/extract";
 import { loadRecords, readRecords } from "./commands/load";
 import { buildGraph } from "./commands/link";
 import { profileRecords } from "./commands/profile";
+import { drawSamples } from "./commands/sample";
 
 const program = new Command().name("sg").description("Shadowgraph batch worker").version("1.0.0");
 
@@ -93,6 +94,16 @@ program
   .option("--window <minutes>", "created_near window in minutes", "10")
   .action(async (o) => {
     await stage("link", o, async () => buildGraph(getSql(), { windowMinutes: Number(o.window) }));
+  });
+
+program
+  .command("sample")
+  .description("draw the seeded evaluation samples (name pairs, files, links) before any model runs")
+  .option("--zips <dir>", "Govdocs1 zips (for annotator content previews)", ".data/zips")
+  .option("--out <dir>", "output directory", "eval/data/samples")
+  .option("--seed <n>", "random seed", "20261128")
+  .action(async (o) => {
+    await stage("sample", o, async () => drawSamples(getSql(), path.resolve(o.zips), path.resolve(o.out), Number(o.seed)));
   });
 
 program.hook("postAction", async () => {

@@ -1,0 +1,54 @@
+# Labeling guide (gold labels for evaluation)
+
+**Protocol (disclosed in the report):** every item is pre-annotated independently by two AI annotators
+(Claude agents of a different model family from the evaluated systems, Jev and GPT) following this guide.
+They never see any system's predictions; the samples were drawn before any model was run. The author then
+verifies or corrects every item in `eval/labeling/*.xlsx`; the author's decision is the gold label. We report
+inter-annotator agreement (Cohen's κ) and the share of labels the author changed.
+
+General rules: judge from the evidence given (metadata, contexts, content preview). Do not search the web.
+Decide every item; use the `note` field (≤15 words) when unsure.
+
+## 1. Name pairs (`eval/data/samples/name_pairs.json`) → label `same` | `different` | `not_a_person`
+
+Question: *Do the two metadata values name the same human being?*
+
+- `same` — more likely than not the same individual: initials vs full name (J. Smith / John Smith),
+  login vs name with matching initial and surname (jsmith / John Smith), email vs name, "Last, First" vs "First Last",
+  spelling/case variants. A bare given name or bare surname counts as `same` only if the contexts clearly
+  overlap (same organization or topic) and nothing conflicts.
+- `different` — the given names or initials conflict (John / Mary, bjones / Doug Jones, davisb / wdavis),
+  the surnames differ, or the evidence is too weak to merge.
+- `not_a_person` — at least one value is not a person (software such as "Pscript.dll", an organization,
+  a placeholder like "TSA Standard PC User"). Scored as "not the same person".
+
+## 2. File categories (`eval/data/samples/files.json`) → `report` | `form` | `dataset` | `presentation` | `image` | `other`
+
+Use the content preview first, then the metadata.
+
+- `report` — narrative text meant to be read: report, study, article, paper, guide, manual, letter, memo,
+  newsletter, press release, testimony, or a web page whose main content is such text.
+- `form` — meant to be filled in or submitted: application, form, survey questionnaire, checklist, template.
+- `dataset` — structured/tabular data: spreadsheet, CSV/delimited data, database export, data listing, XML data.
+- `presentation` — slides for a talk (PowerPoint and similar, including slides saved as PDF).
+- `image` — a picture: photo, map, chart, diagram, logo, scan delivered as an image file.
+- `other` — anything else: web navigation/index/link pages, software, archives (gz/zip), logs, code,
+  empty or unreadable files.
+
+## 3. Links (`eval/data/samples/links.json`) → `valid` | `invalid`
+
+Question: *Is the stated connection true and meaningful for an analyst?* Rules per link type:
+
+- `authored_by` / `last_modified_by` — valid if the target names a real person, login or a specific
+  team that plausibly authored/edited the file. Invalid if the value is software, a device, a placeholder or garbage.
+- `created_with` — valid if the target names a program that created or converted the file (Word, Distiller,
+  PScript, PageMaker, a PDF converter). Invalid if it is a person, organization or garbage.
+- `captured_with` — valid if the target names a camera, scanner or similar capture device.
+- `duplicate_of` — valid if the two files are the same content (identical SHA-256 in the evidence).
+- `created_near` — valid if the two files were plausibly produced in the same work session or batch
+  (related topic, same organization, consistent metadata). Invalid if they look unrelated and merely
+  coincide in time.
+
+## Output format
+
+One JSON file per sample, an array of `{ "item_id": "...", "label": "...", "note": "..." }` in item order.

@@ -1,0 +1,3672 @@
+[
+  {
+    "item_id": "LK001",
+    "edge_id": 13024,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "Sudharshan Vazhkudai",
+          "file_id": 13387
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/013/013564.ppt",
+      "file_type": "PPT",
+      "title": "Slide 1",
+      "author": "Sudharshan Vazhkudai",
+      "last_modified_by": "Sudharshan Vazhkudai",
+      "company": "ORNL",
+      "software": "microsoft powerpoint",
+      "created_at": "2005-11-09T20:42:22.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "4750",
+      "name_norm": "sudharshan vazhkudai",
+      "display_name": "Sudharshan Vazhkudai",
+      "variants": [
+        "Sudharshan Vazhkudai"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 2,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK002",
+    "edge_id": 6278,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "O'Grady, Patrick",
+          "file_id": 6200
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/006/006294.pdf",
+      "file_type": "PDF",
+      "title": "CCR Mag V1 No2 111607.qxd",
+      "author": "O'Grady, Patrick",
+      "last_modified_by": null,
+      "company": null,
+      "software": "quarkxpress pictwpstops filter 1",
+      "created_at": "2008-01-16T20:46:39.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "2288",
+      "name_norm": "patrick o grady",
+      "display_name": "O'Grady, Patrick",
+      "variants": [
+        "O'Grady, Patrick"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 2,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK003",
+    "edge_id": 17082,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "suzanne mendez",
+          "file_id": 17355
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/017/017589.pdf",
+      "file_type": "PDF",
+      "title": "CZIP1203.xls",
+      "author": "Suzanne.Mendez",
+      "last_modified_by": null,
+      "company": null,
+      "software": "suzanne mendez",
+      "created_at": "2004-06-18T14:47:26.000Z"
+    },
+    "target_type": "software",
+    "target": {
+      "id": "1210",
+      "name_norm": "suzanne mendez",
+      "display_name": "suzanne mendez",
+      "is_generic": false,
+      "file_count": 1
+    }
+  },
+  {
+    "item_id": "LK004",
+    "edge_id": 13059,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "framemaker 7",
+          "file_id": 13407
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/013/013584.pdf",
+      "file_type": "PDF",
+      "title": "FSAR CHAPTER 9",
+      "author": "E20753",
+      "last_modified_by": null,
+      "company": null,
+      "software": "framemaker 7",
+      "created_at": "2003-06-23T13:25:39.000Z"
+    },
+    "target_type": "software",
+    "target": {
+      "id": "136",
+      "name_norm": "framemaker 7",
+      "display_name": "framemaker 7",
+      "is_generic": false,
+      "file_count": 17
+    }
+  },
+  {
+    "item_id": "LK005",
+    "edge_id": 13854,
+    "rule": "last_modified_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "last_modified_by",
+          "value": "jan.whitcomb",
+          "file_id": 14202
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/014/014392.xls",
+      "file_type": "XLS",
+      "title": null,
+      "author": "Robin Sam",
+      "last_modified_by": "jan.whitcomb",
+      "company": "itc nrcs",
+      "software": "microsoft excel",
+      "created_at": "1999-03-23T15:19:39.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "4701",
+      "name_norm": "jan whitcomb",
+      "display_name": "jan.whitcomb",
+      "variants": [
+        "jan whitcomb",
+        "jan.whitcomb"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 2,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK006",
+    "edge_id": 19227,
+    "rule": "duplicate_of",
+    "evidence": {
+      "fields": [
+        {
+          "field": "sha256",
+          "value": "ba03b1d49b8d9dc7c1112a5f6023f7d0b18b13e66fec92d474c71f8705e42123",
+          "file_id": 7295
+        },
+        {
+          "field": "sha256",
+          "value": "ba03b1d49b8d9dc7c1112a5f6023f7d0b18b13e66fec92d474c71f8705e42123",
+          "file_id": 7288
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/007/007398.png",
+      "file_type": "PNG",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": null,
+      "created_at": null
+    },
+    "target_type": "file",
+    "target": {
+      "source_path": "govdocs1/007/007391.png",
+      "file_type": "PNG",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": null,
+      "created_at": null
+    }
+  },
+  {
+    "item_id": "LK007",
+    "edge_id": 8499,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "microsoft visual studio net 7",
+          "file_id": 8581
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/008/008696.html",
+      "file_type": "HTML",
+      "title": "Srinivas S. Rao D.V.M., Ph.D, M.B.A., Diplomate, ACVP, Laboratory Animal Medicine, Vaccine Research Center, NIAID, NIH",
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "microsoft visual studio net 7",
+      "created_at": null
+    },
+    "target_type": "software",
+    "target": {
+      "id": "203",
+      "name_norm": "microsoft visual studio net 7",
+      "display_name": "microsoft visual studio net 7",
+      "is_generic": false,
+      "file_count": 43
+    }
+  },
+  {
+    "item_id": "LK008",
+    "edge_id": 5544,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "cstahl",
+          "file_id": 5406
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/005/005488.ppt",
+      "file_type": "PPT",
+      "title": "No Slide Title",
+      "author": "cstahl",
+      "last_modified_by": "spannoni",
+      "company": "City of Hope",
+      "software": "microsoft powerpoint",
+      "created_at": "2003-09-09T16:20:52.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "2269",
+      "name_norm": "cstahl",
+      "display_name": "cstahl",
+      "variants": [
+        "cstahl"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK009",
+    "edge_id": 19345,
+    "rule": "created_near",
+    "evidence": {
+      "detail": {
+        "context": "software+author",
+        "gap_minutes": 0
+      },
+      "fields": [
+        {
+          "field": "created_at",
+          "value": "2002-04-18T17:14:40.000Z",
+          "file_id": 11772
+        },
+        {
+          "field": "created_at",
+          "value": "2002-04-18T17:14:40.000Z",
+          "file_id": 13992
+        },
+        {
+          "field": "software+author",
+          "value": "microsoft excel / Jacqueline Strasser",
+          "file_id": 11772
+        },
+        {
+          "field": "software+author",
+          "value": "microsoft excel / Jacqueline Strasser",
+          "file_id": 13992
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/011/011932.xls",
+      "file_type": "XLS",
+      "title": null,
+      "author": "Jacqueline Strasser",
+      "last_modified_by": "Norris Cochran",
+      "company": "EOP",
+      "software": "microsoft excel",
+      "created_at": "2002-04-18T17:14:40.000Z"
+    },
+    "target_type": "file",
+    "target": {
+      "source_path": "govdocs1/014/014182.xls",
+      "file_type": "XLS",
+      "title": null,
+      "author": "Jacqueline Strasser",
+      "last_modified_by": "Norris Cochran",
+      "company": "EOP",
+      "software": "microsoft excel",
+      "created_at": "2002-04-18T17:14:40.000Z"
+    }
+  },
+  {
+    "item_id": "LK010",
+    "edge_id": 827,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "kenneth.leiting",
+          "file_id": 764
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/000/000780.xls",
+      "file_type": "XLS",
+      "title": null,
+      "author": "kenneth.leiting",
+      "last_modified_by": "michael.sporcic",
+      "company": "USDA",
+      "software": "microsoft excel",
+      "created_at": "2004-11-26T20:59:58.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "395",
+      "name_norm": "kenneth leiting",
+      "display_name": "kenneth.leiting",
+      "variants": [
+        "kenneth.leiting"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK011",
+    "edge_id": 12459,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "510475",
+          "file_id": 12793
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/012/012963.pdf",
+      "file_type": "PDF",
+      "title": "Microsoft Word - 11777.doc",
+      "author": "510475",
+      "last_modified_by": null,
+      "company": null,
+      "software": "pscript5 dll 5",
+      "created_at": "2005-07-01T14:03:33.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "4588",
+      "name_norm": "510475",
+      "display_name": "510475",
+      "variants": [
+        "510475"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 2,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK012",
+    "edge_id": 13550,
+    "rule": "last_modified_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "last_modified_by",
+          "value": "Murdock Gilchriese",
+          "file_id": 13956
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/014/014145.doc",
+      "file_type": "DOC",
+      "title": "The US Atlas pixel group has made significant progress on electronics. It is believed that they are on the right track in several areas:",
+      "author": "Jim Brau",
+      "last_modified_by": "Murdock Gilchriese",
+      "company": null,
+      "software": "microsoft word 8",
+      "created_at": "2000-04-20T15:25:00.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "4928",
+      "name_norm": "murdock gilchriese",
+      "display_name": "Murdock Gilchriese",
+      "variants": [
+        "Murdock Gilchriese"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 2,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK013",
+    "edge_id": 11379,
+    "rule": "last_modified_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "last_modified_by",
+          "value": "jhouston",
+          "file_id": 11677
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/011/011835.doc",
+      "file_type": "DOC",
+      "title": null,
+      "author": "Dave Rogoff",
+      "last_modified_by": "jhouston",
+      "company": null,
+      "software": "microsoft word 10",
+      "created_at": "2003-09-12T14:51:00.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "4239",
+      "name_norm": "jhouston",
+      "display_name": "jhouston",
+      "variants": [
+        "jhouston"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK014",
+    "edge_id": 19569,
+    "rule": "created_near",
+    "evidence": {
+      "detail": {
+        "context": "software",
+        "gap_minutes": 9.7
+      },
+      "fields": [
+        {
+          "field": "created_at",
+          "value": "2003-06-26T14:37:34.000Z",
+          "file_id": 19180
+        },
+        {
+          "field": "created_at",
+          "value": "2003-06-26T14:47:15.000Z",
+          "file_id": 19173
+        },
+        {
+          "field": "software",
+          "value": "bis public information facility",
+          "file_id": 19180
+        },
+        {
+          "field": "software",
+          "value": "bis public information facility",
+          "file_id": 19173
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/019/019438.pdf",
+      "file_type": "PDF",
+      "title": "E761 Zooma Enterprises, Inc.",
+      "author": "BIS Public Information Facility",
+      "last_modified_by": null,
+      "company": null,
+      "software": "bis public information facility",
+      "created_at": "2003-06-26T14:37:34.000Z"
+    },
+    "target_type": "file",
+    "target": {
+      "source_path": "govdocs1/019/019431.pdf",
+      "file_type": "PDF",
+      "title": "E762 Issa Salomi",
+      "author": "BIS Public Information Facility",
+      "last_modified_by": null,
+      "company": null,
+      "software": "bis public information facility",
+      "created_at": "2003-06-26T14:47:15.000Z"
+    }
+  },
+  {
+    "item_id": "LK015",
+    "edge_id": 8643,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "Michael Ziccardi",
+          "file_id": 8743
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/008/008859.pdf",
+      "file_type": "PDF",
+      "title": "Microsoft Word - Zoonoses Final Report mz.doc",
+      "author": "Michael Ziccardi",
+      "last_modified_by": null,
+      "company": null,
+      "software": "pscript5 dll 5",
+      "created_at": "2004-06-10T00:27:14.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "3338",
+      "name_norm": "michael ziccardi",
+      "display_name": "Michael Ziccardi",
+      "variants": [
+        "Michael Ziccardi"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK016",
+    "edge_id": 19225,
+    "rule": "duplicate_of",
+    "evidence": {
+      "fields": [
+        {
+          "field": "sha256",
+          "value": "0c8a0656eac674cab57d45da634dd1d0d9f953cc9becf79cc10cbc1482aea0bc",
+          "file_id": 7284
+        },
+        {
+          "field": "sha256",
+          "value": "0c8a0656eac674cab57d45da634dd1d0d9f953cc9becf79cc10cbc1482aea0bc",
+          "file_id": 7281
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/007/007387.png",
+      "file_type": "PNG",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": null,
+      "created_at": null
+    },
+    "target_type": "file",
+    "target": {
+      "source_path": "govdocs1/007/007384.png",
+      "file_type": "PNG",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": null,
+      "created_at": null
+    }
+  },
+  {
+    "item_id": "LK017",
+    "edge_id": 2850,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "M1HMG00",
+          "file_id": 2818
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/002/002869.pdf",
+      "file_type": "PDF",
+      "title": "MortBrochSpanish.p65",
+      "author": "M1HMG00",
+      "last_modified_by": null,
+      "company": null,
+      "software": "pagemaker 6",
+      "created_at": "2001-02-21T15:22:07.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "1247",
+      "name_norm": "m1hmg00",
+      "display_name": "M1HMG00",
+      "variants": [
+        "M1HMG00"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK018",
+    "edge_id": 13989,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "Ron Dowling",
+          "file_id": 14383
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/014/014576.pdf",
+      "file_type": "PDF",
+      "title": null,
+      "author": "Ron Dowling",
+      "last_modified_by": null,
+      "company": null,
+      "software": "print server 100",
+      "created_at": "2004-12-02T15:44:19.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "5071",
+      "name_norm": "ron dowling",
+      "display_name": "Ron Dowling",
+      "variants": [
+        "Ron Dowling"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK019",
+    "edge_id": 18115,
+    "rule": "last_modified_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "last_modified_by",
+          "value": "TTB",
+          "file_id": 18538
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/018/018784.xls",
+      "file_type": "XLS",
+      "title": null,
+      "author": null,
+      "last_modified_by": "TTB",
+      "company": null,
+      "software": null,
+      "created_at": null
+    },
+    "target_type": "person",
+    "target": {
+      "id": "49",
+      "name_norm": "ttb",
+      "display_name": "TTB",
+      "variants": [
+        "TTB"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 6,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK020",
+    "edge_id": 4700,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "75461632 doc microsoft word",
+          "file_id": 4609
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/004/004676.pdf",
+      "file_type": "PDF",
+      "title": "75461632.PDF",
+      "author": "KGoodwin",
+      "last_modified_by": null,
+      "company": null,
+      "software": "75461632 doc microsoft word",
+      "created_at": "2004-02-27T10:21:50.000Z"
+    },
+    "target_type": "software",
+    "target": {
+      "id": "460",
+      "name_norm": "75461632 doc microsoft word",
+      "display_name": "75461632 doc microsoft word",
+      "is_generic": false,
+      "file_count": 1
+    }
+  },
+  {
+    "item_id": "LK021",
+    "edge_id": 18175,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "fetch doc cvs revision 1",
+          "file_id": 18622
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/018/018868.pdf",
+      "file_type": "PDF",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "fetch doc cvs revision 1",
+      "created_at": null
+    },
+    "target_type": "software",
+    "target": {
+      "id": "1291",
+      "name_norm": "fetch doc cvs revision 1",
+      "display_name": "fetch doc cvs revision 1",
+      "is_generic": false,
+      "file_count": 1
+    }
+  },
+  {
+    "item_id": "LK022",
+    "edge_id": 13910,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "acrobat pdfmaker 5 for word",
+          "file_id": 14281
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/014/014474.pdf",
+      "file_type": "PDF",
+      "title": "1",
+      "author": "Claudine Gregorio",
+      "last_modified_by": null,
+      "company": null,
+      "software": "acrobat pdfmaker 5 for word",
+      "created_at": "2004-06-21T16:54:01.000Z"
+    },
+    "target_type": "software",
+    "target": {
+      "id": "130",
+      "name_norm": "acrobat pdfmaker 5 for word",
+      "display_name": "acrobat pdfmaker 5 for word",
+      "is_generic": false,
+      "file_count": 26
+    }
+  },
+  {
+    "item_id": "LK023",
+    "edge_id": 19568,
+    "rule": "created_near",
+    "evidence": {
+      "detail": {
+        "context": "software",
+        "gap_minutes": 5.1
+      },
+      "fields": [
+        {
+          "field": "created_at",
+          "value": "2003-05-20T11:17:48.000Z",
+          "file_id": 18518
+        },
+        {
+          "field": "created_at",
+          "value": "2003-05-20T11:22:53.000Z",
+          "file_id": 18522
+        },
+        {
+          "field": "software",
+          "value": "wordperfect 9 x opinions wpd 04 gap enterprises 99 wpd",
+          "file_id": 18518
+        },
+        {
+          "field": "software",
+          "value": "wordperfect 9 x opinions wpd 04 gap enterprises 99 wpd",
+          "file_id": 18522
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/018/018762.pdf",
+      "file_type": "PDF",
+      "title": "04-10-2000;_Gap_Enterprises_99-31332",
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "wordperfect 9 x opinions wpd 04 gap enterprises 99 wpd",
+      "created_at": "2003-05-20T11:17:48.000Z"
+    },
+    "target_type": "file",
+    "target": {
+      "source_path": "govdocs1/018/018766.pdf",
+      "file_type": "PDF",
+      "title": "04-27-2000;_Gap_Enterprises_99-31332",
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "wordperfect 9 x opinions wpd 04 gap enterprises 99 wpd",
+      "created_at": "2003-05-20T11:22:53.000Z"
+    }
+  },
+  {
+    "item_id": "LK024",
+    "edge_id": 8381,
+    "rule": "captured_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "camera",
+          "value": "NIKON E995",
+          "file_id": 8407
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/008/008522.jpg",
+      "file_type": "JPEG",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "adobe photoshop cs2 windows",
+      "created_at": "2006-09-22T00:12:30.000Z"
+    },
+    "target_type": "device",
+    "target": {
+      "id": "28",
+      "make": "NIKON",
+      "model": "E995",
+      "file_count": 2
+    }
+  },
+  {
+    "item_id": "LK025",
+    "edge_id": 14422,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "commonspot content server release 4",
+          "file_id": 14797
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/014/014997.html",
+      "file_type": "HTML",
+      "title": "Chateau",
+      "author": "Laura Hudson",
+      "last_modified_by": null,
+      "company": null,
+      "software": "commonspot content server release 4",
+      "created_at": null
+    },
+    "target_type": "software",
+    "target": {
+      "id": "204",
+      "name_norm": "commonspot content server release 4",
+      "display_name": "commonspot content server release 4",
+      "is_generic": false,
+      "file_count": 3
+    }
+  },
+  {
+    "item_id": "LK026",
+    "edge_id": 9307,
+    "rule": "captured_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "camera",
+          "value": "Hewlett-Packard Company HP PhotoSmart 315",
+          "file_id": 9478
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/009/009600.jpg",
+      "file_type": "JPEG",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": null,
+      "created_at": "2001-05-17T07:58:49.000Z"
+    },
+    "target_type": "device",
+    "target": {
+      "id": "29",
+      "make": "Hewlett-Packard Company",
+      "model": "HP PhotoSmart 315",
+      "file_count": 1
+    }
+  },
+  {
+    "item_id": "LK027",
+    "edge_id": 14483,
+    "rule": "last_modified_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "last_modified_by",
+          "value": "Geoffrey P. Rhodes",
+          "file_id": 14937
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/015/015139.doc",
+      "file_type": "DOC",
+      "title": "RSA-PD-99-09 -- Announcement of OMB Approval for Continued Collection of the Case Service Report (RSA-911), OMB Number: 1820-0508 (MS Word)",
+      "author": "Patricia A. Nash",
+      "last_modified_by": "Geoffrey P. Rhodes",
+      "company": "U.S. Department of Education",
+      "software": "microsoft word 9",
+      "created_at": "1999-10-05T20:56:00.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "5208",
+      "name_norm": "geoffrey p rhodes",
+      "display_name": "Geoffrey P. Rhodes",
+      "variants": [
+        "Geoffrey P. Rhodes"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK028",
+    "edge_id": 2563,
+    "rule": "last_modified_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "last_modified_by",
+          "value": "benyishaya",
+          "file_id": 2463
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/002/002512.xls",
+      "file_type": "XLS",
+      "title": null,
+      "author": "DPEG",
+      "last_modified_by": "benyishaya",
+      "company": "MFP",
+      "software": "microsoft excel",
+      "created_at": "2007-01-05T12:57:22.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "1128",
+      "name_norm": "benyishaya",
+      "display_name": "benyishaya",
+      "variants": [
+        "benyishaya"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK029",
+    "edge_id": 19471,
+    "rule": "created_near",
+    "evidence": {
+      "detail": {
+        "context": "software+author",
+        "gap_minutes": 0
+      },
+      "fields": [
+        {
+          "field": "created_at",
+          "value": "2001-08-02T19:44:25.000Z",
+          "file_id": 7073
+        },
+        {
+          "field": "created_at",
+          "value": "2001-08-02T19:44:25.000Z",
+          "file_id": 15541
+        },
+        {
+          "field": "software+author",
+          "value": "microsoft powerpoint / David Pascual",
+          "file_id": 7073
+        },
+        {
+          "field": "software+author",
+          "value": "microsoft powerpoint / David Pascual",
+          "file_id": 15541
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/007/007174.ppt",
+      "file_type": "PPT",
+      "title": "National Weather Service 3rd Quarter Review 2001",
+      "author": "David Pascual",
+      "last_modified_by": "Mark Tew",
+      "company": "National Weather Service",
+      "software": "microsoft powerpoint",
+      "created_at": "2001-08-02T19:44:25.000Z"
+    },
+    "target_type": "file",
+    "target": {
+      "source_path": "govdocs1/015/015747.ppt",
+      "file_type": "PPT",
+      "title": "National Weather Service 3rd Quarter Review 2001",
+      "author": "David Pascual",
+      "last_modified_by": "Jamie Vavra",
+      "company": "National Weather Service",
+      "software": "microsoft powerpoint",
+      "created_at": "2001-08-02T19:44:25.000Z"
+    }
+  },
+  {
+    "item_id": "LK030",
+    "edge_id": 6176,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "acrobat distiller 6",
+          "file_id": 6143
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/006/006236.pdf",
+      "file_type": "PDF",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "acrobat distiller 6",
+      "created_at": "2006-08-16T14:04:13.000Z"
+    },
+    "target_type": "software",
+    "target": {
+      "id": "71",
+      "name_norm": "acrobat distiller 6",
+      "display_name": "acrobat distiller 6",
+      "is_generic": false,
+      "file_count": 11
+    }
+  },
+  {
+    "item_id": "LK031",
+    "edge_id": 15802,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "elsevier",
+          "file_id": 16252
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/016/016472.pdf",
+      "file_type": "PDF",
+      "title": "doi:10.1016/j.patcog.2004.07.001",
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "elsevier",
+      "created_at": "2004-10-13T18:28:48.000Z"
+    },
+    "target_type": "software",
+    "target": {
+      "id": "106",
+      "name_norm": "elsevier",
+      "display_name": "elsevier",
+      "is_generic": false,
+      "file_count": 16
+    }
+  },
+  {
+    "item_id": "LK032",
+    "edge_id": 6885,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "acomp exe winver 1c15 aug 31",
+          "file_id": 6844
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/006/006945.pdf",
+      "file_type": "PDF",
+      "title": "Document",
+      "author": "U.S. Government Printing Office",
+      "last_modified_by": null,
+      "company": null,
+      "software": "acomp exe winver 1c15 aug 31",
+      "created_at": "2007-12-13T22:21:25.000Z"
+    },
+    "target_type": "software",
+    "target": {
+      "id": "94",
+      "name_norm": "acomp exe winver 1c15 aug 31",
+      "display_name": "acomp exe winver 1c15 aug 31",
+      "is_generic": false,
+      "file_count": 102
+    }
+  },
+  {
+    "item_id": "LK033",
+    "edge_id": 8050,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "microsoft frontpage 6",
+          "file_id": 8119
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/008/008231.html",
+      "file_type": "HTML",
+      "title": "'Sabine' Illinois bundleflower (Desmanthus illinoensis)",
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "microsoft frontpage 6",
+      "created_at": null
+    },
+    "target_type": "software",
+    "target": {
+      "id": "105",
+      "name_norm": "microsoft frontpage 6",
+      "display_name": "microsoft frontpage 6",
+      "is_generic": false,
+      "file_count": 29
+    }
+  },
+  {
+    "item_id": "LK034",
+    "edge_id": 3252,
+    "rule": "last_modified_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "last_modified_by",
+          "value": "C. Denese Logan",
+          "file_id": 3300
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/003/003354.ppt",
+      "file_type": "PPT",
+      "title": "Slide 1",
+      "author": "Prof. Yueh-Lin Loo",
+      "last_modified_by": "C. Denese Logan",
+      "company": "The University of Texas at Austin",
+      "software": "microsoft powerpoint",
+      "created_at": "2004-08-31T14:14:06.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "1398",
+      "name_norm": "c denese logan",
+      "display_name": "C. Denese Logan",
+      "variants": [
+        "C. Denese Logan"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 3,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK035",
+    "edge_id": 16340,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "Authorized OCLC User",
+          "file_id": 16636
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/016/016863.pdf",
+      "file_type": "PDF",
+      "title": "PINYIN CONVERSION PROJECT",
+      "author": "Authorized OCLC User",
+      "last_modified_by": null,
+      "company": null,
+      "software": "authorized oclc user",
+      "created_at": "2001-10-25T13:55:28.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "5814",
+      "name_norm": "authorized oclc user",
+      "display_name": "Authorized OCLC User",
+      "variants": [
+        "Authorized OCLC User"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK036",
+    "edge_id": 13792,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "iepm",
+          "file_id": 14075
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/014/014265.pdf",
+      "file_type": "PDF",
+      "title": "attfield.qxd",
+      "author": "iepm",
+      "last_modified_by": null,
+      "company": null,
+      "software": "iepm",
+      "created_at": "2004-05-25T15:36:22.000Z"
+    },
+    "target_type": "software",
+    "target": {
+      "id": "1031",
+      "name_norm": "iepm",
+      "display_name": "iepm",
+      "is_generic": false,
+      "file_count": 1
+    }
+  },
+  {
+    "item_id": "LK037",
+    "edge_id": 8785,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "mshtml 6",
+          "file_id": 8996
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/009/009115.html",
+      "file_type": "HTML",
+      "title": "Congressman Mark Steven Kirk - 10th District of Illinois",
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "mshtml 6",
+      "created_at": null
+    },
+    "target_type": "software",
+    "target": {
+      "id": "245",
+      "name_norm": "mshtml 6",
+      "display_name": "mshtml 6",
+      "is_generic": false,
+      "file_count": 39
+    }
+  },
+  {
+    "item_id": "LK038",
+    "edge_id": 7982,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "mozilla 4 en netscape",
+          "file_id": 7994
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/008/008104.html",
+      "file_type": "HTML",
+      "title": "Research Abstracts 2000 DOE Human Genome Program",
+      "author": "marissa mills",
+      "last_modified_by": null,
+      "company": null,
+      "software": "mozilla 4 en netscape",
+      "created_at": null
+    },
+    "target_type": "software",
+    "target": {
+      "id": "40",
+      "name_norm": "mozilla 4 en netscape",
+      "display_name": "mozilla 4 en netscape",
+      "is_generic": false,
+      "file_count": 45
+    }
+  },
+  {
+    "item_id": "LK039",
+    "edge_id": 9943,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "Colleen Moses",
+          "file_id": 10259
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/010/010391.doc",
+      "file_type": "DOC",
+      "title": "FOIA Appeal: HUD Form 92273; Comparable Properties",
+      "author": "Colleen Moses",
+      "last_modified_by": "Colleen Moses",
+      "company": "Enlightened, inc",
+      "software": "microsoft office word",
+      "created_at": "2007-10-05T21:03:00.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "597",
+      "name_norm": "colleen moses",
+      "display_name": "Colleen Moses",
+      "variants": [
+        "Colleen Moses"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 7,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK040",
+    "edge_id": 11855,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "landic",
+          "file_id": 12124
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/012/012289.doc",
+      "file_type": "DOC",
+      "title": "You are here because you sense that it is the right time to be in India",
+      "author": "landic",
+      "last_modified_by": "Your User Name",
+      "company": "Department of State",
+      "software": "microsoft office word",
+      "created_at": "2006-11-29T07:16:00.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "4411",
+      "name_norm": "landic",
+      "display_name": "landic",
+      "variants": [
+        "landic"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK041",
+    "edge_id": 19552,
+    "rule": "created_near",
+    "evidence": {
+      "detail": {
+        "context": "software+author",
+        "gap_minutes": 0
+      },
+      "fields": [
+        {
+          "field": "created_at",
+          "value": "2006-08-11T18:31:25.000Z",
+          "file_id": 16206
+        },
+        {
+          "field": "created_at",
+          "value": "2006-08-11T18:31:25.000Z",
+          "file_id": 16586
+        },
+        {
+          "field": "software+author",
+          "value": "microsoft powerpoint / andrew.jones",
+          "file_id": 16206
+        },
+        {
+          "field": "software+author",
+          "value": "microsoft powerpoint / andrew.jones",
+          "file_id": 16586
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/016/016426.ppt",
+      "file_type": "PPT",
+      "title": "PowerPoint Presentation",
+      "author": "andrew.jones",
+      "last_modified_by": "2005 EAC",
+      "company": "U.S. Department of Education",
+      "software": "microsoft powerpoint",
+      "created_at": "2006-08-11T18:31:25.000Z"
+    },
+    "target_type": "file",
+    "target": {
+      "source_path": "govdocs1/016/016813.ppt",
+      "file_type": "PPT",
+      "title": "PowerPoint Presentation",
+      "author": "andrew.jones",
+      "last_modified_by": "Amy Luycx",
+      "company": "U.S. Department of Education",
+      "software": "microsoft powerpoint",
+      "created_at": "2006-08-11T18:31:25.000Z"
+    }
+  },
+  {
+    "item_id": "LK042",
+    "edge_id": 16971,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "janine",
+          "file_id": 17311
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/017/017545.doc",
+      "file_type": "DOC",
+      "title": "International Certification Services, Inc",
+      "author": "janine",
+      "last_modified_by": "David Gould",
+      "company": "ICS",
+      "software": "microsoft word 8",
+      "created_at": "2005-04-19T18:20:00.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "6001",
+      "name_norm": "janine",
+      "display_name": "janine",
+      "variants": [
+        "janine"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK043",
+    "edge_id": 8476,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "Barry Forman",
+          "file_id": 8557
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/008/008672.pdf",
+      "file_type": "PDF",
+      "title": "No Slide Title",
+      "author": "Barry Forman",
+      "last_modified_by": null,
+      "company": null,
+      "software": "barry forman",
+      "created_at": "2003-02-20T23:19:49.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "3293",
+      "name_norm": "barry forman",
+      "display_name": "Barry Forman",
+      "variants": [
+        "Barry Forman"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK044",
+    "edge_id": 719,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "Liza Coe",
+          "file_id": 697
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/000/000711.ppt",
+      "file_type": "PPT",
+      "title": "PowerPoint Presentation",
+      "author": "Liza Coe",
+      "last_modified_by": "Liza Coe",
+      "company": "NASA/Stanford",
+      "software": "microsoft powerpoint",
+      "created_at": "2006-03-20T06:20:04.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "341",
+      "name_norm": "liza coe",
+      "display_name": "Liza Coe",
+      "variants": [
+        "Liza Coe"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK045",
+    "edge_id": 19235,
+    "rule": "duplicate_of",
+    "evidence": {
+      "fields": [
+        {
+          "field": "sha256",
+          "value": "0fdfb96c51d4971376419a271ac7109cbb164ea342b4a75f600a9e1d30c371e9",
+          "file_id": 12776
+        },
+        {
+          "field": "sha256",
+          "value": "0fdfb96c51d4971376419a271ac7109cbb164ea342b4a75f600a9e1d30c371e9",
+          "file_id": 12731
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/012/012946.txt",
+      "file_type": "TXT",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": null,
+      "created_at": null
+    },
+    "target_type": "file",
+    "target": {
+      "source_path": "govdocs1/012/012900.html",
+      "file_type": "TXT",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": null,
+      "created_at": null
+    }
+  },
+  {
+    "item_id": "LK046",
+    "edge_id": 8440,
+    "rule": "last_modified_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "last_modified_by",
+          "value": "Maury Grundy",
+          "file_id": 8467
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/008/008582.ppt",
+      "file_type": "PPT",
+      "title": "2004 Assistance to Firefighters Grant Program Workshop for New Applicants",
+      "author": "Joseph B. Adamoli",
+      "last_modified_by": "Maury Grundy",
+      "company": "Transportation Security Administration",
+      "software": "microsoft powerpoint",
+      "created_at": "2003-08-19T22:15:17.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "3285",
+      "name_norm": "maury grundy",
+      "display_name": "Maury Grundy",
+      "variants": [
+        "Maury Grundy"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 2,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK047",
+    "edge_id": 19541,
+    "rule": "created_near",
+    "evidence": {
+      "detail": {
+        "context": "device",
+        "gap_minutes": 4
+      },
+      "fields": [
+        {
+          "field": "created_at",
+          "value": "2003-09-01T17:54:12.000Z",
+          "file_id": 15701
+        },
+        {
+          "field": "created_at",
+          "value": "2003-09-01T17:58:13.000Z",
+          "file_id": 15714
+        },
+        {
+          "field": "camera",
+          "value": "Canon Canon PowerShot S40",
+          "file_id": 15701
+        },
+        {
+          "field": "camera",
+          "value": "Canon Canon PowerShot S40",
+          "file_id": 15714
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/015/015909.jpg",
+      "file_type": "JPEG",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": null,
+      "created_at": "2003-09-01T17:54:12.000Z"
+    },
+    "target_type": "file",
+    "target": {
+      "source_path": "govdocs1/015/015922.jpg",
+      "file_type": "JPEG",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": null,
+      "created_at": "2003-09-01T17:58:13.000Z"
+    }
+  },
+  {
+    "item_id": "LK048",
+    "edge_id": 10902,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "Bill Schweber",
+          "file_id": 11123
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/011/011268.pdf",
+      "file_type": "PDF",
+      "title": "Drop by drop, \"Green\" Design saves buckets of ac power",
+      "author": "Bill Schweber",
+      "last_modified_by": null,
+      "company": null,
+      "software": "quarkxpress for windows 4",
+      "created_at": "1999-01-25T16:18:25.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "4103",
+      "name_norm": "bill schweber",
+      "display_name": "Bill Schweber",
+      "variants": [
+        "Bill Schweber"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK049",
+    "edge_id": 8564,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "David Johnston",
+          "file_id": 8620
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/008/008736.pdf",
+      "file_type": "PDF",
+      "title": "200519-GPOStateCvr",
+      "author": "David Johnston",
+      "last_modified_by": null,
+      "company": null,
+      "software": "david johnston",
+      "created_at": "2006-08-23T16:11:04.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "1619",
+      "name_norm": "david johnston",
+      "display_name": "David Johnston",
+      "variants": [
+        "David Johnston"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 4,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK050",
+    "edge_id": 1345,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "nces",
+          "file_id": 1285
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/001/001312.pdf",
+      "file_type": "PDF",
+      "title": "2003 8th Grade Mathematics Teacher Questionnaire",
+      "author": "NCES",
+      "last_modified_by": null,
+      "company": null,
+      "software": "nces",
+      "created_at": "2003-11-21T16:24:24.000Z"
+    },
+    "target_type": "software",
+    "target": {
+      "id": "169",
+      "name_norm": "nces",
+      "display_name": "nces",
+      "is_generic": false,
+      "file_count": 1
+    }
+  },
+  {
+    "item_id": "LK051",
+    "edge_id": 11354,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "dfl",
+          "file_id": 11667
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/011/011825.doc",
+      "file_type": "DOC",
+      "title": "The Role of Alternative Dispute Resolution (ADR)",
+      "author": "dfl",
+      "last_modified_by": "jkdavis",
+      "company": "usafa",
+      "software": "microsoft word 9",
+      "created_at": "2006-07-20T13:51:00.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "4228",
+      "name_norm": "dfl",
+      "display_name": "dfl",
+      "variants": [
+        "dfl"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK052",
+    "edge_id": 18184,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "William T McCarvill",
+          "file_id": 18634
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/018/018880.pdf",
+      "file_type": "PDF",
+      "title": "Guidelines and Recommended Criteria for the Development of a Material Specification for Carbon Fiber/Epoxy Fabric Prepregs",
+      "author": "William T McCarvill",
+      "last_modified_by": null,
+      "company": "Commercial Chemistries",
+      "software": "acrobat pdfmaker 8 for word",
+      "created_at": "2007-05-07T18:55:45.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "6410",
+      "name_norm": "william t mccarvill",
+      "display_name": "William T McCarvill",
+      "variants": [
+        "William T McCarvill"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK053",
+    "edge_id": 17452,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "3b2 total publishing system 7 51h w",
+          "file_id": 17863
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/018/018104.pdf",
+      "file_type": "PDF",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "3b2 total publishing system 7 51h w",
+      "created_at": "2004-11-24T18:49:26.000Z"
+    },
+    "target_type": "software",
+    "target": {
+      "id": "1243",
+      "name_norm": "3b2 total publishing system 7 51h w",
+      "display_name": "3b2 total publishing system 7 51h w",
+      "is_generic": false,
+      "file_count": 2
+    }
+  },
+  {
+    "item_id": "LK054",
+    "edge_id": 16980,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "acrobat distiller 4 for windows",
+          "file_id": 17316
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/017/017550.pdf",
+      "file_type": "PDF",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "acrobat distiller 4 for windows",
+      "created_at": "2003-06-26T14:57:59.000Z"
+    },
+    "target_type": "software",
+    "target": {
+      "id": "8",
+      "name_norm": "acrobat distiller 4 for windows",
+      "display_name": "acrobat distiller 4 for windows",
+      "is_generic": false,
+      "file_count": 141
+    }
+  },
+  {
+    "item_id": "LK055",
+    "edge_id": 10351,
+    "rule": "last_modified_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "last_modified_by",
+          "value": "Westhoff, M. A.",
+          "file_id": 10542
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/010/010684.ppt",
+      "file_type": "PPT",
+      "title": "Title of Presentation",
+      "author": "NTSB",
+      "last_modified_by": "Westhoff, M. A.",
+      "company": null,
+      "software": "microsoft powerpoint",
+      "created_at": "1999-03-08T13:39:03.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "3924",
+      "name_norm": "m a westhoff",
+      "display_name": "Westhoff, M. A.",
+      "variants": [
+        "Westhoff, M. A."
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK056",
+    "edge_id": 15139,
+    "rule": "captured_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "camera",
+          "value": "Canon Canon PowerShot S40",
+          "file_id": 15705
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/015/015913.jpg",
+      "file_type": "JPEG",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": null,
+      "created_at": "2003-09-01T17:59:07.000Z"
+    },
+    "target_type": "device",
+    "target": {
+      "id": "44",
+      "make": "Canon",
+      "model": "Canon PowerShot S40",
+      "file_count": 11
+    }
+  },
+  {
+    "item_id": "LK057",
+    "edge_id": 4056,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "Alexander Aleksandrov",
+          "file_id": 4033
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/004/004098.ppt",
+      "file_type": "PPT",
+      "title": "Expected signal",
+      "author": "Alexander Aleksandrov",
+      "last_modified_by": "Alexander Aleksandrov",
+      "company": "SNS ORNL",
+      "software": "microsoft powerpoint",
+      "created_at": "2002-05-17T13:46:18.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "1724",
+      "name_norm": "alexander aleksandrov",
+      "display_name": "Alexander Aleksandrov",
+      "variants": [
+        "Alexander Aleksandrov"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK058",
+    "edge_id": 9564,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "Nick Mansur",
+          "file_id": 9747
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/009/009870.ppt",
+      "file_type": "PPT",
+      "title": "What’s so difficult about controlling coasters",
+      "author": "Nick Mansur",
+      "last_modified_by": "DNFSB",
+      "company": "Disney Worldwide Services, Inc.",
+      "software": null,
+      "created_at": "2001-02-10T02:14:51.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "3670",
+      "name_norm": "nick mansur",
+      "display_name": "Nick Mansur",
+      "variants": [
+        "Nick Mansur"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK059",
+    "edge_id": 3409,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "adobeps5 dll 5",
+          "file_id": 3380
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/003/003434.pdf",
+      "file_type": "PDF",
+      "title": "Microsoft Word - RENMorph.doc",
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "adobeps5 dll 5",
+      "created_at": "2002-05-01T15:51:55.000Z"
+    },
+    "target_type": "software",
+    "target": {
+      "id": "141",
+      "name_norm": "adobeps5 dll 5",
+      "display_name": "adobeps5 dll 5",
+      "is_generic": false,
+      "file_count": 34
+    }
+  },
+  {
+    "item_id": "LK060",
+    "edge_id": 7910,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "word",
+          "file_id": 7918
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/008/008028.pdf",
+      "file_type": "PDF",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "word",
+      "created_at": "2005-10-31T16:58:12.000Z"
+    },
+    "target_type": "software",
+    "target": {
+      "id": "113",
+      "name_norm": "word",
+      "display_name": "word",
+      "is_generic": false,
+      "file_count": 36
+    }
+  },
+  {
+    "item_id": "LK061",
+    "edge_id": 14835,
+    "rule": "last_modified_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "last_modified_by",
+          "value": "Byron Neal",
+          "file_id": 15295
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/015/015499.xls",
+      "file_type": "XLS",
+      "title": null,
+      "author": null,
+      "last_modified_by": "Byron Neal",
+      "company": null,
+      "software": null,
+      "created_at": "2001-01-31T14:21:25.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "1647",
+      "name_norm": "byron neal",
+      "display_name": "Byron Neal",
+      "variants": [
+        "Byron Neal"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 2,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK062",
+    "edge_id": 19228,
+    "rule": "duplicate_of",
+    "evidence": {
+      "fields": [
+        {
+          "field": "sha256",
+          "value": "14814d59856ffa7f9898a7032d662f1ed655c8259fae0af80a6324b7d0588cfe",
+          "file_id": 7304
+        },
+        {
+          "field": "sha256",
+          "value": "14814d59856ffa7f9898a7032d662f1ed655c8259fae0af80a6324b7d0588cfe",
+          "file_id": 7299
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/007/007407.png",
+      "file_type": "PNG",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": null,
+      "created_at": null
+    },
+    "target_type": "file",
+    "target": {
+      "source_path": "govdocs1/007/007402.png",
+      "file_type": "PNG",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": null,
+      "created_at": null
+    }
+  },
+  {
+    "item_id": "LK063",
+    "edge_id": 7863,
+    "rule": "last_modified_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "last_modified_by",
+          "value": "Mac User",
+          "file_id": 7890
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/008/008000.doc",
+      "file_type": "DOC",
+      "title": "Dr",
+      "author": "ENZO",
+      "last_modified_by": "Mac User",
+      "company": "NCI",
+      "software": "microsoft word 11",
+      "created_at": "2006-08-04T18:57:00.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "3085",
+      "name_norm": "mac user",
+      "display_name": "Mac User",
+      "variants": [
+        "Mac User"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 2,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK064",
+    "edge_id": 8074,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "mshtml 5",
+          "file_id": 8155
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/008/008267.html",
+      "file_type": "HTML",
+      "title": "ITIS Standard Report Page: Aegithina",
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "mshtml 5",
+      "created_at": null
+    },
+    "target_type": "software",
+    "target": {
+      "id": "43",
+      "name_norm": "mshtml 5",
+      "display_name": "mshtml 5",
+      "is_generic": false,
+      "file_count": 45
+    }
+  },
+  {
+    "item_id": "LK065",
+    "edge_id": 8417,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "pdfuser",
+          "file_id": 8455
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/008/008570.pdf",
+      "file_type": "PDF",
+      "title": "Microsoft Word - pmse-1102604-1.doc",
+      "author": "pdfuser",
+      "last_modified_by": null,
+      "company": null,
+      "software": "pscript5 dll 5",
+      "created_at": "2008-10-07T20:37:36.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "3276",
+      "name_norm": "pdfuser",
+      "display_name": "pdfuser",
+      "variants": [
+        "pdfuser"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK066",
+    "edge_id": 16913,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "Al Nash",
+          "file_id": 17228
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/017/017460.html",
+      "file_type": "HTML",
+      "title": "What Makes An Old Geyser Faithful",
+      "author": "Al Nash",
+      "last_modified_by": null,
+      "company": null,
+      "software": null,
+      "created_at": null
+    },
+    "target_type": "person",
+    "target": {
+      "id": "5984",
+      "name_norm": "al nash",
+      "display_name": "Al Nash",
+      "variants": [
+        "Al Nash"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK067",
+    "edge_id": 5839,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "jandrade",
+          "file_id": 5688
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/005/005777.pdf",
+      "file_type": "PDF",
+      "title": "Microsoft PowerPoint - C_Welsh- SADA.ppt",
+      "author": "jandrade",
+      "last_modified_by": null,
+      "company": null,
+      "software": "jandrade",
+      "created_at": "2003-08-13T15:00:45.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "2359",
+      "name_norm": "jandrade",
+      "display_name": "jandrade",
+      "variants": [
+        "jandrade"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK068",
+    "edge_id": 19186,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "david.michels",
+          "file_id": 19688
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/019/019957.pdf",
+      "file_type": "PDF",
+      "title": "L:\\0410\\0410chgrec.wpd",
+      "author": "david.michels",
+      "last_modified_by": null,
+      "company": null,
+      "software": "wordperfect 11 l 0410 0410chgrec wpd",
+      "created_at": "2004-07-01T08:39:06.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "6688",
+      "name_norm": "david michels",
+      "display_name": "david.michels",
+      "variants": [
+        "david.michels"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK069",
+    "edge_id": 3918,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "Ante Vulin",
+          "file_id": 3959
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/004/004024.xml",
+      "file_type": "HTML",
+      "title": "Recognizing the Peace Coprs Volunteers from Oregon's 3rd District",
+      "author": "Ante Vulin",
+      "last_modified_by": null,
+      "company": null,
+      "software": "joomla copyright 2005 open source matters all rights reserved",
+      "created_at": null
+    },
+    "target_type": "person",
+    "target": {
+      "id": "1660",
+      "name_norm": "ante vulin",
+      "display_name": "Ante Vulin",
+      "variants": [
+        "Ante Vulin"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK070",
+    "edge_id": 4773,
+    "rule": "captured_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "camera",
+          "value": "Eastman Kodak Company KODAK DIGITAL SCIENCE DC260 (V01.00)",
+          "file_id": 4740
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/004/004807.jpg",
+      "file_type": "JPEG",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": null,
+      "created_at": "2003-10-17T11:44:13.000Z"
+    },
+    "target_type": "device",
+    "target": {
+      "id": "12",
+      "make": "Eastman Kodak Company",
+      "model": "KODAK DIGITAL SCIENCE DC260 (V01.00)",
+      "file_count": 53
+    }
+  },
+  {
+    "item_id": "LK071",
+    "edge_id": 13299,
+    "rule": "last_modified_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "last_modified_by",
+          "value": "FLICC",
+          "file_id": 13758
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/013/013936.doc",
+      "file_type": "DOC",
+      "title": "3audiovisualsumchart",
+      "author": "FLICC/Fedlink",
+      "last_modified_by": "FLICC",
+      "company": "Library of Congress",
+      "software": "microsoft word 9",
+      "created_at": "2000-12-15T19:54:00.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "4828",
+      "name_norm": "flicc",
+      "display_name": "FLICC",
+      "variants": [
+        "FLICC"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK072",
+    "edge_id": 2023,
+    "rule": "last_modified_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "last_modified_by",
+          "value": "Ursula Phoenix Weir",
+          "file_id": 1934
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/001/001973.xls",
+      "file_type": "XLS",
+      "title": null,
+      "author": "lmc5",
+      "last_modified_by": "Ursula Phoenix Weir",
+      "company": "CDC/PHPPO/OD",
+      "software": "microsoft excel",
+      "created_at": "2003-03-10T15:59:34.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "916",
+      "name_norm": "ursula phoenix weir",
+      "display_name": "Ursula Phoenix Weir",
+      "variants": [
+        "Ursula Phoenix Weir"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK073",
+    "edge_id": 11162,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "html tidy see www w3 org",
+          "file_id": 11451
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/011/011604.html",
+      "file_type": "HTML",
+      "title": "NEA ARTS: Talley Beatty's Road of the Phoebe Snow: Alvin Ailey American Dance Theatre Tours a Masterwork",
+      "author": "National Endowment for the Arts",
+      "last_modified_by": null,
+      "company": null,
+      "software": "html tidy see www w3 org",
+      "created_at": null
+    },
+    "target_type": "software",
+    "target": {
+      "id": "434",
+      "name_norm": "html tidy see www w3 org",
+      "display_name": "html tidy see www w3 org",
+      "is_generic": false,
+      "file_count": 2
+    }
+  },
+  {
+    "item_id": "LK074",
+    "edge_id": 4792,
+    "rule": "captured_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "camera",
+          "value": "Eastman Kodak Company KODAK DIGITAL SCIENCE DC260 (V01.00)",
+          "file_id": 4759
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/004/004826.jpg",
+      "file_type": "JPEG",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": null,
+      "created_at": "2003-10-17T11:58:59.000Z"
+    },
+    "target_type": "device",
+    "target": {
+      "id": "12",
+      "make": "Eastman Kodak Company",
+      "model": "KODAK DIGITAL SCIENCE DC260 (V01.00)",
+      "file_count": 53
+    }
+  },
+  {
+    "item_id": "LK075",
+    "edge_id": 7630,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "microsoft office powerpoint",
+          "file_id": 7573
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/007/007680.ppt",
+      "file_type": "PPT",
+      "title": "Slide 1",
+      "author": "Waldom",
+      "last_modified_by": null,
+      "company": "nih\\ninr",
+      "software": "microsoft office powerpoint",
+      "created_at": "2004-04-08T17:49:05.000Z"
+    },
+    "target_type": "software",
+    "target": {
+      "id": "25",
+      "name_norm": "microsoft office powerpoint",
+      "display_name": "microsoft office powerpoint",
+      "is_generic": false,
+      "file_count": 160
+    }
+  },
+  {
+    "item_id": "LK076",
+    "edge_id": 12153,
+    "rule": "captured_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "camera",
+          "value": "Canon Canon EOS 5D",
+          "file_id": 12353
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/012/012519.jpg",
+      "file_type": "JPEG",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "adobe photoshop 7",
+      "created_at": "2007-07-10T13:05:04.000Z"
+    },
+    "target_type": "device",
+    "target": {
+      "id": "36",
+      "make": "Canon",
+      "model": "Canon EOS 5D",
+      "file_count": 1
+    }
+  },
+  {
+    "item_id": "LK077",
+    "edge_id": 15110,
+    "rule": "last_modified_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "last_modified_by",
+          "value": "Stephen Edgerton",
+          "file_id": 15624
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/015/015832.doc",
+      "file_type": "DOC",
+      "title": null,
+      "author": "Nan",
+      "last_modified_by": "Stephen Edgerton",
+      "company": "Hewlett-Packard Company",
+      "software": "microsoft office word",
+      "created_at": "2008-05-08T21:17:00.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "5398",
+      "name_norm": "stephen edgerton",
+      "display_name": "Stephen Edgerton",
+      "variants": [
+        "Stephen Edgerton"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK078",
+    "edge_id": 19229,
+    "rule": "duplicate_of",
+    "evidence": {
+      "fields": [
+        {
+          "field": "sha256",
+          "value": "09a9a776c16be16b4f0d6323485beb679224f26cd96bbfd506fbc71020bf2aec",
+          "file_id": 8151
+        },
+        {
+          "field": "sha256",
+          "value": "09a9a776c16be16b4f0d6323485beb679224f26cd96bbfd506fbc71020bf2aec",
+          "file_id": 8075
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/008/008263.text",
+      "file_type": "DOC",
+      "title": "PURPLE CONEFLOWER",
+      "author": null,
+      "last_modified_by": "ocio",
+      "company": "USDA NRCS National Plant Data Center",
+      "software": "microsoft office word",
+      "created_at": "2006-06-05T20:44:00.000Z"
+    },
+    "target_type": "file",
+    "target": {
+      "source_path": "govdocs1/008/008185.doc",
+      "file_type": "DOC",
+      "title": "PURPLE CONEFLOWER",
+      "author": null,
+      "last_modified_by": "ocio",
+      "company": "USDA NRCS National Plant Data Center",
+      "software": "microsoft office word",
+      "created_at": "2006-06-05T20:44:00.000Z"
+    }
+  },
+  {
+    "item_id": "LK079",
+    "edge_id": 13736,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "appel",
+          "file_id": 14033
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/014/014223.pdf",
+      "file_type": "PDF",
+      "title": "PowerPoint Presentation",
+      "author": "appel",
+      "last_modified_by": null,
+      "company": null,
+      "software": "appel",
+      "created_at": "2003-09-30T19:46:31.000Z"
+    },
+    "target_type": "software",
+    "target": {
+      "id": "1020",
+      "name_norm": "appel",
+      "display_name": "appel",
+      "is_generic": false,
+      "file_count": 1
+    }
+  },
+  {
+    "item_id": "LK080",
+    "edge_id": 19341,
+    "rule": "created_near",
+    "evidence": {
+      "detail": {
+        "context": "software",
+        "gap_minutes": 2.8
+      },
+      "fields": [
+        {
+          "field": "created_at",
+          "value": "2001-09-21T14:34:10.000Z",
+          "file_id": 5631
+        },
+        {
+          "field": "created_at",
+          "value": "2001-09-21T14:36:56.000Z",
+          "file_id": 8943
+        },
+        {
+          "field": "software",
+          "value": "adobeps5 dll 5",
+          "file_id": 5631
+        },
+        {
+          "field": "software",
+          "value": "adobeps5 dll 5",
+          "file_id": 8943
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/005/005719.pdf",
+      "file_type": "PDF",
+      "title": "CAMPBELL MANSION",
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "adobeps5 dll 5",
+      "created_at": "2001-09-21T14:34:10.000Z"
+    },
+    "target_type": "file",
+    "target": {
+      "source_path": "govdocs1/009/009061.pdf",
+      "file_type": "PDF",
+      "title": "CHRIST CHURCH CATHEDRAL",
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "adobeps5 dll 5",
+      "created_at": "2001-09-21T14:36:56.000Z"
+    }
+  },
+  {
+    "item_id": "LK081",
+    "edge_id": 19233,
+    "rule": "duplicate_of",
+    "evidence": {
+      "fields": [
+        {
+          "field": "sha256",
+          "value": "c16e8ada765677ca42aeda7480c4080e4db5f556c802981f19c6a44d9fc85859",
+          "file_id": 11100
+        },
+        {
+          "field": "sha256",
+          "value": "c16e8ada765677ca42aeda7480c4080e4db5f556c802981f19c6a44d9fc85859",
+          "file_id": 11000
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/011/011245.html",
+      "file_type": "HTML",
+      "title": "Snake River Birds of Prey NCA",
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": null,
+      "created_at": null
+    },
+    "target_type": "file",
+    "target": {
+      "source_path": "govdocs1/011/011145.html",
+      "file_type": "HTML",
+      "title": "Snake River Birds of Prey NCA",
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": null,
+      "created_at": null
+    }
+  },
+  {
+    "item_id": "LK082",
+    "edge_id": 5411,
+    "rule": "captured_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "camera",
+          "value": "NIKON E950",
+          "file_id": 5345
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/005/005424.jpg",
+      "file_type": "JPEG",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "v981 79",
+      "created_at": "2002-06-28T02:08:33.000Z"
+    },
+    "target_type": "device",
+    "target": {
+      "id": "16",
+      "make": "NIKON",
+      "model": "E950",
+      "file_count": 2
+    }
+  },
+  {
+    "item_id": "LK083",
+    "edge_id": 1150,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "CQM",
+          "file_id": 1056
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/001/001074.pdf",
+      "file_type": "PDF",
+      "title": "Testimony of",
+      "author": "CQM",
+      "last_modified_by": null,
+      "company": null,
+      "software": "acrobat pdfmaker 8 for word",
+      "created_at": "2007-05-01T16:28:43.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "543",
+      "name_norm": "cqm",
+      "display_name": "CQM",
+      "variants": [
+        "CQM"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK084",
+    "edge_id": 15794,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "Spyros Matsoukas",
+          "file_id": 16247
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/016/016467.pdf",
+      "file_type": "PDF",
+      "title": "MMI HLDA",
+      "author": "Spyros Matsoukas",
+      "last_modified_by": null,
+      "company": "BBNT",
+      "software": "acrobat pdfmaker 7 for powerpoint",
+      "created_at": "2006-05-05T02:02:55.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "5635",
+      "name_norm": "spyros matsoukas",
+      "display_name": "Spyros Matsoukas",
+      "variants": [
+        "Spyros Matsoukas"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK085",
+    "edge_id": 2286,
+    "rule": "captured_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "camera",
+          "value": "Hewlett-Packard HP PhotoSmart C850 (V05.32)",
+          "file_id": 2267
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/002/002311.jpg",
+      "file_type": "JPEG",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "adobe photoshop cs windows",
+      "created_at": "2005-03-02T15:09:04.000Z"
+    },
+    "target_type": "device",
+    "target": {
+      "id": "6",
+      "make": "Hewlett-Packard",
+      "model": "HP PhotoSmart C850 (V05.32)",
+      "file_count": 1
+    }
+  },
+  {
+    "item_id": "LK086",
+    "edge_id": 13180,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "stilgenbauer",
+          "file_id": 13617
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/013/013795.pdf",
+      "file_type": "PDF",
+      "title": "Microsoft Word - Rice _8-1-06_ MCC Ghana Signing Ceremony.doc",
+      "author": "stilgenbauer",
+      "last_modified_by": null,
+      "company": null,
+      "software": "pscript5 dll 5",
+      "created_at": "2006-08-01T17:23:04.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "4793",
+      "name_norm": "stilgenbauer",
+      "display_name": "stilgenbauer",
+      "variants": [
+        "stilgenbauer"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK087",
+    "edge_id": 15850,
+    "rule": "last_modified_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "last_modified_by",
+          "value": "NCES",
+          "file_id": 16276
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/016/016496.xls",
+      "file_type": "XLS",
+      "title": null,
+      "author": "kflanagan",
+      "last_modified_by": "NCES",
+      "company": "American Institutes for Research",
+      "software": "microsoft excel",
+      "created_at": "2004-10-15T15:00:13.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "628",
+      "name_norm": "nces",
+      "display_name": "NCES",
+      "variants": [
+        "NCES"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 4,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK088",
+    "edge_id": 1130,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "latex with beamer class 3",
+          "file_id": 1043
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/001/001061.pdf",
+      "file_type": "PDF",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "latex with beamer class 3",
+      "created_at": "2008-05-14T06:02:02.000Z"
+    },
+    "target_type": "software",
+    "target": {
+      "id": "135",
+      "name_norm": "latex with beamer class 3",
+      "display_name": "latex with beamer class 3",
+      "is_generic": false,
+      "file_count": 5
+    }
+  },
+  {
+    "item_id": "LK089",
+    "edge_id": 3612,
+    "rule": "last_modified_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "last_modified_by",
+          "value": "Computer User",
+          "file_id": 3605
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/003/003663.ppt",
+      "file_type": "PPT",
+      "title": "WORKERS’ COMPENSATION",
+      "author": "Catherine",
+      "last_modified_by": "Computer User",
+      "company": null,
+      "software": "microsoft powerpoint",
+      "created_at": "1998-04-08T22:40:04.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "1559",
+      "name_norm": "computer user",
+      "display_name": "Computer User",
+      "variants": [
+        "Computer User"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 2,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK090",
+    "edge_id": 14095,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "webgui 6",
+          "file_id": 14485
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/014/014678.html",
+      "file_type": "HTML",
+      "title": "State Department Daily Briefing (1/22/2007) - Consulate General of the United States Hong Kong and Macau",
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "webgui 6",
+      "created_at": null
+    },
+    "target_type": "software",
+    "target": {
+      "id": "79",
+      "name_norm": "webgui 6",
+      "display_name": "webgui 6",
+      "is_generic": false,
+      "file_count": 19
+    }
+  },
+  {
+    "item_id": "LK091",
+    "edge_id": 10723,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "Keith Pardieck",
+          "file_id": 10931
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/011/011076.ppt",
+      "file_type": "PPT",
+      "title": "Establishing a Mexican Breeding Bird Survey program",
+      "author": "Keith Pardieck",
+      "last_modified_by": "PWRC",
+      "company": null,
+      "software": "microsoft office powerpoint",
+      "created_at": "2006-06-20T19:48:51.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "4036",
+      "name_norm": "keith pardieck",
+      "display_name": "Keith Pardieck",
+      "variants": [
+        "Keith Pardieck"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK092",
+    "edge_id": 16444,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "Tyler, J.A.",
+          "file_id": 16791
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/017/017019.pdf",
+      "file_type": "PDF",
+      "title": "GRP Map Maker: A user's guide to spatial models of fish habitat combining acoustic data and bioenergetics models.",
+      "author": "Tyler, J.A.",
+      "last_modified_by": null,
+      "company": null,
+      "software": "adobe pagemaker 6",
+      "created_at": "1998-11-03T14:58:56.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "5855",
+      "name_norm": "j a tyler",
+      "display_name": "Tyler, J.A.",
+      "variants": [
+        "Tyler, J.A."
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK093",
+    "edge_id": 7839,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "eneum",
+          "file_id": 7880
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/007/007990.pdf",
+      "file_type": "PDF",
+      "title": "Corel Office Document",
+      "author": "eneum",
+      "last_modified_by": null,
+      "company": null,
+      "software": "pscript5 dll 5",
+      "created_at": "2008-02-06T19:30:32.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "3074",
+      "name_norm": "eneum",
+      "display_name": "eneum",
+      "variants": [
+        "eneum"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 3,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK094",
+    "edge_id": 5607,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "Sten Odenwald",
+          "file_id": 5439
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/005/005522.pdf",
+      "file_type": "PDF",
+      "title": "IMAGE: Seeing the Invisible",
+      "author": "Sten Odenwald",
+      "last_modified_by": null,
+      "company": null,
+      "software": "sten odenwald",
+      "created_at": "2002-01-30T14:17:59.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "2290",
+      "name_norm": "sten odenwald",
+      "display_name": "Sten Odenwald",
+      "variants": [
+        "Sten Odenwald"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 2,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK095",
+    "edge_id": 12944,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "excel",
+          "file_id": 13351
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/013/013528.pdf",
+      "file_type": "PDF",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "excel",
+      "created_at": "2005-09-30T17:00:02.000Z"
+    },
+    "target_type": "software",
+    "target": {
+      "id": "983",
+      "name_norm": "excel",
+      "display_name": "excel",
+      "is_generic": false,
+      "file_count": 1
+    }
+  },
+  {
+    "item_id": "LK096",
+    "edge_id": 19520,
+    "rule": "created_near",
+    "evidence": {
+      "detail": {
+        "context": "software+author",
+        "gap_minutes": 0
+      },
+      "fields": [
+        {
+          "field": "created_at",
+          "value": "2006-08-16T14:38:19.000Z",
+          "file_id": 12151
+        },
+        {
+          "field": "created_at",
+          "value": "2006-08-16T14:38:19.000Z",
+          "file_id": 12152
+        },
+        {
+          "field": "software+author",
+          "value": "microsoft powerpoint / Anita Davis",
+          "file_id": 12151
+        },
+        {
+          "field": "software+author",
+          "value": "microsoft powerpoint / Anita Davis",
+          "file_id": 12152
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/012/012316.ppt",
+      "file_type": "PPT",
+      "title": "PowerPoint Presentation",
+      "author": "Anita Davis",
+      "last_modified_by": "Information Technology Services",
+      "company": "뿿",
+      "software": "microsoft powerpoint",
+      "created_at": "2006-08-16T14:38:19.000Z"
+    },
+    "target_type": "file",
+    "target": {
+      "source_path": "govdocs1/012/012317.ppt",
+      "file_type": "PPT",
+      "title": "PowerPoint Presentation",
+      "author": "Anita Davis",
+      "last_modified_by": "Brian Markham",
+      "company": "뿿",
+      "software": "microsoft powerpoint",
+      "created_at": "2006-08-16T14:38:19.000Z"
+    }
+  },
+  {
+    "item_id": "LK097",
+    "edge_id": 1237,
+    "rule": "authored_by",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "brownsh",
+          "file_id": 1108
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/001/001129.pdf",
+      "file_type": "PDF",
+      "title": "Microsoft Word - North Little Rock Site Report 80303.doc",
+      "author": "brownsh",
+      "last_modified_by": null,
+      "company": null,
+      "software": "brownsh",
+      "created_at": "2005-03-28T18:20:57.000Z"
+    },
+    "target_type": "person",
+    "target": {
+      "id": "590",
+      "name_norm": "brownsh",
+      "display_name": "brownsh",
+      "variants": [
+        "brownsh"
+      ],
+      "is_generic": false,
+      "generic_reason": null,
+      "file_count": 1,
+      "identity_id": null
+    }
+  },
+  {
+    "item_id": "LK098",
+    "edge_id": 12718,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "afpl ghostscript 8",
+          "file_id": 12979
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/013/013151.pdf",
+      "file_type": "PDF",
+      "title": null,
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "afpl ghostscript 8",
+      "created_at": "2005-11-15T04:17:36.000Z"
+    },
+    "target_type": "software",
+    "target": {
+      "id": "470",
+      "name_norm": "afpl ghostscript 8",
+      "display_name": "afpl ghostscript 8",
+      "is_generic": false,
+      "file_count": 5
+    }
+  },
+  {
+    "item_id": "LK099",
+    "edge_id": 19230,
+    "rule": "duplicate_of",
+    "evidence": {
+      "fields": [
+        {
+          "field": "sha256",
+          "value": "383173ba80c545bf7ae2cb95b5fd33cdb39453e6897a8b608864149d32752ae6",
+          "file_id": 8581
+        },
+        {
+          "field": "sha256",
+          "value": "383173ba80c545bf7ae2cb95b5fd33cdb39453e6897a8b608864149d32752ae6",
+          "file_id": 8574
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/008/008696.html",
+      "file_type": "HTML",
+      "title": "Srinivas S. Rao D.V.M., Ph.D, M.B.A., Diplomate, ACVP, Laboratory Animal Medicine, Vaccine Research Center, NIAID, NIH",
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "microsoft visual studio net 7",
+      "created_at": null
+    },
+    "target_type": "file",
+    "target": {
+      "source_path": "govdocs1/008/008689.html",
+      "file_type": "HTML",
+      "title": "Srinivas S. Rao D.V.M., Ph.D, M.B.A., Diplomate, ACVP, Laboratory Animal Medicine, Vaccine Research Center, NIAID, NIH",
+      "author": null,
+      "last_modified_by": null,
+      "company": null,
+      "software": "microsoft visual studio net 7",
+      "created_at": null
+    }
+  },
+  {
+    "item_id": "LK100",
+    "edge_id": 10138,
+    "rule": "created_with",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "nps",
+          "file_id": 10421
+        }
+      ]
+    },
+    "source_file": {
+      "source_path": "govdocs1/010/010563.pdf",
+      "file_type": "PDF",
+      "title": "Airbag 2002 Symposium",
+      "author": "NPS",
+      "last_modified_by": null,
+      "company": null,
+      "software": "nps",
+      "created_at": "2003-01-16T18:44:20.000Z"
+    },
+    "target_type": "software",
+    "target": {
+      "id": "804",
+      "name_norm": "nps",
+      "display_name": "nps",
+      "is_generic": false,
+      "file_count": 1
+    }
+  }
+]
