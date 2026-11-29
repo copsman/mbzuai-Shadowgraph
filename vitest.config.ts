@@ -4,6 +4,7 @@ import { defineConfig } from "vitest/config";
 // (DATABASE_URL) and ExifTool. CI runs both; `pnpm test` runs unit only.
 export default defineConfig({
   test: {
+    fileParallelism: false,
     projects: [
       {
         test: {
@@ -18,7 +19,6 @@ export default defineConfig({
           include: ["packages/*/test/**/*.int.test.ts", "apps/worker/test/**/*.int.test.ts"],
           testTimeout: 60_000,
           hookTimeout: 60_000,
-          fileParallelism: false,
         },
       },
     ],

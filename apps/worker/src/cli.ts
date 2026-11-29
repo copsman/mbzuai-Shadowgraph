@@ -1,0 +1,105 @@
+#!/usr/bin/env tsx
+/**
+ * `sg` — Shadowgraph batch worker. Runs outside the web server (serverless functions time out on
+ * long jobs). Every stage is recorded in pipeline_runs with the git SHA and a config hash.
+ */
+import { Command } from "commander";
+import path from "node:path";
+import { closeSql, finishRun, getSql, logger, migrate, startRun } from "@sg/db";
+import { extractThreads } from "./commands/extract";
+import { loadRecords, readRecords } from "./commands/load";
+import { buildGraph } from "./commands/link";
+import { profileRecords } from "./commands/profile";
+
+const program = new Command().name("sg").description("Shadowgraph batch worker").version("1.0.0");
+
+function threadRange(spec: string): string[] {
+  const [a, b] = spec.split("-").map((x) => Number.parseInt(x, 10));
+  if (a === undefined || Number.isNaN(a)) throw new Error(`bad --threads ${spec}`);
+  const end = b ?? a;
+  return Array.from({ length: end - a + 1 }, (_, i) => String(a + i).padStart(3, "0"));
+}
+
+/** Wraps a stage: opens a pipeline_runs row, logs, closes it with counts or the error. */
+async function stage<T extends Record<string, unknown>>(name: string, params: Record<string, unknown>, fn: () => Promise<T>, record = true) {
+  const sql = getSql();
+  const runId = record ? await startRun(sql, name, params) : 0;
+  const log = logger.child({ stage: name, run: runId });
+  const t0 = Date.now();
+  log.info(params, "stage started");
+  try {
+    const counts = await fn();
+    if (record) await finishRun(sql, runId, "ok", { ...counts, seconds: (Date.now() - t0) / 1000 });
+    log.info({ ...counts, seconds: (Date.now() - t0) / 1000 }, "stage finished");
+    return counts;
+  } catch (err) {
+    log.error({ err }, "stage failed");
+    if (record) await finishRun(sql, runId, "failed", {}, { message: String((err as Error).message) });
+    process.exitCode = 1;
+    throw err;
+  }
+}
+
+program
+  .command("db:migrate")
+  .description("apply SQL migrations")
+  .action(async () => {
+    const applied = await migrate(getSql());
+    logger.info({ applied }, "migrations applied");
+  });
+
+program
+  .command("extract")
+  .description("extract metadata from Govdocs1 zip threads into JSONL (one file per thread)")
+  .option("--zips <dir>", "directory with NNN.zip files", ".data/zips")
+  .option("--out <dir>", "output directory for NNN.jsonl", "data/metadata")
+  .option("--work <dir>", "scratch directory for unzipped files", ".data/work")
+  .option("--threads <range>", "thread range, e.g. 0-19", "0-19")
+  .option("--concurrency <n>", "parallel files", "8")
+  .action(async (o) => {
+    await stage("extract", o, async () =>
+      extractThreads({
+        zipsDir: path.resolve(o.zips), outDir: path.resolve(o.out), workDir: path.resolve(o.work),
+        threads: threadRange(o.threads), concurrency: Number(o.concurrency),
+      }),
+    );
+  });
+
+program
+  .command("profile")
+  .description("data profile: parse rate by file type and field population (first N files and all)")
+  .option("--in <path>", "metadata directory or .jsonl(.gz)", "data/metadata")
+  .option("--out <file>", "output JSON", "data/profile.json")
+  .action(async (o) => {
+    const records = await readRecords(path.resolve(o.in));
+    const profile = await profileRecords(records, path.resolve(o.out));
+    console.log(JSON.stringify(profile.summary, null, 2));
+  });
+
+program
+  .command("load")
+  .description("load extracted metadata into the database (replaces existing graph data)")
+  .option("--in <path>", "metadata directory or .jsonl(.gz)", "data/metadata.jsonl.gz")
+  .action(async (o) => {
+    await stage("load", o, async () => {
+      const records = await readRecords(path.resolve(o.in));
+      return { files: await loadRecords(getSql(), records, null) };
+    });
+  });
+
+program
+  .command("link")
+  .description("build hub nodes, edges (with evidence) and consistency flags")
+  .option("--window <minutes>", "created_near window in minutes", "10")
+  .action(async (o) => {
+    await stage("link", o, async () => buildGraph(getSql(), { windowMinutes: Number(o.window) }));
+  });
+
+program.hook("postAction", async () => {
+  await closeSql();
+});
+
+program.parseAsync(process.argv).catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
