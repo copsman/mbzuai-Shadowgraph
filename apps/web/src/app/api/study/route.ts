@@ -4,9 +4,25 @@ import { susScore } from "@sg/core";
 import { db, requestContext } from "@/lib/server";
 
 const Event = z.discriminatedUnion("type", [
-  z.object({ type: z.literal("start"), participant: z.string().regex(/^P\d{1,2}$/), condition: z.enum(["shadowgraph", "spreadsheet"]), set: z.enum(["A", "B"]), task: z.string().regex(/^[AB]\d$/) }),
-  z.object({ type: z.literal("finish"), participant: z.string().regex(/^P\d{1,2}$/), task: z.string().regex(/^[AB]\d$/), answer: z.string().max(2000) }),
-  z.object({ type: z.literal("sus"), participant: z.string().regex(/^P\d{1,2}$/), condition: z.enum(["shadowgraph", "spreadsheet"]), answers: z.array(z.number().int().min(1).max(5)).length(10) }),
+  z.object({
+    type: z.literal("start"),
+    participant: z.string().regex(/^P\d{1,2}$/),
+    condition: z.enum(["shadowgraph", "spreadsheet"]),
+    set: z.enum(["A", "B"]),
+    task: z.string().regex(/^[AB]\d$/),
+  }),
+  z.object({
+    type: z.literal("finish"),
+    participant: z.string().regex(/^P\d{1,2}$/),
+    task: z.string().regex(/^[AB]\d$/),
+    answer: z.string().max(2000),
+  }),
+  z.object({
+    type: z.literal("sus"),
+    participant: z.string().regex(/^P\d{1,2}$/),
+    condition: z.enum(["shadowgraph", "spreadsheet"]),
+    answers: z.array(z.number().int().min(1).max(5)).length(10),
+  }),
 ]);
 
 /** Records user-study events from real participants (timestamps are taken on the server). */

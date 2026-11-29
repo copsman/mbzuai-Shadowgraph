@@ -28,9 +28,16 @@ export class CallLog {
     if (this.sql) {
       try {
         await this.sql`insert into llm_calls ${this.sql({
-          provider: r.provider, model: r.model, task: r.task, prompt_version: r.prompt_version, cache_hit: r.cache_hit,
-          latency_ms: r.latency_ms, input_tokens: r.input_tokens ?? null, output_tokens: r.output_tokens ?? null,
-          cost_usd: cost, error: r.error ?? null,
+          provider: r.provider,
+          model: r.model,
+          task: r.task,
+          prompt_version: r.prompt_version,
+          cache_hit: r.cache_hit,
+          latency_ms: r.latency_ms,
+          input_tokens: r.input_tokens ?? null,
+          output_tokens: r.output_tokens ?? null,
+          cost_usd: cost,
+          error: r.error ?? null,
         } as never)}`;
       } catch (err) {
         logger.warn({ err }, "could not persist llm call log");

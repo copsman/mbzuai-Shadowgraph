@@ -3,8 +3,15 @@
  * capitalized multi-word phrase in `text` must occur in the supporting values. Used both at
  * runtime (ungrounded summaries are replaced) and as the evaluation metric.
  */
-export function groundingCheck(text: string, support: unknown[], extraAllowed: string[] = []): { grounded: boolean; unsupported: string[] } {
-  const hay = support.map((v) => flatten(v)).join(" \u0001 ").toLowerCase();
+export function groundingCheck(
+  text: string,
+  support: unknown[],
+  extraAllowed: string[] = [],
+): { grounded: boolean; unsupported: string[] } {
+  const hay = support
+    .map((v) => flatten(v))
+    .join(" \u0001 ")
+    .toLowerCase();
   const allowed = new Set(extraAllowed.map((x) => x.toLowerCase()));
   const unsupported: string[] = [];
   const numbers = text.match(/\b\d[\d,]*(?:\.\d+)?\b/g) ?? [];
@@ -27,12 +34,18 @@ export function groundingCheck(text: string, support: unknown[], extraAllowed: s
 function flatten(v: unknown): string {
   if (v === null || v === undefined) return "";
   if (v instanceof Date) return `${v.toISOString()} ${v.getUTCFullYear()}`;
-  if (typeof v === "object") return Object.values(v as Record<string, unknown>).map(flatten).join(" ");
+  if (typeof v === "object")
+    return Object.values(v as Record<string, unknown>)
+      .map(flatten)
+      .join(" ");
   const s = String(v);
   // also expose ISO dates' year/month/day so "2004" or "March 2004" can be grounded
   const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (iso) {
-    const month = new Date(`${iso[1]}-${iso[2]}-01T00:00:00Z`).toLocaleString("en-US", { month: "long", timeZone: "UTC" });
+    const month = new Date(`${iso[1]}-${iso[2]}-01T00:00:00Z`).toLocaleString("en-US", {
+      month: "long",
+      timeZone: "UTC",
+    });
     return `${s} ${iso[1]} ${month} ${Number(iso[3])}`;
   }
   return s;

@@ -12,7 +12,10 @@ export function normalizeSoftware(value: unknown): string | null {
   const withoutDocName = s.replace(/\s+-\s+.+\.(docx?|xlsx?|pptx?|rtf|wpd|txt|pub|vsd)\s*$/i, "");
   let f = fold(withoutDocName.replace(/\(.*?\)/g, " "));
   f = f.replace(/\b(\d+)(?: \d+)+\b/g, "$1"); // "10 0 6612" -> "10"
-  f = f.replace(/\b(build|version|ver|v)\b/g, " ").replace(/\s+/g, " ").trim();
+  f = f
+    .replace(/\b(build|version|ver|v)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
   return f.length >= 2 ? f.slice(0, 120) : null;
 }
 
@@ -24,7 +27,13 @@ export function pickSoftware(tags: {
   generator?: unknown;
   application?: unknown;
 }): string | null {
-  for (const v of [tags.software, tags.creatorTool, tags.application, tags.generator, tags.producer]) {
+  for (const v of [
+    tags.software,
+    tags.creatorTool,
+    tags.application,
+    tags.generator,
+    tags.producer,
+  ]) {
     const n = normalizeSoftware(v);
     if (n) return n;
   }

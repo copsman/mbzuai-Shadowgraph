@@ -38,8 +38,14 @@ describe("blocking", () => {
     expect(blockingKeys(n("US Census Bureau"))).toEqual([]);
   });
   it("only pairs names that share a key; pairs are unique and symmetric-free", () => {
-    const items = ["John Smith", "J. Smith", "jsmith", "Mary Jones", "M Jones", "Bob Brown"].map((s, i) => ({ id: i, name: n(s) }));
-    const pairs = candidatePairs(items, (x) => x.name, (x) => x.id);
+    const items = ["John Smith", "J. Smith", "jsmith", "Mary Jones", "M Jones", "Bob Brown"].map(
+      (s, i) => ({ id: i, name: n(s) }),
+    );
+    const pairs = candidatePairs(
+      items,
+      (x) => x.name,
+      (x) => x.id,
+    );
     const keys = pairs.map((p) => [p.a.id, p.b.id].sort().join("-"));
     expect(new Set(keys).size).toBe(keys.length);
     expect(keys).toContain("0-1");
@@ -48,12 +54,24 @@ describe("blocking", () => {
   });
   it("never produces more pairs than all-pairs (property)", () => {
     fc.assert(
-      fc.property(fc.array(fc.stringMatching(/^[A-Z][a-z]{1,6} [A-Z][a-z]{2,6}$/), { maxLength: 30 }), (names) => {
-        const items = names.map((s, i) => ({ id: i, name: normalizeName(s) as NormalizedName })).filter((x) => x.name);
-        const pairs = candidatePairs(items, (x) => x.name, (x) => x.id);
-        expect(pairs.length).toBeLessThanOrEqual((items.length * (items.length - 1)) / 2);
-        for (const p of pairs) expect(blockingKeys(p.a.name).some((k) => blockingKeys(p.b.name).includes(k))).toBe(true);
-      }),
+      fc.property(
+        fc.array(fc.stringMatching(/^[A-Z][a-z]{1,6} [A-Z][a-z]{2,6}$/), { maxLength: 30 }),
+        (names) => {
+          const items = names
+            .map((s, i) => ({ id: i, name: normalizeName(s) as NormalizedName }))
+            .filter((x) => x.name);
+          const pairs = candidatePairs(
+            items,
+            (x) => x.name,
+            (x) => x.id,
+          );
+          expect(pairs.length).toBeLessThanOrEqual((items.length * (items.length - 1)) / 2);
+          for (const p of pairs)
+            expect(blockingKeys(p.a.name).some((k) => blockingKeys(p.b.name).includes(k))).toBe(
+              true,
+            );
+        },
+      ),
     );
   });
 });
@@ -85,7 +103,10 @@ describe("constrainedClusters", () => {
   it("does not chain two people judged different through an ambiguous login", () => {
     const { groups, skipped } = constrainedClusters(
       ["david johnston", "jill johnston", "johnstond"],
-      [{ a: "david johnston", b: "johnstond", score: 0.95 }, { a: "jill johnston", b: "johnstond", score: 0.75 }],
+      [
+        { a: "david johnston", b: "johnstond", score: 0.95 },
+        { a: "jill johnston", b: "johnstond", score: 0.75 },
+      ],
       [{ a: "david johnston", b: "jill johnston" }],
     );
     const sets = [...groups.values()].map((g) => g.sort());

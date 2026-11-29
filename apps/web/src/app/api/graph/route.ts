@@ -14,7 +14,14 @@ export async function GET(req: Request) {
   if (!parsed.success) return NextResponse.json({ error: "invalid node" }, { status: 400 });
   const [type, id] = parsed.data.node.split(":");
   const t0 = Date.now();
-  const g = await neighborhood(db(), { type: type!, id: Number(id) }, { includeGeneric: parsed.data.generic === "1" });
-  log.info({ node: parsed.data.node, nodes: g.nodes.length, edges: g.edges.length, ms: Date.now() - t0 }, "neighborhood");
+  const g = await neighborhood(
+    db(),
+    { type: type!, id: Number(id) },
+    { includeGeneric: parsed.data.generic === "1" },
+  );
+  log.info(
+    { node: parsed.data.node, nodes: g.nodes.length, edges: g.edges.length, ms: Date.now() - t0 },
+    "neighborhood",
+  );
   return NextResponse.json(g);
 }

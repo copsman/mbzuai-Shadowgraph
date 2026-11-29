@@ -11,7 +11,8 @@ export async function middleware(req: NextRequest) {
   if (authMode() === "password" && !PUBLIC.some((re) => re.test(req.nextUrl.pathname))) {
     const user = await verifySession(req.cookies.get(SESSION_COOKIE)?.value);
     if (!user) {
-      if (req.nextUrl.pathname.startsWith("/api/")) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+      if (req.nextUrl.pathname.startsWith("/api/"))
+        return NextResponse.json({ error: "unauthorized" }, { status: 401 });
       const url = req.nextUrl.clone();
       url.pathname = "/login";
       url.searchParams.set("next", req.nextUrl.pathname + req.nextUrl.search);

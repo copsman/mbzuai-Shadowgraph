@@ -14,7 +14,10 @@ const run = promisify(execFile);
 export function sha256File(p: string): Promise<string> {
   return new Promise((resolve, reject) => {
     const h = createHash("sha256");
-    createReadStream(p).on("data", (d) => h.update(d)).on("end", () => resolve(h.digest("hex"))).on("error", reject);
+    createReadStream(p)
+      .on("data", (d) => h.update(d))
+      .on("end", () => resolve(h.digest("hex")))
+      .on("error", reject);
   });
 }
 
@@ -33,18 +36,32 @@ async function mapPool<T, R>(items: T[], limit: number, fn: (t: T) => Promise<R>
 }
 
 /** Extracts every file in `dir` (one Govdocs1 thread) into FileRecords. */
-export async function extractDir(et: ExifTool, dir: string, sourcePrefix: string, concurrency = 8): Promise<FileRecord[]> {
+export async function extractDir(
+  et: ExifTool,
+  dir: string,
+  sourcePrefix: string,
+  concurrency = 8,
+): Promise<FileRecord[]> {
   const names = (await readdir(dir)).filter((n) => !n.startsWith(".")).sort();
   return mapPool(names, concurrency, async (name) => {
     const p = path.join(dir, name);
     const st = await stat(p);
     const sha256 = await sha256File(p);
-    const base = { source_path: `${sourcePrefix}/${name}`, file_name: name, size_bytes: st.size, sha256 };
+    const base = {
+      source_path: `${sourcePrefix}/${name}`,
+      file_name: name,
+      size_bytes: st.size,
+      sha256,
+    };
     try {
       const tags = await et.read(p);
       return mapTags(tags as unknown as Record<string, unknown>, base);
     } catch (err) {
-      return { ...mapTags({}, base), extract_ok: false, extract_error: String((err as Error).message).slice(0, 300) };
+      return {
+        ...mapTags({}, base),
+        extract_ok: false,
+        extract_error: String((err as Error).message).slice(0, 300),
+      };
     }
   });
 }
@@ -61,9 +78,14 @@ export interface ExtractOptions {
  * Streams one zip at a time: unzip -> ExifTool -> JSONL -> delete extracted files. Resumable: a
  * thread whose JSONL already exists is skipped (checkpoint per zip). Only metadata is kept.
  */
-export async function extractThreads(opts: ExtractOptions): Promise<{ files: number; ok: number; threads: number }> {
+export async function extractThreads(
+  opts: ExtractOptions,
+): Promise<{ files: number; ok: number; threads: number }> {
   await mkdir(opts.outDir, { recursive: true });
-  const et = new ExifTool({ maxProcs: Math.max(2, Math.min(8, opts.concurrency)), taskTimeoutMillis: 60_000 });
+  const et = new ExifTool({
+    maxProcs: Math.max(2, Math.min(8, opts.concurrency)),
+    taskTimeoutMillis: 60_000,
+  });
   let files = 0;
   let ok = 0;
   try {
@@ -89,7 +111,10 @@ export async function extractThreads(opts: ExtractOptions): Promise<{ files: num
       const good = records.filter((r) => r.extract_ok).length;
       files += records.length;
       ok += good;
-      logger.info({ thread: t, files: records.length, ok: good, seconds: (Date.now() - t0) / 1000 }, "extract: thread done");
+      logger.info(
+        { thread: t, files: records.length, ok: good, seconds: (Date.now() - t0) / 1000 },
+        "extract: thread done",
+      );
     }
   } finally {
     await et.end();

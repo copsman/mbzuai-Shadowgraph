@@ -23,15 +23,22 @@ export interface FileListItem {
   category: string | null;
 }
 
-export async function searchFiles(sql: Sql, p: SearchParams): Promise<{ total: number; items: FileListItem[] }> {
+export async function searchFiles(
+  sql: Sql,
+  p: SearchParams,
+): Promise<{ total: number; items: FileListItem[] }> {
   const limit = Math.min(p.limit ?? 50, 200);
   const offset = Math.max(p.offset ?? 0, 0);
   const q = p.q?.trim() ?? "";
   const where = sql`
     extract_ok
-    ${q ? sql`and (to_tsvector('simple', coalesce(file_name,'') || ' ' || coalesce(title,'') || ' ' || coalesce(author,'') || ' ' ||
+    ${
+      q
+        ? sql`and (to_tsvector('simple', coalesce(file_name,'') || ' ' || coalesce(title,'') || ' ' || coalesce(author,'') || ' ' ||
           coalesce(last_modified_by,'') || ' ' || coalesce(company,'') || ' ' || coalesce(software,'')) @@ plainto_tsquery('simple', ${q})
-          or title ilike ${"%" + q + "%"} or author ilike ${"%" + q + "%"} or file_name ilike ${"%" + q + "%"})` : sql``}
+          or title ilike ${"%" + q + "%"} or author ilike ${"%" + q + "%"} or file_name ilike ${"%" + q + "%"})`
+        : sql``
+    }
     ${p.category ? sql`and category = ${p.category}` : sql``}
     ${p.fileType ? sql`and file_type = ${p.fileType}` : sql``}
     ${p.hasAuthor ? sql`and author is not null` : sql``}`;
@@ -43,13 +50,28 @@ export async function searchFiles(sql: Sql, p: SearchParams): Promise<{ total: n
 }
 
 export async function collectionStats(sql: Sql) {
-  const [r] = await sql<{ files: number; parsed: number; persons: number; identities: number; software: number; devices: number; edges: number; flags: number }[]>`
+  const [r] = await sql<
+    {
+      files: number;
+      parsed: number;
+      persons: number;
+      identities: number;
+      software: number;
+      devices: number;
+      edges: number;
+      flags: number;
+    }[]
+  >`
     select (select count(*) from files)::int as files, (select count(*) from files where extract_ok)::int as parsed,
            (select count(*) from persons)::int as persons, (select count(*) from identities)::int as identities,
            (select count(*) from software)::int as software, (select count(*) from devices)::int as devices,
            (select count(*) from edges where not generic)::int as edges, (select count(*) from flags)::int as flags`;
-  const types = await sql<{ file_type: string; n: number }[]>`select file_type, count(*)::int as n from files where extract_ok and file_type is not null group by 1 order by 2 desc limit 15`;
-  const categories = await sql<{ category: string; n: number }[]>`select category, count(*)::int as n from files where category is not null group by 1 order by 2 desc`;
+  const types = await sql<
+    { file_type: string; n: number }[]
+  >`select file_type, count(*)::int as n from files where extract_ok and file_type is not null group by 1 order by 2 desc limit 15`;
+  const categories = await sql<
+    { category: string; n: number }[]
+  >`select category, count(*)::int as n from files where category is not null group by 1 order by 2 desc`;
   return { ...r!, types, categories };
 }
 
@@ -57,7 +79,19 @@ export async function fileDetail(sql: Sql, id: number) {
   const [file] = await sql`select * from files where id = ${id}`;
   if (!file) return null;
   const flags = await sql`select rule, detail from flags where file_id = ${id}`;
-  const connections = await sql<{ id: number; rule: string; generic: boolean; direction: string; other_type: string; other_id: number; label: string | null; evidence: unknown; explanation: string | null }[]>`
+  const connections = await sql<
+    {
+      id: number;
+      rule: string;
+      generic: boolean;
+      direction: string;
+      other_type: string;
+      other_id: number;
+      label: string | null;
+      evidence: unknown;
+      explanation: string | null;
+    }[]
+  >`
     select e.id::int, e.rule, e.generic, 'out' as direction, e.dst_type as other_type, e.dst_id::int as other_id,
            coalesce(p.display_name, s.display_name, d.make || ' ' || d.model, f.file_name) as label, e.evidence, e.explanation
     from edges e
@@ -79,7 +113,15 @@ export async function fileDetail(sql: Sql, id: number) {
 export async function identityProfile(sql: Sql, identityId: number) {
   const [identity] = await sql`select * from identities where id = ${identityId}`;
   if (!identity) return null;
-  const aliases = await sql<{ id: number; display_name: string; variants: string[]; file_count: number; is_generic: boolean }[]>`
+  const aliases = await sql<
+    {
+      id: number;
+      display_name: string;
+      variants: string[];
+      file_count: number;
+      is_generic: boolean;
+    }[]
+  >`
     select id::int, display_name, variants, file_count, is_generic from persons where identity_id = ${identityId} order by file_count desc`;
   const ids = aliases.map((a) => a.id);
   const files = await sql<(FileListItem & { role: string; alias: string })[]>`
@@ -94,7 +136,10 @@ export async function identityProfile(sql: Sql, identityId: number) {
 }
 
 export async function hubProfile(sql: Sql, type: "software" | "device", id: number) {
-  const [node] = type === "software" ? await sql`select * from software where id = ${id}` : await sql`select * from devices where id = ${id}`;
+  const [node] =
+    type === "software"
+      ? await sql`select * from software where id = ${id}`
+      : await sql`select * from devices where id = ${id}`;
   if (!node) return null;
   const files = await sql<FileListItem[]>`
     select f.id::int, f.file_name, f.file_type, f.title, f.author, f.company, f.software, f.created_at, f.category
@@ -102,14 +147,31 @@ export async function hubProfile(sql: Sql, type: "software" | "device", id: numb
   return { node, files };
 }
 
-export interface GraphNode { id: string; type: string; label: string; generic: boolean; ref: number }
-export interface GraphEdge { id: string; source: string; target: string; rule: string; generic: boolean; edge_id: number | null }
+export interface GraphNode {
+  id: string;
+  type: string;
+  label: string;
+  generic: boolean;
+  ref: number;
+}
+export interface GraphEdge {
+  id: string;
+  source: string;
+  target: string;
+  rule: string;
+  generic: boolean;
+  edge_id: number | null;
+}
 
 /**
  * 2-hop neighbourhood of a file, person/identity, software or device node (US-5). Hubs are capped
  * at `perHub` files so popular hubs cannot explode the view; generic edges only when requested.
  */
-export async function neighborhood(sql: Sql, start: { type: string; id: number }, opts: { includeGeneric?: boolean; perHub?: number } = {}) {
+export async function neighborhood(
+  sql: Sql,
+  start: { type: string; id: number },
+  opts: { includeGeneric?: boolean; perHub?: number } = {},
+) {
   const perHub = opts.perHub ?? 12;
   const includeGeneric = opts.includeGeneric ?? false;
   const nodes = new Map<string, GraphNode>();
@@ -118,19 +180,55 @@ export async function neighborhood(sql: Sql, start: { type: string; id: number }
 
   const labelRows = async (type: string, ids: number[]) => {
     if (!ids.length) return [];
-    if (type === "file") return sql<{ id: number; label: string; generic: boolean }[]>`select id::int, coalesce(left(title, 40), file_name) as label, false as generic from files where id = any(${ids})`;
-    if (type === "person") return sql<{ id: number; label: string; generic: boolean }[]>`select id::int, display_name as label, is_generic as generic from persons where id = any(${ids})`;
-    if (type === "software") return sql<{ id: number; label: string; generic: boolean }[]>`select id::int, display_name as label, is_generic as generic from software where id = any(${ids})`;
-    return sql<{ id: number; label: string; generic: boolean }[]>`select id::int, trim(make || ' ' || model) as label, false as generic from devices where id = any(${ids})`;
+    if (type === "file")
+      return sql<
+        { id: number; label: string; generic: boolean }[]
+      >`select id::int, coalesce(left(title, 40), file_name) as label, false as generic from files where id = any(${ids})`;
+    if (type === "person")
+      return sql<
+        { id: number; label: string; generic: boolean }[]
+      >`select id::int, display_name as label, is_generic as generic from persons where id = any(${ids})`;
+    if (type === "software")
+      return sql<
+        { id: number; label: string; generic: boolean }[]
+      >`select id::int, display_name as label, is_generic as generic from software where id = any(${ids})`;
+    return sql<
+      { id: number; label: string; generic: boolean }[]
+    >`select id::int, trim(make || ' ' || model) as label, false as generic from devices where id = any(${ids})`;
   };
   const addNodes = async (pairs: { type: string; id: number }[]) => {
     const byType = new Map<string, number[]>();
-    for (const p of pairs) if (!nodes.has(key(p.type, p.id))) byType.set(p.type, [...(byType.get(p.type) ?? []), p.id]);
-    for (const [type, ids] of byType) for (const r of await labelRows(type, [...new Set(ids)])) nodes.set(key(type, r.id), { id: key(type, r.id), type, label: r.label, generic: r.generic, ref: r.id });
+    for (const p of pairs)
+      if (!nodes.has(key(p.type, p.id))) byType.set(p.type, [...(byType.get(p.type) ?? []), p.id]);
+    for (const [type, ids] of byType)
+      for (const r of await labelRows(type, [...new Set(ids)]))
+        nodes.set(key(type, r.id), {
+          id: key(type, r.id),
+          type,
+          label: r.label,
+          generic: r.generic,
+          ref: r.id,
+        });
   };
-  type E = { id: number; src_type: string; src_id: number; dst_type: string; dst_id: number; rule: string; generic: boolean };
+  type E = {
+    id: number;
+    src_type: string;
+    src_id: number;
+    dst_type: string;
+    dst_id: number;
+    rule: string;
+    generic: boolean;
+  };
   const addEdges = (rows: E[]) => {
-    for (const e of rows) edges.set(`e${e.id}`, { id: `e${e.id}`, source: key(e.src_type, e.src_id), target: key(e.dst_type, e.dst_id), rule: e.rule, generic: e.generic, edge_id: e.id });
+    for (const e of rows)
+      edges.set(`e${e.id}`, {
+        id: `e${e.id}`,
+        source: key(e.src_type, e.src_id),
+        target: key(e.dst_type, e.dst_id),
+        rule: e.rule,
+        generic: e.generic,
+        edge_id: e.id,
+      });
   };
   const edgesOf = async (type: string, id: number, cap: number) =>
     sql<E[]>`
@@ -143,12 +241,22 @@ export async function neighborhood(sql: Sql, start: { type: string; id: number }
   // Start: for a person, expand to all name variants of its identity.
   let starts = [start];
   if (start.type === "identity" || start.type === "person") {
-    const persons = start.type === "identity"
-      ? await sql<{ id: number }[]>`select id::int from persons where identity_id = ${start.id}`
-      : await sql<{ id: number }[]>`select id::int from persons where identity_id = (select identity_id from persons where id = ${start.id}) or id = ${start.id}`;
+    const persons =
+      start.type === "identity"
+        ? await sql<{ id: number }[]>`select id::int from persons where identity_id = ${start.id}`
+        : await sql<
+            { id: number }[]
+          >`select id::int from persons where identity_id = (select identity_id from persons where id = ${start.id}) or id = ${start.id}`;
     starts = persons.map((p) => ({ type: "person", id: p.id }));
     for (let i = 1; i < starts.length; i++)
-      edges.set(`id${starts[0]!.id}-${starts[i]!.id}`, { id: `id${starts[0]!.id}-${starts[i]!.id}`, source: key("person", starts[0]!.id), target: key("person", starts[i]!.id), rule: "same_person", generic: false, edge_id: null });
+      edges.set(`id${starts[0]!.id}-${starts[i]!.id}`, {
+        id: `id${starts[0]!.id}-${starts[i]!.id}`,
+        source: key("person", starts[0]!.id),
+        target: key("person", starts[i]!.id),
+        rule: "same_person",
+        generic: false,
+        edge_id: null,
+      });
   }
   await addNodes(starts);
   const hop1: { type: string; id: number }[] = [];
@@ -156,7 +264,10 @@ export async function neighborhood(sql: Sql, start: { type: string; id: number }
     const rows = await edgesOf(s.type, s.id, s.type === "file" ? 50 : perHub * 2);
     addEdges(rows);
     for (const e of rows) {
-      const other = e.src_type === s.type && e.src_id === s.id ? { type: e.dst_type, id: e.dst_id } : { type: e.src_type, id: e.src_id };
+      const other =
+        e.src_type === s.type && e.src_id === s.id
+          ? { type: e.dst_type, id: e.dst_id }
+          : { type: e.src_type, id: e.src_id };
       hop1.push(other);
     }
   }
@@ -165,7 +276,12 @@ export async function neighborhood(sql: Sql, start: { type: string; id: number }
   for (const n of hop1.slice(0, 40)) {
     const rows = await edgesOf(n.type, n.id, perHub);
     addEdges(rows);
-    for (const e of rows) hop2.push(e.src_type === n.type && e.src_id === n.id ? { type: e.dst_type, id: e.dst_id } : { type: e.src_type, id: e.src_id });
+    for (const e of rows)
+      hop2.push(
+        e.src_type === n.type && e.src_id === n.id
+          ? { type: e.dst_type, id: e.dst_id }
+          : { type: e.src_type, id: e.src_id },
+      );
   }
   await addNodes(hop2);
   const valid = [...edges.values()].filter((e) => nodes.has(e.source) && nodes.has(e.target));
@@ -173,29 +289,77 @@ export async function neighborhood(sql: Sql, start: { type: string; id: number }
 }
 
 export async function edgeDetail(sql: Sql, id: number) {
-  const [e] = await sql<{ id: number; src_type: string; src_id: number; dst_type: string; dst_id: number; rule: string; generic: boolean; evidence: { fields: { file_id?: number; field: string; value: string }[]; detail?: Record<string, unknown> }; explanation: string | null; explanation_source: string | null }[]>`
+  const [e] = await sql<
+    {
+      id: number;
+      src_type: string;
+      src_id: number;
+      dst_type: string;
+      dst_id: number;
+      rule: string;
+      generic: boolean;
+      evidence: {
+        fields: { file_id?: number; field: string; value: string }[];
+        detail?: Record<string, unknown>;
+      };
+      explanation: string | null;
+      explanation_source: string | null;
+    }[]
+  >`
     select id::int, src_type, src_id::int, dst_type, dst_id::int, rule, generic, evidence, explanation, explanation_source from edges where id = ${id}`;
   if (!e) return null;
   const label = async (type: string, nid: number): Promise<string> => {
     const rows =
-      type === "file" ? await sql<{ l: string }[]>`select file_name || coalesce(' ("' || left(title, 60) || '")', '') as l from files where id = ${nid}`
-      : type === "person" ? await sql<{ l: string }[]>`select display_name as l from persons where id = ${nid}`
-      : type === "software" ? await sql<{ l: string }[]>`select display_name as l from software where id = ${nid}`
-      : await sql<{ l: string }[]>`select trim(make || ' ' || model) as l from devices where id = ${nid}`;
+      type === "file"
+        ? await sql<
+            { l: string }[]
+          >`select file_name || coalesce(' ("' || left(title, 60) || '")', '') as l from files where id = ${nid}`
+        : type === "person"
+          ? await sql<{ l: string }[]>`select display_name as l from persons where id = ${nid}`
+          : type === "software"
+            ? await sql<{ l: string }[]>`select display_name as l from software where id = ${nid}`
+            : await sql<
+                { l: string }[]
+              >`select trim(make || ' ' || model) as l from devices where id = ${nid}`;
     return rows[0]?.l ?? `${type} ${nid}`;
   };
-  return { ...e, source_label: await label(e.src_type, e.src_id), target_label: await label(e.dst_type, e.dst_id) };
+  return {
+    ...e,
+    source_label: await label(e.src_type, e.src_id),
+    target_label: await label(e.dst_type, e.dst_id),
+  };
 }
 
 export async function saveExplanation(sql: Sql, id: number, text: string, source: string) {
   await sql`update edges set explanation = ${text}, explanation_source = ${source} where id = ${id}`;
 }
 
-export async function logSearch(sql: Sql, entry: { user_ref: string | null; query: string; filters: Record<string, unknown>; result_count: number; latency_ms: number }) {
+export async function logSearch(
+  sql: Sql,
+  entry: {
+    user_ref: string | null;
+    query: string;
+    filters: Record<string, unknown>;
+    result_count: number;
+    latency_ms: number;
+  },
+) {
   await sql`insert into search_log (user_ref, query, filters, result_count, latency_ms) values (${entry.user_ref}, ${entry.query}, ${sql.json(entry.filters as never)}, ${entry.result_count}, ${entry.latency_ms})`;
 }
 
-export async function logAsk(sql: Sql, entry: { user_ref: string | null; question: string; outcome: string; blocked_layer: string | null; sql: string | null; row_count: number; latency_ms: number; error: string | null }) {
+export async function logAsk(
+  sql: Sql,
+  entry: {
+    user_ref: string | null;
+    question: string;
+    outcome: string;
+    blocked_layer: string | null;
+    sql: string | null;
+    row_count: number;
+    latency_ms: number;
+    error: string | null;
+  },
+) {
   await sql`insert into ask_log (user_ref, question, outcome, blocked_layer, sql, row_count, latency_ms, error)
     values (${entry.user_ref}, ${entry.question}, ${entry.outcome}, ${entry.blocked_layer}, ${entry.sql}, ${entry.row_count}, ${entry.latency_ms}, ${entry.error})`;
 }

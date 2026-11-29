@@ -20,7 +20,13 @@ export function getSql(url = loadDbConfig().DATABASE_URL): Sql {
 }
 
 export function createSql(url: string, max = 2): Sql {
-  return postgres(url, { max, idle_timeout: 10, connect_timeout: 10, prepare: false, onnotice: () => {} });
+  return postgres(url, {
+    max,
+    idle_timeout: 10,
+    connect_timeout: 10,
+    prepare: false,
+    onnotice: () => {},
+  });
 }
 
 export async function closeSql(): Promise<void> {

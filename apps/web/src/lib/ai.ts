@@ -6,7 +6,11 @@ let models: ReturnType<typeof createModels> | undefined;
 
 /** Model clients for the web server. Responses are logged to llm_calls; no disk cache on serverless. */
 export function ai() {
-  models ??= createModels({ cacheDir: null, sql: getSql(), config: { ...loadCfg(), AI_CACHE_MODE: "live" } });
+  models ??= createModels({
+    cacheDir: null,
+    sql: getSql(),
+    config: { ...loadCfg(), AI_CACHE_MODE: "live" },
+  });
   return models;
 }
 

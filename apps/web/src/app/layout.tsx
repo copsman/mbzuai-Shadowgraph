@@ -14,7 +14,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en">
       <body>
         <header className="top">
-          <Link href="/" className="brand">Shadowgraph</Link>
+          <Link href="/" className="brand">
+            Shadowgraph
+          </Link>
           <nav>
             <Link href="/">Search</Link>
             <Link href="/ask">Ask</Link>
@@ -23,7 +25,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </nav>
           {user ? (
             <form action="/api/logout" method="post" className="user">
-              {user} · <button className="secondary" style={{ padding: "2px 8px" }}>Sign out</button>
+              {user} ·{" "}
+              <button className="secondary" style={{ padding: "2px 8px" }}>
+                Sign out
+              </button>
             </form>
           ) : null}
         </header>

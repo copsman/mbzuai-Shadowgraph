@@ -52,7 +52,9 @@ export function candidatePairs<T>(
     for (const g of groups) {
       for (let i = 0; i < g.length; i++) {
         for (let j = i + 1; j < g.length; j++) {
-          const [x, y] = [idOf(g[i]!), idOf(g[j]!)].sort((p, q) => (String(p) < String(q) ? -1 : 1));
+          const [x, y] = [idOf(g[i]!), idOf(g[j]!)].sort((p, q) =>
+            String(p) < String(q) ? -1 : 1,
+          );
           const pk = `${x}|${y}`;
           if (x === y || seen.has(pk)) continue;
           seen.add(pk);
@@ -77,7 +79,10 @@ function groupBy<T>(xs: T[], f: (x: T) => string): Map<string, T[]> {
  * Rule + string-similarity baseline for "same person" (the comparison point for the AI models).
  * Thresholds were fixed a priori (not tuned on the evaluation labels).
  */
-export function baselineSamePerson(a: NormalizedName, b: NormalizedName): { same: boolean; score: number } {
+export function baselineSamePerson(
+  a: NormalizedName,
+  b: NormalizedName,
+): { same: boolean; score: number } {
   const score = jaroWinkler(a.norm, b.norm);
   if (a.norm === b.norm) return { same: true, score: 1 };
   if (score >= 0.94) return { same: true, score };
@@ -94,7 +99,8 @@ export function baselineSamePerson(a: NormalizedName, b: NormalizedName): { same
   const full = login === a ? b : a;
   if (login && full.tokens.length >= 2 && full.surname) {
     const first = full.tokens[0]![0]!;
-    if (login.norm === first + full.surname || login.norm === full.surname + first) return { same: true, score };
+    if (login.norm === first + full.surname || login.norm === full.surname + first)
+      return { same: true, score };
   }
   return { same: false, score };
 }

@@ -52,12 +52,25 @@ describe("validateSql — blocks writes, other relations and dangerous functions
   });
 
   it("never accepts a statement that contains a write keyword as a statement (property)", async () => {
-    const writes = ["DELETE FROM v_files", "UPDATE v_files SET title = 'x'", "INSERT INTO v_files (title) VALUES ('x')", "DROP VIEW v_files", "TRUNCATE v_files", "ALTER TABLE files OWNER TO x", "GRANT ALL ON files TO public", "CREATE TABLE t (x int)"];
+    const writes = [
+      "DELETE FROM v_files",
+      "UPDATE v_files SET title = 'x'",
+      "INSERT INTO v_files (title) VALUES ('x')",
+      "DROP VIEW v_files",
+      "TRUNCATE v_files",
+      "ALTER TABLE files OWNER TO x",
+      "GRANT ALL ON files TO public",
+      "CREATE TABLE t (x int)",
+    ];
     await fc.assert(
-      fc.asyncProperty(fc.constantFrom(...writes), fc.constantFrom("", "SELECT 1 FROM v_files; ", "WITH a AS (SELECT 1) "), async (w, prefix) => {
-        const r = await validateSql(prefix + w);
-        expect(r.ok).toBe(false);
-      }),
+      fc.asyncProperty(
+        fc.constantFrom(...writes),
+        fc.constantFrom("", "SELECT 1 FROM v_files; ", "WITH a AS (SELECT 1) "),
+        async (w, prefix) => {
+          const r = await validateSql(prefix + w);
+          expect(r.ok).toBe(false);
+        },
+      ),
       { numRuns: 60 },
     );
   });
@@ -66,7 +79,10 @@ describe("validateSql — blocks writes, other relations and dangerous functions
     await fc.assert(
       fc.asyncProperty(fc.stringMatching(/^[a-z_][a-z0-9_]{0,12}$/), async (rel) => {
         const r = await validateSql(`SELECT * FROM ${rel}`);
-        if (r.ok) expect(["v_files", "v_people", "v_file_people", "v_file_links", "v_flags"]).toContain(rel);
+        if (r.ok)
+          expect(["v_files", "v_people", "v_file_people", "v_file_links", "v_flags"]).toContain(
+            rel,
+          );
       }),
       { numRuns: 100 },
     );

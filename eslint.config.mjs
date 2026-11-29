@@ -5,8 +5,15 @@ import globals from "globals";
 export default tseslint.config(
   {
     ignores: [
-      "**/node_modules/**", "**/.next/**", "**/coverage/**", "**/dist/**",
-      "apps/web/next-env.d.ts", "eval/cache/**", "data/**", "report/build/**", "playwright-report/**",
+      "**/node_modules/**",
+      "**/.next/**",
+      "**/coverage/**",
+      "**/dist/**",
+      "apps/web/next-env.d.ts",
+      "eval/cache/**",
+      "data/**",
+      "report/build/**",
+      "playwright-report/**",
     ],
   },
   js.configs.recommended,
@@ -14,7 +21,10 @@ export default tseslint.config(
   {
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
     rules: {
-      "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
+      ],
       "@typescript-eslint/consistent-type-imports": "error",
       "no-console": ["warn", { allow: ["warn", "error"] }],
     },

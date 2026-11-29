@@ -39,10 +39,38 @@ describe("rule baselines", () => {
   });
   it("same-person baseline", async () => {
     const b = new RuleBaseline();
-    expect((await b.samePerson({ a: { value: "John Smith", seen_in: [] }, b: { value: "jsmith", seen_in: [] } })).decision).toBe("same");
-    expect((await b.samePerson({ a: { value: "John Smith", seen_in: [] }, b: { value: "Mary Smith", seen_in: [] } })).decision).toBe("different");
-    expect((await b.samePerson({ a: { value: "_", seen_in: [] }, b: { value: "x", seen_in: [] } })).p_same).toBe(0);
-    expect((await b.categorize({ file_type: "XLS", title: null, subject: null, software: null, page_count: null, organization: null })).category).toBe("dataset");
+    expect(
+      (
+        await b.samePerson({
+          a: { value: "John Smith", seen_in: [] },
+          b: { value: "jsmith", seen_in: [] },
+        })
+      ).decision,
+    ).toBe("same");
+    expect(
+      (
+        await b.samePerson({
+          a: { value: "John Smith", seen_in: [] },
+          b: { value: "Mary Smith", seen_in: [] },
+        })
+      ).decision,
+    ).toBe("different");
+    expect(
+      (await b.samePerson({ a: { value: "_", seen_in: [] }, b: { value: "x", seen_in: [] } }))
+        .p_same,
+    ).toBe(0);
+    expect(
+      (
+        await b.categorize({
+          file_type: "XLS",
+          title: null,
+          subject: null,
+          software: null,
+          page_count: null,
+          organization: null,
+        })
+      ).category,
+    ).toBe("dataset");
   });
 });
 
@@ -66,15 +94,39 @@ describe("ReplayCache", () => {
 describe("call log, retry, config", () => {
   it("computes cost and keeps records", async () => {
     const log = new CallLog();
-    await log.log({ provider: "typesafe", model: "jev-1.14.0", task: "t", prompt_version: "v", cache_hit: false, latency_ms: 5, input_tokens: 1_000_000 });
+    await log.log({
+      provider: "typesafe",
+      model: "jev-1.14.0",
+      task: "t",
+      prompt_version: "v",
+      cache_hit: false,
+      latency_ms: 5,
+      input_tokens: 1_000_000,
+    });
     expect(log.records[0]!.cost_usd).toBeCloseTo(0.042);
     expect(costUsd("unknown-model", 1, 1)).toBeNull();
   });
   it("retries transient errors and gives up on client errors", async () => {
     let n = 0;
-    await expect(withRetry(async () => (++n < 3 ? Promise.reject(Object.assign(new Error("x"), { status: 503 })) : "ok"), 4, 1)).resolves.toBe("ok");
+    await expect(
+      withRetry(
+        async () =>
+          ++n < 3 ? Promise.reject(Object.assign(new Error("x"), { status: 503 })) : "ok",
+        4,
+        1,
+      ),
+    ).resolves.toBe("ok");
     let m = 0;
-    await expect(withRetry(async () => { m++; throw Object.assign(new Error("bad"), { status: 400 }); }, 4, 1)).rejects.toThrow("bad");
+    await expect(
+      withRetry(
+        async () => {
+          m++;
+          throw Object.assign(new Error("bad"), { status: 400 });
+        },
+        4,
+        1,
+      ),
+    ).rejects.toThrow("bad");
     expect(m).toBe(1);
   });
   it("loads defaults", () => {

@@ -36,7 +36,11 @@ export function accuracy<T>(gold: T[], pred: T[]): number {
   return ok / gold.length;
 }
 
-export function confusion<T extends string>(gold: T[], pred: T[], labels: readonly T[]): number[][] {
+export function confusion<T extends string>(
+  gold: T[],
+  pred: T[],
+  labels: readonly T[],
+): number[][] {
   const idx = new Map(labels.map((l, i) => [l, i]));
   const m = labels.map(() => labels.map(() => 0));
   gold.forEach((g, i) => {
@@ -53,7 +57,9 @@ export function macroF1<T extends string>(gold: T[], pred: T[], labels: readonly
   if (!used.length) return 0;
   let sum = 0;
   for (const l of used) {
-    let tp = 0, fp = 0, fn = 0;
+    let tp = 0,
+      fp = 0,
+      fn = 0;
     gold.forEach((g, i) => {
       const p = pred[i];
       if (p === l && g === l) tp++;
@@ -69,12 +75,14 @@ export function macroF1<T extends string>(gold: T[], pred: T[], labels: readonly
 
 /** Cohen's kappa for two annotators over the same items. */
 export function cohenKappa<T>(a: T[], b: T[]): number {
-  if (a.length !== b.length || !a.length) throw new Error("need two equal-length, non-empty label lists");
+  if (a.length !== b.length || !a.length)
+    throw new Error("need two equal-length, non-empty label lists");
   const n = a.length;
   const labels = [...new Set([...a, ...b])];
   const po = a.filter((x, i) => x === b[i]).length / n;
   let pe = 0;
-  for (const l of labels) pe += (a.filter((x) => x === l).length / n) * (b.filter((x) => x === l).length / n);
+  for (const l of labels)
+    pe += (a.filter((x) => x === l).length / n) * (b.filter((x) => x === l).length / n);
   return pe === 1 ? 1 : (po - pe) / (1 - pe);
 }
 
@@ -85,7 +93,9 @@ export function expectedCalibrationError(conf: number[], correct: boolean[], bin
   for (let b = 0; b < bins; b++) {
     const lo = b / bins;
     const hi = (b + 1) / bins;
-    const idx = conf.map((c, i) => [c, i] as const).filter(([c]) => (b === 0 ? c >= lo : c > lo) && c <= hi);
+    const idx = conf
+      .map((c, i) => [c, i] as const)
+      .filter(([c]) => (b === 0 ? c >= lo : c > lo) && c <= hi);
     if (!idx.length) {
       table.push({ lo, hi, n: 0, conf: 0, acc: 0 });
       continue;

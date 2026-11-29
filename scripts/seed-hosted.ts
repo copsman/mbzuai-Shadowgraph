@@ -6,7 +6,17 @@
  */
 import { getSql, closeSql } from "@sg/db";
 
-const TABLES = ["pipeline_runs", "files", "identities", "persons", "software", "devices", "edges", "identity_decisions", "flags"];
+const TABLES = [
+  "pipeline_runs",
+  "files",
+  "identities",
+  "persons",
+  "software",
+  "devices",
+  "edges",
+  "identity_decisions",
+  "flags",
+];
 const url = process.env.SUPABASE_URL!;
 const key = process.env.SUPABASE_PUBLISHABLE_KEY!;
 const token = process.env.LOAD_TOKEN!;
@@ -21,7 +31,8 @@ async function post(table: string, rows: unknown[]): Promise<number> {
     });
     if (r.ok) return Number(await r.json());
     const text = await r.text();
-    if (attempt >= 3 || r.status < 500) throw new Error(`${table}: HTTP ${r.status} ${text.slice(0, 300)}`);
+    if (attempt >= 3 || r.status < 500)
+      throw new Error(`${table}: HTTP ${r.status} ${text.slice(0, 300)}`);
     await new Promise((res) => setTimeout(res, 1000 * attempt));
   }
 }

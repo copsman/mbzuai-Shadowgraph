@@ -65,7 +65,13 @@ describe("software normalization", () => {
     expect(normalizeSoftware("Microsoft Word - annual report 2004.doc")).toBe("microsoft word");
   });
   it("picks the most specific source", () => {
-    expect(pickSoftware({ software: null, creatorTool: "PScript5.dll Version 5.2", producer: "Acrobat Distiller 5.0" })).toBe("pscript5 dll 5");
+    expect(
+      pickSoftware({
+        software: null,
+        creatorTool: "PScript5.dll Version 5.2",
+        producer: "Acrobat Distiller 5.0",
+      }),
+    ).toBe("pscript5 dll 5");
     expect(pickSoftware({ producer: "GPL Ghostscript 8.15" })).toBe("gpl ghostscript 8");
     expect(pickSoftware({})).toBeNull();
   });
@@ -73,7 +79,10 @@ describe("software normalization", () => {
 
 describe("generic values", () => {
   it("flags stoplist, organizations and very frequent values", () => {
-    expect(isGenericPerson("administrator", 3, 20000, false)).toEqual({ generic: true, reason: "stoplist" });
+    expect(isGenericPerson("administrator", 3, 20000, false)).toEqual({
+      generic: true,
+      reason: "stoplist",
+    });
     expect(isGenericPerson("user 1", 3, 20000, false).generic).toBe(true);
     expect(isGenericPerson("usda aphis", 3, 20000, true).reason).toBe("organization");
     expect(isGenericPerson("john smith", 400, 20000, false).reason).toBe("frequency");

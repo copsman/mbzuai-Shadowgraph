@@ -23,7 +23,13 @@ export function shuffle<T>(xs: readonly T[], rand: () => number): T[] {
  * Stratified sample: allocates `n` across strata proportionally (at least `minPer` each when
  * possible), then fills any shortfall from the remaining items. Deterministic for a given seed.
  */
-export function stratifiedSample<T>(items: readonly T[], strataOf: (t: T) => string, n: number, seed: number, minPer = 1): T[] {
+export function stratifiedSample<T>(
+  items: readonly T[],
+  strataOf: (t: T) => string,
+  n: number,
+  seed: number,
+  minPer = 1,
+): T[] {
   const rand = mulberry32(seed);
   const strata = new Map<string, T[]>();
   for (const it of items) strata.set(strataOf(it), [...(strata.get(strataOf(it)) ?? []), it]);

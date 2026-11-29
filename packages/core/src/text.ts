@@ -4,14 +4,23 @@ export function clean(value: unknown, maxLen = 300): string | null {
   if (Array.isArray(value)) value = value.filter((v) => typeof v === "string").join("; ");
   if (typeof value === "number") value = String(value);
   if (typeof value !== "string") return null;
-  // eslint-disable-next-line no-control-regex
-  const s = value.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
+  // eslint-disable-next-line no-control-regex -- stripping control characters is the intent
+  const CONTROL = /[\u0000-\u001f\u007f]/g;
+  const s = value
+    .replace(CONTROL, " ")
+    .replace(/\s+/g, " ")
+    .trim();
   if (!s || /^[_\-.?*\s]+$/.test(s) || /^(untitled|none|null|n\/a|unknown)$/i.test(s)) return null;
   return s.length > maxLen ? s.slice(0, maxLen) : s;
 }
 
 export function toInt(value: unknown): number | null {
-  const n = typeof value === "number" ? value : typeof value === "string" ? Number.parseInt(value, 10) : NaN;
+  const n =
+    typeof value === "number"
+      ? value
+      : typeof value === "string"
+        ? Number.parseInt(value, 10)
+        : NaN;
   return Number.isFinite(n) && n >= 0 && n < 2_147_483_647 ? Math.trunc(n) : null;
 }
 

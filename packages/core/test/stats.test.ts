@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { accuracy, cohenKappa, confusion, expectedCalibrationError, macroF1, mcnemarExact, percentile, susScore, wilson } from "../src/stats";
+import {
+  accuracy,
+  cohenKappa,
+  confusion,
+  expectedCalibrationError,
+  macroF1,
+  mcnemarExact,
+  percentile,
+  susScore,
+  wilson,
+} from "../src/stats";
 import { mulberry32, shuffle, stratifiedSample } from "../src/random";
 
 describe("stats", () => {
@@ -19,7 +29,10 @@ describe("stats", () => {
     const g = ["a", "a", "b", "b"] as const;
     const p = ["a", "b", "b", "b"] as const;
     expect(accuracy([...g], [...p])).toBe(0.75);
-    expect(confusion([...g], [...p], ["a", "b"])).toEqual([[1, 1], [0, 2]]);
+    expect(confusion([...g], [...p], ["a", "b"])).toEqual([
+      [1, 1],
+      [0, 2],
+    ]);
     expect(macroF1([...g], [...p], ["a", "b"])).toBeCloseTo((2 / 3 + 0.8) / 2, 6);
     expect(() => accuracy([1], [])).toThrow();
   });
@@ -43,7 +56,9 @@ describe("stats", () => {
 
 describe("seeded sampling", () => {
   it("is deterministic per seed", () => {
-    expect(shuffle([1, 2, 3, 4, 5], mulberry32(7))).toEqual(shuffle([1, 2, 3, 4, 5], mulberry32(7)));
+    expect(shuffle([1, 2, 3, 4, 5], mulberry32(7))).toEqual(
+      shuffle([1, 2, 3, 4, 5], mulberry32(7)),
+    );
     const items = Array.from({ length: 100 }, (_, i) => ({ i, k: i % 3 === 0 ? "a" : "b" }));
     const s1 = stratifiedSample(items, (x) => x.k, 30, 42);
     expect(s1).toEqual(stratifiedSample(items, (x) => x.k, 30, 42));
@@ -59,7 +74,14 @@ describe("study tasks", () => {
     expect(STUDY_TASKS.filter((t) => t.set === "A")).toHaveLength(3);
     expect(ORDERS.flat().filter((o) => o.condition === "shadowgraph")).toHaveLength(4);
     expect(scoreAnswer("006785.pdf", ["006785.pdf"]).correct).toBe(true);
-    expect(scoreAnswer("006024.ppt and 007638.ppt", ["006024.ppt", "007638.ppt", "007657.ppt", "015754.ppt"])).toMatchObject({ precision: 1, recall: 0.5, correct: false });
+    expect(
+      scoreAnswer("006024.ppt and 007638.ppt", [
+        "006024.ppt",
+        "007638.ppt",
+        "007657.ppt",
+        "015754.ppt",
+      ]),
+    ).toMatchObject({ precision: 1, recall: 0.5, correct: false });
     expect(scoreAnswer("none", ["x.pdf"]).f1).toBe(0);
   });
 });

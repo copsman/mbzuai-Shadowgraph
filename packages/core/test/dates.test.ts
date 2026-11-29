@@ -11,17 +11,29 @@ describe("parseExifDate", () => {
     expect(parseExifDate("2004:01:06")).toBe("2004-01-06T00:00:00.000Z");
   });
   it("rejects empty, zero and implausible dates", () => {
-    for (const v of [null, undefined, "", "0000:00:00 00:00:00", "1601:01:01 00:00:00", "2099:01:01 00:00:00", "garbage", 42])
+    for (const v of [
+      null,
+      undefined,
+      "",
+      "0000:00:00 00:00:00",
+      "1601:01:01 00:00:00",
+      "2099:01:01 00:00:00",
+      "garbage",
+      42,
+    ])
       expect(parseExifDate(v)).toBeNull();
     expect(parseExifDate("2005:02:31 10:00:00")).toBeNull();
   });
   it("round-trips any valid timestamp (property)", () => {
     fc.assert(
-      fc.property(fc.date({ min: new Date("1981-01-01"), max: new Date("2029-12-31"), noInvalidDate: true }), (d) => {
-        const iso = new Date(Math.floor(d.getTime() / 1000) * 1000).toISOString();
-        const exif = iso.slice(0, 19).replace(/-/g, ":").replace("T", " ") + "Z";
-        expect(parseExifDate(exif)).toBe(iso);
-      }),
+      fc.property(
+        fc.date({ min: new Date("1981-01-01"), max: new Date("2029-12-31"), noInvalidDate: true }),
+        (d) => {
+          const iso = new Date(Math.floor(d.getTime() / 1000) * 1000).toISOString();
+          const exif = iso.slice(0, 19).replace(/-/g, ":").replace("T", " ") + "Z";
+          expect(parseExifDate(exif)).toBe(iso);
+        },
+      ),
     );
   });
   it("computes minute gaps symmetrically", () => {

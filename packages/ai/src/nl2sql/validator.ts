@@ -3,16 +3,62 @@ import { ALLOWED_RELATIONS } from "./schemaCard";
 
 /** Functions model-generated SQL may call (allowlist, not denylist). */
 export const ALLOWED_FUNCTIONS = new Set([
-  "count", "sum", "avg", "min", "max", "lower", "upper", "coalesce", "nullif", "greatest", "least", "length", "char_length",
-  "substring", "substr", "trim", "btrim", "ltrim", "rtrim", "left", "right", "position", "strpos", "split_part", "replace",
-  "concat", "concat_ws", "round", "floor", "ceil", "ceiling", "abs", "date_part", "date_trunc", "extract", "to_char",
-  "string_agg", "array_agg", "bool_or", "bool_and", "every", "row_number", "rank", "dense_rank", "percentile_cont",
-  "jsonb_array_length", "jsonb_array_elements", "jsonb_extract_path_text", "initcap", "age", "make_date", "timezone",
+  "count",
+  "sum",
+  "avg",
+  "min",
+  "max",
+  "lower",
+  "upper",
+  "coalesce",
+  "nullif",
+  "greatest",
+  "least",
+  "length",
+  "char_length",
+  "substring",
+  "substr",
+  "trim",
+  "btrim",
+  "ltrim",
+  "rtrim",
+  "left",
+  "right",
+  "position",
+  "strpos",
+  "split_part",
+  "replace",
+  "concat",
+  "concat_ws",
+  "round",
+  "floor",
+  "ceil",
+  "ceiling",
+  "abs",
+  "date_part",
+  "date_trunc",
+  "extract",
+  "to_char",
+  "string_agg",
+  "array_agg",
+  "bool_or",
+  "bool_and",
+  "every",
+  "row_number",
+  "rank",
+  "dense_rank",
+  "percentile_cont",
+  "jsonb_array_length",
+  "jsonb_array_elements",
+  "jsonb_extract_path_text",
+  "initcap",
+  "age",
+  "make_date",
+  "timezone",
 ]);
 
 export type ValidationResult =
-  | { ok: true; sql: string; relations: string[] }
-  | { ok: false; reason: string; detail?: string };
+  { ok: true; sql: string; relations: string[] } | { ok: false; reason: string; detail?: string };
 
 type Node = unknown;
 
@@ -34,7 +80,9 @@ function walk(node: Node, visit: (key: string, value: unknown) => string | null)
 }
 
 const names = (list: unknown): string[] =>
-  Array.isArray(list) ? list.map((x) => (x as { String?: { sval?: string } }).String?.sval ?? "").filter(Boolean) : [];
+  Array.isArray(list)
+    ? list.map((x) => (x as { String?: { sval?: string } }).String?.sval ?? "").filter(Boolean)
+    : [];
 
 /**
  * Layer (c) of the NL-to-SQL pipeline. Parses with the real PostgreSQL parser (libpg-query) and
@@ -69,17 +117,20 @@ export async function validateSql(input: string, maxRows = 200): Promise<Validat
     if (k === "RangeFunction") return "function_in_from";
     if (k === "RangeVar") {
       const rv = v as { relname?: string; schemaname?: string; catalogname?: string };
-      if (rv.catalogname || (rv.schemaname && rv.schemaname !== "public")) return `forbidden_schema:${rv.schemaname}`;
+      if (rv.catalogname || (rv.schemaname && rv.schemaname !== "public"))
+        return `forbidden_schema:${rv.schemaname}`;
       const rel = String(rv.relname);
       if (cteNames.has(rel)) return null;
-      if (!(ALLOWED_RELATIONS as readonly string[]).includes(rel)) return `forbidden_relation:${rel}`;
+      if (!(ALLOWED_RELATIONS as readonly string[]).includes(rel))
+        return `forbidden_relation:${rel}`;
       relations.add(rel);
     }
     if (k === "FuncCall") {
       const fn = names((v as { funcname?: unknown }).funcname);
       const name = fn[fn.length - 1]?.toLowerCase() ?? "";
       const schema = fn.length > 1 ? fn[0]!.toLowerCase() : null;
-      if ((schema && schema !== "pg_catalog") || !ALLOWED_FUNCTIONS.has(name)) return `forbidden_function:${fn.join(".")}`;
+      if ((schema && schema !== "pg_catalog") || !ALLOWED_FUNCTIONS.has(name))
+        return `forbidden_function:${fn.join(".")}`;
     }
     return null;
   });
@@ -88,6 +139,8 @@ export async function validateSql(input: string, maxRows = 200): Promise<Validat
     return { ok: false, reason: reason!, detail };
   }
   if (!relations.size) return { ok: false, reason: "no_allowed_relation" };
-  const limited = select.limitCount ? `SELECT * FROM (${text}) AS q LIMIT ${maxRows}` : `${text}\nLIMIT ${maxRows}`;
+  const limited = select.limitCount
+    ? `SELECT * FROM (${text}) AS q LIMIT ${maxRows}`
+    : `${text}\nLIMIT ${maxRows}`;
   return { ok: true, sql: limited, relations: [...relations] };
 }

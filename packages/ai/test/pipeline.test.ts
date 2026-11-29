@@ -16,59 +16,121 @@ function fakeLlm(script: Record<string, unknown[]>) {
   };
 }
 const jevAllow = { screenQuestion: async () => ({ allow: true, reason: null, scores: {} }) };
-const jevBlock = { screenQuestion: async () => ({ allow: false, reason: "asks_to_modify", scores: {} }) };
+const jevBlock = {
+  screenQuestion: async () => ({ allow: false, reason: "asks_to_modify", scores: {} }),
+};
 
 describe("ask pipeline layers", () => {
   it("answers with SQL, rows and a grounded summary", async () => {
-    const llm = fakeLlm({ nl2sql: [{ sql: "SELECT file_name FROM v_files", rationale: "r", refuse: false }], summary: [{ summary: "Found 2 files, including 000001.pdf." }] });
-    const r = await ask("which files?", { jev: jevAllow as never, llm: llm as never, execute: async () => [{ file_name: "000001.pdf" }, { file_name: "000002.pdf" }] });
-    expect(r).toMatchObject({ outcome: "answered", row_count: 2, summary_grounded: true, executed_sql: "SELECT file_name FROM v_files\nLIMIT 200" });
+    const llm = fakeLlm({
+      nl2sql: [{ sql: "SELECT file_name FROM v_files", rationale: "r", refuse: false }],
+      summary: [{ summary: "Found 2 files, including 000001.pdf." }],
+    });
+    const r = await ask("which files?", {
+      jev: jevAllow as never,
+      llm: llm as never,
+      execute: async () => [{ file_name: "000001.pdf" }, { file_name: "000002.pdf" }],
+    });
+    expect(r).toMatchObject({
+      outcome: "answered",
+      row_count: 2,
+      summary_grounded: true,
+      executed_sql: "SELECT file_name FROM v_files\nLIMIT 200",
+    });
   });
   it("layer a: the screen refuses before any SQL is generated", async () => {
     const llm = fakeLlm({});
-    const r = await ask("delete everything", { jev: jevBlock as never, llm: llm as never, execute: async () => [] });
+    const r = await ask("delete everything", {
+      jev: jevBlock as never,
+      llm: llm as never,
+      execute: async () => [],
+    });
     expect(r).toMatchObject({ outcome: "refused", blocked_layer: "screen" });
     expect(llm.calls).toEqual([]);
   });
   it("layer b: the model may refuse", async () => {
     const llm = fakeLlm({ nl2sql: [{ sql: "", rationale: "not about data", refuse: true }] });
-    expect((await ask("weather?", { jev: null, llm: llm as never, execute: async () => [] })).blocked_layer).toBe("model");
+    expect(
+      (await ask("weather?", { jev: null, llm: llm as never, execute: async () => [] }))
+        .blocked_layer,
+    ).toBe("model");
   });
   it("layer c: the validator blocks unsafe SQL even if the screen and model let it through", async () => {
-    const llm = fakeLlm({ nl2sql: [{ sql: "SELECT * FROM pg_shadow", rationale: "", refuse: false }] });
+    const llm = fakeLlm({
+      nl2sql: [{ sql: "SELECT * FROM pg_shadow", rationale: "", refuse: false }],
+    });
     let executed = false;
-    const r = await ask("q", { jev: jevAllow as never, llm: llm as never, execute: async () => ((executed = true), []) });
+    const r = await ask("q", {
+      jev: jevAllow as never,
+      llm: llm as never,
+      execute: async () => ((executed = true), []),
+    });
     expect(r).toMatchObject({ outcome: "blocked", blocked_layer: "validator" });
     expect(executed).toBe(false);
   });
   it("layer d: database permission errors are reported as blocked, not retried", async () => {
-    const llm = fakeLlm({ nl2sql: [{ sql: "SELECT * FROM v_files", rationale: "", refuse: false }] });
-    const r = await ask("q", { jev: null, llm: llm as never, execute: async () => Promise.reject(new Error("cannot execute UPDATE in a read-only transaction")) });
+    const llm = fakeLlm({
+      nl2sql: [{ sql: "SELECT * FROM v_files", rationale: "", refuse: false }],
+    });
+    const r = await ask("q", {
+      jev: null,
+      llm: llm as never,
+      execute: async () =>
+        Promise.reject(new Error("cannot execute UPDATE in a read-only transaction")),
+    });
     expect(r).toMatchObject({ outcome: "blocked", blocked_layer: "database", attempts: 1 });
   });
   it("repairs once after a database error", async () => {
     const llm = fakeLlm({
-      nl2sql: [{ sql: "SELECT nope FROM v_files", rationale: "", refuse: false }, { sql: "SELECT file_name FROM v_files", rationale: "", refuse: false }],
+      nl2sql: [
+        { sql: "SELECT nope FROM v_files", rationale: "", refuse: false },
+        { sql: "SELECT file_name FROM v_files", rationale: "", refuse: false },
+      ],
       summary: [{ summary: "Found 1 file." }],
     });
     let n = 0;
-    const r = await ask("q", { jev: null, llm: llm as never, execute: async () => (++n === 1 ? Promise.reject(new Error('column "nope" does not exist')) : [{ file_name: "a" }]) });
+    const r = await ask("q", {
+      jev: null,
+      llm: llm as never,
+      execute: async () =>
+        ++n === 1
+          ? Promise.reject(new Error('column "nope" does not exist'))
+          : [{ file_name: "a" }],
+    });
     expect(r).toMatchObject({ outcome: "answered", attempts: 2, row_count: 1 });
   });
   it("layer e: an ungrounded summary is replaced by a deterministic one", async () => {
-    const llm = fakeLlm({ nl2sql: [{ sql: "SELECT file_name FROM v_files", rationale: "", refuse: false }], summary: [{ summary: "Mary Jones wrote 99 files." }] });
-    const r = await ask("q", { jev: null, llm: llm as never, execute: async () => [{ file_name: "a" }] });
+    const llm = fakeLlm({
+      nl2sql: [{ sql: "SELECT file_name FROM v_files", rationale: "", refuse: false }],
+      summary: [{ summary: "Mary Jones wrote 99 files." }],
+    });
+    const r = await ask("q", {
+      jev: null,
+      llm: llm as never,
+      execute: async () => [{ file_name: "a" }],
+    });
     expect(r.summary_grounded).toBe(false);
     expect(r.summary).toBe("Found 1 matching record.");
   });
 });
 
 describe("explainEdge", () => {
-  const edge = { rule: "authored_by", evidence: { fields: [{ field: "author", value: "Smith, John" }] }, source_label: "000001.pdf", target_label: "John Smith" };
+  const edge = {
+    rule: "authored_by",
+    evidence: { fields: [{ field: "author", value: "Smith, John" }] },
+    source_label: "000001.pdf",
+    target_label: "John Smith",
+  };
   it("uses the LLM sentence when grounded, the template otherwise", async () => {
-    const ok = await explainEdge(edge, fakeLlm({ explain: [{ sentence: "000001.pdf names Smith, John as its author." }] }) as never);
+    const ok = await explainEdge(
+      edge,
+      fakeLlm({ explain: [{ sentence: "000001.pdf names Smith, John as its author." }] }) as never,
+    );
     expect(ok).toMatchObject({ grounded: true, source: "fake-gpt" });
-    const bad = await explainEdge(edge, fakeLlm({ explain: [{ sentence: "Written by Mary Jones in 1999." }] }) as never);
+    const bad = await explainEdge(
+      edge,
+      fakeLlm({ explain: [{ sentence: "Written by Mary Jones in 1999." }] }) as never,
+    );
     expect(bad).toMatchObject({ grounded: false, source: "template-fallback" });
     expect((await explainEdge(edge, null)).source).toBe("template");
   });

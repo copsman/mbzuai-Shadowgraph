@@ -2,7 +2,10 @@ import { z } from "zod";
 
 /** Typed, validated runtime configuration (fails fast with a readable message). */
 const schema = z.object({
-  DATABASE_URL: z.string().url().default("postgres://shadowgraph:shadowgraph@localhost:54329/shadowgraph"),
+  DATABASE_URL: z
+    .string()
+    .url()
+    .default("postgres://shadowgraph:shadowgraph@localhost:54329/shadowgraph"),
   DATABASE_URL_READONLY: z.string().url().optional(),
   LOG_LEVEL: z.enum(["trace", "debug", "info", "warn", "error", "fatal", "silent"]).default("info"),
 });

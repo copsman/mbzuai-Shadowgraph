@@ -11,7 +11,10 @@ export async function resolveIdentities(sql: Sql, model: DecisionModel, concurre
   let errors = 0;
   const results = await mapPool(pairs, concurrency, async (p) => {
     try {
-      return await model.samePerson({ a: { value: p.a.value, seen_in: ctx.get(p.a.id) ?? [] }, b: { value: p.b.value, seen_in: ctx.get(p.b.id) ?? [] } });
+      return await model.samePerson({
+        a: { value: p.a.value, seen_in: ctx.get(p.a.id) ?? [] },
+        b: { value: p.b.value, seen_in: ctx.get(p.b.id) ?? [] },
+      });
     } catch (err) {
       errors++;
       logger.warn({ err: String(err), a: p.a.id, b: p.b.id }, "identity decision failed");
@@ -21,14 +24,30 @@ export async function resolveIdentities(sql: Sql, model: DecisionModel, concurre
   await sql`delete from identity_decisions where source = ${model.id}`;
   const rows = pairs.flatMap((p, i) => {
     const r = results[i];
-    return r ? [{ person_a: p.a.id, person_b: p.b.id, source: model.id, decision: r.decision, p_same: r.p_same, detail: sql.json(r.detail as never) }] : [];
+    return r
+      ? [
+          {
+            person_a: p.a.id,
+            person_b: p.b.id,
+            source: model.id,
+            decision: r.decision,
+            p_same: r.p_same,
+            detail: sql.json(r.detail as never),
+          },
+        ]
+      : [];
   });
-  for (let i = 0; i < rows.length; i += 1000) await sql`insert into identity_decisions ${sql(rows.slice(i, i + 1000) as never[])}`;
+  for (let i = 0; i < rows.length; i += 1000)
+    await sql`insert into identity_decisions ${sql(rows.slice(i, i + 1000) as never[])}`;
 
-  const persons = await sql<{ id: string; display_name: string; file_count: number; is_generic: boolean }[]>`select id, display_name, file_count, is_generic from persons`;
+  const persons = await sql<
+    { id: string; display_name: string; file_count: number; is_generic: boolean }[]
+  >`select id, display_name, file_count, is_generic from persons`;
   const { groups: clusters, skipped } = constrainedClusters(
     persons.map((p) => Number(p.id)),
-    rows.filter((r) => r.decision === "same").map((r) => ({ a: r.person_a, b: r.person_b, score: r.p_same })),
+    rows
+      .filter((r) => r.decision === "same")
+      .map((r) => ({ a: r.person_a, b: r.person_b, score: r.p_same })),
     rows.filter((r) => r.decision === "different").map((r) => ({ a: r.person_a, b: r.person_b })),
   );
   const byId = new Map(persons.map((p) => [Number(p.id), p]));
@@ -37,28 +56,72 @@ export async function resolveIdentities(sql: Sql, model: DecisionModel, concurre
   let merged = 0;
   const groups = [...clusters.values()];
   const identityRows = groups.map((g) => {
-    const members = g.map((id) => byId.get(id)!).sort((a, b) => b.file_count - a.file_count || a.display_name.length - b.display_name.length);
+    const members = g
+      .map((id) => byId.get(id)!)
+      .sort((a, b) => b.file_count - a.file_count || a.display_name.length - b.display_name.length);
     if (g.length > 1) merged++;
-    return { members: g, display_name: members.find((m) => m.display_name.includes(" "))?.display_name ?? members[0]!.display_name, member_count: g.length, file_count: members.reduce((s, m) => s + m.file_count, 0) };
+    return {
+      members: g,
+      display_name:
+        members.find((m) => m.display_name.includes(" "))?.display_name ?? members[0]!.display_name,
+      member_count: g.length,
+      file_count: members.reduce((s, m) => s + m.file_count, 0),
+    };
   });
   for (let i = 0; i < identityRows.length; i += 1000) {
     const chunk = identityRows.slice(i, i + 1000);
-    const ids = await sql<{ id: string }[]>`insert into identities ${sql(chunk.map(({ display_name, member_count, file_count }) => ({ display_name, member_count, file_count })) as never[])} returning id`;
-    const assignments = chunk.flatMap((c, j) => c.members.map((m) => ({ pid: m, iid: Number(ids[j]!.id) })));
+    const ids = await sql<
+      { id: string }[]
+    >`insert into identities ${sql(chunk.map(({ display_name, member_count, file_count }) => ({ display_name, member_count, file_count })) as never[])} returning id`;
+    const assignments = chunk.flatMap((c, j) =>
+      c.members.map((m) => ({ pid: m, iid: Number(ids[j]!.id) })),
+    );
     await sql`update persons p set identity_id = v.iid::bigint from (select unnest(${assignments.map((a) => a.pid)}::bigint[]) as pid, unnest(${assignments.map((a) => a.iid)}::bigint[]) as iid) v where p.id = v.pid`;
   }
   const decisions: Record<string, number> = {};
   for (const r of rows) decisions[r.decision] = (decisions[r.decision] ?? 0) + 1;
-  return { pairs: pairs.length, decided: rows.length, errors, identities: identityRows.length, merged_identities: merged, merges_blocked_by_cannot_link: skipped, ...Object.fromEntries(Object.entries(decisions).map(([k, v]) => [`decision_${k}`, v])) };
+  return {
+    pairs: pairs.length,
+    decided: rows.length,
+    errors,
+    identities: identityRows.length,
+    merged_identities: merged,
+    merges_blocked_by_cannot_link: skipped,
+    ...Object.fromEntries(Object.entries(decisions).map(([k, v]) => [`decision_${k}`, v])),
+  };
 }
 
-export function categoryInput(f: { file_type: string | null; title: string | null; subject: string | null; software: string | null; page_count: number | null; company: string | null }): CategoryInput {
-  return { file_type: f.file_type, title: f.title, subject: f.subject, software: f.software, page_count: f.page_count, organization: f.company };
+export function categoryInput(f: {
+  file_type: string | null;
+  title: string | null;
+  subject: string | null;
+  software: string | null;
+  page_count: number | null;
+  company: string | null;
+}): CategoryInput {
+  return {
+    file_type: f.file_type,
+    title: f.title,
+    subject: f.subject,
+    software: f.software,
+    page_count: f.page_count,
+    organization: f.company,
+  };
 }
 
 /** Assigns a broad category to every parsed file (US-7). */
 export async function categorizeFiles(sql: Sql, model: DecisionModel, concurrency = 16) {
-  const files = await sql<{ id: string; file_type: string | null; title: string | null; subject: string | null; software: string | null; page_count: number | null; company: string | null }[]>`
+  const files = await sql<
+    {
+      id: string;
+      file_type: string | null;
+      title: string | null;
+      subject: string | null;
+      software: string | null;
+      page_count: number | null;
+      company: string | null;
+    }[]
+  >`
     select id, file_type, title, subject, software, page_count, company from files where extract_ok order by id`;
   let errors = 0;
   const results = await mapPool(files, concurrency, async (f) => {
@@ -84,5 +147,10 @@ export async function categorizeFiles(sql: Sql, model: DecisionModel, concurrenc
     from (select unnest(${ids}::bigint[]) as id, unnest(${cats}::text[]) as c, unnest(${confs}::real[]) as p) v where f.id = v.id`;
   const counts: Record<string, number> = {};
   for (const c of cats) counts[c] = (counts[c] ?? 0) + 1;
-  return { files: files.length, categorized: ids.length, errors, ...Object.fromEntries(Object.entries(counts).map(([k, v]) => [`cat_${k}`, v])) };
+  return {
+    files: files.length,
+    categorized: ids.length,
+    errors,
+    ...Object.fromEntries(Object.entries(counts).map(([k, v]) => [`cat_${k}`, v])),
+  };
 }

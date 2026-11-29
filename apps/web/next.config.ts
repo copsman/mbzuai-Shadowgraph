@@ -7,10 +7,16 @@ const nextConfig: NextConfig = {
   // libpg-query loads a WASM build of the real PostgreSQL parser at runtime: keep it external.
   serverExternalPackages: ["libpg-query", "pino", "pino-pretty"],
   outputFileTracingRoot: path.join(__dirname, "../.."),
-  outputFileTracingIncludes: { "/api/ask": ["../../node_modules/.pnpm/libpg-query@*/node_modules/libpg-query/**/*.wasm"] },
+  outputFileTracingIncludes: {
+    "/api/ask": ["../../node_modules/.pnpm/libpg-query@*/node_modules/libpg-query/**/*.wasm"],
+  },
   poweredByHeader: false,
   webpack: (config, { isServer }) => {
-    if (isServer) config.externals = [...(Array.isArray(config.externals) ? config.externals : []), "libpg-query"];
+    if (isServer)
+      config.externals = [
+        ...(Array.isArray(config.externals) ? config.externals : []),
+        "libpg-query",
+      ];
     return config;
   },
 };

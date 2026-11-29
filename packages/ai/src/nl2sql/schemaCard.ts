@@ -2,7 +2,13 @@
  * The only database surface the question-answering model sees (ADR-006). Column descriptions are
  * written for the model; the views are the same ones sg_readonly may read.
  */
-export const ALLOWED_RELATIONS = ["v_files", "v_people", "v_file_people", "v_file_links", "v_flags"] as const;
+export const ALLOWED_RELATIONS = [
+  "v_files",
+  "v_people",
+  "v_file_people",
+  "v_file_links",
+  "v_flags",
+] as const;
 
 export const SCHEMA_CARD = `PostgreSQL views (read-only). Use ONLY these views and columns.
 
@@ -38,12 +44,36 @@ export const SQL_RULES = `Rules:
 - Use extract(year from created_at) for years. Use count(*) for "how many".`;
 
 export const FEW_SHOT: { q: string; sql: string }[] = [
-  { q: "How many PowerPoint files are there?", sql: "SELECT count(*) AS n FROM v_files WHERE file_type = 'PPT'" },
-  { q: "Which files were written by Jane Doe or her name variants?", sql: "SELECT f.file_id, f.file_name, f.title, f.author, f.created_at FROM v_files f JOIN v_file_people fp ON fp.file_id = f.file_id JOIN v_people p ON p.person_id = fp.person_id WHERE p.identity_id IN (SELECT identity_id FROM v_people WHERE name ILIKE '%jane%doe%' OR normalized_name ILIKE '%jane doe%') ORDER BY f.created_at" },
-  { q: "List the software used to make PDFs in 2003, most common first.", sql: "SELECT software, count(*) AS files FROM v_files WHERE file_type = 'PDF' AND extract(year FROM created_at) = 2003 AND software IS NOT NULL GROUP BY software ORDER BY files DESC" },
-  { q: "Show files that are exact duplicates of another file.", sql: "SELECT l.file_a, a.file_name AS file_a_name, l.file_b, b.file_name AS file_b_name FROM v_file_links l JOIN v_files a ON a.file_id = l.file_a JOIN v_files b ON b.file_id = l.file_b WHERE l.link_type = 'duplicate_of'" },
-  { q: "Which people have the most files?", sql: "SELECT name, file_count FROM v_people WHERE NOT is_generic ORDER BY file_count DESC LIMIT 10" },
-  { q: "Which files have a modification date before their creation date?", sql: "SELECT f.file_id, f.file_name, f.created_at, f.modified_at FROM v_flags g JOIN v_files f ON f.file_id = g.file_id WHERE g.flag = 'modified_before_created'" },
-  { q: "What presentations did the EPA produce?", sql: "SELECT file_id, file_name, title, company, created_at FROM v_files WHERE category = 'presentation' AND (company ILIKE '%EPA%' OR company ILIKE '%environmental protection%')" },
-  { q: "Which photos were taken with a Canon camera?", sql: "SELECT file_id, file_name, camera_make, camera_model, created_at FROM v_files WHERE camera_make ILIKE '%canon%'" },
+  {
+    q: "How many PowerPoint files are there?",
+    sql: "SELECT count(*) AS n FROM v_files WHERE file_type = 'PPT'",
+  },
+  {
+    q: "Which files were written by Jane Doe or her name variants?",
+    sql: "SELECT f.file_id, f.file_name, f.title, f.author, f.created_at FROM v_files f JOIN v_file_people fp ON fp.file_id = f.file_id JOIN v_people p ON p.person_id = fp.person_id WHERE p.identity_id IN (SELECT identity_id FROM v_people WHERE name ILIKE '%jane%doe%' OR normalized_name ILIKE '%jane doe%') ORDER BY f.created_at",
+  },
+  {
+    q: "List the software used to make PDFs in 2003, most common first.",
+    sql: "SELECT software, count(*) AS files FROM v_files WHERE file_type = 'PDF' AND extract(year FROM created_at) = 2003 AND software IS NOT NULL GROUP BY software ORDER BY files DESC",
+  },
+  {
+    q: "Show files that are exact duplicates of another file.",
+    sql: "SELECT l.file_a, a.file_name AS file_a_name, l.file_b, b.file_name AS file_b_name FROM v_file_links l JOIN v_files a ON a.file_id = l.file_a JOIN v_files b ON b.file_id = l.file_b WHERE l.link_type = 'duplicate_of'",
+  },
+  {
+    q: "Which people have the most files?",
+    sql: "SELECT name, file_count FROM v_people WHERE NOT is_generic ORDER BY file_count DESC LIMIT 10",
+  },
+  {
+    q: "Which files have a modification date before their creation date?",
+    sql: "SELECT f.file_id, f.file_name, f.created_at, f.modified_at FROM v_flags g JOIN v_files f ON f.file_id = g.file_id WHERE g.flag = 'modified_before_created'",
+  },
+  {
+    q: "What presentations did the EPA produce?",
+    sql: "SELECT file_id, file_name, title, company, created_at FROM v_files WHERE category = 'presentation' AND (company ILIKE '%EPA%' OR company ILIKE '%environmental protection%')",
+  },
+  {
+    q: "Which photos were taken with a Canon camera?",
+    sql: "SELECT file_id, file_name, camera_make, camera_model, created_at FROM v_files WHERE camera_make ILIKE '%canon%'",
+  },
 ];

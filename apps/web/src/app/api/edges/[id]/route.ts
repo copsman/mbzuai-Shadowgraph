@@ -12,14 +12,18 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const e = await edgeDetail(db(), id);
   if (!e) return NextResponse.json({ error: "not found" }, { status: 404 });
   if (new URL(req.url).searchParams.get("explain") === "1" && !e.explanation) {
-    if (!rateLimit(`explain:${user ?? "anon"}`, 60)) return NextResponse.json({ error: "rate limited" }, { status: 429 });
+    if (!rateLimit(`explain:${user ?? "anon"}`, 60))
+      return NextResponse.json({ error: "rate limited" }, { status: 429 });
     try {
       const r = await explainEdge(e, process.env.OPENAI_API_KEY ? ai().llm : null);
       await saveExplanation(db(), id, r.text, r.source);
       Object.assign(e, { explanation: r.text, explanation_source: r.source });
     } catch (err) {
       log.error({ err: String(err), edge: id }, "explanation failed");
-      return NextResponse.json({ ...e, explanation: null, error: "explanation unavailable" }, { status: 200 });
+      return NextResponse.json(
+        { ...e, explanation: null, error: "explanation unavailable" },
+        { status: 200 },
+      );
     }
   }
   return NextResponse.json(e);

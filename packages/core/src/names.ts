@@ -36,14 +36,22 @@ export function normalizeName(value: unknown): NormalizedName | null {
   // "Last, First Middle" -> "First Middle Last"
   const comma = s.match(/^([^,]+),\s*([^,]+)$/);
   if (comma && !ORG_WORDS.test(fold(s))) s = `${comma[2]} ${comma[1]}`;
-  let f = fold(s).replace(HONORIFICS, " ").replace(/\s+/g, " ").trim();
+  const f = fold(s).replace(HONORIFICS, " ").replace(/\s+/g, " ").trim();
   if (!f) return null;
   const tokens = f.split(" ").filter(Boolean);
   const isOrganization = ORG_WORDS.test(f) || tokens.length > 5;
   const alpha = tokens.filter((t) => /[a-z]/.test(t));
   const surname = !isOrganization && alpha.length > 0 ? alpha[alpha.length - 1]! : null;
   const firstInitial = !isOrganization && alpha.length > 1 ? alpha[0]![0]! : null;
-  return { raw, norm: tokens.join(" "), tokens, surname, firstInitial, isEmailOrLogin, isOrganization };
+  return {
+    raw,
+    norm: tokens.join(" "),
+    tokens,
+    surname,
+    firstInitial,
+    isEmailOrLogin,
+    isOrganization,
+  };
 }
 
 /** Splits a login like "jsmith" into candidate (initial, surname) = ("j","smith"). */

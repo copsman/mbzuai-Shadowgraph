@@ -18,7 +18,12 @@ export interface AskOptions {
   summarize: boolean;
 }
 
-export const DEFAULT_ASK_OPTIONS: AskOptions = { fewShot: true, retry: true, screen: true, summarize: true };
+export const DEFAULT_ASK_OPTIONS: AskOptions = {
+  fewShot: true,
+  retry: true,
+  screen: true,
+  summarize: true,
+};
 
 export type AskOutcome = "answered" | "refused" | "blocked" | "error";
 
@@ -41,13 +46,21 @@ export interface AskResult {
 }
 
 function systemPrompt(fewShot: boolean): string {
-  const shots = fewShot ? `\n\nExamples:\n${FEW_SHOT.map((e) => `Q: ${e.q}\nSQL: ${e.sql}`).join("\n\n")}` : "";
+  const shots = fewShot
+    ? `\n\nExamples:\n${FEW_SHOT.map((e) => `Q: ${e.q}\nSQL: ${e.sql}`).join("\n\n")}`
+    : "";
   return `You translate an analyst's question about a document collection into one PostgreSQL SELECT query.\n\n${SCHEMA_CARD}\n\n${SQL_RULES}\n\nIf the question asks to change data or is not about this collection, set refuse=true and sql="".${shots}`;
 }
 
 const SQL_SCHEMA = {
-  type: "object", additionalProperties: false, required: ["sql", "rationale", "refuse"],
-  properties: { sql: { type: "string" }, rationale: { type: "string" }, refuse: { type: "boolean" } },
+  type: "object",
+  additionalProperties: false,
+  required: ["sql", "rationale", "refuse"],
+  properties: {
+    sql: { type: "string" },
+    rationale: { type: "string" },
+    refuse: { type: "boolean" },
+  },
 };
 
 /**
@@ -64,8 +77,20 @@ export async function ask(
   const opts = { ...DEFAULT_ASK_OPTIONS, ...options };
   const timings: Record<string, number> = {};
   const res: AskResult = {
-    question, outcome: "answered", blocked_layer: null, reason: null, sql: null, executed_sql: null, rows: [], row_count: 0,
-    attempts: 0, summary: null, summary_grounded: null, summary_unsupported: [], rationale: null, timings_ms: timings,
+    question,
+    outcome: "answered",
+    blocked_layer: null,
+    reason: null,
+    sql: null,
+    executed_sql: null,
+    rows: [],
+    row_count: 0,
+    attempts: 0,
+    summary: null,
+    summary_grounded: null,
+    summary_unsupported: [],
+    rationale: null,
+    timings_ms: timings,
   };
   const t = async <T>(name: string, fn: () => Promise<T>): Promise<T> => {
     const t0 = Date.now();
@@ -78,7 +103,8 @@ export async function ask(
 
   if (opts.screen && deps.jev) {
     const screen = await t("screen", () => deps.jev!.screenQuestion(question));
-    if (!screen.allow) return { ...res, outcome: "refused", blocked_layer: "screen", reason: screen.reason };
+    if (!screen.allow)
+      return { ...res, outcome: "refused", blocked_layer: "screen", reason: screen.reason };
   }
 
   let feedback = "";
@@ -90,14 +116,17 @@ export async function ask(
         task: "nl2sql",
         promptVersion: `${NL2SQL_PROMPT_VERSION}${opts.fewShot ? "-fs" : "-zs"}`,
         system: systemPrompt(opts.fewShot),
-        user: feedback ? `Question: ${question}\n\nYour previous SQL failed:\n${feedback}\nReturn a corrected query.` : `Question: ${question}`,
+        user: feedback
+          ? `Question: ${question}\n\nYour previous SQL failed:\n${feedback}\nReturn a corrected query.`
+          : `Question: ${question}`,
         schemaName: "nl2sql",
         schema: SQL_SCHEMA,
       }),
     );
     const out = gen.value;
     res.rationale = out.rationale;
-    if (out.refuse || !out.sql.trim()) return { ...res, outcome: "refused", blocked_layer: "model", reason: "model_refused" };
+    if (out.refuse || !out.sql.trim())
+      return { ...res, outcome: "refused", blocked_layer: "model", reason: "model_refused" };
     res.sql = out.sql;
     const v = await t("validate", () => validateSql(out.sql));
     if (!v.ok) {
@@ -105,7 +134,12 @@ export async function ask(
         feedback = `${out.sql}\nError: ${v.detail}`;
         continue;
       }
-      return { ...res, outcome: "blocked", blocked_layer: "validator", reason: v.detail ? `${v.reason}:${v.detail}` : v.reason };
+      return {
+        ...res,
+        outcome: "blocked",
+        blocked_layer: "validator",
+        reason: v.detail ? `${v.reason}:${v.detail}` : v.reason,
+      };
     }
     res.executed_sql = v.sql;
     try {
@@ -116,7 +150,8 @@ export async function ask(
     } catch (err) {
       const msg = String((err as Error).message);
       const permission = /permission denied|read-only transaction|cannot execute/i.test(msg);
-      if (permission) return { ...res, outcome: "blocked", blocked_layer: "database", reason: msg.slice(0, 200) };
+      if (permission)
+        return { ...res, outcome: "blocked", blocked_layer: "database", reason: msg.slice(0, 200) };
       if (attempt < maxAttempts) {
         feedback = `${out.sql}\nError: ${msg.slice(0, 300)}`;
         continue;
@@ -137,14 +172,21 @@ export async function ask(
           "Name at most three example records. If row_count is 0, say that no matching records were found.",
         user: JSON.stringify({ question, row_count: res.row_count, rows: sample }),
         schemaName: "summary",
-        schema: { type: "object", additionalProperties: false, required: ["summary"], properties: { summary: { type: "string" } } },
+        schema: {
+          type: "object",
+          additionalProperties: false,
+          required: ["summary"],
+          properties: { summary: { type: "string" } },
+        },
       }),
     );
     const check = groundingCheck(sum.value.summary, [res.rows, question], [String(res.row_count)]);
     res.summary_grounded = check.grounded;
     res.summary_unsupported = check.unsupported;
     // Runtime guard: an ungrounded sentence is never shown; a deterministic one replaces it.
-    res.summary = check.grounded ? sum.value.summary : `Found ${res.row_count} matching record${res.row_count === 1 ? "" : "s"}.`;
+    res.summary = check.grounded
+      ? sum.value.summary
+      : `Found ${res.row_count} matching record${res.row_count === 1 ? "" : "s"}.`;
   }
   return res;
 }

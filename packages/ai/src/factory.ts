@@ -24,9 +24,27 @@ export function createModels(opts: ModelFactoryOptions) {
   const cfg = opts.config ?? loadAiConfig();
   const log = opts.log ?? new CallLog(opts.sql ?? null);
   const cacheDir = opts.cacheDir ? path.resolve(opts.cacheDir) : null;
-  const jev = new JevModel({ apiKey: cfg.JEV_API_KEY, model: cfg.JEV_MODEL, cacheMode: cfg.AI_CACHE_MODE, cacheDir, log });
-  const llm = new OpenAiJson({ apiKey: cfg.OPENAI_API_KEY, model: cfg.OPENAI_MODEL, cacheMode: cfg.AI_CACHE_MODE, cacheDir, log });
-  const llmLarge = new OpenAiJson({ apiKey: cfg.OPENAI_API_KEY, model: LARGE_GPT_MODEL, cacheMode: cfg.AI_CACHE_MODE, cacheDir, log });
+  const jev = new JevModel({
+    apiKey: cfg.JEV_API_KEY,
+    model: cfg.JEV_MODEL,
+    cacheMode: cfg.AI_CACHE_MODE,
+    cacheDir,
+    log,
+  });
+  const llm = new OpenAiJson({
+    apiKey: cfg.OPENAI_API_KEY,
+    model: cfg.OPENAI_MODEL,
+    cacheMode: cfg.AI_CACHE_MODE,
+    cacheDir,
+    log,
+  });
+  const llmLarge = new OpenAiJson({
+    apiKey: cfg.OPENAI_API_KEY,
+    model: LARGE_GPT_MODEL,
+    cacheMode: cfg.AI_CACHE_MODE,
+    cacheDir,
+    log,
+  });
   const models: Record<ModelName, DecisionModel> = {
     jev,
     gpt: new GptDecisionModel(llm),

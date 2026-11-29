@@ -24,7 +24,12 @@ function threadRange(spec: string): string[] {
 }
 
 /** Wraps a stage: opens a pipeline_runs row, logs, closes it with counts or the error. */
-async function stage<T extends Record<string, unknown>>(name: string, params: Record<string, unknown>, fn: () => Promise<T>, record = true) {
+async function stage<T extends Record<string, unknown>>(
+  name: string,
+  params: Record<string, unknown>,
+  fn: () => Promise<T>,
+  record = true,
+) {
   const sql = getSql();
   const runId = record ? await startRun(sql, name, params) : 0;
   const log = logger.child({ stage: name, run: runId });
@@ -33,11 +38,15 @@ async function stage<T extends Record<string, unknown>>(name: string, params: Re
   try {
     const counts = await fn();
     if (record) await finishRun(sql, runId, "ok", { ...counts, seconds: (Date.now() - t0) / 1000 });
-    log.info({ ...(counts as Record<string, unknown>), seconds: (Date.now() - t0) / 1000 }, "stage finished");
+    log.info(
+      { ...(counts as Record<string, unknown>), seconds: (Date.now() - t0) / 1000 },
+      "stage finished",
+    );
     return counts;
   } catch (err) {
     log.error({ err }, "stage failed");
-    if (record) await finishRun(sql, runId, "failed", {}, { message: String((err as Error).message) });
+    if (record)
+      await finishRun(sql, runId, "failed", {}, { message: String((err as Error).message) });
     process.exitCode = 1;
     throw err;
   }
@@ -62,8 +71,11 @@ program
   .action(async (o) => {
     await stage("extract", o, async () =>
       extractThreads({
-        zipsDir: path.resolve(o.zips), outDir: path.resolve(o.out), workDir: path.resolve(o.work),
-        threads: threadRange(o.threads), concurrency: Number(o.concurrency),
+        zipsDir: path.resolve(o.zips),
+        outDir: path.resolve(o.out),
+        workDir: path.resolve(o.work),
+        threads: threadRange(o.threads),
+        concurrency: Number(o.concurrency),
       }),
     );
   });
@@ -100,12 +112,16 @@ program
 
 program
   .command("sample")
-  .description("draw the seeded evaluation samples (name pairs, files, links) before any model runs")
+  .description(
+    "draw the seeded evaluation samples (name pairs, files, links) before any model runs",
+  )
   .option("--zips <dir>", "Govdocs1 zips (for annotator content previews)", ".data/zips")
   .option("--out <dir>", "output directory", "eval/data/samples")
   .option("--seed <n>", "random seed", "20261128")
   .action(async (o) => {
-    await stage("sample", o, async () => drawSamples(getSql(), path.resolve(o.zips), path.resolve(o.out), Number(o.seed)));
+    await stage("sample", o, async () =>
+      drawSamples(getSql(), path.resolve(o.zips), path.resolve(o.out), Number(o.seed)),
+    );
   });
 
 program
@@ -115,7 +131,9 @@ program
   .option("--cache <dir>", "model response cache directory", "data/cache")
   .action(async (o) => {
     const { models } = createModels({ cacheDir: o.cache, sql: getSql() });
-    await stage("identities", o, async () => resolveIdentities(getSql(), models[o.model as ModelName]));
+    await stage("identities", o, async () =>
+      resolveIdentities(getSql(), models[o.model as ModelName]),
+    );
   });
 
 program
@@ -125,7 +143,9 @@ program
   .option("--cache <dir>", "model response cache directory", "data/cache")
   .action(async (o) => {
     const { models } = createModels({ cacheDir: o.cache, sql: getSql() });
-    await stage("categorize", o, async () => categorizeFiles(getSql(), models[o.model as ModelName]));
+    await stage("categorize", o, async () =>
+      categorizeFiles(getSql(), models[o.model as ModelName]),
+    );
   });
 
 program.hook("postAction", async () => {
