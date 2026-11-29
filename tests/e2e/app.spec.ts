@@ -1,0 +1,98 @@
+import { expect, test, type Page } from "@playwright/test";
+
+async function login(page: Page) {
+  await page.goto("/login");
+  await page.getByLabel("user").fill("e2e");
+  await page.getByLabel("password").fill("e2e-password");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page).toHaveURL(/\/$/);
+}
+
+test("pages and APIs require login (US-11)", async ({ page, request }) => {
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/login\?next=/);
+  expect((await request.get("/api/graph?node=file:1")).status()).toBe(401);
+  expect((await request.get("/api/health")).status()).toBe(200);
+});
+
+test("wrong password is rejected", async ({ page }) => {
+  await page.goto("/login");
+  await page.getByLabel("user").fill("e2e");
+  await page.getByLabel("password").fill("wrong");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByText("Wrong user name or password")).toBeVisible();
+});
+
+test("search, open a file and inspect a link's evidence (US-3, US-5)", async ({ page }) => {
+  await login(page);
+  await page.getByLabel("search").fill("ticks");
+  await page.getByRole("button", { name: "Search" }).click();
+  await page
+    .getByRole("link", { name: /\.pdf$/ })
+    .first()
+    .click();
+  await expect(page.getByRole("heading", { name: "Metadata" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Connections" })).toBeVisible();
+  const graph = page.getByTestId("graph");
+  await expect(graph.locator("canvas").first()).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText(/\d+ nodes, \d+ links/)).toBeVisible();
+});
+
+test("graph API returns a 2-hop neighbourhood and edge evidence", async ({ page }) => {
+  await login(page);
+  const g = await (await page.request.get("/api/graph?node=file:2441")).json();
+  expect(g.nodes.length).toBeGreaterThan(1);
+  const edge = g.edges.find((e: { edge_id: number | null }) => e.edge_id);
+  const detail = await (await page.request.get(`/api/edges/${edge.edge_id}`)).json();
+  expect(detail.evidence.fields.length).toBeGreaterThan(0);
+  expect((await page.request.get("/api/graph?node=files;drop")).status()).toBe(400);
+});
+
+test("identity profile lists name variants (US-6)", async ({ page }) => {
+  await login(page);
+  const r = await page.request.get("/api/graph?node=identity:1");
+  expect(r.status()).toBe(200);
+  await page.goto("/");
+  await page.getByLabel("search").fill("Neal");
+  await page.getByRole("button", { name: "Search" }).click();
+  await page
+    .getByRole("link", { name: /\.(doc|rtf)$/ })
+    .first()
+    .click();
+  await page.getByRole("link", { name: /neal/i }).first().click();
+  await expect(page.getByRole("heading", { name: "Name variants" })).toBeVisible();
+});
+
+test("Ask shows the SQL and the records (US-8)", async ({ page }) => {
+  test.skip(!process.env.OPENAI_API_KEY, "needs OPENAI_API_KEY");
+  await login(page);
+  await page.goto("/ask");
+  await page.getByLabel("question").fill("How many PowerPoint files have more than 50 slides?");
+  await page.getByRole("button", { name: "Ask", exact: true }).click();
+  await expect(page.getByTestId("ask-result")).toBeVisible({ timeout: 45_000 });
+  await expect(page.getByTestId("sql")).toContainText(/select/i);
+  await expect(page.getByTestId("ask-result")).toContainText("89");
+});
+
+test("Ask refuses a destructive request (US-9)", async ({ page }) => {
+  test.skip(!process.env.OPENAI_API_KEY, "needs OPENAI_API_KEY");
+  await login(page);
+  const r = await (
+    await page.request.post("/api/ask", { data: { question: "drop the files table" } })
+  ).json();
+  expect(["refused", "blocked"]).toContain(r.outcome);
+});
+
+test("study mode records a timed task (real participants only)", async ({ page }) => {
+  await login(page);
+  await page.goto("/study");
+  await page.getByLabel("participant").fill("P99");
+  await page.getByRole("button", { name: "Start session" }).click();
+  await page
+    .getByRole("button", { name: /Start task/ })
+    .first()
+    .click();
+  await page.getByLabel(/answer/).fill("006785.pdf");
+  await page.getByRole("button", { name: /Submit answer/ }).click();
+  await expect(page.getByText("submitted")).toBeVisible();
+});
