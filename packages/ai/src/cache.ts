@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { gunzipSync } from "node:zlib";
 
 export type CacheMode = "live" | "replay" | "auto";
 
@@ -33,8 +34,11 @@ export class ReplayCache {
 
   constructor(public readonly namespace: string, public readonly mode: CacheMode, dir: string | null) {
     this.file = dir ? path.join(dir, `${namespace}.jsonl`) : null;
-    if (this.file && existsSync(this.file)) {
-      for (const line of readFileSync(this.file, "utf8").split("\n")) {
+    const texts: string[] = [];
+    if (this.file && existsSync(this.file + ".gz")) texts.push(gunzipSync(readFileSync(this.file + ".gz")).toString("utf8"));
+    if (this.file && existsSync(this.file)) texts.push(readFileSync(this.file, "utf8"));
+    for (const text of texts) {
+      for (const line of text.split("\n")) {
         if (!line.trim()) continue;
         const { k, v } = JSON.parse(line) as { k: string; v: unknown };
         this.entries.set(k, v);

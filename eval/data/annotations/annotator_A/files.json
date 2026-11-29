@@ -1,0 +1,1002 @@
+[
+ {
+  "item_id": "FC001",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC002",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC003",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC004",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC005",
+  "label": "other",
+  "note": "web page, mostly navigation"
+ },
+ {
+  "item_id": "FC006",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC007",
+  "label": "presentation",
+  "note": ""
+ },
+ {
+  "item_id": "FC008",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC009",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC010",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC011",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC012",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC013",
+  "label": "presentation",
+  "note": ""
+ },
+ {
+  "item_id": "FC014",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC015",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC016",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC017",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC018",
+  "label": "other",
+  "note": "web record display"
+ },
+ {
+  "item_id": "FC019",
+  "label": "other",
+  "note": "no text, scanned PDF"
+ },
+ {
+  "item_id": "FC020",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC021",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC022",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC023",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC024",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC025",
+  "label": "report",
+  "note": "nav-heavy web page, about text"
+ },
+ {
+  "item_id": "FC026",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC027",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC028",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC029",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC030",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC031",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC032",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC033",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC034",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC035",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC036",
+  "label": "form",
+  "note": "blank organization template summary"
+ },
+ {
+  "item_id": "FC037",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC038",
+  "label": "presentation",
+  "note": ""
+ },
+ {
+  "item_id": "FC039",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC040",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC041",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC042",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC043",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC044",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC045",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC046",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC047",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC048",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC049",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC050",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC051",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC052",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC053",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC054",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC055",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC056",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC057",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC058",
+  "label": "other",
+  "note": "no text, scanned PDF"
+ },
+ {
+  "item_id": "FC059",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC060",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC061",
+  "label": "report",
+  "note": "web page with Act text"
+ },
+ {
+  "item_id": "FC062",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC063",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC064",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC065",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC066",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC067",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC068",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC069",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC070",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC071",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC072",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC073",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC074",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC075",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC076",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC077",
+  "label": "presentation",
+  "note": ""
+ },
+ {
+  "item_id": "FC078",
+  "label": "other",
+  "note": "nav-only preview, press release page"
+ },
+ {
+  "item_id": "FC079",
+  "label": "presentation",
+  "note": ""
+ },
+ {
+  "item_id": "FC080",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC081",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC082",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC083",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC084",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC085",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC086",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC087",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC088",
+  "label": "presentation",
+  "note": ""
+ },
+ {
+  "item_id": "FC089",
+  "label": "presentation",
+  "note": ""
+ },
+ {
+  "item_id": "FC090",
+  "label": "presentation",
+  "note": ""
+ },
+ {
+  "item_id": "FC091",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC092",
+  "label": "dataset",
+  "note": "company list, short doc"
+ },
+ {
+  "item_id": "FC093",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC094",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC095",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC096",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC097",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC098",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC099",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC100",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC101",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC102",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC103",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC104",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC105",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC106",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC107",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC108",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC109",
+  "label": "presentation",
+  "note": ""
+ },
+ {
+  "item_id": "FC110",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC111",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC112",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC113",
+  "label": "other",
+  "note": "thesaurus term page"
+ },
+ {
+  "item_id": "FC114",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC115",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC116",
+  "label": "presentation",
+  "note": ""
+ },
+ {
+  "item_id": "FC117",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC118",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC119",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC120",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC121",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC122",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC123",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC124",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC125",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC126",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC127",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC128",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC129",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC130",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC131",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC132",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC133",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC134",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC135",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC136",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC137",
+  "label": "dataset",
+  "note": "gauge metadata page"
+ },
+ {
+  "item_id": "FC138",
+  "label": "presentation",
+  "note": ""
+ },
+ {
+  "item_id": "FC139",
+  "label": "other",
+  "note": "PDS label of image file"
+ },
+ {
+  "item_id": "FC140",
+  "label": "presentation",
+  "note": ""
+ },
+ {
+  "item_id": "FC141",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC142",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC143",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC144",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC145",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC146",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC147",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC148",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC149",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC150",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC151",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC152",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC153",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC154",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC155",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC156",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC157",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC158",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC159",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC160",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC161",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC162",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC163",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC164",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC165",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC166",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC167",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC168",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC169",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC170",
+  "label": "presentation",
+  "note": ""
+ },
+ {
+  "item_id": "FC171",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC172",
+  "label": "other",
+  "note": "nav-heavy page"
+ },
+ {
+  "item_id": "FC173",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC174",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC175",
+  "label": "dataset",
+  "note": "key-value cruise summary"
+ },
+ {
+  "item_id": "FC176",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC177",
+  "label": "dataset",
+  "note": ""
+ },
+ {
+  "item_id": "FC178",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC179",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC180",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC181",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC182",
+  "label": "report",
+  "note": "nav-heavy web page, about text"
+ },
+ {
+  "item_id": "FC183",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC184",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC185",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC186",
+  "label": "dataset",
+  "note": "classification listing"
+ },
+ {
+  "item_id": "FC187",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC188",
+  "label": "image",
+  "note": ""
+ },
+ {
+  "item_id": "FC189",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC190",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC191",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC192",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC193",
+  "label": "other",
+  "note": ""
+ },
+ {
+  "item_id": "FC194",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC195",
+  "label": "presentation",
+  "note": ""
+ },
+ {
+  "item_id": "FC196",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC197",
+  "label": "other",
+  "note": "BibTeX entries"
+ },
+ {
+  "item_id": "FC198",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC199",
+  "label": "report",
+  "note": ""
+ },
+ {
+  "item_id": "FC200",
+  "label": "other",
+  "note": ""
+ }
+]

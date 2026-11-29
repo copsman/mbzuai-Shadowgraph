@@ -1,0 +1,17 @@
+{
+  "name_pairs": {
+    "n": 100,
+    "agreement": 0.99,
+    "cohen_kappa": 0.9731
+  },
+  "files": {
+    "n": 200,
+    "agreement": 0.925,
+    "cohen_kappa": 0.895
+  },
+  "links": {
+    "n": 100,
+    "agreement": 0.97,
+    "cohen_kappa": 0.8631
+  }
+}

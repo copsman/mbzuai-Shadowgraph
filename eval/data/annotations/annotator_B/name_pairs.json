@@ -1,0 +1,502 @@
+[
+ {
+  "item_id": "NP001",
+  "label": "not_a_person",
+  "note": ""
+ },
+ {
+  "item_id": "NP002",
+  "label": "not_a_person",
+  "note": ""
+ },
+ {
+  "item_id": "NP003",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP004",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP005",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP006",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP007",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP008",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP009",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP010",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP011",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP012",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP013",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP014",
+  "label": "different",
+  "note": "cao9 vs xiaolong.cao weak"
+ },
+ {
+  "item_id": "NP015",
+  "label": "same",
+  "note": ""
+ },
+ {
+  "item_id": "NP016",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP017",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP018",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP019",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP020",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP021",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP022",
+  "label": "same",
+  "note": ""
+ },
+ {
+  "item_id": "NP023",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP024",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP025",
+  "label": "not_a_person",
+  "note": ""
+ },
+ {
+  "item_id": "NP026",
+  "label": "same",
+  "note": ""
+ },
+ {
+  "item_id": "NP027",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP028",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP029",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP030",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP031",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP032",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP033",
+  "label": "not_a_person",
+  "note": ""
+ },
+ {
+  "item_id": "NP034",
+  "label": "different",
+  "note": "bare given name, weak overlap"
+ },
+ {
+  "item_id": "NP035",
+  "label": "not_a_person",
+  "note": ""
+ },
+ {
+  "item_id": "NP036",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP037",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP038",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP039",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP040",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP041",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP042",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP043",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP044",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP045",
+  "label": "not_a_person",
+  "note": "NPS org-like login"
+ },
+ {
+  "item_id": "NP046",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP047",
+  "label": "not_a_person",
+  "note": ""
+ },
+ {
+  "item_id": "NP048",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP049",
+  "label": "not_a_person",
+  "note": ""
+ },
+ {
+  "item_id": "NP050",
+  "label": "same",
+  "note": ""
+ },
+ {
+  "item_id": "NP051",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP052",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP053",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP054",
+  "label": "different",
+  "note": "surname-only, weak overlap"
+ },
+ {
+  "item_id": "NP055",
+  "label": "same",
+  "note": ""
+ },
+ {
+  "item_id": "NP056",
+  "label": "not_a_person",
+  "note": ""
+ },
+ {
+  "item_id": "NP057",
+  "label": "not_a_person",
+  "note": ""
+ },
+ {
+  "item_id": "NP058",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP059",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP060",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP061",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP062",
+  "label": "same",
+  "note": "e + leonard, weak context"
+ },
+ {
+  "item_id": "NP063",
+  "label": "not_a_person",
+  "note": ""
+ },
+ {
+  "item_id": "NP064",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP065",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP066",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP067",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP068",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP069",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP070",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP071",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP072",
+  "label": "not_a_person",
+  "note": ""
+ },
+ {
+  "item_id": "NP073",
+  "label": "not_a_person",
+  "note": ""
+ },
+ {
+  "item_id": "NP074",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP075",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP076",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP077",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP078",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP079",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP080",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP081",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP082",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP083",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP084",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP085",
+  "label": "not_a_person",
+  "note": ""
+ },
+ {
+  "item_id": "NP086",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP087",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP088",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP089",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP090",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP091",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP092",
+  "label": "different",
+  "note": "surname-only vs initial+surname; contexts unclear"
+ },
+ {
+  "item_id": "NP093",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP094",
+  "label": "not_a_person",
+  "note": ""
+ },
+ {
+  "item_id": "NP095",
+  "label": "same",
+  "note": "ANL context plausibly overlaps"
+ },
+ {
+  "item_id": "NP096",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP097",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP098",
+  "label": "different",
+  "note": ""
+ },
+ {
+  "item_id": "NP099",
+  "label": "different",
+  "note": "fmjackso vs mjackson; initial f conflicts?"
+ },
+ {
+  "item_id": "NP100",
+  "label": "different",
+  "note": ""
+ }
+]

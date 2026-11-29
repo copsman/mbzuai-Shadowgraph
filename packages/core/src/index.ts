@@ -11,3 +11,4 @@ export * from "./stats";
 export * from "./text";
 export * from "./types";
 export * from "./unionFind";
+export * from "./async";

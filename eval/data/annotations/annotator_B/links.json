@@ -1,0 +1,502 @@
+[
+ {
+  "item_id": "LK001",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK002",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK003",
+  "label": "invalid",
+  "note": ""
+ },
+ {
+  "item_id": "LK004",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK005",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK006",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK007",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK008",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK009",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK010",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK011",
+  "label": "invalid",
+  "note": ""
+ },
+ {
+  "item_id": "LK012",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK013",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK014",
+  "label": "valid",
+  "note": "same BIS filing batch, ~10 min apart"
+ },
+ {
+  "item_id": "LK015",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK016",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK017",
+  "label": "invalid",
+  "note": "opaque ID, not clearly a person"
+ },
+ {
+  "item_id": "LK018",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK019",
+  "label": "valid",
+  "note": "org-like team name"
+ },
+ {
+  "item_id": "LK020",
+  "label": "invalid",
+  "note": ""
+ },
+ {
+  "item_id": "LK021",
+  "label": "invalid",
+  "note": ""
+ },
+ {
+  "item_id": "LK022",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK023",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK024",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK025",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK026",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK027",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK028",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK029",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK030",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK031",
+  "label": "invalid",
+  "note": ""
+ },
+ {
+  "item_id": "LK032",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK033",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK034",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK035",
+  "label": "invalid",
+  "note": ""
+ },
+ {
+  "item_id": "LK036",
+  "label": "invalid",
+  "note": ""
+ },
+ {
+  "item_id": "LK037",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK038",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK039",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK040",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK041",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK042",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK043",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK044",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK045",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK046",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK047",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK048",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK049",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK050",
+  "label": "invalid",
+  "note": ""
+ },
+ {
+  "item_id": "LK051",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK052",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK053",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK054",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK055",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK056",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK057",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK058",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK059",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK060",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK061",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK062",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK063",
+  "label": "invalid",
+  "note": ""
+ },
+ {
+  "item_id": "LK064",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK065",
+  "label": "invalid",
+  "note": ""
+ },
+ {
+  "item_id": "LK066",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK067",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK068",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK069",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK070",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK071",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK072",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK073",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK074",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK075",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK076",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK077",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK078",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK079",
+  "label": "invalid",
+  "note": ""
+ },
+ {
+  "item_id": "LK080",
+  "label": "valid",
+  "note": "same batch of historic-site files"
+ },
+ {
+  "item_id": "LK081",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK082",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK083",
+  "label": "valid",
+  "note": "CQM likely an office/team abbreviation"
+ },
+ {
+  "item_id": "LK084",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK085",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK086",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK087",
+  "label": "valid",
+  "note": "org-like team name"
+ },
+ {
+  "item_id": "LK088",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK089",
+  "label": "invalid",
+  "note": ""
+ },
+ {
+  "item_id": "LK090",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK091",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK092",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK093",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK094",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK095",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK096",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK097",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK098",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK099",
+  "label": "valid",
+  "note": ""
+ },
+ {
+  "item_id": "LK100",
+  "label": "invalid",
+  "note": "organization as software"
+ }
+]

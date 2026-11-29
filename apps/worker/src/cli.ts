@@ -11,6 +11,8 @@ import { loadRecords, readRecords } from "./commands/load";
 import { buildGraph } from "./commands/link";
 import { profileRecords } from "./commands/profile";
 import { drawSamples } from "./commands/sample";
+import { categorizeFiles, resolveIdentities } from "./commands/decide";
+import { createModels, type ModelName } from "@sg/ai";
 
 const program = new Command().name("sg").description("Shadowgraph batch worker").version("1.0.0");
 
@@ -104,6 +106,26 @@ program
   .option("--seed <n>", "random seed", "20261128")
   .action(async (o) => {
     await stage("sample", o, async () => drawSamples(getSql(), path.resolve(o.zips), path.resolve(o.out), Number(o.seed)));
+  });
+
+program
+  .command("identities")
+  .description("resolve name variants into identities (blocking + decision model + union-find)")
+  .option("--model <name>", "jev | gpt | baseline", "jev")
+  .option("--cache <dir>", "model response cache directory", "data/cache")
+  .action(async (o) => {
+    const { models } = createModels({ cacheDir: o.cache, sql: getSql() });
+    await stage("identities", o, async () => resolveIdentities(getSql(), models[o.model as ModelName]));
+  });
+
+program
+  .command("categorize")
+  .description("assign each file a broad category from its metadata")
+  .option("--model <name>", "jev | gpt | baseline", "jev")
+  .option("--cache <dir>", "model response cache directory", "data/cache")
+  .action(async (o) => {
+    const { models } = createModels({ cacheDir: o.cache, sql: getSql() });
+    await stage("categorize", o, async () => categorizeFiles(getSql(), models[o.model as ModelName]));
   });
 
 program.hook("postAction", async () => {
