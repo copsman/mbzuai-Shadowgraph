@@ -1,0 +1,14 @@
+flowchart LR
+  Q["Question"] --> A{"a · Jev screen<br/>modify? off-topic?<br/>override?"}
+  A -- refuse --> R1["refused (logged)"]
+  A -- allow --> B["b · GPT → JSON {sql}<br/>schema card + 8 examples"]
+  B -- model refuses --> R2["refused"]
+  B --> C{"c · AST validator<br/>libpg-query: 1 SELECT,<br/>allowlisted views & functions"}
+  C -- reject --> R3["blocked"]
+  C -- ok + LIMIT 200 --> D["d · execute as sg_readonly<br/>READ ONLY txn, 3 s timeout"]
+  D -- SQL error --> B
+  D -- permission error --> R4["blocked"]
+  D --> E["e · one-sentence summary<br/>from returned rows"]
+  E --> F{"grounded?"}
+  F -- yes --> OUT["answer + SQL + records"]
+  F -- no --> OUT2["deterministic summary + SQL + records"]

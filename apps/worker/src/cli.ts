@@ -3,6 +3,7 @@
  * `sg` — Shadowgraph batch worker. Runs outside the web server (serverless functions time out on
  * long jobs). Every stage is recorded in pipeline_runs with the git SHA and a config hash.
  */
+import { existsSync } from "node:fs";
 import { Command } from "commander";
 import path from "node:path";
 import { closeSql, finishRun, getSql, logger, migrate, startRun } from "@sg/db";
@@ -13,6 +14,9 @@ import { profileRecords } from "./commands/profile";
 import { drawSamples } from "./commands/sample";
 import { categorizeFiles, resolveIdentities } from "./commands/decide";
 import { createModels, type ModelName } from "@sg/ai";
+
+// Load the repository's .env (Node >= 21.7); real environment variables take precedence.
+if (existsSync(".env")) process.loadEnvFile(".env");
 
 const program = new Command().name("sg").description("Shadowgraph batch worker").version("1.0.0");
 
@@ -58,6 +62,18 @@ program
   .action(async () => {
     const applied = await migrate(getSql());
     logger.info({ applied }, "migrations applied");
+  });
+
+program
+  .command("db:readonly-password")
+  .description(
+    "set the password of the read-only role used for model-generated SQL (from SG_READONLY_PASSWORD)",
+  )
+  .action(async () => {
+    const pw = process.env.SG_READONLY_PASSWORD;
+    if (!pw || pw.length < 8) throw new Error("set SG_READONLY_PASSWORD (>= 8 characters) in .env");
+    await getSql().unsafe(`alter role sg_readonly password '${pw.replace(/'/g, "''")}'`);
+    logger.info("sg_readonly password set");
   });
 
 program

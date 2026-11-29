@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;font-family:"Liberation Sans",Arial,sans-serif;background:#fff;color:#1d232b}
+.wrap{width:1000px;padding:14px;position:relative}
+.row{display:grid;grid-template-columns:300px 300px 340px;gap:30px;align-items:stretch}
+.lane{border:1.5px solid #8a93a0;border-radius:8px;padding:8px 10px 10px;background:#fafbfc}
+.lane h3{margin:0 0 6px;font-size:13px;letter-spacing:.3px;text-transform:uppercase;color:#4a5563}
+.box{border:1.5px solid #2457c5;border-radius:6px;padding:6px 8px;margin:6px 0;background:#eef3fd;font-size:12.5px;line-height:1.3}
+.box b{font-size:13px}
+.db{border-color:#11806a;background:#e9f6f2}
+.ai{border-color:#6b46c1;background:#f2edfb}
+.sec{border-color:#a3242a;background:#fdeeee}
+.small{font-size:11.5px;color:#4a5563}
+.ext{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.arrow{position:absolute;font-size:22px;color:#4a5563}
+</style></head><body><div class="wrap">
+<div class="row">
+ <div class="lane"><h3>Batch worker · CLI <code>sg</code></h3>
+  <div class="box"><b>Extract</b> — ExifTool per file, SHA-256, embedded dates only; streamed per Govdocs1 zip; resumable</div>
+  <div class="box"><b>Link</b> — file→person/software/device hubs; duplicates; ≤10 min same device/software; generic-value filter; consistency flags</div>
+  <div class="box ai"><b>Decide</b> — identity: blocking → Jev judgments → truth table → cannot-link clustering; categories: Jev Choice + companion Noul</div>
+  <div class="small">Every stage → <code>pipeline_runs</code> (git SHA, config hash, counts)</div>
+ </div>
+ <div class="lane"><h3>PostgreSQL · Supabase</h3>
+  <div class="box db"><b>Graph tables</b> — files, persons, identities, software, devices, <b>edges + evidence JSON</b>, flags</div>
+  <div class="box db"><b>Logs</b> — llm_calls, ask_log, search_log, study_events, sus_responses</div>
+  <div class="box sec"><b>Query surface</b> — 5 <code>v_*</code> views; role <code>sg_readonly</code> (SELECT on views only, read-only, 3 s); RLS on all tables</div>
+ </div>
+ <div class="lane"><h3>Web app · Next.js on Vercel</h3>
+  <div class="box"><b>Explore</b> — search & filters, file / identity / hub pages, 2-hop graph, edge-evidence panel</div>
+  <div class="box sec"><b>Ask (NL→SQL)</b> — (a) Jev screen → (b) GPT SQL from schema card → (c) AST allowlist validator → (d) execute as <code>sg_readonly</code> → (e) grounded one-sentence summary; SQL + records always shown</div>
+  <div class="box ai"><b>Explain edge</b> — template; optional LLM sentence checked against evidence</div>
+  <div class="small">Signed-cookie login · rate limits · request ids · <code>/api/health</code></div>
+ </div>
+</div>
+<div class="ext">
+ <div class="box ai"><b>Jev 1.14 (TypeSafe)</b> — calibrated Score / Choice / Noul judgments; ~85 ms, $0.03 per 1k calls</div>
+ <div class="box ai"><b>GPT-5.4-mini (OpenAI)</b> — SQL generation, summaries, explanations; second decision adapter</div>
+ <div class="box db"><b>Record/replay cache</b> — every model call keyed by provider·model·prompt version·input; CI and graders replay without keys</div>
+</div>
+<div class="arrow" style="left:322px;top:120px">➜</div>
+<div class="arrow" style="left:652px;top:120px">⇄</div>
+</div></body></html>

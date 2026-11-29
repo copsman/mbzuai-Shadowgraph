@@ -1,2 +1,186 @@
-# mbzuai-Shadowgraph
-Shadowgraph: Finding Hidden Connections Between Files and Emails
+# Shadowgraph — finding hidden connections between files from their metadata
+
+Shadowgraph extracts metadata from a large, unindexed file collection, resolves name variants into identities, and
+builds an explorable link graph in which **every link states the metadata fields that created it**. Analysts can
+search, open a file or person, follow a 2-hop graph, and ask plain-English questions that are answered with a
+visible, read-only SQL query. It works on metadata only (no content indexing).
+
+- **Live demo:** https://shadowgraph-blond.vercel.app (login required; grader credentials are in §4 of the report)
+- **Course:** Software Engineering and Programming — final project (MBZUAI, 2026)
+- **Data:** 19,726 files from the public Govdocs1 corpus (threads 000–019); 99.1% parsed
+
+## Team and contributions
+
+| Member | Contributions |
+|---|---|
+| **Majed Khamis Almazrouei** (sole member) | Requirements, architecture and design decisions, implementation of all packages, evaluation design, verification of all evaluation labels, user study, deployment, report. |
+
+**Use of AI assistance (disclosed).** Development used an AI coding assistant (Claude Code), as encouraged in the
+course; all generated code was reviewed and is covered by automated tests. Evaluation labels were **pre-annotated by
+two independent AI annotators** (a different model family from the evaluated systems) following
+[`docs/labeling-guide.md`](docs/labeling-guide.md) and **verified or corrected by the author**; agreement and the
+author's correction rate are reported in `eval/results/`. User-study data come only from real participants.
+
+## Project structure
+
+```
+apps/
+  worker/        CLI `sg`: extract → load → link → identities → categorize; sampling for evaluation
+  web/           Next.js app: search, file/identity/hub pages, 2-hop graph, edge evidence, Ask, study mode, auth
+packages/
+  core/          pure logic: types, name & software normalization, blocking, generic-value filter, link rules,
+                 consistency flags, constrained clustering, statistics, seeded sampling, study scoring
+  db/            SQL migrations, typed queries shared by app and evaluation, read-only executor, logging, run records
+  ai/            DecisionModel interface; Jev (TypeSafe) and GPT adapters; rule baselines; NL-to-SQL pipeline;
+                 edge explanations; record/replay cache; call log
+eval/
+  thresholds.json  success criteria committed before any evaluation ran
+  data/            samples, AI pre-annotations, author-verified gold, NL-to-SQL questions and attacks
+  scripts/         evaluation scripts (TypeScript) + labeling-sheet tools (Python)
+  results/         JSON + Markdown results (metrics.json is gated in CI)
+  cache/           recorded model responses used to replay evaluations without API keys
+data/            metadata.jsonl.gz (extraction output), profile.json, model cache for the full pipeline,
+                 Govdocs1 checksums, study spreadsheet
+fixtures/        small files with known metadata used by integration tests (scripts/make-fixtures.sh)
+tests/e2e/       Playwright end-to-end tests
+docs/            requirements, ADRs, diagrams, evaluation method, traceability, labeling guide,
+                 study protocol, deployment record
+report/          report sources and figures
+```
+
+Architecture and design rationale: [`docs/architecture.md`](docs/architecture.md) and [`docs/adr/`](docs/adr).
+
+## Prerequisites
+
+| Item | Version used / requirement |
+|---|---|
+| OS (tested) | Ubuntu 24.04 LTS, x86_64 (also works on macOS with Docker) |
+| Node.js | 22.x (tested 22.23); `corepack enable` provides pnpm 10.28 |
+| PostgreSQL | 16 via Docker Compose (`docker-compose.yml`), or any local PostgreSQL ≥ 15 |
+| Perl + unzip | only for re-extracting raw files (ExifTool is bundled with `exiftool-vendored` and needs Perl) |
+| Python | 3.13 with `openpyxl`, only for the labeling-sheet scripts |
+| Hardware | 2 CPU cores, 4 GB RAM, 1 GB disk (+6 GB to re-download Govdocs1); no GPU |
+| Paid APIs | **None needed to reproduce results** (replay mode). Live runs use TypeSafe Jev and OpenAI (see below). |
+
+## Installation
+
+```bash
+git clone https://github.com/copsman/mbzuai-Shadowgraph.git && cd mbzuai-Shadowgraph
+corepack enable && pnpm install --frozen-lockfile
+cp .env.example .env            # defaults work for the local database; API keys are optional
+docker compose up -d            # PostgreSQL 16 on localhost:54329
+pnpm db:migrate
+```
+
+## Configuration
+
+All settings are environment variables (template: [`.env.example`](.env.example); never commit `.env`).
+
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | application database (local default provided) |
+| `DATABASE_URL_READONLY`, `SG_READONLY_PASSWORD` | role `sg_readonly` used only for model-generated SQL; set its password with `pnpm sg db:readonly-password` |
+| `AI_CACHE_MODE` | `replay` (no API calls; cache only), `auto` (cache, else call and record), `live` |
+| `JEV_API_KEY`, `JEV_MODEL` | TypeSafe Jev (`jev-1.14.0`) — optional |
+| `OPENAI_API_KEY`, `OPENAI_MODEL` | OpenAI (`gpt-5.4-mini-2026-03-17`) — optional; needed for live Ask in the web app |
+| `AUTH_MODE`, `AUTH_SECRET`, `AUTH_USERS` | `password` enables login (`user:pass,user2:pass2`); `none` for local use |
+| `LOG_LEVEL` | pino log level (`info` default) |
+
+## Usage
+
+### 1. Rebuild the graph from the committed extraction (≈2 minutes, no API keys)
+
+```bash
+pnpm sg load                                  # data/metadata.jsonl.gz → files (19,726 rows)
+pnpm sg link                                  # hubs, edges with evidence, generic filter, consistency flags
+AI_CACHE_MODE=replay pnpm sg identities       # identity resolution v2 (Jev responses replayed from data/cache)
+AI_CACHE_MODE=replay pnpm sg categorize       # categories (Jev responses replayed)
+pnpm sg db:readonly-password                  # uses SG_READONLY_PASSWORD from .env
+```
+
+### 2. Run the web app
+
+```bash
+pnpm build && pnpm start                      # http://localhost:3000  (or: pnpm dev)
+```
+
+Main workflow: **search** (text, category, type) → open a **file** (metadata, flags, connections) → open a
+**person** (name variants merged by identity resolution) → explore the **2-hop graph** and click a link to see the
+fields behind it (and an optional plain-English explanation) → **Ask** a question (the SQL and the records are shown).
+`/study` is the facilitator page for the user study ([protocol](docs/user-study-protocol.md)).
+
+### 3. Re-extract from raw Govdocs1 files (optional, ≈6 GB download)
+
+```bash
+scripts/fetch-govdocs.sh 0 19 .data/zips       # public S3 mirror; checksums in data/govdocs1-SHA256SUMS
+pnpm sg extract --zips .data/zips --threads 0-19
+cat data/metadata/*.jsonl | gzip -9 > data/metadata.jsonl.gz && pnpm sg profile --in data/metadata.jsonl.gz
+```
+
+`pnpm sg --help` lists all commands. Every stage is recorded in the `pipeline_runs` table (git SHA, configuration
+hash, counts, errors) and logs structured JSON.
+
+## Testing
+
+```bash
+pnpm lint && pnpm format && pnpm typecheck
+pnpm test                 # unit + property-based tests (Vitest, fast-check)
+pnpm coverage             # with the ≥80% line-coverage gate on packages/core and packages/ai
+pnpm test:integration     # real PostgreSQL + ExifTool on fixtures; read-only role security tests
+pnpm e2e                  # Playwright against the production build (needs the graph from step 1)
+```
+
+GitHub Actions runs lint, format, typecheck, coverage, integration tests, a dependency audit, rebuilds the full
+graph from committed data, **replays every evaluation without API keys** and fails on any regression
+(`.github/workflows/ci.yml`).
+
+## Evaluation
+
+```bash
+AI_CACHE_MODE=replay pnpm eval:all            # reproduces eval/results/* from eval/cache (no keys)
+pnpm eval:targets                             # attainment of the pre-registered thresholds → eval/results/targets.md
+pnpm eval:gate                                # regression gate used in CI
+```
+
+| Script | What it measures |
+|---|---|
+| `eval-extraction` | parse rate and failures by file type; throughput |
+| `eval-links` | share of 100 sampled links judged valid, by rule (Wilson CI) |
+| `eval-decisions` | identity (100 pairs) and categories (200 files): Jev v1/v2 vs GPT-mini vs GPT-5.5 vs rule baselines; accuracy, F1, macro-F1, McNemar, ECE |
+| `eval-identity-dev` | development sample used to build identity v2 (keeps the test sample untouched) |
+| `eval-nl2sql` | 30 questions (execution accuracy, by difficulty, prompt/model ablation), 15 adversarial prompts with and without the screen, 24 malicious SQL statements per layer, summary grounding |
+| `eval-explanations` | 30 edges: automatic grounding and blind ratings of LLM vs template sentences |
+| `eval-perf`, `eval-ablation` | neighbourhood/search latency; hub vs all-pairs edges; generic-filter share |
+| `eval-latency` | live latency and cost per model call (needs keys; not replayable by design) |
+| `eval-study` | real user-study sessions (time, correctness, SUS) |
+
+Method details, label provenance and limitations: [`docs/evaluation.md`](docs/evaluation.md). Requirement → test →
+metric mapping: [`docs/traceability.md`](docs/traceability.md).
+
+## Data, models and external services
+
+- **Govdocs1** (Digital Corpora, public documents from US government web sites):
+  `https://digitalcorpora.s3.amazonaws.com/corpora/files/govdocs1/zipfiles/NNN.zip`, threads 000–019, checksums in
+  `data/govdocs1-SHA256SUMS`. Only metadata is stored; raw files are not redistributed.
+- **TypeSafe Jev** `jev-1.14.0` (paid API, ≈$0.03 per 1,000 calls measured) — identity, categories, question screen.
+- **OpenAI** `gpt-5.4-mini-2026-03-17` (paid API, ≈$0.34 per 1,000 calls measured) — SQL, summaries, explanations;
+  `gpt-5.5-2026-04-23` is used only as a comparison in the evaluation.
+- **Hosting** (optional): Vercel + Supabase, see [`docs/deployment.md`](docs/deployment.md).
+
+## Security and privacy
+
+Public data only. No secrets in the repository (`.env.example` holds placeholders). The hosted app requires login;
+all tables have row-level security; model-generated SQL runs as a least-privilege read-only role after an AST
+allowlist check; searches, questions and model calls are logged. Links and identity merges are presented as leads
+to verify, not conclusions. A deployment on sensitive data would need privately hosted models.
+
+## Troubleshooting
+
+- *Sandboxed environments with an HTTPS proxy:* Node's built-in `fetch` ignores `HTTPS_PROXY`; run live model calls
+  with `NODE_USE_ENV_PROXY=1` (Node ≥ 22.21).
+- *`CacheMissError` in replay mode:* a prompt, model or input changed; run once with `AI_CACHE_MODE=auto` and keys.
+- *Port 54329 busy:* change the port in `docker-compose.yml` and `DATABASE_URL`.
+
+## License
+
+MIT (code). Govdocs1 data remain subject to Digital Corpora's terms.

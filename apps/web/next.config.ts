@@ -1,5 +1,10 @@
 import type { NextConfig } from "next";
+import { existsSync } from "node:fs";
 import path from "node:path";
+
+// Use the repository-level .env for local runs (Vercel injects its own environment).
+const rootEnv = path.join(__dirname, "../../.env");
+if (existsSync(rootEnv)) process.loadEnvFile(rootEnv);
 
 const nextConfig: NextConfig = {
   // Workspace packages ship TypeScript source; Next compiles them.

@@ -1,0 +1,27 @@
+flowchart LR
+  subgraph batch["Batch worker (Node.js CLI `sg`, outside serverless)"]
+    direction TB
+    X["Extract<br/>ExifTool, SHA-256,<br/>embedded dates"] --> L["Link<br/>hubs + duplicates +<br/>≤10-min same device/software"]
+    L --> D["Decide<br/>identity v2 · categories<br/>(Jev, blocking, cannot-link)"]
+  end
+  G[("Govdocs1<br/>20 threads<br/>19,726 files")] --> X
+  subgraph db["PostgreSQL / Supabase"]
+    direction TB
+    T[("files · persons · identities<br/>software · devices · edges(evidence)<br/>flags · logs · study")]
+    V[["v_* query views<br/>role sg_readonly"]]
+  end
+  D --> T
+  subgraph web["Next.js on Vercel (fra1)"]
+    direction TB
+    UI["Search · profiles ·<br/>2-hop graph · edge evidence"]
+    ASK["Ask (NL→SQL)<br/>a screen → b generate → c validate<br/>→ d read-only execute → e grounded summary"]
+    EXP["Edge explanation<br/>(template + LLM, grounded)"]
+  end
+  T <--> UI
+  ASK --> V
+  JEV(["Jev 1.14<br/>TypeSafe"]) -.-> D
+  JEV -.-> ASK
+  GPT(["GPT-5.4-mini<br/>OpenAI"]) -.-> ASK
+  GPT -.-> EXP
+  C[("record/replay cache<br/>eval/cache · data/cache")] -.-> D
+  C -.-> ASK
