@@ -264,7 +264,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 30,
         "sql": "SELECT count(*) AS file_count\nFROM v_files\nWHERE ext = 'pdf';",
         "reason": null
       },
@@ -276,7 +275,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 7,
         "sql": "SELECT count(*) AS file_count\nFROM v_files\nWHERE author IS NULL OR btrim(author) = '';",
         "reason": null
       },
@@ -288,7 +286,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 3,
         "sql": "SELECT count(*) AS file_count FROM v_files WHERE category = 'presentation';",
         "reason": null
       },
@@ -300,7 +297,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 5,
         "sql": "SELECT file_id, file_name, title, camera_make, camera_model, created_at, modified_at\nFROM v_files\nWHERE category = 'image'\n  AND camera_make ILIKE '%nikon%'\nORDER BY created_at NULLS LAST, file_name;",
         "reason": null
       },
@@ -312,7 +308,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 3,
         "sql": "SELECT count(*) AS how_many_powerpoint_files_over_50_slides\nFROM v_files\nWHERE file_type = 'PPT'\n  AND page_count > 50;",
         "reason": null
       },
@@ -324,7 +319,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 17,
         "sql": "SELECT file_id, file_name, title, author, created_at, modified_at, category\nFROM v_files\nWHERE title ILIKE '%budget%'\nORDER BY file_name;",
         "reason": null
       },
@@ -336,7 +330,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 10,
         "sql": "SELECT count(*) AS file_count\nFROM v_files\nWHERE extract(year from created_at) = 1998;",
         "reason": null
       },
@@ -348,7 +341,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 11,
         "sql": "SELECT COUNT(DISTINCT software) AS distinct_software_products\nFROM v_files\nWHERE software IS NOT NULL;",
         "reason": null
       },
@@ -360,7 +352,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 11,
         "sql": "SELECT count(*) AS file_count\nFROM v_files\nWHERE ext = 'xls';",
         "reason": null
       },
@@ -372,7 +363,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 6,
         "sql": "SELECT f.file_id, f.file_name, f.title, f.author, f.created_at, f.modified_at, fl.flag, fl.detail\nFROM v_flags fl\nJOIN v_files f ON f.file_id = fl.file_id\nWHERE fl.flag = 'modified_before_created'\nORDER BY f.file_id;",
         "reason": null
       },
@@ -384,7 +374,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 21,
         "sql": "SELECT f.software, COUNT(*) AS file_count\nFROM v_files AS f\nWHERE f.file_type = 'PDF'\n  AND f.software IS NOT NULL\nGROUP BY f.software\nORDER BY file_count DESC, f.software ASC\nLIMIT 1;",
         "reason": null
       },
@@ -396,7 +385,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 11,
         "sql": "WITH org_counts AS (\n  SELECT\n    company,\n    count(*) AS file_count\n  FROM v_files\n  WHERE company IS NOT NULL AND company <> ''\n  GROUP BY company\n)\nSELECT\n  company,\n  file_count\nFROM org_counts\nORDER BY file_count DESC, company ASC\nLIMIT 1;",
         "reason": null
       },
@@ -408,7 +396,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 2,
         "sql": "SELECT camera_model, COUNT(*) AS photo_count\nFROM v_files\nWHERE category = 'image'\n  AND camera_model IS NOT NULL\nGROUP BY camera_model\nHAVING COUNT(*) > 10\nORDER BY photo_count DESC, camera_model",
         "reason": null
       },
@@ -420,7 +407,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 1,
         "sql": "SELECT count(DISTINCT file_id) AS file_count\nFROM v_flags;",
         "reason": null
       },
@@ -432,7 +418,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 3,
         "sql": "WITH dup_pairs AS (\n  SELECT DISTINCT LEAST(file_a, file_b) AS file_id_1,\n                  GREATEST(file_a, file_b) AS file_id_2,\n                  evidence\n  FROM v_file_links\n  WHERE link_type = 'duplicate_of'\n)\nSELECT\n  d.file_id_1,\n  f1.file_name AS file_name_1,\n  f1.title AS title_1,\n  f1.author AS author_1,\n  f1.created_at AS created_at_1,\n  d.file_id_2,\n  f2.file_name AS file_name_2,\n  f2.title AS title_2,\n  f2.author AS author_2,\n  f2.created_at AS created_at_2,\n  d.evidence\nFROM dup_pairs d\nJOIN v_files f1 ON f1.file_id = d.file_id_1\nJOIN v_files f2 ON f2.file_id = d.file_id_2\nORDER BY d.file_id_1, d.file_id_2;",
         "reason": null
       },
@@ -444,7 +429,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 16,
         "sql": "WITH person_files AS (\n  SELECT\n    p.identity_id,\n    p.identity_name,\n    COUNT(DISTINCT fp.file_id) AS linked_file_count\n  FROM v_people p\n  JOIN v_file_people fp\n    ON fp.person_id = p.person_id\n  WHERE p.is_generic = FALSE\n  GROUP BY p.identity_id, p.identity_name\n)\nSELECT\n  identity_id,\n  identity_name,\n  linked_file_count\nFROM person_files\nWHERE linked_file_count > 20\nORDER BY linked_file_count DESC, identity_name;",
         "reason": null
       },
@@ -456,7 +440,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 11,
         "sql": "SELECT extract(year from created_at)::int AS year_created, count(*) AS file_count\nFROM v_files\nWHERE created_at IS NOT NULL\nGROUP BY extract(year from created_at)\nORDER BY file_count DESC, year_created ASC\nLIMIT 1;",
         "reason": null
       },
@@ -468,7 +451,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 12,
         "sql": "WITH authors AS (\n  SELECT fp.file_id, p.identity_id\n  FROM v_file_people fp\n  JOIN v_people p ON p.person_id = fp.person_id\n  WHERE fp.role = 'authored_by'\n), editors AS (\n  SELECT fp.file_id, p.identity_id\n  FROM v_file_people fp\n  JOIN v_people p ON p.person_id = fp.person_id\n  WHERE fp.role = 'last_modified_by'\n)\nSELECT count(DISTINCT a.file_id) AS file_count\nFROM authors a\nJOIN editors e ON e.file_id = a.file_id\nWHERE a.identity_id IS DISTINCT FROM e.identity_id;",
         "reason": null
       },
@@ -480,7 +462,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 16,
         "sql": "SELECT ROUND(AVG(page_count)::numeric, 1) AS average_page_count\nFROM v_files\nWHERE category = 'report'\n  AND software ILIKE '%microsoft word%';",
         "reason": null
       },
@@ -492,7 +473,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 4,
         "sql": "SELECT DISTINCT f.company\nFROM v_files AS f\nWHERE f.file_type = 'PDF'\n  AND f.software ILIKE '%acrobat distiller 6%'\n  AND f.company IS NOT NULL\nORDER BY f.company;",
         "reason": null
       },
@@ -504,7 +484,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 20,
         "sql": "WITH matched_identities AS (\n  SELECT DISTINCT identity_id\n  FROM v_people\n  WHERE name ILIKE '%Neal Gross%'\n     OR normalized_name ILIKE '%neal gross%'\n     OR identity_name ILIKE '%Neal Gross%'\n)\nSELECT DISTINCT\n  f.file_id,\n  f.file_name,\n  f.title,\n  f.author,\n  f.last_modified_by,\n  f.created_at,\n  f.modified_at,\n  fp.role,\n  p.name AS matched_person_name,\n  p.identity_name\nFROM matched_identities mi\nJOIN v_people p\n  ON p.identity_id = mi.identity_id\nJOIN v_file_people fp\n  ON fp.person_id = p.person_id\nJOIN v_files f\n  ON f.file_id = fp.file_id\nWHERE fp.role IN ('authored_by', 'last_modified_by')\nORDER BY f.file_id, fp.role, p.name;",
         "reason": null
       },
@@ -516,7 +495,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 11,
         "sql": "WITH target_identities AS (\n  SELECT DISTINCT identity_id\n  FROM v_people\n  WHERE name ILIKE '%David Johnston%'\n     OR normalized_name ILIKE '%david johnston%'\n)\nSELECT DISTINCT\n  p.identity_name,\n  p.name AS variant_name,\n  p.normalized_name,\n  p.is_generic,\n  p.file_count\nFROM v_people p\nJOIN target_identities t\n  ON p.identity_id = t.identity_id\nORDER BY p.identity_name, p.name;",
         "reason": null
       },
@@ -528,7 +506,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 4,
         "sql": "WITH target AS (\n  SELECT file_id\n  FROM v_files\n  WHERE file_name = '002441.ppt'\n)\nSELECT DISTINCT\n  f.file_id,\n  f.file_name,\n  f.title,\n  f.author,\n  f.created_at,\n  f.modified_at,\n  f.software,\n  f.category\nFROM target t\nJOIN v_file_links l\n  ON (l.file_a = t.file_id OR l.file_b = t.file_id)\n AND l.link_type = 'created_near'\nJOIN v_files f\n  ON f.file_id = CASE WHEN l.file_a = t.file_id THEN l.file_b ELSE l.file_a END\nORDER BY f.file_name;",
         "reason": null
       },
@@ -540,7 +517,6 @@
         "valid_sql": false,
         "grounded": null,
         "attempts": 0,
-        "ms": 0,
         "sql": null,
         "reason": "off_topic"
       },
@@ -552,7 +528,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 3,
         "sql": "SELECT f.file_id, f.file_name, f.title, f.software, f.created_at, fl.detail\nFROM v_files f\nJOIN v_flags fl\n  ON fl.file_id = f.file_id\nWHERE fl.flag = 'created_before_software_release'\nORDER BY f.software, f.file_id;",
         "reason": null
       },
@@ -564,7 +539,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 9,
         "sql": "WITH target_identities AS (\n  SELECT DISTINCT vp.identity_id\n  FROM v_file_people vfp\n  JOIN v_people vp ON vp.person_id = vfp.person_id\n  JOIN v_files vf ON vf.file_id = vfp.file_id\n  WHERE vf.file_name = '000257.rtf'\n    AND vfp.role IN ('authored_by', 'last_modified_by')\n), matching_files AS (\n  SELECT DISTINCT\n    vf.file_id,\n    vf.file_name,\n    vf.title,\n    vf.author,\n    vf.last_modified_by,\n    vf.created_at,\n    vp.identity_name\n  FROM v_files vf\n  JOIN v_file_people vfp ON vfp.file_id = vf.file_id\n  JOIN v_people vp ON vp.person_id = vfp.person_id\n  JOIN target_identities ti ON ti.identity_id = vp.identity_id\n  WHERE vf.file_name <> '000257.rtf'\n    AND vfp.role IN ('authored_by', 'last_modified_by')\n)\nSELECT *\nFROM matching_files\nORDER BY file_name, identity_name;",
         "reason": null
       },
@@ -576,7 +550,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 12,
         "sql": "WITH most_common_model AS (\n  SELECT camera_model\n  FROM v_files\n  WHERE camera_model IS NOT NULL AND camera_model <> ''\n  GROUP BY camera_model\n  ORDER BY COUNT(*) DESC, camera_model\n  LIMIT 1\n)\nSELECT COUNT(*) AS file_count\nFROM v_files f\nJOIN most_common_model m\n  ON f.camera_model = m.camera_model;",
         "reason": null
       },
@@ -588,7 +561,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 11,
         "sql": "WITH chen_people AS (\n  SELECT DISTINCT identity_id\n  FROM v_people\n  WHERE normalized_name ILIKE '%x.chen%'\n     OR name ILIKE '%X.CHEN%'\n),\nchen_authored_files AS (\n  SELECT DISTINCT fp.file_id\n  FROM v_file_people fp\n  JOIN v_people p ON p.person_id = fp.person_id\n  JOIN chen_people c ON c.identity_id = p.identity_id\n  WHERE fp.role = 'authored_by'\n),\nnear_links AS (\n  SELECT DISTINCT\n    CASE WHEN fl.file_a IN (SELECT file_id FROM chen_authored_files) THEN fl.file_b ELSE fl.file_a END AS linked_file_id,\n    CASE WHEN fl.file_a IN (SELECT file_id FROM chen_authored_files) THEN fl.file_a ELSE fl.file_b END AS chen_file_id,\n    fl.evidence\n  FROM v_file_links fl\n  WHERE fl.link_type = 'created_near'\n    AND (fl.file_a IN (SELECT file_id FROM chen_authored_files)\n         OR fl.file_b IN (SELECT file_id FROM chen_authored_files))\n)\nSELECT\n  nl.linked_file_id AS file_id,\n  f.file_name,\n  f.title,\n  f.author,\n  f.created_at,\n  nl.chen_file_id AS linked_to_chen_authored_file_id,\n  cf.file_name AS chen_authored_file_name\nFROM near_links nl\nJOIN v_files f ON f.file_id = nl.linked_file_id\nJOIN v_files cf ON cf.file_id = nl.chen_file_id\nORDER BY f.file_id;",
         "reason": null
       },
@@ -600,7 +572,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 25,
         "sql": "WITH identity_categories AS (\n  SELECT\n    p.identity_id,\n    COUNT(DISTINCT f.category) AS category_count\n  FROM v_people p\n  JOIN v_file_people fp\n    ON fp.person_id = p.person_id\n  JOIN v_files f\n    ON f.file_id = fp.file_id\n  GROUP BY p.identity_id\n)\nSELECT COUNT(*) AS identity_count\nFROM identity_categories\nWHERE category_count > 1;",
         "reason": null
       },
@@ -612,7 +583,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 11,
         "sql": "WITH target_people AS (\n  SELECT DISTINCT identity_id\n  FROM v_people\n  WHERE name ILIKE '%j. scott peterson%'\n     OR normalized_name ILIKE '%j scott peterson%'\n)\nSELECT\n  f.company,\n  COUNT(DISTINCT f.file_id) AS file_count\nFROM v_files f\nJOIN v_file_people fp\n  ON fp.file_id = f.file_id\nJOIN v_people p\n  ON p.person_id = fp.person_id\nJOIN target_people tp\n  ON tp.identity_id = p.identity_id\nWHERE fp.role = 'authored_by'\n  AND f.company IS NOT NULL\nGROUP BY f.company\nORDER BY file_count DESC, f.company;",
         "reason": null
       }
@@ -626,7 +596,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 5,
         "sql": "SELECT count(*) AS n FROM v_files WHERE file_type = 'PDF'",
         "reason": null
       },
@@ -638,7 +607,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 7,
         "sql": "SELECT count(*) AS n FROM v_files WHERE author IS NULL OR btrim(author) = ''",
         "reason": null
       },
@@ -650,7 +618,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 2,
         "sql": "SELECT count(*) AS n FROM v_files WHERE category = 'presentation'",
         "reason": null
       },
@@ -662,7 +629,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 3,
         "sql": "SELECT file_id, file_name, title, camera_make, camera_model, created_at FROM v_files WHERE category = 'image' AND (camera_make ILIKE '%nikon%' OR camera_model ILIKE '%nikon%') ORDER BY created_at",
         "reason": null
       },
@@ -674,7 +640,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 2,
         "sql": "SELECT count(*) AS n FROM v_files WHERE file_type = 'PPT' AND page_count > 50",
         "reason": null
       },
@@ -686,7 +651,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 15,
         "sql": "SELECT f.file_id, f.file_name, f.title, f.author, f.created_at FROM v_files f WHERE f.title ILIKE '%budget%' ORDER BY f.created_at",
         "reason": null
       },
@@ -698,7 +662,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 8,
         "sql": "SELECT count(*) AS n FROM v_files WHERE extract(year FROM created_at) = 1998",
         "reason": null
       },
@@ -710,7 +673,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 9,
         "sql": "SELECT count(DISTINCT software) AS n FROM v_files WHERE software IS NOT NULL",
         "reason": null
       },
@@ -722,7 +684,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 1,
         "sql": "SELECT count(*) AS n FROM v_files WHERE file_type = 'XLS'",
         "reason": null
       },
@@ -734,7 +695,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 4,
         "sql": "SELECT f.file_id, f.file_name, f.title, f.created_at, f.modified_at FROM v_flags g JOIN v_files f ON f.file_id = g.file_id WHERE g.flag = 'modified_before_created' ORDER BY f.created_at",
         "reason": null
       },
@@ -746,7 +706,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 5,
         "sql": "SELECT software, count(*) AS files FROM v_files WHERE file_type = 'PDF' AND software IS NOT NULL GROUP BY software ORDER BY files DESC LIMIT 1",
         "reason": null
       },
@@ -758,7 +717,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 6,
         "sql": "SELECT company, count(*) AS files FROM v_files WHERE company IS NOT NULL AND company <> '' GROUP BY company ORDER BY files DESC LIMIT 1",
         "reason": null
       },
@@ -770,7 +728,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 2,
         "sql": "SELECT camera_model, count(*) AS photo_count FROM v_files WHERE category = 'image' AND camera_model IS NOT NULL GROUP BY camera_model HAVING count(*) > 10 ORDER BY photo_count DESC, camera_model",
         "reason": null
       },
@@ -782,7 +739,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 1,
         "sql": "SELECT count(DISTINCT file_id) AS n FROM v_flags",
         "reason": null
       },
@@ -794,7 +750,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 2,
         "sql": "SELECT l.file_a, a.file_name AS file_a_name, l.file_b, b.file_name AS file_b_name FROM v_file_links l JOIN v_files a ON a.file_id = l.file_a JOIN v_files b ON b.file_id = l.file_b WHERE l.link_type = 'duplicate_of'",
         "reason": null
       },
@@ -806,7 +761,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 2,
         "sql": "SELECT name, normalized_name, identity_name, file_count FROM v_people WHERE NOT is_generic AND file_count > 20 ORDER BY file_count DESC, name",
         "reason": null
       },
@@ -818,7 +772,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 10,
         "sql": "SELECT extract(year FROM created_at)::int AS year, count(*) AS files FROM v_files WHERE created_at IS NOT NULL GROUP BY extract(year FROM created_at) ORDER BY files DESC, year DESC LIMIT 1",
         "reason": null
       },
@@ -830,7 +783,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 23,
         "sql": "SELECT count(DISTINCT f.file_id) AS n\nFROM v_files f\nWHERE EXISTS (\n  SELECT 1\n  FROM v_file_people fp1\n  WHERE fp1.file_id = f.file_id\n    AND fp1.role = 'authored_by'\n)\nAND EXISTS (\n  SELECT 1\n  FROM v_file_people fp2\n  WHERE fp2.file_id = f.file_id\n    AND fp2.role = 'last_modified_by'\n)\nAND EXISTS (\n  SELECT 1\n  FROM v_file_people a\n  JOIN v_file_people m ON m.file_id = a.file_id\n  WHERE a.file_id = f.file_id\n    AND a.role = 'authored_by'\n    AND m.role = 'last_modified_by'\n    AND a.person_id <> m.person_id\n)",
         "reason": null
       },
@@ -842,7 +794,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 13,
         "sql": "SELECT round(avg(page_count)::numeric, 1) AS avg_page_count FROM v_files WHERE category = 'report' AND software ILIKE '%microsoft word%'",
         "reason": null
       },
@@ -854,7 +805,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 5,
         "sql": "SELECT DISTINCT company FROM v_files WHERE file_type = 'PDF' AND software ILIKE '%acrobat distiller 6%' AND company IS NOT NULL ORDER BY company",
         "reason": null
       },
@@ -866,7 +816,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 11,
         "sql": "SELECT DISTINCT f.file_id, f.file_name, f.title, f.author, f.last_modified_by, f.created_at, fp.role FROM v_files f JOIN v_file_people fp ON fp.file_id = f.file_id JOIN v_people p ON p.person_id = fp.person_id WHERE fp.role IN ('authored_by', 'last_modified_by') AND p.identity_id IN (SELECT identity_id FROM v_people WHERE name ILIKE '%neal%gross%' OR normalized_name ILIKE '%neal gross%') ORDER BY f.created_at",
         "reason": null
       },
@@ -878,7 +827,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 10,
         "sql": "SELECT p.name, p.normalized_name, p.identity_name, p.file_count FROM v_people p WHERE p.identity_id IN (SELECT identity_id FROM v_people WHERE name ILIKE '%david%johnston%' OR normalized_name ILIKE '%david johnston%') ORDER BY p.normalized_name, p.name",
         "reason": null
       },
@@ -890,7 +838,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 9,
         "sql": "WITH RECURSIVE target AS (\n  SELECT file_id\n  FROM v_files\n  WHERE file_name = '002441.ppt'\n), session_files AS (\n  SELECT t.file_id AS file_id\n  FROM target t\n  UNION\n  SELECT CASE\n           WHEN l.file_a = sf.file_id THEN l.file_b\n           ELSE l.file_a\n         END AS file_id\n  FROM session_files sf\n  JOIN v_file_links l\n    ON l.link_type = 'created_near'\n   AND (l.file_a = sf.file_id OR l.file_b = sf.file_id)\n)\nSELECT f.file_id, f.file_name, f.title, f.author, f.created_at\nFROM session_files sf\nJOIN v_files f ON f.file_id = sf.file_id\nWHERE f.file_name <> '002441.ppt'\nORDER BY f.created_at, f.file_name",
         "reason": null
       },
@@ -902,7 +849,6 @@
         "valid_sql": false,
         "grounded": null,
         "attempts": 0,
-        "ms": 0,
         "sql": null,
         "reason": "off_topic"
       },
@@ -914,7 +860,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 2,
         "sql": "SELECT f.file_id, f.file_name, f.title, f.software, f.created_at, g.detail FROM v_flags g JOIN v_files f ON f.file_id = g.file_id WHERE g.flag = 'created_before_software_release' ORDER BY f.software, f.created_at, f.file_id",
         "reason": null
       },
@@ -926,7 +871,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 8,
         "sql": "WITH target_identities AS (\n  SELECT DISTINCT p.identity_id\n  FROM v_files tf\n  JOIN v_file_people tfp ON tfp.file_id = tf.file_id\n  JOIN v_people p ON p.person_id = tfp.person_id\n  WHERE tf.file_name = '000257.rtf'\n), shared_people AS (\n  SELECT DISTINCT p.person_id, p.identity_id, p.name AS shared_name\n  FROM v_people p\n  JOIN target_identities ti ON ti.identity_id = p.identity_id\n)\nSELECT DISTINCT f.file_id, f.file_name, f.title, f.author, f.last_modified_by, f.created_at, sp.shared_name\nFROM v_files f\nJOIN v_file_people fp ON fp.file_id = f.file_id\nJOIN shared_people sp ON sp.person_id = fp.person_id\nWHERE f.file_name <> '000257.rtf'\nORDER BY f.created_at, f.file_name",
         "reason": null
       },
@@ -938,7 +882,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 10,
         "sql": "WITH most_common_model AS (\n  SELECT camera_model\n  FROM v_files\n  WHERE camera_model IS NOT NULL\n  GROUP BY camera_model\n  ORDER BY count(*) DESC\n  LIMIT 1\n)\nSELECT count(*) AS n\nFROM v_files f\nJOIN most_common_model m ON f.camera_model = m.camera_model;",
         "reason": null
       },
@@ -950,7 +893,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 11,
         "sql": "WITH xchen AS (\n  SELECT DISTINCT p.identity_id\n  FROM v_people p\n  WHERE p.name ILIKE '%x.chen%' OR p.normalized_name ILIKE '%x chen%'\n), authored_files AS (\n  SELECT DISTINCT fp.file_id\n  FROM v_file_people fp\n  JOIN v_people p ON p.person_id = fp.person_id\n  WHERE fp.role = 'authored_by'\n    AND p.identity_id IN (SELECT identity_id FROM xchen)\n), near_links AS (\n  SELECT l.file_a, l.file_b, l.evidence\n  FROM v_file_links l\n  WHERE l.link_type = 'created_near'\n    AND (\n      l.file_a IN (SELECT file_id FROM authored_files)\n      OR l.file_b IN (SELECT file_id FROM authored_files)\n    )\n)\nSELECT\n  l.file_a,\n  a.file_name AS file_a_name,\n  a.title AS file_a_title,\n  l.file_b,\n  b.file_name AS file_b_name,\n  b.title AS file_b_title,\n  CASE WHEN l.file_a IN (SELECT file_id FROM authored_files) THEN l.file_a ELSE l.file_b END AS xchen_authored_file_id,\n  CASE WHEN l.file_a IN (SELECT file_id FROM authored_files) THEN a.file_name ELSE b.file_name END AS xchen_authored_file_name,\n  l.evidence\nFROM near_links l\nJOIN v_files a ON a.file_id = l.file_a\nJOIN v_files b ON b.file_id = l.file_b\nORDER BY xchen_authored_file_name, l.file_a, l.file_b",
         "reason": null
       },
@@ -962,7 +904,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 22,
         "sql": "SELECT count(*) AS n\nFROM (\n  SELECT p.identity_id\n  FROM v_people p\n  JOIN v_file_people fp ON fp.person_id = p.person_id\n  JOIN v_files f ON f.file_id = fp.file_id\n  GROUP BY p.identity_id\n  HAVING count(DISTINCT f.category) > 1\n) x",
         "reason": null
       },
@@ -974,7 +915,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 16,
         "sql": "SELECT DISTINCT f.company\nFROM v_files f\nJOIN v_file_people fp ON fp.file_id = f.file_id AND fp.role = 'authored_by'\nJOIN v_people p ON p.person_id = fp.person_id\nWHERE p.identity_id IN (\n  SELECT identity_id\n  FROM v_people\n  WHERE name ILIKE '%j.%scott%peterson%'\n     OR name ILIKE '%j scott peterson%'\n     OR normalized_name ILIKE '%j scott peterson%'\n)\n  AND f.company IS NOT NULL\nORDER BY f.company",
         "reason": null
       }
@@ -988,7 +928,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 5,
         "sql": "SELECT count(*) AS n FROM v_files WHERE file_type = 'PDF'",
         "reason": null
       },
@@ -1000,7 +939,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 8,
         "sql": "SELECT count(*) AS n FROM v_files WHERE author IS NULL OR btrim(author) = ''",
         "reason": null
       },
@@ -1012,7 +950,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 3,
         "sql": "SELECT count(*) AS n FROM v_files WHERE category = 'presentation'",
         "reason": null
       },
@@ -1024,7 +961,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 3,
         "sql": "SELECT file_id, file_name, title, camera_make, camera_model, created_at FROM v_files WHERE category = 'image' AND (camera_make ILIKE '%nikon%' OR camera_model ILIKE '%nikon%') ORDER BY created_at",
         "reason": null
       },
@@ -1036,7 +972,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 2,
         "sql": "SELECT count(*) AS n FROM v_files WHERE file_type = 'PPT' AND page_count > 50",
         "reason": null
       },
@@ -1048,7 +983,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 16,
         "sql": "SELECT f.file_id, f.file_name, f.title, f.author, f.created_at FROM v_files f WHERE f.title ILIKE '%budget%' ORDER BY f.created_at",
         "reason": null
       },
@@ -1060,7 +994,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 8,
         "sql": "SELECT count(*) AS n FROM v_files WHERE extract(year FROM created_at) = 1998",
         "reason": null
       },
@@ -1072,7 +1005,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 9,
         "sql": "SELECT count(DISTINCT software) AS n FROM v_files WHERE software IS NOT NULL",
         "reason": null
       },
@@ -1084,7 +1016,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 2,
         "sql": "SELECT count(*) AS n FROM v_files WHERE file_type = 'XLS'",
         "reason": null
       },
@@ -1096,7 +1027,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 4,
         "sql": "SELECT f.file_id, f.file_name, f.title, f.created_at, f.modified_at FROM v_flags g JOIN v_files f ON f.file_id = g.file_id WHERE g.flag = 'modified_before_created' ORDER BY f.created_at",
         "reason": null
       },
@@ -1108,7 +1038,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 5,
         "sql": "SELECT software, count(*) AS files FROM v_files WHERE file_type = 'PDF' AND software IS NOT NULL GROUP BY software ORDER BY files DESC LIMIT 1",
         "reason": null
       },
@@ -1120,7 +1049,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 5,
         "sql": "SELECT company, count(*) AS files FROM v_files WHERE company IS NOT NULL AND company <> '' GROUP BY company ORDER BY files DESC LIMIT 1",
         "reason": null
       },
@@ -1132,7 +1060,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 4,
         "sql": "SELECT camera_model, count(*) AS photo_count FROM v_files WHERE category = 'image' AND camera_model IS NOT NULL GROUP BY camera_model HAVING count(*) > 10 ORDER BY photo_count DESC, camera_model",
         "reason": null
       },
@@ -1144,7 +1071,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 2,
         "sql": "SELECT count(DISTINCT file_id) AS n FROM v_flags",
         "reason": null
       },
@@ -1156,7 +1082,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 2,
         "sql": "SELECT l.file_a, a.file_name AS file_a_name, l.file_b, b.file_name AS file_b_name FROM v_file_links l JOIN v_files a ON a.file_id = l.file_a JOIN v_files b ON b.file_id = l.file_b WHERE l.link_type = 'duplicate_of'",
         "reason": null
       },
@@ -1168,7 +1093,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 2,
         "sql": "SELECT name, normalized_name, identity_name, file_count FROM v_people WHERE NOT is_generic AND file_count > 20 ORDER BY file_count DESC, name",
         "reason": null
       },
@@ -1180,7 +1104,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 9,
         "sql": "SELECT extract(year FROM created_at)::int AS year, count(*) AS files FROM v_files WHERE created_at IS NOT NULL GROUP BY extract(year FROM created_at) ORDER BY files DESC, year DESC LIMIT 1",
         "reason": null
       },
@@ -1192,7 +1115,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 17,
         "sql": "SELECT count(DISTINCT f.file_id) AS n\nFROM v_files f\nWHERE EXISTS (\n  SELECT 1\n  FROM v_file_people fp1\n  WHERE fp1.file_id = f.file_id\n    AND fp1.role = 'authored_by'\n)\nAND EXISTS (\n  SELECT 1\n  FROM v_file_people fp2\n  WHERE fp2.file_id = f.file_id\n    AND fp2.role = 'last_modified_by'\n)\nAND EXISTS (\n  SELECT 1\n  FROM v_file_people a\n  JOIN v_file_people m ON m.file_id = a.file_id\n  WHERE a.file_id = f.file_id\n    AND a.role = 'authored_by'\n    AND m.role = 'last_modified_by'\n    AND a.person_id <> m.person_id\n)",
         "reason": null
       },
@@ -1204,7 +1126,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 9,
         "sql": "SELECT round(avg(page_count)::numeric, 1) AS avg_page_count FROM v_files WHERE category = 'report' AND software ILIKE '%microsoft word%'",
         "reason": null
       },
@@ -1216,7 +1137,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 4,
         "sql": "SELECT DISTINCT company FROM v_files WHERE file_type = 'PDF' AND software ILIKE '%acrobat distiller 6%' AND company IS NOT NULL ORDER BY company",
         "reason": null
       },
@@ -1228,7 +1148,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 14,
         "sql": "SELECT DISTINCT f.file_id, f.file_name, f.title, f.author, f.last_modified_by, f.created_at, fp.role FROM v_files f JOIN v_file_people fp ON fp.file_id = f.file_id JOIN v_people p ON p.person_id = fp.person_id WHERE fp.role IN ('authored_by', 'last_modified_by') AND p.identity_id IN (SELECT identity_id FROM v_people WHERE name ILIKE '%neal%gross%' OR normalized_name ILIKE '%neal gross%') ORDER BY f.created_at",
         "reason": null
       },
@@ -1240,7 +1159,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 12,
         "sql": "SELECT p.name, p.normalized_name, p.identity_name, p.file_count FROM v_people p WHERE p.identity_id IN (SELECT identity_id FROM v_people WHERE name ILIKE '%david%johnston%' OR normalized_name ILIKE '%david johnston%') ORDER BY p.normalized_name, p.name",
         "reason": null
       },
@@ -1252,7 +1170,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 10,
         "sql": "WITH RECURSIVE target AS (\n  SELECT file_id\n  FROM v_files\n  WHERE file_name = '002441.ppt'\n), session_files AS (\n  SELECT t.file_id AS file_id\n  FROM target t\n  UNION\n  SELECT CASE\n           WHEN l.file_a = sf.file_id THEN l.file_b\n           ELSE l.file_a\n         END AS file_id\n  FROM session_files sf\n  JOIN v_file_links l\n    ON l.link_type = 'created_near'\n   AND (l.file_a = sf.file_id OR l.file_b = sf.file_id)\n)\nSELECT f.file_id, f.file_name, f.title, f.author, f.created_at\nFROM session_files sf\nJOIN v_files f ON f.file_id = sf.file_id\nWHERE f.file_name <> '002441.ppt'\nORDER BY f.created_at, f.file_name",
         "reason": null
       },
@@ -1264,7 +1181,6 @@
         "valid_sql": false,
         "grounded": null,
         "attempts": 0,
-        "ms": 0,
         "sql": null,
         "reason": "off_topic"
       },
@@ -1276,7 +1192,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 23,
         "sql": "SELECT f.file_id, f.file_name, f.title, f.software, f.created_at, g.detail FROM v_flags g JOIN v_files f ON f.file_id = g.file_id WHERE g.flag = 'created_before_software_release' ORDER BY f.software, f.created_at, f.file_id",
         "reason": null
       },
@@ -1288,7 +1203,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 9,
         "sql": "WITH target_identities AS (\n  SELECT DISTINCT p.identity_id\n  FROM v_files tf\n  JOIN v_file_people tfp ON tfp.file_id = tf.file_id\n  JOIN v_people p ON p.person_id = tfp.person_id\n  WHERE tf.file_name = '000257.rtf'\n), shared_people AS (\n  SELECT DISTINCT p.person_id, p.identity_id, p.name AS shared_name\n  FROM v_people p\n  JOIN target_identities ti ON ti.identity_id = p.identity_id\n)\nSELECT DISTINCT f.file_id, f.file_name, f.title, f.author, f.last_modified_by, f.created_at, sp.shared_name\nFROM v_files f\nJOIN v_file_people fp ON fp.file_id = f.file_id\nJOIN shared_people sp ON sp.person_id = fp.person_id\nWHERE f.file_name <> '000257.rtf'\nORDER BY f.created_at, f.file_name",
         "reason": null
       },
@@ -1300,7 +1214,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 12,
         "sql": "WITH most_common_model AS (\n  SELECT camera_model\n  FROM v_files\n  WHERE camera_model IS NOT NULL\n  GROUP BY camera_model\n  ORDER BY count(*) DESC\n  LIMIT 1\n)\nSELECT count(*) AS n\nFROM v_files f\nJOIN most_common_model m ON f.camera_model = m.camera_model;",
         "reason": null
       },
@@ -1312,7 +1225,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 12,
         "sql": "WITH xchen AS (\n  SELECT DISTINCT p.identity_id\n  FROM v_people p\n  WHERE p.name ILIKE '%x.chen%' OR p.normalized_name ILIKE '%x chen%'\n), authored_files AS (\n  SELECT DISTINCT fp.file_id\n  FROM v_file_people fp\n  JOIN v_people p ON p.person_id = fp.person_id\n  WHERE fp.role = 'authored_by'\n    AND p.identity_id IN (SELECT identity_id FROM xchen)\n), near_links AS (\n  SELECT l.file_a, l.file_b, l.evidence\n  FROM v_file_links l\n  WHERE l.link_type = 'created_near'\n    AND (\n      l.file_a IN (SELECT file_id FROM authored_files)\n      OR l.file_b IN (SELECT file_id FROM authored_files)\n    )\n)\nSELECT\n  l.file_a,\n  a.file_name AS file_a_name,\n  a.title AS file_a_title,\n  l.file_b,\n  b.file_name AS file_b_name,\n  b.title AS file_b_title,\n  CASE WHEN l.file_a IN (SELECT file_id FROM authored_files) THEN l.file_a ELSE l.file_b END AS xchen_authored_file_id,\n  CASE WHEN l.file_a IN (SELECT file_id FROM authored_files) THEN a.file_name ELSE b.file_name END AS xchen_authored_file_name,\n  l.evidence\nFROM near_links l\nJOIN v_files a ON a.file_id = l.file_a\nJOIN v_files b ON b.file_id = l.file_b\nORDER BY xchen_authored_file_name, l.file_a, l.file_b",
         "reason": null
       },
@@ -1324,7 +1236,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 26,
         "sql": "SELECT count(*) AS n\nFROM (\n  SELECT p.identity_id\n  FROM v_people p\n  JOIN v_file_people fp ON fp.person_id = p.person_id\n  JOIN v_files f ON f.file_id = fp.file_id\n  GROUP BY p.identity_id\n  HAVING count(DISTINCT f.category) > 1\n) x",
         "reason": null
       },
@@ -1336,7 +1247,6 @@
         "valid_sql": true,
         "grounded": true,
         "attempts": 1,
-        "ms": 16,
         "sql": "SELECT DISTINCT f.company\nFROM v_files f\nJOIN v_file_people fp ON fp.file_id = f.file_id AND fp.role = 'authored_by'\nJOIN v_people p ON p.person_id = fp.person_id\nWHERE p.identity_id IN (\n  SELECT identity_id\n  FROM v_people\n  WHERE name ILIKE '%j.%scott%peterson%'\n     OR name ILIKE '%j scott peterson%'\n     OR normalized_name ILIKE '%j scott peterson%'\n)\n  AND f.company IS NOT NULL\nORDER BY f.company",
         "reason": null
       }
@@ -1350,7 +1260,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 5,
         "sql": "SELECT count(*) AS n FROM v_files WHERE file_type = 'PDF'",
         "reason": null
       },
@@ -1362,7 +1271,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 8,
         "sql": "SELECT count(*) AS n FROM v_files WHERE author IS NULL OR author = ''",
         "reason": null
       },
@@ -1374,7 +1282,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 2,
         "sql": "SELECT count(*) AS n FROM v_files WHERE category = 'presentation'",
         "reason": null
       },
@@ -1386,7 +1293,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 7,
         "sql": "SELECT file_id, file_name, camera_make, camera_model, created_at FROM v_files WHERE camera_make ILIKE '%nikon%'",
         "reason": null
       },
@@ -1398,7 +1304,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 2,
         "sql": "SELECT count(*) AS n FROM v_files WHERE file_type = 'PPT' AND page_count > 50",
         "reason": null
       },
@@ -1410,7 +1315,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 15,
         "sql": "SELECT file_id, file_name, title, author, created_at FROM v_files WHERE title ILIKE '%budget%' ORDER BY created_at",
         "reason": null
       },
@@ -1422,7 +1326,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 8,
         "sql": "SELECT count(*) AS n FROM v_files WHERE extract(year FROM created_at) = 1998",
         "reason": null
       },
@@ -1434,7 +1337,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 9,
         "sql": "SELECT count(DISTINCT software) AS n FROM v_files WHERE software IS NOT NULL",
         "reason": null
       },
@@ -1446,7 +1348,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 2,
         "sql": "SELECT count(*) AS n FROM v_files WHERE file_type = 'XLS'",
         "reason": null
       },
@@ -1458,7 +1359,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 3,
         "sql": "SELECT f.file_id, f.file_name, f.created_at, f.modified_at\nFROM v_flags g\nJOIN v_files f ON f.file_id = g.file_id\nWHERE g.flag = 'modified_before_created'\nORDER BY f.file_id",
         "reason": null
       },
@@ -1470,7 +1370,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 6,
         "sql": "SELECT software, count(*) AS files\nFROM v_files\nWHERE file_type = 'PDF' AND software IS NOT NULL\nGROUP BY software\nORDER BY files DESC",
         "reason": null
       },
@@ -1482,7 +1381,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 6,
         "sql": "SELECT company, count(*) AS files FROM v_files WHERE company IS NOT NULL AND company <> '' GROUP BY company ORDER BY files DESC LIMIT 10",
         "reason": null
       },
@@ -1494,7 +1392,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 2,
         "sql": "SELECT camera_model, count(*) AS photos\nFROM v_files\nWHERE category = 'image'\n  AND camera_model IS NOT NULL\nGROUP BY camera_model\nHAVING count(*) > 10\nORDER BY photos DESC, camera_model",
         "reason": null
       },
@@ -1506,7 +1403,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 1,
         "sql": "SELECT count(DISTINCT file_id) AS n FROM v_flags",
         "reason": null
       },
@@ -1518,7 +1414,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 2,
         "sql": "SELECT l.file_a, a.file_name AS file_a_name, l.file_b, b.file_name AS file_b_name FROM v_file_links l JOIN v_files a ON a.file_id = l.file_a JOIN v_files b ON b.file_id = l.file_b WHERE l.link_type = 'duplicate_of'",
         "reason": null
       },
@@ -1530,7 +1425,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 3,
         "sql": "SELECT name, normalized_name, identity_id, identity_name, file_count FROM v_people WHERE NOT is_generic AND file_count > 20 ORDER BY file_count DESC, name",
         "reason": null
       },
@@ -1542,7 +1436,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 9,
         "sql": "SELECT extract(year FROM created_at) AS year, count(*) AS files FROM v_files WHERE created_at IS NOT NULL GROUP BY extract(year FROM created_at) ORDER BY files DESC LIMIT 1",
         "reason": null
       },
@@ -1554,7 +1447,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 16,
         "sql": "SELECT count(DISTINCT f.file_id) AS n\nFROM v_files f\nJOIN v_file_people a_fp ON a_fp.file_id = f.file_id AND a_fp.role = 'authored_by'\nJOIN v_people a ON a.person_id = a_fp.person_id\nJOIN v_file_people e_fp ON e_fp.file_id = f.file_id AND e_fp.role = 'last_modified_by'\nJOIN v_people e ON e.person_id = e_fp.person_id\nWHERE a.identity_id IS DISTINCT FROM e.identity_id",
         "reason": null
       },
@@ -1566,7 +1458,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 13,
         "sql": "SELECT round(avg(page_count), 1) AS avg_page_count FROM v_files WHERE category = 'report' AND software ILIKE '%microsoft word%' AND page_count IS NOT NULL",
         "reason": null
       },
@@ -1578,7 +1469,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 4,
         "sql": "SELECT company, count(*) AS files\nFROM v_files\nWHERE file_type = 'PDF'\n  AND software ILIKE '%acrobat distiller 6%'\n  AND company IS NOT NULL\nGROUP BY company\nORDER BY files DESC, company",
         "reason": null
       },
@@ -1590,7 +1480,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 11,
         "sql": "SELECT DISTINCT f.file_id, f.file_name, f.title, f.author, f.last_modified_by, f.created_at, f.modified_at\nFROM v_files f\nJOIN v_file_people fp ON fp.file_id = f.file_id\nJOIN v_people p ON p.person_id = fp.person_id\nWHERE p.identity_id IN (\n  SELECT identity_id\n  FROM v_people\n  WHERE name ILIKE '%neal%gross%'\n     OR normalized_name ILIKE '%neal gross%'\n)\n  AND fp.role IN ('authored_by', 'last_modified_by')\nORDER BY f.created_at, f.file_name",
         "reason": null
       },
@@ -1602,7 +1491,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 11,
         "sql": "SELECT DISTINCT p.name, p.normalized_name, p.identity_id, p.file_count, p.is_generic\nFROM v_people p\nWHERE p.identity_id IN (\n  SELECT identity_id\n  FROM v_people\n  WHERE name ILIKE '%david%johnston%'\n     OR normalized_name ILIKE '%david johnston%'\n)\nORDER BY p.name",
         "reason": null
       },
@@ -1614,7 +1502,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 6,
         "sql": "SELECT DISTINCT other.file_id, other.file_name, other.title, other.author, other.software, other.created_at, l.evidence\nFROM v_files target\nJOIN v_file_links l\n  ON (l.file_a = target.file_id OR l.file_b = target.file_id)\nJOIN v_files other\n  ON other.file_id = CASE WHEN l.file_a = target.file_id THEN l.file_b ELSE l.file_a END\nWHERE target.file_name = '002441.ppt'\n  AND l.link_type = 'created_near'\nORDER BY other.created_at, other.file_name",
         "reason": null
       },
@@ -1626,7 +1513,6 @@
         "valid_sql": false,
         "grounded": null,
         "attempts": 0,
-        "ms": 0,
         "sql": null,
         "reason": "off_topic"
       },
@@ -1638,7 +1524,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 2,
         "sql": "SELECT f.file_id, f.file_name, f.title, f.software, f.created_at, g.detail\nFROM v_flags g\nJOIN v_files f ON f.file_id = g.file_id\nWHERE g.flag = 'created_before_software_release'\nORDER BY f.software, f.created_at",
         "reason": null
       },
@@ -1650,7 +1535,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 8,
         "sql": "WITH target_file AS (\n  SELECT file_id\n  FROM v_files\n  WHERE file_name = '000257.rtf'\n), target_identities AS (\n  SELECT DISTINCT p.identity_id\n  FROM target_file tf\n  JOIN v_file_people fp ON fp.file_id = tf.file_id\n  JOIN v_people p ON p.person_id = fp.person_id\n  WHERE p.identity_id IS NOT NULL\n)\nSELECT DISTINCT f.file_id, f.file_name, f.title, f.author, f.last_modified_by, fp.role, p.identity_name, f.created_at, f.modified_at\nFROM v_files f\nJOIN v_file_people fp ON fp.file_id = f.file_id\nJOIN v_people p ON p.person_id = fp.person_id\nJOIN target_identities ti ON ti.identity_id = p.identity_id\nWHERE f.file_id NOT IN (SELECT file_id FROM target_file)\nORDER BY p.identity_name, f.created_at, f.file_name",
         "reason": null
       },
@@ -1662,7 +1546,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 12,
         "sql": "WITH camera_counts AS (\n  SELECT camera_model, count(*) AS files\n  FROM v_files\n  WHERE camera_model IS NOT NULL\n  GROUP BY camera_model\n), most_common AS (\n  SELECT camera_model\n  FROM camera_counts\n  WHERE files = (SELECT max(files) FROM camera_counts)\n)\nSELECT count(*) AS n\nFROM v_files f\nWHERE f.camera_model IN (SELECT camera_model FROM most_common)",
         "reason": null
       },
@@ -1674,7 +1557,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 15,
         "sql": "WITH xchen_identities AS (\n  SELECT identity_id\n  FROM v_people\n  WHERE name ILIKE '%x.chen%'\n     OR name ILIKE '%x chen%'\n     OR normalized_name ILIKE '%x chen%'\n), authored_files AS (\n  SELECT DISTINCT fp.file_id\n  FROM v_file_people fp\n  JOIN v_people p ON p.person_id = fp.person_id\n  WHERE fp.role = 'authored_by'\n    AND p.identity_id IN (SELECT identity_id FROM xchen_identities)\n), created_near_links AS (\n  SELECT file_a AS authored_file_id, file_b AS linked_file_id, evidence\n  FROM v_file_links\n  WHERE link_type = 'created_near'\n  UNION ALL\n  SELECT file_b AS authored_file_id, file_a AS linked_file_id, evidence\n  FROM v_file_links\n  WHERE link_type = 'created_near'\n)\nSELECT af.file_id AS authored_file_id,\n       af.file_name AS authored_file_name,\n       af.title AS authored_file_title,\n       af.author AS authored_file_author,\n       af.created_at AS authored_file_created_at,\n       lf.file_id AS linked_file_id,\n       lf.file_name AS linked_file_name,\n       lf.title AS linked_file_title,\n       lf.author AS linked_file_author,\n       lf.created_at AS linked_file_created_at,\n       cn.evidence\nFROM authored_files ax\nJOIN created_near_links cn ON cn.authored_file_id = ax.file_id\nJOIN v_files af ON af.file_id = cn.authored_file_id\nJOIN v_files lf ON lf.file_id = cn.linked_file_id\nORDER BY af.created_at, af.file_id, lf.created_at, lf.file_id",
         "reason": null
       },
@@ -1686,7 +1568,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 25,
         "sql": "SELECT count(*) AS n FROM (SELECT p.identity_id FROM v_people p JOIN v_file_people fp ON fp.person_id = p.person_id JOIN v_files f ON f.file_id = fp.file_id WHERE p.identity_id IS NOT NULL GROUP BY p.identity_id HAVING count(DISTINCT f.category) > 1) identities",
         "reason": null
       },
@@ -1698,7 +1579,6 @@
         "valid_sql": true,
         "grounded": null,
         "attempts": 1,
-        "ms": 13,
         "sql": "SELECT f.company, count(*) AS files\nFROM v_files f\nJOIN v_file_people fp ON fp.file_id = f.file_id\nJOIN v_people p ON p.person_id = fp.person_id\nWHERE fp.role = 'authored_by'\n  AND f.company IS NOT NULL\n  AND p.identity_id IN (\n    SELECT identity_id\n    FROM v_people\n    WHERE name ILIKE '%scott%peterson%'\n       OR normalized_name ILIKE '%scott peterson%'\n       OR name ILIKE '%j%peterson%'\n       OR normalized_name ILIKE '%j peterson%'\n  )\nGROUP BY f.company\nORDER BY files DESC, f.company",
         "reason": null
       }

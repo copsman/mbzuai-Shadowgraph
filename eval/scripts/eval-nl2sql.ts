@@ -254,7 +254,8 @@ const detail = {
     db_refused_without_validator: layerTests.filter((t) => t.db_refused_without_validator).length,
     items: layerTests,
   },
-  per_question: perConfig,
+  // per-question wall-clock times are omitted so replayed results are byte-identical (see eval-latency)
+  per_question: Object.fromEntries(Object.entries(perConfig).map(([k, rows]) => [k, rows.map(({ ms: _ms, ...r }) => r)])),
   adversarial_items: adversarial,
 };
 writeResult("nl2sql", detail, {

@@ -1,11 +1,12 @@
 import type { JevModel } from "../jev/adapter";
 import type { OpenAiJson } from "../openai/client";
+import { stableStringify } from "../cache";
 import { groundingCheck } from "./grounding";
 import { FEW_SHOT, SCHEMA_CARD, SQL_RULES } from "./schemaCard";
 import { validateSql } from "./validator";
 
 export const NL2SQL_PROMPT_VERSION = "nl2sql-v1";
-export const SUMMARY_PROMPT_VERSION = "summary-v2";
+export const SUMMARY_PROMPT_VERSION = "summary-v3";
 
 export type Row = Record<string, unknown>;
 /** Executes validated SQL on the read-only role (injected: real DB in the app, test double in tests). */
@@ -161,7 +162,12 @@ export async function ask(
   }
 
   if (opts.summarize) {
-    const sample = res.rows.slice(0, 30);
+    // Without ORDER BY, PostgreSQL row order is not guaranteed across machines: sort canonically so the
+    // summary input (and its cache key) is deterministic. The rows shown to the user keep the DB order.
+    const ordered = /\border\s+by\b/i.test(res.executed_sql ?? "")
+      ? res.rows
+      : [...res.rows].sort((x, y) => (stableStringify(x) < stableStringify(y) ? -1 : 1));
+    const sample = ordered.slice(0, 30);
     const sum = await t("summarize", () =>
       deps.llm.complete<{ summary: string }>({
         task: "summary",

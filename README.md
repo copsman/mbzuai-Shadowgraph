@@ -56,7 +56,7 @@ Architecture and design rationale: [`docs/architecture.md`](docs/architecture.md
 |---|---|
 | OS (tested) | Ubuntu 24.04 LTS, x86_64 (also works on macOS with Docker) |
 | Node.js | 22.x (tested 22.23); `corepack enable` provides pnpm 10.28 |
-| PostgreSQL | 16 via Docker Compose (`docker-compose.yml`), or any local PostgreSQL ≥ 15 |
+| PostgreSQL | 16 via Docker Compose (`docker-compose.yml`), or any local PostgreSQL ≥ 15 created with `--locale=C.UTF-8` (needed for byte-identical replay of the evaluation; Compose sets it) |
 | Perl + unzip | only for re-extracting raw files (ExifTool is bundled with `exiftool-vendored` and needs Perl) |
 | Python | 3.13 with `openpyxl`, only for the labeling-sheet scripts |
 | Hardware | 2 CPU cores, 4 GB RAM, 1 GB disk (+6 GB to re-download Govdocs1); no GPU |

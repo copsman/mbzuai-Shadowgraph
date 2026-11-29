@@ -18,6 +18,8 @@ jobs:
           POSTGRES_USER: shadowgraph
           POSTGRES_PASSWORD: shadowgraph
           POSTGRES_DB: shadowgraph_test
+          # C.UTF-8 collation everywhere: ORDER BY on text must sort identically on every machine for replay
+          POSTGRES_INITDB_ARGS: "--locale=C.UTF-8 --encoding=UTF8"
         ports: ["54329:5432"]
         options: >-
           --health-cmd "pg_isready -U shadowgraph -d shadowgraph_test" --health-interval 2s --health-timeout 3s --health-retries 30
