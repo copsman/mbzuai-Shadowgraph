@@ -1,4 +1,4 @@
-import { UnionFind, mapPool } from "@sg/core";
+import { constrainedClusters, mapPool } from "@sg/core";
 import type { CategoryInput, DecisionModel } from "@sg/ai";
 import type { Sql } from "@sg/db";
 import { logger } from "@sg/db";
@@ -25,15 +25,17 @@ export async function resolveIdentities(sql: Sql, model: DecisionModel, concurre
   });
   for (let i = 0; i < rows.length; i += 1000) await sql`insert into identity_decisions ${sql(rows.slice(i, i + 1000) as never[])}`;
 
-  const uf = new UnionFind<number>();
   const persons = await sql<{ id: string; display_name: string; file_count: number; is_generic: boolean }[]>`select id, display_name, file_count, is_generic from persons`;
-  for (const p of persons) uf.find(Number(p.id));
-  for (const r of rows) if (r.decision === "same") uf.union(r.person_a, r.person_b);
+  const { groups: clusters, skipped } = constrainedClusters(
+    persons.map((p) => Number(p.id)),
+    rows.filter((r) => r.decision === "same").map((r) => ({ a: r.person_a, b: r.person_b, score: r.p_same })),
+    rows.filter((r) => r.decision === "different").map((r) => ({ a: r.person_a, b: r.person_b })),
+  );
   const byId = new Map(persons.map((p) => [Number(p.id), p]));
   await sql`update persons set identity_id = null`;
   await sql`delete from identities`;
   let merged = 0;
-  const groups = [...uf.groups().values()];
+  const groups = [...clusters.values()];
   const identityRows = groups.map((g) => {
     const members = g.map((id) => byId.get(id)!).sort((a, b) => b.file_count - a.file_count || a.display_name.length - b.display_name.length);
     if (g.length > 1) merged++;
@@ -47,7 +49,7 @@ export async function resolveIdentities(sql: Sql, model: DecisionModel, concurre
   }
   const decisions: Record<string, number> = {};
   for (const r of rows) decisions[r.decision] = (decisions[r.decision] ?? 0) + 1;
-  return { pairs: pairs.length, decided: rows.length, errors, identities: identityRows.length, merged_identities: merged, ...Object.fromEntries(Object.entries(decisions).map(([k, v]) => [`decision_${k}`, v])) };
+  return { pairs: pairs.length, decided: rows.length, errors, identities: identityRows.length, merged_identities: merged, merges_blocked_by_cannot_link: skipped, ...Object.fromEntries(Object.entries(decisions).map(([k, v]) => [`decision_${k}`, v])) };
 }
 
 export function categoryInput(f: { file_type: string | null; title: string | null; subject: string | null; software: string | null; page_count: number | null; company: string | null }): CategoryInput {

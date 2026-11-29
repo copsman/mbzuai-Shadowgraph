@@ -15,10 +15,13 @@ export interface JevOptions {
 
 type Answers = Record<string, { type: string; noul?: number; score?: number; choice?: string; confidence?: number; probabilities?: Record<string, number> }>;
 
-/** Truth table for identity (decision in code, judgments from Jev). */
+/**
+ * Truth table for identity (decision in code, judgments from Jev). Thresholds are the TypeSafe
+ * skill's recommended starting points (>=0.7 yes, <0.3 no), not values fitted to our labels.
+ */
 export function decideIdentity(a: { pSame: number; scorePos: number; sameFamily: number; givenOk: number }): "same" | "review" | "different" {
-  if (a.givenOk < 0.3 || a.scorePos < 0.5) return "different";
-  if (a.scorePos >= 1.5 && a.sameFamily >= 0.5 && a.givenOk >= 0.5) return "same";
+  if (a.givenOk < 0.3 || a.pSame < 0.3) return "different";
+  if (a.pSame >= 0.7 && a.sameFamily >= 0.5 && a.givenOk >= 0.5) return "same";
   return "review";
 }
 

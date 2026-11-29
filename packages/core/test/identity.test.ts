@@ -79,3 +79,18 @@ describe("UnionFind", () => {
     expect(uf.find(3)).toBe(uf.find(1));
   });
 });
+
+import { constrainedClusters } from "../src/unionFind";
+describe("constrainedClusters", () => {
+  it("does not chain two people judged different through an ambiguous login", () => {
+    const { groups, skipped } = constrainedClusters(
+      ["david johnston", "jill johnston", "johnstond"],
+      [{ a: "david johnston", b: "johnstond", score: 0.95 }, { a: "jill johnston", b: "johnstond", score: 0.75 }],
+      [{ a: "david johnston", b: "jill johnston" }],
+    );
+    const sets = [...groups.values()].map((g) => g.sort());
+    expect(sets).toContainEqual(["david johnston", "johnstond"]);
+    expect(sets).toContainEqual(["jill johnston"]);
+    expect(skipped).toBe(1);
+  });
+});

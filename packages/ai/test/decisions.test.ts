@@ -13,6 +13,7 @@ describe("identity truth table (Jev judgments -> decision in code)", () => {
     [{ pSame: 0.99, scorePos: 1.99, sameFamily: 0.97, givenOk: 0.95 }, "same"],
     [{ pSame: 0, scorePos: 0.01, sameFamily: 0.99, givenOk: 0.03 }, "different"],
     [{ pSame: 0.4, scorePos: 1.2, sameFamily: 0.9, givenOk: 0.8 }, "review"],
+    [{ pSame: 0.66, scorePos: 1.6, sameFamily: 0.9, givenOk: 0.9 }, "review"],
     [{ pSame: 0.9, scorePos: 1.8, sameFamily: 0.2, givenOk: 0.9 }, "review"],
     [{ pSame: 0.9, scorePos: 1.8, sameFamily: 0.9, givenOk: 0.1 }, "different"],
   ] as const)("%j -> %s", (j, want) => expect(decideIdentity(j)).toBe(want));

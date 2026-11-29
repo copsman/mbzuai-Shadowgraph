@@ -52,3 +52,14 @@ describe("seeded sampling", () => {
     expect(s1.filter((x) => x.k === "a").length).toBeGreaterThan(5);
   });
 });
+
+import { ORDERS, STUDY_TASKS, scoreAnswer } from "../src/study";
+describe("study tasks", () => {
+  it("are balanced and scored by file names", () => {
+    expect(STUDY_TASKS.filter((t) => t.set === "A")).toHaveLength(3);
+    expect(ORDERS.flat().filter((o) => o.condition === "shadowgraph")).toHaveLength(4);
+    expect(scoreAnswer("006785.pdf", ["006785.pdf"]).correct).toBe(true);
+    expect(scoreAnswer("006024.ppt and 007638.ppt", ["006024.ppt", "007638.ppt", "007657.ppt", "015754.ppt"])).toMatchObject({ precision: 1, recall: 0.5, correct: false });
+    expect(scoreAnswer("none", ["x.pdf"]).f1).toBe(0);
+  });
+});
