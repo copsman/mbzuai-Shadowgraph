@@ -52,3 +52,20 @@ Question: *Is the stated connection true and meaningful for an analyst?* Rules p
 ## Output format
 
 One JSON file per sample, an array of `{ "item_id": "...", "label": "...", "note": "..." }` in item order.
+
+## 4. Development name pairs (`eval/data/samples/name_pairs_dev.json`)
+
+Same rules as section 1. This second sample (new seed, disjoint from the first) is used only to develop and
+validate changes to identity resolution, so that the first sample remains an untouched test set.
+
+## 5. Edge explanations (`eval/data/samples/explanations_blind.json`) → per item: `A_correct`, `B_correct` (`yes`|`no`), `preference` (`A`|`B`|`tie`)
+
+Each item shows a link's evidence and two one-sentence explanations, A and B, in random order (raters are not told
+how they were produced).
+
+- `correct = yes` when every statement in the sentence is supported by the evidence (values quoted correctly, no
+  invented names, numbers or dates) **and** it correctly says why the two items are connected. Mild hedging such as
+  "suggests" is fine; claiming certainty about intent is not.
+- `preference`: which sentence you would rather show an analyst (accurate first, then clear and concise); `tie` if equal.
+
+Output: an array of `{ "item_id", "A_correct", "B_correct", "preference", "note" }`.

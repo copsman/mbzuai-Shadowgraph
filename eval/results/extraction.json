@@ -1,0 +1,197 @@
+{
+  "files": 19726,
+  "parsed_ok": 19554,
+  "parse_rate": 0.9912805434451992,
+  "distinct_sha256": 19707,
+  "population_first_1000": {
+    "author": 0.4048582995951417,
+    "last_modified_by": 0.26214574898785425,
+    "company": 0.2257085020242915,
+    "title": 0.5121457489878543,
+    "software": 0.48380566801619435,
+    "created_at": 0.46558704453441296,
+    "modified_at": 0.4777327935222672,
+    "page_count": 0.42813765182186236,
+    "camera_model": 0.004048582995951417
+  },
+  "population_all": {
+    "author": 0.37639357676178786,
+    "last_modified_by": 0.17658791040196378,
+    "company": 0.1746957144318298,
+    "title": 0.5391735706249361,
+    "software": 0.4735092564181242,
+    "created_at": 0.43679042651119976,
+    "modified_at": 0.4277385701135318,
+    "page_count": 0.41224301933108315,
+    "camera_model": 0.007773345607036923
+  },
+  "throughput": {
+    "files": 19726,
+    "seconds": 161.753,
+    "files_per_second": 121.95137029915985,
+    "source": "pipeline_runs stage=extract (8 parallel ExifTool processes, 4 vCPU)"
+  },
+  "by_type": {
+    "PDF": {
+      "n": 5029,
+      "ok": 5021,
+      "rate": 0.998409226486379
+    },
+    "HTML": {
+      "n": 4469,
+      "ok": 4469,
+      "rate": 1
+    },
+    "TXT": {
+      "n": 3821,
+      "ok": 3782,
+      "rate": 0.9897932478408793
+    },
+    "DOC": {
+      "n": 1652,
+      "ok": 1644,
+      "rate": 0.9951573849878934
+    },
+    "JPEG": {
+      "n": 1330,
+      "ok": 1330,
+      "rate": 1
+    },
+    "PPT": {
+      "n": 1202,
+      "ok": 1201,
+      "rate": 0.9991680532445923
+    },
+    "XLS": {
+      "n": 882,
+      "ok": 870,
+      "rate": 0.9863945578231292
+    },
+    "GIF": {
+      "n": 412,
+      "ok": 412,
+      "rate": 1
+    },
+    "PS": {
+      "n": 228,
+      "ok": 220,
+      "rate": 0.9649122807017544
+    },
+    "CSV": {
+      "n": 173,
+      "ok": 171,
+      "rate": 0.9884393063583815
+    },
+    "GZIP": {
+      "n": 122,
+      "ok": 122,
+      "rate": 1
+    },
+    "XML": {
+      "n": 102,
+      "ok": 102,
+      "rate": 1
+    },
+    "PNG": {
+      "n": 86,
+      "ok": 86,
+      "rate": 1
+    },
+    "UNK": {
+      "n": 48,
+      "ok": 0,
+      "rate": 0
+    },
+    "DBASE3": {
+      "n": 40,
+      "ok": 0,
+      "rate": 0
+    },
+    "RTF": {
+      "n": 33,
+      "ok": 33,
+      "rate": 1
+    },
+    "XMP": {
+      "n": 19,
+      "ok": 19,
+      "rate": 1
+    },
+    "EPS": {
+      "n": 15,
+      "ok": 15,
+      "rate": 1
+    },
+    "ZIP": {
+      "n": 14,
+      "ok": 14,
+      "rate": 1
+    },
+    "SWF": {
+      "n": 13,
+      "ok": 13,
+      "rate": 1
+    },
+    "PPS": {
+      "n": 12,
+      "ok": 12,
+      "rate": 1
+    },
+    "WPG": {
+      "n": 6,
+      "ok": 6,
+      "rate": 1
+    },
+    "FITS": {
+      "n": 6,
+      "ok": 6,
+      "rate": 1
+    },
+    "BMP": {
+      "n": 3,
+      "ok": 3,
+      "rate": 1
+    },
+    "TEXT": {
+      "n": 2,
+      "ok": 0,
+      "rate": 0
+    },
+    "GLS": {
+      "n": 2,
+      "ok": 0,
+      "rate": 0
+    },
+    "DWF": {
+      "n": 2,
+      "ok": 2,
+      "rate": 1
+    },
+    "LOG": {
+      "n": 2,
+      "ok": 0,
+      "rate": 0
+    },
+    "JSON": {
+      "n": 1,
+      "ok": 1,
+      "rate": 1
+    }
+  },
+  "failures": {
+    "unk: Unknown file type": 48,
+    "dbase3: Unknown file type": 40,
+    "txt: File format error": 39,
+    "xls: File format error": 9,
+    "doc: File format error": 8,
+    "pdf: File format error": 8,
+    "ps: File format error": 8,
+    "csv: File format error": 2,
+    "text: Unknown file type": 2,
+    "gls: Unknown file type": 2,
+    "xls: Error reading mini-FAT or directory stream": 2,
+    "log: Unknown file type": 2,
+    "ppt: Error reading mini-FAT or directory stream": 1,
+    "xls: Error reading FAT from sector 7953": 1
+  }
+}

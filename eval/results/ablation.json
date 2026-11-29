@@ -1,0 +1,12 @@
+{
+  "stored_edges": {
+    "total": 19569,
+    "generic": 6375,
+    "hub": 19217,
+    "file_file": 352
+  },
+  "all_pairs_file_links_without_generic": 86615,
+  "all_pairs_file_links_with_generic": 1531956,
+  "default_view_edges": 13194,
+  "generic_share_of_edges": 0.32577035106546065
+}

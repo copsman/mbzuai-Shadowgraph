@@ -1,7 +1,7 @@
 import type { OpenAiJson } from "../openai/client";
 import { groundingCheck } from "../nl2sql/grounding";
 
-export const EXPLAIN_PROMPT_VERSION = "explain-v1";
+export const EXPLAIN_PROMPT_VERSION = "explain-v2";
 
 export interface EdgeForExplanation {
   rule: string;
@@ -64,7 +64,8 @@ export async function explainEdge(
     system:
       "Explain to an analyst, in ONE plain sentence (max 30 words), why two items in a document-metadata graph are connected. " +
       "Use only the evidence given; quote metadata values exactly; do not speculate about intent. Say what the shared metadata is and what it suggests.",
-    user: JSON.stringify(e),
+    // Only what the analyst sees: no internal ids.
+    user: JSON.stringify({ rule: e.rule, evidence: { fields: e.evidence.fields.map(({ field, value }) => ({ field, value })), detail: e.evidence.detail }, source: e.source_label, target: e.target_label }),
     schemaName: "explanation",
     schema: {
       type: "object",

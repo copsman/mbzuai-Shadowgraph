@@ -20,6 +20,11 @@ describe("groundingCheck", () => {
     expect(r.grounded).toBe(false);
     expect(r.unsupported).toEqual(expect.arrayContaining(["57", "1999", "Mary Jones"]));
   });
+  it("does not treat text between two quoted values, or apostrophes, as quotes", () => {
+    const support = [{ field: "software", value: "microsoft word 11" }, "001522.html", "microsoft word 11"];
+    expect(groundingCheck('The file "001522.html" is connected to "microsoft word 11" because the file\'s software is "microsoft word 11,".', support).grounded).toBe(true);
+    expect(groundingCheck('The file "001522.html" was made with "WordPerfect 9".', support)).toMatchObject({ grounded: false, unsupported: expect.arrayContaining(["WordPerfect 9"]) });
+  });
   it("allows explicitly permitted values such as the row count", () => {
     expect(groundingCheck("Found 41 records.", rows, ["41"]).grounded).toBe(true);
   });

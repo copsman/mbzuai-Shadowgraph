@@ -20,7 +20,12 @@ export function groundingCheck(
     if (allowed.has(plain)) continue;
     if (!hay.includes(plain) && !hay.includes(n.toLowerCase())) unsupported.push(n);
   }
-  const quoted = [...text.matchAll(/["“']([^"”']{3,})["”']/g)].map((m) => m[1]!);
+  // Quoted values: double quotes only (apostrophes are not quotes). A segment that starts or ends with
+  // whitespace is the text BETWEEN two quoted values, not a value, and is skipped.
+  const quoted = [...text.matchAll(/["“]([^"”]{2,}?)["”]/g)]
+    .map((m) => m[1]!)
+    .filter((q) => !/^\s|\s$/.test(q))
+    .map((q) => q.replace(/[.,;:]+$/, ""));
   const capitalized = text.match(/\b[A-Z][a-zA-Z.&-]+(?:\s+[A-Z][a-zA-Z.&-]+)+\b/g) ?? [];
   for (const phrase of [...quoted, ...capitalized]) {
     const p = phrase.toLowerCase().trim();

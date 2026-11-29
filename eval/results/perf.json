@@ -1,0 +1,21 @@
+{
+  "environment": "local PostgreSQL 16, 4 vCPU sandbox; times include query + result assembly",
+  "neighborhood_ms": {
+    "n": 200,
+    "p50": 2.109095000000025,
+    "p95": 5.008879449999925,
+    "max": 9.501330000000053
+  },
+  "neighborhood_nodes": {
+    "n": 200,
+    "p50": 3,
+    "p95": 14,
+    "max": 34
+  },
+  "search_ms": {
+    "n": 50,
+    "p50": 126.30659899999989,
+    "p95": 153.78771755000028,
+    "max": 160.57899499999985
+  }
+}

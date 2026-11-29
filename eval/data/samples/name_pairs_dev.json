@@ -1,0 +1,1856 @@
+[
+  {
+    "item_id": "ND001",
+    "person_a": 2221,
+    "person_b": 2908,
+    "stratum": "jw>=0.90",
+    "a": {
+      "value": "WalkerD",
+      "seen_in": [
+        "title \"Preparation of DNA probes for chromosome FISH: Whole chromosome painting probes \", organization NCI/NIH, year 2001"
+      ]
+    },
+    "b": {
+      "value": "walkers",
+      "seen_in": [
+        "organization JDISS JPO, software microsoft excel, year 2005"
+      ]
+    }
+  },
+  {
+    "item_id": "ND002",
+    "person_a": 4766,
+    "person_b": 6527,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "hallr",
+      "seen_in": [
+        "title \"Microsoft Word - Final - 022107.doc\", software pscript5 dll 5, year 2007"
+      ]
+    },
+    "b": {
+      "value": "Beth Ann Hall",
+      "seen_in": [
+        "title \"Fundamentals of Fire Fighter Skills\", software microsoft powerpoint, year 2004"
+      ]
+    }
+  },
+  {
+    "item_id": "ND003",
+    "person_a": 924,
+    "person_b": 6152,
+    "stratum": "jw0.80-0.90",
+    "a": {
+      "value": "Barry Johnson",
+      "seen_in": [
+        "organization DASR, software microsoft excel, year 2002",
+        "organization FAA, software microsoft excel, year 2005",
+        "organization FAA, software microsoft excel, year 2005"
+      ]
+    },
+    "b": {
+      "value": "bjohnson",
+      "seen_in": [
+        "organization US Fish and Wildlife Service, software microsoft office word, year 2015"
+      ]
+    }
+  },
+  {
+    "item_id": "ND004",
+    "person_a": 2515,
+    "person_b": 5363,
+    "stratum": "jw>=0.90",
+    "a": {
+      "value": "jolson",
+      "seen_in": [
+        "title \"Together We Can Pub. F\", software adobe pagemaker 6, year 2000"
+      ]
+    },
+    "b": {
+      "value": "olson",
+      "seen_in": [
+        "title \"Advanced Audio Tutorial: Part 2 Cabling & Mixing\", organization Argonne National Laboratory, software microsoft powerpoint, year 2002"
+      ]
+    }
+  },
+  {
+    "item_id": "ND005",
+    "person_a": 3187,
+    "person_b": 3188,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Jia-Zhong Zhang",
+      "seen_in": [
+        "title \"No Slide Title\", organization NOAA/AOML/OCD, software microsoft powerpoint, year 2000"
+      ]
+    },
+    "b": {
+      "value": "zhang",
+      "seen_in": [
+        "title \"No Slide Title\", organization NOAA/AOML/OCD, software microsoft powerpoint, year 2000"
+      ]
+    }
+  },
+  {
+    "item_id": "ND006",
+    "person_a": 1472,
+    "person_b": 5449,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "LOCKHEED MARTIN",
+      "seen_in": [
+        "organization Lockheed Martin, software microsoft excel, year 1999",
+        "organization Lockheed Martin, software microsoft excel, year 1999"
+      ]
+    },
+    "b": {
+      "value": "Lilian Martin",
+      "seen_in": [
+        "title \"Motivations for a SSD envelope modification\", organization SUBATECH, software microsoft word 9, year 2002"
+      ]
+    }
+  },
+  {
+    "item_id": "ND007",
+    "person_a": 2950,
+    "person_b": 6502,
+    "stratum": "jw0.80-0.90",
+    "a": {
+      "value": "nmurphy",
+      "seen_in": [
+        "title \"3/4/05njm\", organization Southcentral Foundation, software microsoft office word, year 2005",
+        "title \"Hallie Montoya Tansey\", organization Albuquerque Indian Hospital, software microsoft word 9, year 2003"
+      ]
+    },
+    "b": {
+      "value": "Mike Murphy",
+      "seen_in": [
+        "title \"What mom might say\", organization Phoenix Indian Medical Center, software microsoft word 9, year 2004"
+      ]
+    }
+  },
+  {
+    "item_id": "ND008",
+    "person_a": 2720,
+    "person_b": 3314,
+    "stratum": "jw>=0.90",
+    "a": {
+      "value": "twilson",
+      "seen_in": [
+        "year 2007"
+      ]
+    },
+    "b": {
+      "value": "fwilson",
+      "seen_in": [
+        "software microsoft excel, year 1998"
+      ]
+    }
+  },
+  {
+    "item_id": "ND009",
+    "person_a": 893,
+    "person_b": 2726,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Yvonne Smith",
+      "seen_in": [
+        "title \"2 2 1624 Abolished 1996-Nov-05\", organization USPTO, software acrobat pdfmaker 7 for word, year 2009"
+      ]
+    },
+    "b": {
+      "value": "Derrick Smith",
+      "seen_in": [
+        "no other metadata"
+      ]
+    }
+  },
+  {
+    "item_id": "ND010",
+    "person_a": 1133,
+    "person_b": 6084,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Greg Sanders",
+      "seen_in": [
+        "title \"RT04 Fall Evaluation Plan\", software microsoft word 9, year 2004"
+      ]
+    },
+    "b": {
+      "value": "Ashley Sanders",
+      "seen_in": [
+        "title \"Lifetime Net Merit 2006\", organization AIPL, software acrobat pdfmaker 6 for word, year 2006"
+      ]
+    }
+  },
+  {
+    "item_id": "ND011",
+    "person_a": 2219,
+    "person_b": 2922,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Rmartin",
+      "seen_in": [
+        "title \"Indian Health Service\", organization ihs, software microsoft word 10, year 2004"
+      ]
+    },
+    "b": {
+      "value": "Don Martin",
+      "seen_in": [
+        "title \"Iron Strong Blood 2004 SP.fh10\", software freehand 10 adobeps 8, year 2005"
+      ]
+    }
+  },
+  {
+    "item_id": "ND012",
+    "person_a": 1445,
+    "person_b": 1446,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "CZ Wang",
+      "seen_in": [
+        "title \"Quantum size effect on diffusion and growth morphology of Pb/Si(111) Z. L. Chan,\", organization Ames Lab, software microsoft office powerpoint, year 2005"
+      ]
+    },
+    "b": {
+      "value": "Cai-Zhuang Wang",
+      "seen_in": [
+        "title \"Quantum size effect on diffusion and growth morphology of Pb/Si(111) Z. L. Chan,\", organization Ames Lab, software microsoft office powerpoint, year 2005"
+      ]
+    }
+  },
+  {
+    "item_id": "ND013",
+    "person_a": 2409,
+    "person_b": 5738,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Jon Wirth",
+      "seen_in": [
+        "no other metadata"
+      ]
+    },
+    "b": {
+      "value": "swirth",
+      "seen_in": [
+        "title \"S:\\Sylvia\\WPFILES\\Iwasa.fees5.jdp.wpd\", software pscript5 dll 5, year 2007"
+      ]
+    }
+  },
+  {
+    "item_id": "ND014",
+    "person_a": 2745,
+    "person_b": 3381,
+    "stratum": "jw>=0.90",
+    "a": {
+      "value": "ROOT Version 4.03/02",
+      "seen_in": [
+        "title \"Histogram_ALL_DTagAsym_S_Analysis_Likelihood2.eps: c1_n4\""
+      ]
+    },
+    "b": {
+      "value": "ROOT Version 4.01/02",
+      "seen_in": [
+        "title \"ckovplots.ps: qaCan\""
+      ]
+    }
+  },
+  {
+    "item_id": "ND015",
+    "person_a": 4417,
+    "person_b": 6610,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Shirley Moore",
+      "seen_in": [
+        "title \"Monday\", organization Sandia National Laboratories, software microsoft office word, year 2007"
+      ]
+    },
+    "b": {
+      "value": "Robert W. Moore",
+      "seen_in": [
+        "software robert w moore, year 2005"
+      ]
+    }
+  },
+  {
+    "item_id": "ND016",
+    "person_a": 924,
+    "person_b": 3917,
+    "stratum": "jw0.80-0.90",
+    "a": {
+      "value": "Barry Johnson",
+      "seen_in": [
+        "organization DASR, software microsoft excel, year 2002",
+        "organization FAA, software microsoft excel, year 2005",
+        "organization FAA, software microsoft excel, year 2005"
+      ]
+    },
+    "b": {
+      "value": "DJohnson",
+      "seen_in": [
+        "title \"Employment of Doctoral Scientists and Engineers in the U.S.\", organization National Science Foundation, software microsoft powerpoint, year 1998"
+      ]
+    }
+  },
+  {
+    "item_id": "ND017",
+    "person_a": 2192,
+    "person_b": 5701,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Neal R. Gross",
+      "seen_in": [
+        "title \"FEDERAL COMMUNICATIONS COMMISSION\", organization Federal Communications Commission, software microsoft word for windows 95, year 2003",
+        "software microsoft word for windows 95, year 2003",
+        "organization FDA.CDER, software microsoft word 8, year 2003"
+      ]
+    },
+    "b": {
+      "value": "JGROSS",
+      "seen_in": [
+        "title \"draft from Jane, who suggets you save it under this name and then save it under \", software microsoft office word 2007, year 2008"
+      ]
+    }
+  },
+  {
+    "item_id": "ND018",
+    "person_a": 3288,
+    "person_b": 5351,
+    "stratum": "jw0.80-0.90",
+    "a": {
+      "value": "John",
+      "seen_in": [
+        "title \"PROGRAMS OF EDUCATION\", organization Veterans Benefits Administration, software microsoft word for windows 95, year 2001",
+        "year 2007",
+        "title \"§3.203 Service records as evidence of service and character of discharge.\", organization Micron Electronics, Inc., software microsoft word for windows 95, year 2001"
+      ]
+    },
+    "b": {
+      "value": "johg",
+      "seen_in": [
+        "title \"PowerPoint Presentation\", organization National Transportation Safety Board, software microsoft powerpoint, year 2004"
+      ]
+    }
+  },
+  {
+    "item_id": "ND019",
+    "person_a": 3578,
+    "person_b": 3909,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Dr. U. Fischer",
+      "seen_in": [
+        "title \"Nuclear Data for Fusion Technologies: Requests, Status and Development Needs\", organization FZK/IRS, software microsoft powerpoint, year 2000"
+      ]
+    },
+    "b": {
+      "value": "david.fischer",
+      "seen_in": [
+        "title \"Irrigation Water Conveyance - Pipeline\", organization USDA, software microsoft office powerpoint, year 2007"
+      ]
+    }
+  },
+  {
+    "item_id": "ND020",
+    "person_a": 2590,
+    "person_b": 3917,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Walter W. Johnson",
+      "seen_in": [
+        "title \"Development and Demonstration of a Prototype Free Flight Cockpit Situational Dis\", organization NASA, software microsoft powerpoint 7, year 1995"
+      ]
+    },
+    "b": {
+      "value": "DJohnson",
+      "seen_in": [
+        "title \"Employment of Doctoral Scientists and Engineers in the U.S.\", organization National Science Foundation, software microsoft powerpoint, year 1998"
+      ]
+    }
+  },
+  {
+    "item_id": "ND021",
+    "person_a": 2723,
+    "person_b": 6395,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Michael E. Smith",
+      "seen_in": [
+        "title \"What Future for \"Public Safety\" and \"Restorative Justice\" in Community Correctio\", software quarkxpressa 4 laserwriter 8, year 2001"
+      ]
+    },
+    "b": {
+      "value": "dsmith",
+      "seen_in": [
+        "software microsoft excel, year 1997"
+      ]
+    }
+  },
+  {
+    "item_id": "ND022",
+    "person_a": 1773,
+    "person_b": 5421,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Deborah Jensen Morrow",
+      "seen_in": [
+        "title \"Honorable Carol Olson\", organization U.S. Dept. of Education, software microsoft word 9, year 2002"
+      ]
+    },
+    "b": {
+      "value": "CMorrow",
+      "seen_in": [
+        "title \"Microsoft Word - Mont/Ill (Word\", software cmorrow, year 2002"
+      ]
+    }
+  },
+  {
+    "item_id": "ND023",
+    "person_a": 2338,
+    "person_b": 2685,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Keara Moore",
+      "seen_in": [
+        "title \"INTRO\", organization EPA, software microsoft word 10, year 2006"
+      ]
+    },
+    "b": {
+      "value": "Bob Moore",
+      "seen_in": [
+        "title \"MD Church Creek White Space\", software pscript5 dll 5, year 2007"
+      ]
+    }
+  },
+  {
+    "item_id": "ND024",
+    "person_a": 248,
+    "person_b": 3917,
+    "stratum": "jw>=0.90",
+    "a": {
+      "value": "johnsonl",
+      "seen_in": [
+        "organization OSTI, software microsoft excel, year 2003"
+      ]
+    },
+    "b": {
+      "value": "DJohnson",
+      "seen_in": [
+        "title \"Employment of Doctoral Scientists and Engineers in the U.S.\", organization National Science Foundation, software microsoft powerpoint, year 1998"
+      ]
+    }
+  },
+  {
+    "item_id": "ND025",
+    "person_a": 3798,
+    "person_b": 6535,
+    "stratum": "jw>=0.90",
+    "a": {
+      "value": "ricky",
+      "seen_in": [
+        "title \"Enrique Enriquez.doc\", software enrique enriquez microsoft word, year 2004"
+      ]
+    },
+    "b": {
+      "value": "rickw",
+      "seen_in": [
+        "title \"Slide 1\", software microsoft office powerpoint, year 2007"
+      ]
+    }
+  },
+  {
+    "item_id": "ND026",
+    "person_a": 4453,
+    "person_b": 4955,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Dan Green",
+      "seen_in": [
+        "title \"Slide Title Goes Here\", organization CMS-Fermilab, software microsoft powerpoint, year 1998"
+      ]
+    },
+    "b": {
+      "value": "Andrea Green",
+      "seen_in": [
+        "title \"Executive Summary\", software microsoft office word, year 2005"
+      ]
+    }
+  },
+  {
+    "item_id": "ND027",
+    "person_a": 1948,
+    "person_b": 1965,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "skent",
+      "seen_in": [
+        "title \"Slide 1\""
+      ]
+    },
+    "b": {
+      "value": "Stephen Kent",
+      "seen_in": [
+        "software impress, year 2005"
+      ]
+    }
+  },
+  {
+    "item_id": "ND028",
+    "person_a": 4902,
+    "person_b": 6288,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Stefanie Christian",
+      "seen_in": [
+        "title \"Seminar Form\", organization Argonne National Laboratory, software microsoft word 10, year 2004"
+      ]
+    },
+    "b": {
+      "value": "Eric Christian",
+      "seen_in": [
+        "title \"The Hidden Lives of Galaxies NSTA 2001 - Jim Lochner and Gail Rohrbach, NASA\", organization ODIN Desktop Services, software microsoft powerpoint, year 2001"
+      ]
+    }
+  },
+  {
+    "item_id": "ND029",
+    "person_a": 4906,
+    "person_b": 5535,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "clee",
+      "seen_in": [
+        "title \"Testing and Characterization of Resonant and Nonlinear MEMS\", organization OAO Corporation, software microsoft word 9, year 2001"
+      ]
+    },
+    "b": {
+      "value": "sang-ki lee",
+      "seen_in": [
+        "title \"OGCM study on the annual cycle of Western Hemisphere Warm Pool\", organization NOAA/AOML, software acrobat pdfmaker 7 for word, year 2006"
+      ]
+    }
+  },
+  {
+    "item_id": "ND030",
+    "person_a": 1351,
+    "person_b": 2569,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "bjones",
+      "seen_in": [
+        "title \"Species-Specific Endocrine Disruption: PCB- and PAH- Induced Estrogen Effects\", organization U.S. EPA, software microsoft word 9, year 2005",
+        "title \"Species-Specific Endocrine Disruption: PCB- and PAH- Induced Estrogen Effects\", organization U.S. EPA, software microsoft word 9, year 2005"
+      ]
+    },
+    "b": {
+      "value": "cjoice-jones",
+      "seen_in": [
+        "title \"E-Grants Project Highlights The E-Grants project is presently 44% complete. The \", organization Employment & Training Administration, software microsoft powerpoint, year 2005",
+        "title \"E-Grants Project Highlights The E-Grants project is presently 44% complete. The \", organization Employment & Training Administration, software microsoft powerpoint, year 2005"
+      ]
+    }
+  },
+  {
+    "item_id": "ND031",
+    "person_a": 4837,
+    "person_b": 6068,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Paul C. Clark",
+      "seen_in": [
+        "title \"The Security Plan: Effectively Teaching How to Write One\", organization CISR, software microsoft powerpoint, year 2002"
+      ]
+    },
+    "b": {
+      "value": "Teresa Nguyen Clark",
+      "seen_in": [
+        "title \"G-Code Specifications and Instruction for Clinical Measures\", organization CMS, software acrobat pdfmaker 6 for word, year 2006"
+      ]
+    }
+  },
+  {
+    "item_id": "ND032",
+    "person_a": 3550,
+    "person_b": 4705,
+    "stratum": "jw0.80-0.90",
+    "a": {
+      "value": "A&S Loaner",
+      "seen_in": [
+        "title \"Congressional Testimony\", organization Vanderbilt University, software acrobat pdfmaker 8 for word, year 2007"
+      ]
+    },
+    "b": {
+      "value": "ESD-loaner",
+      "seen_in": [
+        "title \"“Am I going to have to kill you\", organization LBNL, software microsoft word 10, year 2006"
+      ]
+    }
+  },
+  {
+    "item_id": "ND033",
+    "person_a": 3,
+    "person_b": 1174,
+    "stratum": "jw0.80-0.90",
+    "a": {
+      "value": "ktaylor",
+      "seen_in": [
+        "organization USDA, software microsoft word 9, year 2004",
+        "title \"CREDIT\", organization USDA\\OGC, software microsoft office word, year 2007",
+        "title \"TITLE V\", organization USDA, software microsoft office word, year 2007"
+      ]
+    },
+    "b": {
+      "value": "ataylor",
+      "seen_in": [
+        "title \"ATTACHMENT 13: Scoring Sheets\", organization DHHS, software acrobat pdfmaker 8 for word, year 2008"
+      ]
+    }
+  },
+  {
+    "item_id": "ND034",
+    "person_a": 2635,
+    "person_b": 3882,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "ROSS",
+      "seen_in": [
+        "title \"ROSS Version 2\", organization ROSS, software acrobat pdfmaker 7 for word, year 2006"
+      ]
+    },
+    "b": {
+      "value": "Elwin Ross",
+      "seen_in": [
+        "title \"@\", organization PE, software microsoft word 8, year 2000"
+      ]
+    }
+  },
+  {
+    "item_id": "ND035",
+    "person_a": 674,
+    "person_b": 2982,
+    "stratum": "jw0.80-0.90",
+    "a": {
+      "value": "DHMC",
+      "seen_in": [
+        "title \"No Slide Title\", organization DHMC, software microsoft powerpoint, year 1999"
+      ]
+    },
+    "b": {
+      "value": "whmc",
+      "seen_in": [
+        "title \"High Risk Groups for Deep Vein Thrombosis: A Surgical and Trauma Perspective\", organization TASK FORCE 44TH MEDICAL COMMAND, software microsoft office powerpoint, year 2006"
+      ]
+    }
+  },
+  {
+    "item_id": "ND036",
+    "person_a": 4707,
+    "person_b": 6152,
+    "stratum": "jw0.80-0.90",
+    "a": {
+      "value": "Bill Johnson",
+      "seen_in": [
+        "title \"Q1282\", software adobe pagemaker 6, year 1999",
+        "title \"212655-Agri\", software adobe pagemaker 6, year 2001"
+      ]
+    },
+    "b": {
+      "value": "bjohnson",
+      "seen_in": [
+        "organization US Fish and Wildlife Service, software microsoft office word, year 2015"
+      ]
+    }
+  },
+  {
+    "item_id": "ND037",
+    "person_a": 830,
+    "person_b": 4207,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Authorized Gateway Customer",
+      "seen_in": [
+        "title \"AMS EVALUATION 1997 ANNUAL REPORT\", organization FAA HQ Washington D.C., software microsoft word 6, year 1997",
+        "title \"Proposal to Miceli\", organization NIST, software microsoft word 8, year 1998",
+        "title \"PROGRESS PAYMENTS BASED ON MILESTONES\", organization ANL, software microsoft word 9, year 2001"
+      ]
+    },
+    "b": {
+      "value": "IBM Customer",
+      "seen_in": [
+        "organization ISSC, software microsoft excel, year 2000"
+      ]
+    }
+  },
+  {
+    "item_id": "ND038",
+    "person_a": 1917,
+    "person_b": 4207,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Valued Gateway Customer",
+      "seen_in": [
+        "title \"No Slide Title\", organization Fermilab, software microsoft powerpoint, year 2001",
+        "title \"No Slide Title\", software microsoft powerpoint, year 1998",
+        "title \"PRESUMPTIVE SERVICE CONNECTED DISABILITIES\", organization Department Of Veterans' Affairs, software microsoft word for windows 95, year 2001"
+      ]
+    },
+    "b": {
+      "value": "IBM Customer",
+      "seen_in": [
+        "organization ISSC, software microsoft excel, year 2000"
+      ]
+    }
+  },
+  {
+    "item_id": "ND039",
+    "person_a": 2554,
+    "person_b": 6422,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "John Young",
+      "seen_in": [
+        "title \"Delaware Invasive Species Tracking System Webpage\", organization USGS, software microsoft word 9, year 2002"
+      ]
+    },
+    "b": {
+      "value": "dyoung",
+      "seen_in": [
+        "title \"Microsoft Word - CCNWR Hunting Plan Amendment No 2 - February 2007.doc\", software pscript5 dll 5, year 2007"
+      ]
+    }
+  },
+  {
+    "item_id": "ND040",
+    "person_a": 5337,
+    "person_b": 5845,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Annie Brown",
+      "seen_in": [
+        "title \"1\", organization DOI BLM, software microsoft word 10, year 2003"
+      ]
+    },
+    "b": {
+      "value": "ebrown",
+      "seen_in": [
+        "organization nrel, software microsoft excel, year 2005",
+        "organization nrel, software microsoft excel, year 2005"
+      ]
+    }
+  },
+  {
+    "item_id": "ND041",
+    "person_a": 5236,
+    "person_b": 6402,
+    "stratum": "jw0.80-0.90",
+    "a": {
+      "value": "Dan Whalen",
+      "seen_in": [
+        "title \"BH Criteria Dec2004 v3.xls\", organization Medstat, software acrobat pdfmaker 7 for excel, year 2007"
+      ]
+    },
+    "b": {
+      "value": "Mark P. Whalen",
+      "seen_in": [
+        "software quarkxpresstm 4, year 2000"
+      ]
+    }
+  },
+  {
+    "item_id": "ND042",
+    "person_a": 596,
+    "person_b": 6004,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Cindy Johnson",
+      "seen_in": [
+        "title \"2003-141C-159C Ott cj.ppt\", software cindy johnson, year 2003"
+      ]
+    },
+    "b": {
+      "value": "Marilyn Manco-Johnson",
+      "seen_in": [
+        "title \"SPECIAL ISSUES OF INFANTS, CHILDREN AND ADOLESCENTS REGARDING DEEP VEIN THROMBOS\", organization UCHSC, year 2006"
+      ]
+    }
+  },
+  {
+    "item_id": "ND043",
+    "person_a": 248,
+    "person_b": 1447,
+    "stratum": "jw>=0.90",
+    "a": {
+      "value": "johnsonl",
+      "seen_in": [
+        "organization OSTI, software microsoft excel, year 2003"
+      ]
+    },
+    "b": {
+      "value": "jjohnson",
+      "seen_in": [
+        "title \"GRACEnet\", organization USDA, software microsoft office powerpoint, year 2005",
+        "title \"PROJ\", organization Indian Health Service, software microsoft office word, year 2009"
+      ]
+    }
+  },
+  {
+    "item_id": "ND044",
+    "person_a": 4681,
+    "person_b": 5330,
+    "stratum": "jw>=0.90",
+    "a": {
+      "value": "KyleB",
+      "seen_in": [
+        "title \"G:\\Users\\BMS_DAS\\Ecosystem Evaluation\\Ecological Review Unit\\PPL-9\\CS-29 Black B\", software kyleb, year 2003"
+      ]
+    },
+    "b": {
+      "value": "Kyle",
+      "seen_in": [
+        "title \"The role of wildland fire in caribou ecology\", organization Micron Electronics, Inc., software microsoft word 9, year 2004"
+      ]
+    }
+  },
+  {
+    "item_id": "ND045",
+    "person_a": 3125,
+    "person_b": 3126,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "sakurai",
+      "seen_in": [
+        "title \"PowerPoint ?v???[???e?[?V????\", organization ?????????w?@???w?n?????ȕ????w???U, software microsoft powerpoint, year 2006"
+      ]
+    },
+    "b": {
+      "value": "Hiro Sakurai",
+      "seen_in": [
+        "title \"PowerPoint ?v???[???e?[?V????\", organization ?????????w?@???w?n?????ȕ????w???U, software microsoft powerpoint, year 2006"
+      ]
+    }
+  },
+  {
+    "item_id": "ND046",
+    "person_a": 487,
+    "person_b": 3579,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Joseph P. Rice",
+      "seen_in": [
+        "title \"No Slide Title\", organization NIST, software microsoft powerpoint, year 2000"
+      ]
+    },
+    "b": {
+      "value": "Alice Rice",
+      "seen_in": [
+        "title \"Nuclear Data for Fusion Technologies: Requests, Status and Development Needs\", organization FZK/IRS, software microsoft powerpoint, year 2000"
+      ]
+    }
+  },
+  {
+    "item_id": "ND047",
+    "person_a": 5743,
+    "person_b": 6481,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "steven.brown",
+      "seen_in": [
+        "title \"Subject: Indiana Farm Service Agency Final Restructuring Plan\", organization USDA, software acrobat pdfmaker 6 for word, year 2007"
+      ]
+    },
+    "b": {
+      "value": "PDE/Sandy Brown",
+      "seen_in": [
+        "title \"Pennsylvania Foster & TANF counts for 2000-01\", organization PDE - Federal Programs, software microsoft excel, year 1999"
+      ]
+    }
+  },
+  {
+    "item_id": "ND048",
+    "person_a": 369,
+    "person_b": 6048,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "mgarcia",
+      "seen_in": [
+        "title \"Microsoft Word - bio_toups.doc\", software pscript5 dll 5, year 2006"
+      ]
+    },
+    "b": {
+      "value": "sherri garcia",
+      "seen_in": [
+        "title \"Duchenne Muscular Dystrophy\", software microsoft powerpoint, year 2005"
+      ]
+    }
+  },
+  {
+    "item_id": "ND049",
+    "person_a": 1444,
+    "person_b": 2735,
+    "stratum": "jw0.80-0.90",
+    "a": {
+      "value": "bonnie",
+      "seen_in": [
+        "title \"http://wwwa\", organization Home, software microsoft word 9, year 2004"
+      ]
+    },
+    "b": {
+      "value": "Connie",
+      "seen_in": [
+        "title \"NAALhealth_transcript\", software pdfcreator 2"
+      ]
+    }
+  },
+  {
+    "item_id": "ND050",
+    "person_a": 2591,
+    "person_b": 3682,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Walter Johnson",
+      "seen_in": [
+        "title \"Development and Demonstration of a Prototype Free Flight Cockpit Situational Dis\", organization NASA, software microsoft powerpoint 7, year 1995"
+      ]
+    },
+    "b": {
+      "value": "barry.w.johnson",
+      "seen_in": [
+        "title \"FY07_Milestones_091407.xls\", software pscript5 dll 5, year 2007"
+      ]
+    }
+  },
+  {
+    "item_id": "ND051",
+    "person_a": 4403,
+    "person_b": 5785,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "VJackson",
+      "seen_in": [
+        "title \"What We Know about Impaired Driving\", organization DOT/NHTSA, software microsoft office word, year 2006"
+      ]
+    },
+    "b": {
+      "value": "Byron Jackson",
+      "seen_in": [
+        "title \"PowerPoint Presentation\", organization JPL, software microsoft powerpoint, year 2000"
+      ]
+    }
+  },
+  {
+    "item_id": "ND052",
+    "person_a": 437,
+    "person_b": 793,
+    "stratum": "jw0.80-0.90",
+    "a": {
+      "value": "Jenny Butler",
+      "seen_in": [
+        "title \"Presentation to the\", organization Generic Pharmaceutical Association, software microsoft word 9, year 2004",
+        "title \"Radionuclides in Foods\", organization cfsan, software microsoft word 9, year 2004",
+        "title \"SPECIMEN HANDLING: from patient bedside to public health lab and beyond\", organization State of Michigan, software microsoft powerpoint, year 2003"
+      ]
+    },
+    "b": {
+      "value": "Jennie Butler",
+      "seen_in": [
+        "organization ICF Consulting, Inc., software microsoft excel, year 2004",
+        "title \"04n-0034-ss00001.PDF\", software 04n 0034 ss00001 doc microsoft word, year 2004",
+        "title \"DEPARTMENT OF HEALTH AND HUMAN SERVICES\", organization FDA.CDER, software microsoft word 8, year 2000"
+      ]
+    }
+  },
+  {
+    "item_id": "ND053",
+    "person_a": 5185,
+    "person_b": 6481,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "cbrown@sun10",
+      "seen_in": [
+        "title \"clim_14_105.4268_4286.tp\", software penta systems international inc"
+      ]
+    },
+    "b": {
+      "value": "PDE/Sandy Brown",
+      "seen_in": [
+        "title \"Pennsylvania Foster & TANF counts for 2000-01\", organization PDE - Federal Programs, software microsoft excel, year 1999"
+      ]
+    }
+  },
+  {
+    "item_id": "ND054",
+    "person_a": 2723,
+    "person_b": 3498,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Michael E. Smith",
+      "seen_in": [
+        "title \"What Future for \"Public Safety\" and \"Restorative Justice\" in Community Correctio\", software quarkxpressa 4 laserwriter 8, year 2001"
+      ]
+    },
+    "b": {
+      "value": "Marty Smith",
+      "seen_in": [
+        "title \"Empirical Setting\", organization Duke University, software microsoft powerpoint, year 2002"
+      ]
+    }
+  },
+  {
+    "item_id": "ND055",
+    "person_a": 5631,
+    "person_b": 6083,
+    "stratum": "jw>=0.90",
+    "a": {
+      "value": "OHRM",
+      "seen_in": [
+        "title \"awardpo1.fin\", software microsoft word, year 1997"
+      ]
+    },
+    "b": {
+      "value": "OHRMS",
+      "seen_in": [
+        "title \"Summary for Topic V: Studies on Leukoreduction Filtration Failures\", software microsoft word 8, year 2001",
+        "software microsoft word 8, year 2001"
+      ]
+    }
+  },
+  {
+    "item_id": "ND056",
+    "person_a": 705,
+    "person_b": 1923,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Systems",
+      "seen_in": [
+        "title \"EMRISE CORPORATION\", organization WILink, software microsoft office word, year 2007",
+        "title \"EMRISE CORPORATION\", organization WILink, software microsoft office word, year 2006",
+        "title \"EMRISE CORPORATION\", organization WILink, software microsoft office word, year 2006"
+      ]
+    },
+    "b": {
+      "value": "REI SYSTEMS",
+      "seen_in": [
+        "title \"New Generation CCD Imager System Photometrics Limited Tucson, AZ\", software microsoft powerpoint 4, year 1998",
+        "title \"No Slide Title\"",
+        "title \"No Slide Title\", software microsoft powerpoint 4, year 1996"
+      ]
+    }
+  },
+  {
+    "item_id": "ND057",
+    "person_a": 2221,
+    "person_b": 3353,
+    "stratum": "jw>=0.90",
+    "a": {
+      "value": "WalkerD",
+      "seen_in": [
+        "title \"Preparation of DNA probes for chromosome FISH: Whole chromosome painting probes \", organization NCI/NIH, year 2001"
+      ]
+    },
+    "b": {
+      "value": "walkerj",
+      "seen_in": [
+        "title \"Celtic Brokerage Inc. on SR-CBOE-2006-106\", software pscript5 dll 5, year 2007"
+      ]
+    }
+  },
+  {
+    "item_id": "ND058",
+    "person_a": 4744,
+    "person_b": 4945,
+    "stratum": "jw>=0.90",
+    "a": {
+      "value": "DEA",
+      "seen_in": [
+        "title \"March 2005 Microgram Bulletin\", software pscript5 dll 5, year 2005"
+      ]
+    },
+    "b": {
+      "value": "dean",
+      "seen_in": [
+        "title \"The investment opportunity in nuclear structure and reactions\", organization ORNL, software microsoft office word, year 2006"
+      ]
+    }
+  },
+  {
+    "item_id": "ND059",
+    "person_a": 5404,
+    "person_b": 5405,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Lionel Hache",
+      "seen_in": [
+        "title \"FECN11 CWIS 011800\", organization Canadian Ice Service, software microsoft office word, year 2008"
+      ]
+    },
+    "b": {
+      "value": "hachel",
+      "seen_in": [
+        "title \"Microsoft Word - 31122008_FECN19G.doc\", software pscript5 dll 5, year 2009"
+      ]
+    }
+  },
+  {
+    "item_id": "ND060",
+    "person_a": 2720,
+    "person_b": 3232,
+    "stratum": "jw>=0.90",
+    "a": {
+      "value": "twilson",
+      "seen_in": [
+        "year 2007"
+      ]
+    },
+    "b": {
+      "value": "jwilson",
+      "seen_in": [
+        "title \"C:\\Wpdata1\\comp-man\\New02\\FINISH\\XXChapter 5-218.wpd\", software wordperfect 10 c wpdata1 comp man new02 finish xxchapter 5 wpd, year 2006"
+      ]
+    }
+  },
+  {
+    "item_id": "ND061",
+    "person_a": 62,
+    "person_b": 4243,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Terry Hall",
+      "seen_in": [
+        "organization National Park Service, software microsoft word 10, year 2005"
+      ]
+    },
+    "b": {
+      "value": "Charles Hall",
+      "seen_in": [
+        "title \"Introduction to Disaster Response\", organization Hesston College, software microsoft office word, year 2007"
+      ]
+    }
+  },
+  {
+    "item_id": "ND062",
+    "person_a": 893,
+    "person_b": 6349,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Yvonne Smith",
+      "seen_in": [
+        "title \"2 2 1624 Abolished 1996-Nov-05\", organization USPTO, software acrobat pdfmaker 7 for word, year 2009"
+      ]
+    },
+    "b": {
+      "value": "Donald L. Smith",
+      "seen_in": [
+        "organization Home, software microsoft excel, year 2005"
+      ]
+    }
+  },
+  {
+    "item_id": "ND063",
+    "person_a": 1149,
+    "person_b": 2847,
+    "stratum": "jw0.80-0.90",
+    "a": {
+      "value": "WGrace",
+      "seen_in": [
+        "title \"National Institute on Drug Abuse Office of Extramural Affairs\", organization NIDA, software microsoft powerpoint, year 2002"
+      ]
+    },
+    "b": {
+      "value": "ngrace",
+      "seen_in": [
+        "title \"Opiate TIP\", organization NEATTC, software microsoft powerpoint 7, year 2005"
+      ]
+    }
+  },
+  {
+    "item_id": "ND064",
+    "person_a": 2994,
+    "person_b": 5032,
+    "stratum": "jw0.80-0.90",
+    "a": {
+      "value": "Cheryl Bell",
+      "seen_in": [
+        "title \"PowerPoint Presentation\", organization DHHS, software microsoft powerpoint, year 2002"
+      ]
+    },
+    "b": {
+      "value": "Michael Bell",
+      "seen_in": [
+        "organization PPPL, software microsoft excel, year 2007"
+      ]
+    }
+  },
+  {
+    "item_id": "ND065",
+    "person_a": 1601,
+    "person_b": 2299,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Metro Graphics, www.metrographics.com",
+      "seen_in": [
+        "title \"Managing Hazardous Materials Incidents\", software metro graphics www metrographics com, year 2001"
+      ]
+    },
+    "b": {
+      "value": "Graphics",
+      "seen_in": [
+        "software adobe pagemaker 7, year 2001"
+      ]
+    }
+  },
+  {
+    "item_id": "ND066",
+    "person_a": 177,
+    "person_b": 6349,
+    "stratum": "jw>=0.90",
+    "a": {
+      "value": "Donna Smith",
+      "seen_in": [
+        "title \"Slide 1\", organization Chesapeake Research Review, Inc., software microsoft powerpoint, year 2003"
+      ]
+    },
+    "b": {
+      "value": "Donald L. Smith",
+      "seen_in": [
+        "organization Home, software microsoft excel, year 2005"
+      ]
+    }
+  },
+  {
+    "item_id": "ND067",
+    "person_a": 5606,
+    "person_b": 6207,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "andrew.jones",
+      "seen_in": [
+        "title \"PowerPoint Presentation\", organization U.S. Department of Education, software microsoft powerpoint, year 2006",
+        "title \"To:\", organization U.S. Department of Education, software microsoft word 9, year 2008",
+        "title \"PowerPoint Presentation\", organization U.S. Department of Education, software microsoft powerpoint, year 2006"
+      ]
+    },
+    "b": {
+      "value": "Keithly Jones",
+      "seen_in": [
+        "title \"Animal Products Markets in 2005 and Forecasts for 2006\", software pscript5 dll 5, year 2006"
+      ]
+    }
+  },
+  {
+    "item_id": "ND068",
+    "person_a": 3071,
+    "person_b": 4760,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Richard Reed",
+      "seen_in": [
+        "title \"Anger Management\", organization VA Medical Center, software microsoft powerpoint, year 1999"
+      ]
+    },
+    "b": {
+      "value": "Patricia Reed",
+      "seen_in": [
+        "title \"Microsoft Word - Chapter 1.doc\", software word cgpdftops cups filter, year 2007"
+      ]
+    }
+  },
+  {
+    "item_id": "ND069",
+    "person_a": 136,
+    "person_b": 418,
+    "stratum": "jw0.80-0.90",
+    "a": {
+      "value": "NEAL GROSS",
+      "seen_in": [
+        "title \"FOOD AND DRUG ADMINISTRATION\", year 2001",
+        "year 2002",
+        "year 2001"
+      ]
+    },
+    "b": {
+      "value": "Ken Gross",
+      "seen_in": [
+        "title \"The Commercial Storage of Fruits, Vegetables, and\", software ken gross, year 2004",
+        "title \"The Commercial Storage of Fruits, Vegetables, and\", software ken gross, year 2004"
+      ]
+    }
+  },
+  {
+    "item_id": "ND070",
+    "person_a": 134,
+    "person_b": 3362,
+    "stratum": "jw0.80-0.90",
+    "a": {
+      "value": "dramos",
+      "seen_in": [
+        "title \"Session A\", organization Faa, software microsoft office word, year 2009"
+      ]
+    },
+    "b": {
+      "value": "mramos",
+      "seen_in": [
+        "title \"Microsoft Word - Final Report.doc\", software mramos, year 2005"
+      ]
+    }
+  },
+  {
+    "item_id": "ND071",
+    "person_a": 177,
+    "person_b": 2807,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Donna Smith",
+      "seen_in": [
+        "title \"Slide 1\", organization Chesapeake Research Review, Inc., software microsoft powerpoint, year 2003"
+      ]
+    },
+    "b": {
+      "value": "David P. Smith",
+      "seen_in": [
+        "title \"ABRIDGED\", organization Micron Electronics, Inc., software microsoft word 10, year 2004",
+        "title \"ABRIDGED\", organization Micron Electronics, Inc., software microsoft word 10, year 2003"
+      ]
+    }
+  },
+  {
+    "item_id": "ND072",
+    "person_a": 4234,
+    "person_b": 5055,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "SBA - LIBRARY",
+      "seen_in": [
+        "title \"This compilation includes\", organization SBA, software microsoft word 10, year 2005"
+      ]
+    },
+    "b": {
+      "value": "HyperGEAR TIFF/PDF Convert Library",
+      "seen_in": [
+        "software adobe acrobat 7, year 2006"
+      ]
+    }
+  },
+  {
+    "item_id": "ND073",
+    "person_a": 4,
+    "person_b": 6648,
+    "stratum": "jw0.80-0.90",
+    "a": {
+      "value": "J. Scott Peterson",
+      "seen_in": [
+        "title \"CASCADE BILBERRY\", organization USDA NRCS National Plant Data Center, software microsoft office word, year 2006",
+        "title \"BLACK HUCKLEBERRY\", organization USDA NRCS National Plant Data Center, software microsoft office word, year 2006",
+        "title \"CASCADE BILBERRY\", software microsoft word 8, year 2002"
+      ]
+    },
+    "b": {
+      "value": "scott.peterson",
+      "seen_in": [
+        "title \"white tridens\", organization USDA NRCS National Plant Data Center, software microsoft office word, year 2007",
+        "title \"Slim tridens\", organization USDA NRCS National Plant Data Center, software microsoft office word, year 2007",
+        "title \"silver bluestem\", organization USDA NRCS National Plant Data Center, software microsoft office word, year 2007"
+      ]
+    }
+  },
+  {
+    "item_id": "ND074",
+    "person_a": 4598,
+    "person_b": 5922,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Kim, Su Nam",
+      "seen_in": [
+        "organization Department of State, software microsoft office word, year 2008"
+      ]
+    },
+    "b": {
+      "value": "Woong Kim",
+      "seen_in": [
+        "title \"Microsoft Word - Figures second draft bw.doc\", software pscript5 dll 5, year 2007"
+      ]
+    }
+  },
+  {
+    "item_id": "ND075",
+    "person_a": 882,
+    "person_b": 3385,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Robin Brown",
+      "seen_in": [
+        "title \"2SOPS NANU TIM\", organization OSSS, software microsoft powerpoint 4, year 1996"
+      ]
+    },
+    "b": {
+      "value": "John W. Brown, Jon Lewis",
+      "seen_in": [
+        "title \"Introduction to Catalog of type specimens of Tortricidae in the National Museum \", software acehtml 4 freeware"
+      ]
+    }
+  },
+  {
+    "item_id": "ND076",
+    "person_a": 354,
+    "person_b": 4695,
+    "stratum": "jw>=0.90",
+    "a": {
+      "value": "William",
+      "seen_in": [
+        "title \"Explaining Involuntary TANF Exits Under Welfare Reform\", software microsoft powerpoint, year 2002"
+      ]
+    },
+    "b": {
+      "value": "mwilliam",
+      "seen_in": [
+        "title \"2ECcontentsF\", software mwilliam, year 2003"
+      ]
+    }
+  },
+  {
+    "item_id": "ND077",
+    "person_a": 1850,
+    "person_b": 1959,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Henry Glass",
+      "seen_in": [
+        "title \"VLHC Phase 1 Corrector Requirements\", organization fermilab, software microsoft word 8, year 2001"
+      ]
+    },
+    "b": {
+      "value": "glass",
+      "seen_in": [
+        "title \"SV_P2\", software microsoft powerpoint sv p2, year 2000",
+        "title \"Slide 1\", organization College of Human Ecology, K-State, software microsoft powerpoint, year 2004",
+        "title \"Slide 1\", organization College of Human Ecology, K-State, software microsoft powerpoint, year 2004"
+      ]
+    }
+  },
+  {
+    "item_id": "ND078",
+    "person_a": 2776,
+    "person_b": 4403,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "angela.jackson",
+      "seen_in": [
+        "title \"Length of Service Awards Selection\", organization USDA, software microsoft office word, year 2006"
+      ]
+    },
+    "b": {
+      "value": "VJackson",
+      "seen_in": [
+        "title \"What We Know about Impaired Driving\", organization DOT/NHTSA, software microsoft office word, year 2006"
+      ]
+    }
+  },
+  {
+    "item_id": "ND079",
+    "person_a": 839,
+    "person_b": 6127,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "TROBERTS",
+      "seen_in": [
+        "title \"Before the\", organization FCC, software microsoft word 8, year 2000"
+      ]
+    },
+    "b": {
+      "value": "Kelly Roberts",
+      "seen_in": [
+        "title \"Researching recruitment challenges in low-income marriage education programs:\", organization OSU, software acrobat pdfmaker 7 for word, year 2008"
+      ]
+    }
+  },
+  {
+    "item_id": "ND080",
+    "person_a": 314,
+    "person_b": 3945,
+    "stratum": "jw>=0.90",
+    "a": {
+      "value": "February 6, 2006",
+      "seen_in": [
+        "title \"U.S. and International Responses to the Global Spread of Avian Flu: Issues for C\", software pscript5 dll 5, year 2006"
+      ]
+    },
+    "b": {
+      "value": "February 5, 2004",
+      "seen_in": [
+        "title \"Pipeline Security: An Overview of Federal Activities and Current Policy Issues\", software february 5, year 2004"
+      ]
+    }
+  },
+  {
+    "item_id": "ND081",
+    "person_a": 5743,
+    "person_b": 6477,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "steven.brown",
+      "seen_in": [
+        "title \"Subject: Indiana Farm Service Agency Final Restructuring Plan\", organization USDA, software acrobat pdfmaker 6 for word, year 2007"
+      ]
+    },
+    "b": {
+      "value": "PAUL SANDERS BROWN",
+      "seen_in": [
+        "title \"2007 Census Counts for Pennsylvania(MSEXCEL)\", organization U.S. Department of Education, software microsoft excel, year 1998"
+      ]
+    }
+  },
+  {
+    "item_id": "ND082",
+    "person_a": 750,
+    "person_b": 751,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "KELLERE",
+      "seen_in": [
+        "title \"Selection of indicators\", organization PCOR, software microsoft office word, year 2006"
+      ]
+    },
+    "b": {
+      "value": "Keller, Elaine",
+      "seen_in": [
+        "title \"PDI Measures\", organization PCOR, software microsoft office word, year 2007"
+      ]
+    }
+  },
+  {
+    "item_id": "ND083",
+    "person_a": 33,
+    "person_b": 2596,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Sandy Brown",
+      "seen_in": [
+        "title \"Washington Foster & TANF counts 2000-01\", organization U.S. Department of Education, software microsoft excel, year 1998"
+      ]
+    },
+    "b": {
+      "value": "Karen Brunelle/Larry Brown",
+      "seen_in": [
+        "title \"MUTCD - Part 2F\", software microsoft powerpoint 4, year 1997"
+      ]
+    }
+  },
+  {
+    "item_id": "ND084",
+    "person_a": 5229,
+    "person_b": 6518,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Delores.Johnson",
+      "seen_in": [
+        "title \"4047q1_QUESTIONS.PDF\", software 4047q1 questions doc microsoft word, year 2004",
+        "title \"3972b1_ISMP Newsletter.PDF\", software 3972b1 ismp newsletter htm microsoft word, year 2003"
+      ]
+    },
+    "b": {
+      "value": "Jeff Johnson",
+      "seen_in": [
+        "title \"Compendium of State Best Practices\", organization DHHS/ACF-OCSE, software microsoft word 8, year 2000"
+      ]
+    }
+  },
+  {
+    "item_id": "ND085",
+    "person_a": 2312,
+    "person_b": 3482,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Suzanne Baker",
+      "seen_in": [
+        "organization Dell Computer Corporation, software microsoft excel, year 2000"
+      ]
+    },
+    "b": {
+      "value": "Rebecca Hartman-Baker",
+      "seen_in": [
+        "title \"A Crash Course in Supercomputing: MPI Programming Project\", organization Oak Ridge National Laboratory, software microsoft powerpoint, year 2006"
+      ]
+    }
+  },
+  {
+    "item_id": "ND086",
+    "person_a": 1890,
+    "person_b": 6351,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Karl Taylor",
+      "seen_in": [
+        "title \"Information of Potential use to the IPCC lead authors and the AR4\", organization LLNL, software microsoft word 10, year 2005",
+        "title \"Information of Potential use to the IPCC lead authors and the AR4\", organization LLNL, software microsoft word 10, year 2006"
+      ]
+    },
+    "b": {
+      "value": "dTaylor",
+      "seen_in": [
+        "software microsoft excel, year 1999"
+      ]
+    }
+  },
+  {
+    "item_id": "ND087",
+    "person_a": 1903,
+    "person_b": 1906,
+    "stratum": "jw>=0.90",
+    "a": {
+      "value": "Trish Johnson",
+      "seen_in": [
+        "title \"PSR - Section 7\", software microsoft powerpoint 4, year 1995",
+        "title \"Atmospheric Corrector\", software microsoft powerpoint 4, year 1995",
+        "title \"Sec-01 Introduction\", software microsoft powerpoint 4, year 1995"
+      ]
+    },
+    "b": {
+      "value": "Trish L. Johnson",
+      "seen_in": [
+        "title \"Sec-01 Introduction\", software microsoft powerpoint 4, year 1995"
+      ]
+    }
+  },
+  {
+    "item_id": "ND088",
+    "person_a": 3995,
+    "person_b": 5713,
+    "stratum": "jw0.80-0.90",
+    "a": {
+      "value": "Dana Bethea",
+      "seen_in": [
+        "title \"Microsoft Word - GULFSPAN FY06 REPORT.doc\", software pscript5 dll 5, year 2007",
+        "title \"Catch and Incidental Species Lists.xls\", software pscript5 dll 5, year 2006"
+      ]
+    },
+    "b": {
+      "value": "Lillian Bethea",
+      "seen_in": [
+        "title \"FEDERAL FUNDING REPORT TABLE OF CONTENTS\", organization U.S. House of Representatives, software microsoft word 8, year 2002",
+        "title \"FEDERAL FUNDING REPORT TABLE OF CONTENTS\", organization U.S. House of Representatives, software microsoft office word, year 2005"
+      ]
+    }
+  },
+  {
+    "item_id": "ND089",
+    "person_a": 1631,
+    "person_b": 5399,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Brian R. Adams",
+      "seen_in": [
+        "title \"ST\", software microsoft office word, year 2007"
+      ]
+    },
+    "b": {
+      "value": "Marjorie A. Adams",
+      "seen_in": [
+        "title \"Professional Report\", software microsoft word 9, year 2003"
+      ]
+    }
+  },
+  {
+    "item_id": "ND090",
+    "person_a": 5092,
+    "person_b": 5825,
+    "stratum": "jw>=0.90",
+    "a": {
+      "value": "April 1, 2005",
+      "seen_in": [
+        "title \"Venezuela: Political Conditions and U.S. Policy\", software pscript5 dll 5, year 2005"
+      ]
+    },
+    "b": {
+      "value": "April 5, 2007",
+      "seen_in": [
+        "software pscript5 dll 5, year 2007"
+      ]
+    }
+  },
+  {
+    "item_id": "ND091",
+    "person_a": 3665,
+    "person_b": 4442,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "ISSNT Client",
+      "seen_in": [
+        "title \"LBNL Project Management Training Series\", software microsoft powerpoint 4, year 1997"
+      ]
+    },
+    "b": {
+      "value": "Client",
+      "seen_in": [
+        "title \"Slide 1\", organization Chemistry @ BNL, software microsoft powerpoint, year 2003"
+      ]
+    }
+  },
+  {
+    "item_id": "ND092",
+    "person_a": 914,
+    "person_b": 1691,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "OD/USER",
+      "seen_in": [
+        "title \"New Investigators – Grants and Numbers, August 2006\", year 2005",
+        "title \"PRAC meeting minutes 01/23/2006\", software microsoft office word, year 2006",
+        "title \"BIOMEDICAL ENGINEERING\", organization NIH/OD, software microsoft office word, year 2007"
+      ]
+    },
+    "b": {
+      "value": "ODIN Seat User",
+      "seen_in": [
+        "title \"ISS002 Science Result Briefing\", organization NASA ODIN/OSF Seat, software microsoft word 9, year 2002",
+        "organization NASA/JSC, software microsoft excel, year 2000",
+        "title \"Logistics Support\", organization NASA/JSC, software microsoft powerpoint, year 2001"
+      ]
+    }
+  },
+  {
+    "item_id": "ND093",
+    "person_a": 4636,
+    "person_b": 5465,
+    "stratum": "jw>=0.90",
+    "a": {
+      "value": "hillh",
+      "seen_in": [
+        "title \"PowerPoint Presentation\", organization Stanford, software microsoft powerpoint, year 2006"
+      ]
+    },
+    "b": {
+      "value": "hillr",
+      "seen_in": [
+        "title \"PowerPoint Presentation\", organization Your Company Name, software microsoft powerpoint, year 2003"
+      ]
+    }
+  },
+  {
+    "item_id": "ND094",
+    "person_a": 493,
+    "person_b": 5981,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "FAIM Project Management",
+      "seen_in": [
+        "title \"Labeling of FSIS Regulated Foods\", software microsoft powerpoint 4, year 1996"
+      ]
+    },
+    "b": {
+      "value": "Central LAN Management",
+      "seen_in": [
+        "software microsoft excel, year 1998"
+      ]
+    }
+  },
+  {
+    "item_id": "ND095",
+    "person_a": 596,
+    "person_b": 1906,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "Cindy Johnson",
+      "seen_in": [
+        "title \"2003-141C-159C Ott cj.ppt\", software cindy johnson, year 2003"
+      ]
+    },
+    "b": {
+      "value": "Trish L. Johnson",
+      "seen_in": [
+        "title \"Sec-01 Introduction\", software microsoft powerpoint 4, year 1995"
+      ]
+    }
+  },
+  {
+    "item_id": "ND096",
+    "person_a": 439,
+    "person_b": 3654,
+    "stratum": "jw>=0.90",
+    "a": {
+      "value": "RBaker",
+      "seen_in": [
+        "organization Food Safety and Inspection Service, software microsoft word 8, year 2003"
+      ]
+    },
+    "b": {
+      "value": "Baker",
+      "seen_in": [
+        "title \"PHOBOS Silicon Sensors Production\""
+      ]
+    }
+  },
+  {
+    "item_id": "ND097",
+    "person_a": 5512,
+    "person_b": 5513,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "jason stammen",
+      "seen_in": [
+        "organization USDOT / NHTSA / VRTC, software microsoft excel, year 2006"
+      ]
+    },
+    "b": {
+      "value": "JStammen",
+      "seen_in": [
+        "organization USDOT / NHTSA / VRTC, software microsoft excel, year 2006"
+      ]
+    }
+  },
+  {
+    "item_id": "ND098",
+    "person_a": 2190,
+    "person_b": 6187,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "drussell",
+      "seen_in": [
+        "title \"Lecture Notes in Computer Science:\", organization Springer Verlag, software microsoft word 9, year 2005",
+        "title \"Slide 1\", organization NIST, software acrobat pdfmaker 8 for powerpoint, year 2008"
+      ]
+    },
+    "b": {
+      "value": "Elizabeth Russell",
+      "seen_in": [
+        "title \"OTHER RESOURCES\", organization DHHS/OS, software microsoft office powerpoint, year 2007"
+      ]
+    }
+  },
+  {
+    "item_id": "ND099",
+    "person_a": 5510,
+    "person_b": 6216,
+    "stratum": "jw>=0.90",
+    "a": {
+      "value": "rmiller",
+      "seen_in": [
+        "organization usgs, software microsoft excel, year 2004"
+      ]
+    },
+    "b": {
+      "value": "cmiller",
+      "seen_in": [
+        "title \"01-050.PDF\", software 01 doc microsoft word, year 2001"
+      ]
+    }
+  },
+  {
+    "item_id": "ND100",
+    "person_a": 1336,
+    "person_b": 1567,
+    "stratum": "jw<0.80",
+    "a": {
+      "value": "David Nelson",
+      "seen_in": [
+        "organization USDA, software microsoft excel, year 2002",
+        "organization USDA, software microsoft excel, year 2002"
+      ]
+    },
+    "b": {
+      "value": "nelson",
+      "seen_in": [
+        "title \"qie7 pinout.PDF\", software acrobat pdfwriter 3 for windows nt, year 2000"
+      ]
+    }
+  }
+]

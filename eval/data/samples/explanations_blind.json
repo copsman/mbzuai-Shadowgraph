@@ -1,0 +1,619 @@
+[
+  {
+    "item_id": "EX001",
+    "edge_id": 11391,
+    "rule": "authored_by",
+    "source": "011843.doc (\"PROPOSALS OF THE NATIONAL ASSOCIATION OF HOME BUILDERS TO TH\")",
+    "target": "mmorris",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "mmorris",
+          "file_id": 11683
+        }
+      ]
+    },
+    "explanation_A": "They are connected because the document metadata field author is 'mmorris', suggesting mmorris authored the file '011843.doc (\"PROPOSALS OF THE NATIONAL ASSOCIATION OF HOME BUILDERS TO TH\")'.",
+    "explanation_B": "011843.doc (\"PROPOSALS OF THE NATIONAL ASSOCIATION OF HOME BUILDERS TO TH\") lists \"mmorris\" as its author."
+  },
+  {
+    "item_id": "EX002",
+    "edge_id": 8499,
+    "rule": "created_with",
+    "source": "008696.html (\"Srinivas S. Rao D.V.M., Ph.D, M.B.A., Diplomate, ACVP, Labor\")",
+    "target": "microsoft visual studio net 7",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "microsoft visual studio net 7",
+          "file_id": 8581
+        }
+      ]
+    },
+    "explanation_A": "008696.html (\"Srinivas S. Rao D.V.M., Ph.D, M.B.A., Diplomate, ACVP, Labor\") was created with \"microsoft visual studio net 7\".",
+    "explanation_B": "They are connected by created_with because the metadata lists software as \"microsoft visual studio net 7\", suggesting that this tool created the document."
+  },
+  {
+    "item_id": "EX003",
+    "edge_id": 12764,
+    "rule": "created_with",
+    "source": "013259.jpg",
+    "target": "adobe photoshop 7",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "adobe photoshop 7",
+          "file_id": 13085
+        }
+      ]
+    },
+    "explanation_A": "013259.jpg was created with \"adobe photoshop 7\".",
+    "explanation_B": "013259.jpg is connected to \"adobe photoshop 7\" because its software metadata is \"adobe photoshop 7\", suggesting it was created with that application."
+  },
+  {
+    "item_id": "EX004",
+    "edge_id": 11354,
+    "rule": "authored_by",
+    "source": "011825.doc (\"The Role of Alternative Dispute Resolution (ADR)\")",
+    "target": "dfl",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "dfl",
+          "file_id": 11667
+        }
+      ]
+    },
+    "explanation_A": "011825.doc (\"The Role of Alternative Dispute Resolution (ADR)\") lists \"dfl\" as its author.",
+    "explanation_B": "\"011825.doc\" and \"dfl\" are connected because the metadata field \"author\" has value \"dfl\", suggesting \"dfl\" authored the document."
+  },
+  {
+    "item_id": "EX005",
+    "edge_id": 15139,
+    "rule": "captured_with",
+    "source": "015913.jpg",
+    "target": "Canon Canon PowerShot S40",
+    "evidence": {
+      "fields": [
+        {
+          "field": "camera",
+          "value": "Canon Canon PowerShot S40",
+          "file_id": 15705
+        }
+      ]
+    },
+    "explanation_A": "015913.jpg is connected to Canon Canon PowerShot S40 because its camera metadata is \"Canon Canon PowerShot S40\", suggesting it was captured with that camera.",
+    "explanation_B": "015913.jpg was captured with the camera \"Canon Canon PowerShot S40\"."
+  },
+  {
+    "item_id": "EX006",
+    "edge_id": 19225,
+    "rule": "duplicate_of",
+    "source": "007387.png",
+    "target": "007384.png",
+    "evidence": {
+      "fields": [
+        {
+          "field": "sha256",
+          "value": "0c8a0656eac674cab57d45da634dd1d0d9f953cc9becf79cc10cbc1482aea0bc",
+          "file_id": 7284
+        },
+        {
+          "field": "sha256",
+          "value": "0c8a0656eac674cab57d45da634dd1d0d9f953cc9becf79cc10cbc1482aea0bc",
+          "file_id": 7281
+        }
+      ]
+    },
+    "explanation_A": "007387.png and 007384.png have the same content hash.",
+    "explanation_B": "The items are connected as duplicate_of because both share the same sha256, \"0c8a0656eac674cab57d45da634dd1d0d9f953cc9becf79cc10cbc1482aea0bc\", suggesting identical file content."
+  },
+  {
+    "item_id": "EX007",
+    "edge_id": 8381,
+    "rule": "captured_with",
+    "source": "008522.jpg",
+    "target": "NIKON E995",
+    "evidence": {
+      "fields": [
+        {
+          "field": "camera",
+          "value": "NIKON E995",
+          "file_id": 8407
+        }
+      ]
+    },
+    "explanation_A": "\"008522.jpg\" is connected to \"NIKON E995\" because the metadata field \"camera\" has the value \"NIKON E995\", suggesting the image was captured with that camera.",
+    "explanation_B": "008522.jpg was captured with the camera \"NIKON E995\"."
+  },
+  {
+    "item_id": "EX008",
+    "edge_id": 15110,
+    "rule": "last_modified_by",
+    "source": "015832.doc",
+    "target": "Stephen Edgerton",
+    "evidence": {
+      "fields": [
+        {
+          "field": "last_modified_by",
+          "value": "Stephen Edgerton",
+          "file_id": 15624
+        }
+      ]
+    },
+    "explanation_A": "They are connected because the document's last_modified_by value is \"Stephen Edgerton\", matching the target and suggesting Stephen Edgerton last modified 015832.doc.",
+    "explanation_B": "015832.doc was last edited by \"Stephen Edgerton\"."
+  },
+  {
+    "item_id": "EX009",
+    "edge_id": 5839,
+    "rule": "authored_by",
+    "source": "005777.pdf (\"Microsoft PowerPoint - C_Welsh- SADA.ppt\")",
+    "target": "jandrade",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "jandrade",
+          "file_id": 5688
+        }
+      ]
+    },
+    "explanation_A": "The document is connected to jandrade because its author metadata is \"jandrade\", suggesting jandrade authored 005777.pdf.",
+    "explanation_B": "005777.pdf (\"Microsoft PowerPoint - C_Welsh- SADA.ppt\") lists \"jandrade\" as its author."
+  },
+  {
+    "item_id": "EX010",
+    "edge_id": 16913,
+    "rule": "authored_by",
+    "source": "017460.html (\"What Makes An Old Geyser Faithful\")",
+    "target": "Al Nash",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "Al Nash",
+          "file_id": 17228
+        }
+      ]
+    },
+    "explanation_A": "017460.html (\"What Makes An Old Geyser Faithful\") lists \"Al Nash\" as its author.",
+    "explanation_B": "The document \"017460.html (\"What Makes An Old Geyser Faithful\")\" is connected to \"Al Nash\" because its author field is \"Al Nash\", suggesting authorship."
+  },
+  {
+    "item_id": "EX011",
+    "edge_id": 14422,
+    "rule": "created_with",
+    "source": "014997.html (\"Chateau\")",
+    "target": "commonspot content server release 4",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "commonspot content server release 4",
+          "file_id": 14797
+        }
+      ]
+    },
+    "explanation_A": "They are connected because 014997.html (\"Chateau\") has software metadata \"commonspot content server release 4\", which suggests it was created with that software.",
+    "explanation_B": "014997.html (\"Chateau\") was created with \"commonspot content server release 4\"."
+  },
+  {
+    "item_id": "EX012",
+    "edge_id": 19229,
+    "rule": "duplicate_of",
+    "source": "008263.text (\"PURPLE CONEFLOWER\")",
+    "target": "008185.doc (\"PURPLE CONEFLOWER\")",
+    "evidence": {
+      "fields": [
+        {
+          "field": "sha256",
+          "value": "09a9a776c16be16b4f0d6323485beb679224f26cd96bbfd506fbc71020bf2aec",
+          "file_id": 8151
+        },
+        {
+          "field": "sha256",
+          "value": "09a9a776c16be16b4f0d6323485beb679224f26cd96bbfd506fbc71020bf2aec",
+          "file_id": 8075
+        }
+      ]
+    },
+    "explanation_A": "They are connected as duplicate_of because both items share the same sha256 value \"09a9a776c16be16b4f0d6323485beb679224f26cd96bbfd506fbc71020bf2aec\", suggesting identical content.",
+    "explanation_B": "008263.text (\"PURPLE CONEFLOWER\") and 008185.doc (\"PURPLE CONEFLOWER\") have the same content hash."
+  },
+  {
+    "item_id": "EX013",
+    "edge_id": 1520,
+    "rule": "created_with",
+    "source": "001522.html (\"UNITED STATES OF AMERICA\")",
+    "target": "microsoft word 11",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "microsoft word 11",
+          "file_id": 1493
+        }
+      ]
+    },
+    "explanation_A": "They are connected because the document metadata lists software as \"microsoft word 11,\" suggesting the source was created with that application.",
+    "explanation_B": "001522.html (\"UNITED STATES OF AMERICA\") was created with \"microsoft word 11\"."
+  },
+  {
+    "item_id": "EX014",
+    "edge_id": 14790,
+    "rule": "created_with",
+    "source": "015472.pdf (\"E:CalWind 34sec9.PDF\")",
+    "target": "e calwind 34sec9 wpd",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "e calwind 34sec9 wpd",
+          "file_id": 15268
+        }
+      ]
+    },
+    "explanation_A": "015472.pdf (\"E:CalWind 34sec9.PDF\") was created with \"e calwind 34sec9 wpd\".",
+    "explanation_B": "They are connected because the source file \"E:CalWind 34sec9.PDF\" has software metadata \"e calwind 34sec9 wpd\", suggesting it was created with that software."
+  },
+  {
+    "item_id": "EX015",
+    "edge_id": 5607,
+    "rule": "authored_by",
+    "source": "005522.pdf (\"IMAGE: Seeing the Invisible\")",
+    "target": "Sten Odenwald",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "Sten Odenwald",
+          "file_id": 5439
+        }
+      ]
+    },
+    "explanation_A": "They are connected by the shared author metadata \"Sten Odenwald\", suggesting the document \"005522.pdf (\"IMAGE: Seeing the Invisible\")\" was authored by Sten Odenwald.",
+    "explanation_B": "005522.pdf (\"IMAGE: Seeing the Invisible\") lists \"Sten Odenwald\" as its author."
+  },
+  {
+    "item_id": "EX016",
+    "edge_id": 19235,
+    "rule": "duplicate_of",
+    "source": "012946.txt",
+    "target": "012900.html",
+    "evidence": {
+      "fields": [
+        {
+          "field": "sha256",
+          "value": "0fdfb96c51d4971376419a271ac7109cbb164ea342b4a75f600a9e1d30c371e9",
+          "file_id": 12776
+        },
+        {
+          "field": "sha256",
+          "value": "0fdfb96c51d4971376419a271ac7109cbb164ea342b4a75f600a9e1d30c371e9",
+          "file_id": 12731
+        }
+      ]
+    },
+    "explanation_A": "The items are connected as duplicate_of because both share sha256 \"0fdfb96c51d4971376419a271ac7109cbb164ea342b4a75f600a9e1d30c371e9\", suggesting they are identical content.",
+    "explanation_B": "012946.txt and 012900.html have the same content hash."
+  },
+  {
+    "item_id": "EX017",
+    "edge_id": 13854,
+    "rule": "last_modified_by",
+    "source": "014392.xls",
+    "target": "jan.whitcomb",
+    "evidence": {
+      "fields": [
+        {
+          "field": "last_modified_by",
+          "value": "jan.whitcomb",
+          "file_id": 14202
+        }
+      ]
+    },
+    "explanation_A": "They are connected because 014392.xls has last_modified_by \"jan.whitcomb\", matching the target \"jan.whitcomb\", which suggests jan.whitcomb last modified the file.",
+    "explanation_B": "014392.xls was last edited by \"jan.whitcomb\"."
+  },
+  {
+    "item_id": "EX018",
+    "edge_id": 2286,
+    "rule": "captured_with",
+    "source": "002311.jpg",
+    "target": "Hewlett-Packard HP PhotoSmart C850 (V05.32)",
+    "evidence": {
+      "fields": [
+        {
+          "field": "camera",
+          "value": "Hewlett-Packard HP PhotoSmart C850 (V05.32)",
+          "file_id": 2267
+        }
+      ]
+    },
+    "explanation_A": "002311.jpg was captured with the camera \"Hewlett-Packard HP PhotoSmart C850 (V05.32)\".",
+    "explanation_B": "They are connected because the image metadata field \"camera\" equals \"Hewlett-Packard HP PhotoSmart C850 (V05.32)\", suggesting the photo was captured with that device."
+  },
+  {
+    "item_id": "EX019",
+    "edge_id": 19520,
+    "rule": "created_near",
+    "source": "012316.ppt (\"PowerPoint Presentation\")",
+    "target": "012317.ppt (\"PowerPoint Presentation\")",
+    "evidence": {
+      "detail": {
+        "context": "software+author",
+        "gap_minutes": 0
+      },
+      "fields": [
+        {
+          "field": "created_at",
+          "value": "2006-08-16T14:38:19.000Z",
+          "file_id": 12151
+        },
+        {
+          "field": "created_at",
+          "value": "2006-08-16T14:38:19.000Z",
+          "file_id": 12152
+        },
+        {
+          "field": "software+author",
+          "value": "microsoft powerpoint / Anita Davis",
+          "file_id": 12151
+        },
+        {
+          "field": "software+author",
+          "value": "microsoft powerpoint / Anita Davis",
+          "file_id": 12152
+        }
+      ]
+    },
+    "explanation_A": "They are connected because both have identical created_at \"2006-08-16T14:38:19.000Z\" and software+author \"microsoft powerpoint / Anita Davis\", suggesting they were created near each other.",
+    "explanation_B": "012316.ppt (\"PowerPoint Presentation\") and 012317.ppt (\"PowerPoint Presentation\") were created 0 minutes apart with the same software and author (\"microsoft powerpoint / Anita Davis\")."
+  },
+  {
+    "item_id": "EX020",
+    "edge_id": 3612,
+    "rule": "last_modified_by",
+    "source": "003663.ppt (\"WORKERS’ COMPENSATION\")",
+    "target": "Computer User",
+    "evidence": {
+      "fields": [
+        {
+          "field": "last_modified_by",
+          "value": "Computer User",
+          "file_id": 3605
+        }
+      ]
+    },
+    "explanation_A": "They are connected because the document 003663.ppt records last_modified_by as \"Computer User,\" which matches the target and suggests that editor.",
+    "explanation_B": "003663.ppt (\"WORKERS’ COMPENSATION\") was last edited by \"Computer User\"."
+  },
+  {
+    "item_id": "EX021",
+    "edge_id": 5544,
+    "rule": "authored_by",
+    "source": "005488.ppt (\"No Slide Title\")",
+    "target": "cstahl",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "cstahl",
+          "file_id": 5406
+        }
+      ]
+    },
+    "explanation_A": "005488.ppt (\"No Slide Title\") lists \"cstahl\" as its author.",
+    "explanation_B": "They are connected because the source metadata field \"author\" is \"cstahl\", matching the target \"cstahl\", which suggests cstahl authored \"005488.ppt (\"No Slide Title\")\"."
+  },
+  {
+    "item_id": "EX022",
+    "edge_id": 19230,
+    "rule": "duplicate_of",
+    "source": "008696.html (\"Srinivas S. Rao D.V.M., Ph.D, M.B.A., Diplomate, ACVP, Labor\")",
+    "target": "008689.html (\"Srinivas S. Rao D.V.M., Ph.D, M.B.A., Diplomate, ACVP, Labor\")",
+    "evidence": {
+      "fields": [
+        {
+          "field": "sha256",
+          "value": "383173ba80c545bf7ae2cb95b5fd33cdb39453e6897a8b608864149d32752ae6",
+          "file_id": 8581
+        },
+        {
+          "field": "sha256",
+          "value": "383173ba80c545bf7ae2cb95b5fd33cdb39453e6897a8b608864149d32752ae6",
+          "file_id": 8574
+        }
+      ]
+    },
+    "explanation_A": "008696.html (\"Srinivas S. Rao D.V.M., Ph.D, M.B.A., Diplomate, ACVP, Labor\") and 008689.html (\"Srinivas S. Rao D.V.M., Ph.D, M.B.A., Diplomate, ACVP, Labor\") have the same content hash.",
+    "explanation_B": "Both items share the same sha256 \"383173ba80c545bf7ae2cb95b5fd33cdb39453e6897a8b608864149d32752ae6\", suggesting they are duplicates."
+  },
+  {
+    "item_id": "EX023",
+    "edge_id": 18175,
+    "rule": "created_with",
+    "source": "018868.pdf",
+    "target": "fetch doc cvs revision 1",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "fetch doc cvs revision 1",
+          "file_id": 18622
+        }
+      ]
+    },
+    "explanation_A": "018868.pdf is connected to fetch doc cvs revision 1 because its software metadata is \"fetch doc cvs revision 1\", suggesting it was created with that software.",
+    "explanation_B": "018868.pdf was created with \"fetch doc cvs revision 1\"."
+  },
+  {
+    "item_id": "EX024",
+    "edge_id": 8785,
+    "rule": "created_with",
+    "source": "009115.html (\"Congressman Mark Steven Kirk - 10th District of Illinois\")",
+    "target": "mshtml 6",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "mshtml 6",
+          "file_id": 8996
+        }
+      ]
+    },
+    "explanation_A": "009115.html (\"Congressman Mark Steven Kirk - 10th District of Illinois\") was created with \"mshtml 6\".",
+    "explanation_B": "They are connected because 009115.html (\"Congressman Mark Steven Kirk - 10th District of Illinois\") has metadata software \"mshtml 6\", matching the target \"mshtml 6\"."
+  },
+  {
+    "item_id": "EX025",
+    "edge_id": 19541,
+    "rule": "created_near",
+    "source": "015909.jpg",
+    "target": "015922.jpg",
+    "evidence": {
+      "detail": {
+        "context": "device",
+        "gap_minutes": 4
+      },
+      "fields": [
+        {
+          "field": "created_at",
+          "value": "2003-09-01T17:54:12.000Z",
+          "file_id": 15701
+        },
+        {
+          "field": "created_at",
+          "value": "2003-09-01T17:58:13.000Z",
+          "file_id": 15714
+        },
+        {
+          "field": "camera",
+          "value": "Canon Canon PowerShot S40",
+          "file_id": 15701
+        },
+        {
+          "field": "camera",
+          "value": "Canon Canon PowerShot S40",
+          "file_id": 15714
+        }
+      ]
+    },
+    "explanation_A": "015909.jpg and 015922.jpg were created 4 minutes apart with the same camera (\"Canon Canon PowerShot S40\").",
+    "explanation_B": "They are connected because both have created_at values near each other—\"2003-09-01T17:54:12.000Z\" and \"2003-09-01T17:58:13.000Z\"—and both use camera \"Canon Canon PowerShot S40\", suggesting the same device and time."
+  },
+  {
+    "item_id": "EX026",
+    "edge_id": 4700,
+    "rule": "created_with",
+    "source": "004676.pdf (\"75461632.PDF\")",
+    "target": "75461632 doc microsoft word",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "75461632 doc microsoft word",
+          "file_id": 4609
+        }
+      ]
+    },
+    "explanation_A": "004676.pdf (\"75461632.PDF\") was created with \"75461632 doc microsoft word\".",
+    "explanation_B": "They are connected because the document metadata lists software as \"75461632 doc microsoft word,\" suggesting 004676.pdf (\"75461632.PDF\") was created with that software."
+  },
+  {
+    "item_id": "EX027",
+    "edge_id": 9307,
+    "rule": "captured_with",
+    "source": "009600.jpg",
+    "target": "Hewlett-Packard Company HP PhotoSmart 315",
+    "evidence": {
+      "fields": [
+        {
+          "field": "camera",
+          "value": "Hewlett-Packard Company HP PhotoSmart 315",
+          "file_id": 9478
+        }
+      ]
+    },
+    "explanation_A": "\"009600.jpg\" is connected to \"Hewlett-Packard Company HP PhotoSmart 315\" because its camera metadata is \"Hewlett-Packard Company HP PhotoSmart 315\", suggesting it was captured with that device.",
+    "explanation_B": "009600.jpg was captured with the camera \"Hewlett-Packard Company HP PhotoSmart 315\"."
+  },
+  {
+    "item_id": "EX028",
+    "edge_id": 19341,
+    "rule": "created_near",
+    "source": "005719.pdf (\"CAMPBELL MANSION\")",
+    "target": "009061.pdf (\"CHRIST CHURCH CATHEDRAL\")",
+    "evidence": {
+      "detail": {
+        "context": "software",
+        "gap_minutes": 2.8
+      },
+      "fields": [
+        {
+          "field": "created_at",
+          "value": "2001-09-21T14:34:10.000Z",
+          "file_id": 5631
+        },
+        {
+          "field": "created_at",
+          "value": "2001-09-21T14:36:56.000Z",
+          "file_id": 8943
+        },
+        {
+          "field": "software",
+          "value": "adobeps5 dll 5",
+          "file_id": 5631
+        },
+        {
+          "field": "software",
+          "value": "adobeps5 dll 5",
+          "file_id": 8943
+        }
+      ]
+    },
+    "explanation_A": "005719.pdf (\"CAMPBELL MANSION\") and 009061.pdf (\"CHRIST CHURCH CATHEDRAL\") were created 2.8 minutes apart with the same authoring software (\"adobeps5 dll 5\").",
+    "explanation_B": "Both files share software \"adobeps5 dll 5\" and were created near each other at \"2001-09-21T14:34:10.000Z\" and \"2001-09-21T14:36:56.000Z\", suggesting a close creation time."
+  },
+  {
+    "item_id": "EX029",
+    "edge_id": 16340,
+    "rule": "authored_by",
+    "source": "016863.pdf (\"PINYIN CONVERSION PROJECT\")",
+    "target": "Authorized OCLC User",
+    "evidence": {
+      "fields": [
+        {
+          "field": "author",
+          "value": "Authorized OCLC User",
+          "file_id": 16636
+        }
+      ]
+    },
+    "explanation_A": "They are connected by the author metadata, which lists \"Authorized OCLC User\" for \"016863.pdf (\"PINYIN CONVERSION PROJECT\")\", suggesting authorship.",
+    "explanation_B": "016863.pdf (\"PINYIN CONVERSION PROJECT\") lists \"Authorized OCLC User\" as its author."
+  },
+  {
+    "item_id": "EX030",
+    "edge_id": 7982,
+    "rule": "created_with",
+    "source": "008104.html (\"Research Abstracts 2000 DOE Human Genome Program\")",
+    "target": "mozilla 4 en netscape",
+    "evidence": {
+      "fields": [
+        {
+          "field": "software",
+          "value": "mozilla 4 en netscape",
+          "file_id": 7994
+        }
+      ]
+    },
+    "explanation_A": "The items are connected by the shared software metadata \"mozilla 4 en netscape\", which suggests \"008104.html (\"Research Abstracts 2000 DOE Human Genome Program\")\" was created with it.",
+    "explanation_B": "008104.html (\"Research Abstracts 2000 DOE Human Genome Program\") was created with \"mozilla 4 en netscape\"."
+  }
+]

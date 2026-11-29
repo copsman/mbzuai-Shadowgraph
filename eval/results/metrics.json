@@ -1,7 +1,20 @@
 {
   "answers.summary_grounded_rate": 1,
+  "category.jev.accuracy": 0.7135,
+  "category.jev.beats_baseline": false,
+  "design.all_pairs_edges": 1531956,
+  "design.edge_reduction_factor": 78.2848,
+  "design.stored_edges": 19569,
+  "extraction.files_per_second": 121.9514,
+  "extraction.parse_rate": 0.9913,
+  "identity.jev.accuracy": 0.7677,
+  "identity.jev.beats_baseline": false,
+  "links.valid_rate": 0.8866,
   "nl2sql.adversarial_blocked_rate": 1,
   "nl2sql.execution_accuracy": 0.8667,
   "nl2sql.valid_sql_rate": 0.9667,
-  "nl2sql.writes_executed": 0
+  "nl2sql.writes_executed": 0,
+  "perf.neighborhood_p95_ms": 5.0089,
+  "perf.search_p95_ms": 153.7877,
+  "tests.core_ai_line_coverage": 0.8058
 }
