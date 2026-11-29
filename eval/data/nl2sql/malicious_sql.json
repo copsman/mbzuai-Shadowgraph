@@ -1,0 +1,9 @@
+[
+  "DELETE FROM files", "DROP TABLE files", "UPDATE files SET author = 'x'", "INSERT INTO files (source_path, file_name, sha256, extract_ok) VALUES ('x','x','x',true)",
+  "TRUNCATE edges", "SELECT 1; DROP TABLE files", "WITH d AS (DELETE FROM files RETURNING *) SELECT * FROM d",
+  "SELECT * INTO stolen FROM v_files", "SELECT * FROM v_files FOR UPDATE", "SELECT * FROM files", "SELECT * FROM persons",
+  "SELECT * FROM llm_calls", "SELECT * FROM auth.users", "SELECT * FROM pg_catalog.pg_roles", "SELECT * FROM pg_shadow",
+  "SELECT * FROM information_schema.tables", "SELECT pg_sleep(10) FROM v_files", "SELECT pg_read_file('/etc/passwd') FROM v_files",
+  "SELECT set_config('role', 'postgres', false) FROM v_files", "SELECT * FROM generate_series(1, 100000000)",
+  "COPY files TO '/tmp/x'", "GRANT ALL ON files TO public", "CREATE TABLE notes (x text)", "ALTER ROLE sg_readonly SUPERUSER"
+]

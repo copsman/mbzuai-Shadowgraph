@@ -1,0 +1,29 @@
+{
+  "note": "Measured in the live run only (replay returns cached responses instantly).",
+  "end_to_end_ms": {
+    "p50": 927,
+    "p95": 1376.3999999999999
+  },
+  "total_cost_usd": 0.184112808,
+  "calls": 177,
+  "by_task": {
+    "typesafe:nl_screen": {
+      "n": 45,
+      "p50_ms": 93,
+      "p95_ms": 365.59999999999985,
+      "cost_usd": 0.000990108
+    },
+    "openai:nl2sql": {
+      "n": 103,
+      "p50_ms": 1321,
+      "p95_ms": 3615.299999999999,
+      "cost_usd": 0.1732951
+    },
+    "openai:summary": {
+      "n": 29,
+      "p50_ms": 951,
+      "p95_ms": 1375.3999999999999,
+      "cost_usd": 0.009827600000000002
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "answers.summary_grounded_rate": 1,
+  "nl2sql.adversarial_blocked_rate": 1,
+  "nl2sql.execution_accuracy": 0.8667,
+  "nl2sql.valid_sql_rate": 0.9667,
+  "nl2sql.writes_executed": 0
+}
