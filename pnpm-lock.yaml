@@ -14,6 +14,15 @@ importers:
       '@playwright/test':
         specifier: 1.63.0
         version: 1.63.0
+      '@sg/ai':
+        specifier: workspace:*
+        version: link:packages/ai
+      '@sg/core':
+        specifier: workspace:*
+        version: link:packages/core
+      '@sg/db':
+        specifier: workspace:*
+        version: link:packages/db
       '@types/node':
         specifier: ^22.15.0
         version: 22.20.7
