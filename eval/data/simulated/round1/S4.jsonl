@@ -1,0 +1,39 @@
+{"t": "2026-11-29T05:11:02.828740+00:00", "tool": "mark", "event": "start", "task": "B1", "answer": null}
+{"t": "2026-11-29T05:11:02.974380+00:00", "tool": "sheet", "cmd": "find", "args": ["Johnson"], "rows": 50}
+{"t": "2026-11-29T05:11:03.103650+00:00", "tool": "sheet", "cmd": "find", "args": ["Trish"], "rows": 6}
+{"t": "2026-11-29T05:11:10.275952+00:00", "tool": "mark", "event": "end", "task": "B1", "answer": "004591.ppt,004594.ppt,004595.ppt,009940.xls,010467.ppt,019533.ppt"}
+{"t": "2026-11-29T05:11:10.307553+00:00", "tool": "mark", "event": "start", "task": "B2", "answer": null}
+{"t": "2026-11-29T05:11:10.431452+00:00", "tool": "sheet", "cmd": "find", "args": ["003993.xls"], "rows": 1}
+{"t": "2026-11-29T05:11:10.557009+00:00", "tool": "sheet", "cmd": "find", "args": ["003993.xls"], "rows": 1}
+{"t": "2026-11-29T05:11:10.649015+00:00", "tool": "sheet", "cmd": "near", "args": ["created_at", "1998-07-13 15:38:36+00", "12"], "rows": 24}
+{"t": "2026-11-29T05:11:13.283133+00:00", "tool": "mark", "event": "end", "task": "B2", "answer": "010276.xls,013356.xls,017615.xls"}
+{"t": "2026-11-29T05:11:13.317765+00:00", "tool": "mark", "event": "start", "task": "B3", "answer": null}
+{"t": "2026-11-29T05:11:13.495635+00:00", "tool": "sheet", "cmd": "find", "args": ["013764.html"], "rows": 1}
+{"t": "2026-11-29T05:11:13.628576+00:00", "tool": "sheet", "cmd": "find", "args": ["0134c88d032fe80d8797fa897312d6943eb52f7aaf020d87d0d18e5f5ac7"], "rows": 2}
+{"t": "2026-11-29T05:11:15.811772+00:00", "tool": "mark", "event": "end", "task": "B3", "answer": "003937.html"}
+{"t": "2026-11-29T05:11:15.836279+00:00", "tool": "mark", "event": "start", "task": "A1", "answer": null}
+{"t":"2026-11-29T05:11:18.520Z","tool":"browser","cmd":"open","args":["/?q=Neal Gross"],"ok":true}
+{"t":"2026-11-29T05:11:19.381Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-11-29T05:11:22.493Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-11-29T05:11:22.954Z","tool":"browser","cmd":"open","args":["/?q=Gross"],"ok":true}
+{"t":"2026-11-29T05:11:23.861Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-11-29T05:11:27.138Z","tool":"browser","cmd":"open","args":["/?q=Neal Gross"],"ok":true}
+{"t":"2026-11-29T05:11:28.070Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-11-29T05:11:30.470Z","tool":"browser","cmd":"open","args":["/files/6702"],"ok":true}
+{"t":"2026-11-29T05:11:31.392Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-11-29T05:11:31.661Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-11-29T05:11:34.810Z","tool":"browser","cmd":"open","args":["/people/person-136"],"ok":true}
+{"t":"2026-11-29T05:11:35.624Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t": "2026-11-29T05:11:38.823044+00:00", "tool": "mark", "event": "end", "task": "A1", "answer": "006800.doc,005313.doc,011900.doc,018686.doc,000258.rtf,000257.rtf,004156.rtf"}
+{"t": "2026-11-29T05:11:38.851803+00:00", "tool": "mark", "event": "start", "task": "A2", "answer": null}
+{"t":"2026-11-29T05:11:39.351Z","tool":"browser","cmd":"open","args":["/?q=002441.ppt"],"ok":true}
+{"t":"2026-11-29T05:11:40.224Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-11-29T05:11:42.816Z","tool":"browser","cmd":"open","args":["/files/2393"],"ok":true}
+{"t":"2026-11-29T05:11:43.642Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t": "2026-11-29T05:11:46.464223+00:00", "tool": "mark", "event": "end", "task": "A2", "answer": "006024.ppt"}
+{"t": "2026-11-29T05:11:46.488029+00:00", "tool": "mark", "event": "start", "task": "A3", "answer": null}
+{"t":"2026-11-29T05:11:46.958Z","tool":"browser","cmd":"open","args":["/?q=006786.pdf"],"ok":true}
+{"t":"2026-11-29T05:11:47.840Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-11-29T05:11:50.257Z","tool":"browser","cmd":"open","args":["/files/6688"],"ok":true}
+{"t":"2026-11-29T05:11:51.062Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t": "2026-11-29T05:11:54.191794+00:00", "tool": "mark", "event": "end", "task": "A3", "answer": "006785.pdf"}

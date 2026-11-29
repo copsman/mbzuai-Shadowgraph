@@ -71,6 +71,24 @@ export default async function FilePage({ params }: { params: Promise<{ id: strin
           ) : null}
         </div>
         <div className="panel">
+          {d.session.length ? (
+            <div data-testid="session" style={{ marginBottom: 12 }}>
+              <h2 style={{ marginTop: 0 }}>Same work session ({d.session.length + 1} files)</h2>
+              <p className="small muted">
+                Files created within 10 minutes of each other, in a chain, with the same device or
+                software.
+              </p>
+              <p className="small">
+                {d.session.map((x) => (
+                  <span key={x.id}>
+                    <Link href={`/files/${x.id}`}>{x.file_name}</Link>{" "}
+                    <span className="muted">({fmtDate(x.created_at)})</span>
+                    {"  "}
+                  </span>
+                ))}
+              </p>
+            </div>
+          ) : null}
           <h2 style={{ marginTop: 0 }}>Connections</h2>
           <table>
             <thead>

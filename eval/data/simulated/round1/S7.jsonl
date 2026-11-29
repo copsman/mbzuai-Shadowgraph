@@ -1,0 +1,43 @@
+{"t": "2026-11-29T05:14:21.170698+00:00", "tool": "mark", "event": "start", "task": "B1", "answer": null}
+{"t":"2026-11-29T05:14:21.751Z","tool":"browser","cmd":"open","args":["/?q=Trish Johnson"],"ok":true}
+{"t":"2026-11-29T05:14:22.632Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-11-29T05:14:25.686Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-11-29T05:14:25.989Z","tool":"browser","cmd":"click","args":["Trish L. Johnson"],"ok":true}
+{"t":"2026-11-29T05:14:26.743Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-11-29T05:14:29.532Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-11-29T05:14:32.044Z","tool":"browser","cmd":"open","args":["/files/4528"],"ok":true}
+{"t":"2026-11-29T05:14:32.979Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-11-29T05:14:33.251Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-11-29T05:14:36.259Z","tool":"browser","cmd":"open","args":["/people/person-1906"],"ok":true}
+{"t":"2026-11-29T05:14:37.223Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-11-29T05:14:38.015Z","tool":"browser","cmd":"open","args":["/people/person-1903"],"ok":true}
+{"t":"2026-11-29T05:14:38.841Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t": "2026-11-29T05:14:41.906211+00:00", "tool": "mark", "event": "end", "task": "B1", "answer": "004591.ppt,004594.ppt,004595.ppt,009940.xls,010467.ppt,019533.ppt"}
+{"t": "2026-11-29T05:14:41.934598+00:00", "tool": "mark", "event": "start", "task": "B2", "answer": null}
+{"t":"2026-11-29T05:14:42.557Z","tool":"browser","cmd":"open","args":["/?q=003993.xls"],"ok":true}
+{"t":"2026-11-29T05:14:43.456Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-11-29T05:14:45.687Z","tool":"browser","cmd":"open","args":["/files/3928"],"ok":true}
+{"t":"2026-11-29T05:14:46.584Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t": "2026-11-29T05:14:50.312317+00:00", "tool": "mark", "event": "end", "task": "B2", "answer": "010276.xls"}
+{"t": "2026-11-29T05:14:50.347929+00:00", "tool": "mark", "event": "start", "task": "B3", "answer": null}
+{"t":"2026-11-29T05:14:50.774Z","tool":"browser","cmd":"open","args":["/?q=013764.html"],"ok":true}
+{"t":"2026-11-29T05:14:51.600Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-11-29T05:14:52.952Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-11-29T05:14:55.122Z","tool":"browser","cmd":"open","args":["/files/13586"],"ok":true}
+{"t":"2026-11-29T05:14:56.284Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t": "2026-11-29T05:14:59.829382+00:00", "tool": "mark", "event": "end", "task": "B3", "answer": "003937.html"}
+{"t": "2026-11-29T05:15:00.223812+00:00", "tool": "mark", "event": "start", "task": "A1", "answer": null}
+{"t": "2026-11-29T05:15:00.319008+00:00", "tool": "sheet", "cmd": "columns", "args": [], "rows": 0}
+{"t": "2026-11-29T05:15:00.443300+00:00", "tool": "sheet", "cmd": "find", "args": ["Gross"], "rows": 19}
+{"t": "2026-11-29T05:15:03.042809+00:00", "tool": "sheet", "cmd": "find", "args": ["Neal"], "rows": 18}
+{"t": "2026-11-29T05:15:03.173570+00:00", "tool": "sheet", "cmd": "find", "args": ["Gross, N"], "rows": 0}
+{"t": "2026-11-29T05:15:05.896187+00:00", "tool": "mark", "event": "end", "task": "A1", "answer": "000257.rtf,000258.rtf,004156.rtf,005313.doc,006800.doc,011900.doc,018686.doc"}
+{"t": "2026-11-29T05:15:05.919768+00:00", "tool": "mark", "event": "start", "task": "A2", "answer": null}
+{"t": "2026-11-29T05:15:06.041373+00:00", "tool": "sheet", "cmd": "find", "args": ["002441.ppt"], "rows": 1}
+{"t": "2026-11-29T05:15:08.081354+00:00", "tool": "sheet", "cmd": "near", "args": ["created_at", "2003-05-13 21:27:11+00", "8"], "rows": 16}
+{"t": "2026-11-29T05:15:09.997250+00:00", "tool": "mark", "event": "end", "task": "A2", "answer": "006024.ppt,007638.ppt,007657.ppt,015754.ppt"}
+{"t": "2026-11-29T05:15:10.033355+00:00", "tool": "mark", "event": "start", "task": "A3", "answer": null}
+{"t": "2026-11-29T05:15:10.179863+00:00", "tool": "sheet", "cmd": "find", "args": ["006786.pdf"], "rows": 1}
+{"t": "2026-11-29T05:15:12.466714+00:00", "tool": "sheet", "cmd": "find", "args": ["006786.pdf"], "rows": 1}
+{"t": "2026-11-29T05:15:12.600406+00:00", "tool": "sheet", "cmd": "find", "args": ["296ff5c56d82eb9da49b795fb8a7206011175b4f1fcef0b2d5134c68b982"], "rows": 2}
+{"t": "2026-11-29T05:15:16.963084+00:00", "tool": "mark", "event": "end", "task": "A3", "answer": "006785.pdf"}

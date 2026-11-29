@@ -36,7 +36,9 @@
     "eval:targets": "tsx eval/scripts/gate.ts --targets",
     "eval:identity-dev": "tsx eval/scripts/eval-identity-dev.ts",
     "eval:study": "tsx eval/scripts/eval-study.ts",
-    "eval:coverage": "tsx eval/scripts/coverage.ts"
+    "eval:coverage": "tsx eval/scripts/coverage.ts",
+    "check": "pnpm lint && pnpm format && pnpm typecheck && pnpm test",
+    "eval:simulated": "tsx eval/scripts/eval-simulated.ts"
   },
   "devDependencies": {
     "@sg/ai": "workspace:*",

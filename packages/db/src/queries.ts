@@ -13,6 +13,7 @@ export interface SearchParams {
 
 export interface FileListItem {
   id: number;
+  author_identity_id?: number | null;
   file_name: string;
   file_type: string | null;
   title: string | null;
@@ -44,8 +45,10 @@ export async function searchFiles(
     ${p.hasAuthor ? sql`and author is not null` : sql``}`;
   const [count] = await sql<{ n: number }[]>`select count(*)::int as n from files where ${where}`;
   const items = await sql<FileListItem[]>`
-    select id::int, file_name, file_type, title, author, company, software, created_at, category
-    from files where ${where} order by (author is null), created_at desc nulls last, id limit ${limit} offset ${offset}`;
+    select f.id::int, f.file_name, f.file_type, f.title, f.author, f.company, f.software, f.created_at, f.category,
+           (select p.identity_id::int from edges e join persons p on p.id = e.dst_id
+             where e.src_type = 'file' and e.src_id = f.id and e.rule = 'authored_by' limit 1) as author_identity_id
+    from files f where ${where} order by (f.author is null), f.created_at desc nulls last, f.id limit ${limit} offset ${offset}`;
   return { total: count!.n, items };
 }
 
@@ -107,7 +110,19 @@ export async function fileDetail(sql: Sql, id: number) {
     order by 2`;
   const identities = await sql<{ person_id: number; identity_id: number | null }[]>`
     select p.id::int as person_id, p.identity_id::int from edges e join persons p on p.id = e.dst_id where e.src_type = 'file' and e.src_id = ${id} and e.dst_type = 'person'`;
-  return { file, flags, connections, identities };
+  const session = await sql<
+    { id: number; file_name: string; title: string | null; created_at: Date | null }[]
+  >`
+    with recursive comp(id) as (
+      select ${id}::bigint
+      union
+      select case when e.src_id = c.id then e.dst_id else e.src_id end
+      from edges e join comp c on (e.src_id = c.id or e.dst_id = c.id)
+      where e.rule = 'created_near' and e.src_type = 'file' and e.dst_type = 'file'
+    )
+    select f.id::int, f.file_name, f.title, f.created_at from comp join files f on f.id = comp.id
+    where f.id <> ${id} order by f.created_at, f.id limit 200`;
+  return { file, flags, connections, identities, session };
 }
 
 export async function identityProfile(sql: Sql, identityId: number) {

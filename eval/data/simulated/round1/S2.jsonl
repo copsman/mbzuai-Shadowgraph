@@ -1,0 +1,44 @@
+{"t": "2026-11-29T05:10:59.656822+00:00", "tool": "mark", "event": "start", "task": "A1", "answer": null}
+{"t": "2026-11-29T05:10:59.749791+00:00", "tool": "sheet", "cmd": "columns", "args": [], "rows": 0}
+{"t": "2026-11-29T05:10:59.940701+00:00", "tool": "sheet", "cmd": "find", "args": ["Neal Gross"], "rows": 4}
+{"t": "2026-11-29T05:11:02.397715+00:00", "tool": "sheet", "cmd": "find", "args": ["Gross"], "rows": 19}
+{"t": "2026-11-29T05:11:02.514218+00:00", "tool": "sheet", "cmd": "find", "args": ["Neal"], "rows": 18}
+{"t": "2026-11-29T05:11:08.514378+00:00", "tool": "mark", "event": "end", "task": "A1", "answer": "000257.rtf,000258.rtf,004156.rtf,005313.doc,006800.doc,011900.doc,018686.doc"}
+{"t": "2026-11-29T05:11:08.537103+00:00", "tool": "mark", "event": "start", "task": "A2", "answer": null}
+{"t": "2026-11-29T05:11:08.642344+00:00", "tool": "sheet", "cmd": "find", "args": ["002441.ppt"], "rows": 1}
+{"t": "2026-11-29T05:11:10.873623+00:00", "tool": "sheet", "cmd": "near", "args": ["created_at", "2003-05-13 21:27:11", "12"], "rows": 24}
+{"t": "2026-11-29T05:11:11.050357+00:00", "tool": "sheet", "cmd": "filter", "args": ["last_modified_by", "Thane Kerner"], "rows": 1}
+{"t": "2026-11-29T05:11:13.844787+00:00", "tool": "mark", "event": "end", "task": "A2", "answer": "006024.ppt,007638.ppt,007657.ppt,015754.ppt"}
+{"t": "2026-11-29T05:11:13.873887+00:00", "tool": "mark", "event": "start", "task": "A3", "answer": null}
+{"t": "2026-11-29T05:11:13.992419+00:00", "tool": "sheet", "cmd": "find", "args": ["006786.pdf"], "rows": 1}
+{"t": "2026-11-29T05:11:17.104392+00:00", "tool": "sheet", "cmd": "find", "args": ["296ff5c56d82eb9da49b795fb8a7206011175b4f1fcef0b2d5134c68b982"], "rows": 2}
+{"t": "2026-11-29T05:11:19.508842+00:00", "tool": "mark", "event": "end", "task": "A3", "answer": "006785.pdf"}
+{"t": "2026-11-29T05:11:19.548756+00:00", "tool": "mark", "event": "start", "task": "B1", "answer": null}
+{"t":"2026-11-29T05:11:22.329Z","tool":"browser","cmd":"open","args":["/?q=Trish Johnson"],"ok":true}
+{"t":"2026-11-29T05:11:23.189Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-11-29T05:11:26.372Z","tool":"browser","cmd":"click","args":["Trish L. Johnson"],"ok":true}
+{"t":"2026-11-29T05:11:27.306Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-11-29T05:11:30.528Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-11-29T05:11:33.053Z","tool":"browser","cmd":"open","args":["/files/4528"],"ok":true}
+{"t":"2026-11-29T05:11:33.956Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-11-29T05:11:36.547Z","tool":"browser","cmd":"open","args":["/people/person-1906"],"ok":true}
+{"t":"2026-11-29T05:11:37.397Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-11-29T05:11:38.171Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-11-29T05:11:38.507Z","tool":"browser","cmd":"open","args":["/people/person-1903"],"ok":true}
+{"t":"2026-11-29T05:11:39.393Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-11-29T05:11:40.211Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t": "2026-11-29T05:11:42.652396+00:00", "tool": "mark", "event": "end", "task": "B1", "answer": "004591.ppt,004594.ppt,004595.ppt,009940.xls,010467.ppt,019533.ppt"}
+{"t": "2026-11-29T05:11:42.685297+00:00", "tool": "mark", "event": "start", "task": "B2", "answer": null}
+{"t":"2026-11-29T05:11:43.146Z","tool":"browser","cmd":"open","args":["/?q=003993.xls"],"ok":true}
+{"t":"2026-11-29T05:11:43.973Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-11-29T05:11:46.440Z","tool":"browser","cmd":"open","args":["/files/3928"],"ok":true}
+{"t":"2026-11-29T05:11:47.313Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-11-29T05:11:48.129Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t": "2026-11-29T05:11:50.194377+00:00", "tool": "mark", "event": "end", "task": "B2", "answer": "010276.xls"}
+{"t": "2026-11-29T05:11:50.225727+00:00", "tool": "mark", "event": "start", "task": "B3", "answer": null}
+{"t":"2026-11-29T05:11:50.661Z","tool":"browser","cmd":"open","args":["/?q=013764.html"],"ok":true}
+{"t":"2026-11-29T05:11:51.453Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-11-29T05:11:54.026Z","tool":"browser","cmd":"open","args":["/files/13586"],"ok":true}
+{"t":"2026-11-29T05:11:54.831Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-11-29T05:11:55.653Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t": "2026-11-29T05:11:57.601311+00:00", "tool": "mark", "event": "end", "task": "B3", "answer": "003937.html"}

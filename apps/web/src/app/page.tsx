@@ -121,7 +121,17 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
                   <div className="muted small">{f.file_type}</div>
                 </td>
                 <td>{f.title ?? <span className="muted">—</span>}</td>
-                <td>{f.author ?? <span className="muted">—</span>}</td>
+                <td>
+                  {f.author ? (
+                    f.author_identity_id ? (
+                      <Link href={`/people/${f.author_identity_id}`}>{f.author}</Link>
+                    ) : (
+                      f.author
+                    )
+                  ) : (
+                    <span className="muted">—</span>
+                  )}
+                </td>
                 <td>{f.company ?? <span className="muted">—</span>}</td>
                 <td className="small">{f.software ?? "—"}</td>
                 <td className="small">{fmtDate(f.created_at)}</td>

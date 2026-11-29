@@ -1,0 +1,17 @@
+{"t": "2026-11-29T05:17:37.733344+00:00", "tool": "mark", "event": "start", "task": "B1", "answer": null}
+{"t":"2026-11-29T05:17:38.644Z","tool":"browser","cmd":"open","args":["/?q=Trish Johnson"],"ok":true}
+{"t":"2026-11-29T05:17:39.732Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-11-29T05:17:43.269Z","tool":"browser","cmd":"click","args":["Trish L. Johnson"],"ok":true}
+{"t":"2026-11-29T05:17:44.206Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t": "2026-11-29T05:17:48.729355+00:00", "tool": "mark", "event": "end", "task": "B1", "answer": "004591.ppt,004594.ppt,004595.ppt,009940.xls,010467.ppt,019533.ppt"}
+{"t": "2026-11-29T05:17:48.757132+00:00", "tool": "mark", "event": "start", "task": "B2", "answer": null}
+{"t":"2026-11-29T05:17:49.158Z","tool":"browser","cmd":"open","args":["/files/003993.xls"],"ok":true}
+{"t":"2026-11-29T05:17:50.164Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-11-29T05:17:52.910Z","tool":"browser","cmd":"open","args":["/?q=003993"],"ok":true}
+{"t":"2026-11-29T05:17:54.066Z","tool":"browser","cmd":"click","args":["003993.xls"],"ok":true}
+{"t":"2026-11-29T05:17:55.079Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t": "2026-11-29T05:17:57.758746+00:00", "tool": "mark", "event": "end", "task": "B2", "answer": "010276.xls,013356.xls,017615.xls"}
+{"t": "2026-11-29T05:17:57.805024+00:00", "tool": "mark", "event": "start", "task": "B3", "answer": null}
+{"t":"2026-11-29T05:17:58.432Z","tool":"browser","cmd":"open","args":["/?q=013764"],"ok":true}
+{"t":"2026-11-29T05:17:59.516Z","tool":"browser","cmd":"click","args":["013764.html"],"ok":true}
+{"t":"2026-11-29T05:18:00.566Z","tool":"browser","cmd":"read","args":[],"ok":true}

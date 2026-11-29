@@ -1,0 +1,521 @@
+{
+  "note": "Simulated agent personas (Claude), labeled as simulated; not human participants.",
+  "rounds": {
+    "round1": {
+      "personas": 4,
+      "shadowgraph": {
+        "tasks": 12,
+        "median_actions": 5,
+        "median_seconds": 7.5625,
+        "fully_correct": 0.6666666666666666,
+        "mean_f1": 0.8166666666666668
+      },
+      "spreadsheet": {
+        "tasks": 12,
+        "median_actions": 2,
+        "median_seconds": 4.875,
+        "fully_correct": 1,
+        "mean_f1": 1
+      }
+    },
+    "round2": {
+      "personas": 4,
+      "shadowgraph": {
+        "tasks": 12,
+        "median_actions": 5,
+        "median_seconds": 8.93,
+        "fully_correct": 0.75,
+        "mean_f1": 0.8666666666666667
+      },
+      "spreadsheet": {
+        "tasks": 12,
+        "median_actions": 3,
+        "median_seconds": 5.564500000000001,
+        "fully_correct": 1,
+        "mean_f1": 1
+      }
+    }
+  },
+  "per_task": [
+    {
+      "round": "round1",
+      "persona": "S1",
+      "task": "A1",
+      "condition": "shadowgraph",
+      "actions": 9,
+      "seconds": 15.026,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round1",
+      "persona": "S1",
+      "task": "A2",
+      "condition": "shadowgraph",
+      "actions": 4,
+      "seconds": 7.512,
+      "f1": 0.4,
+      "correct": false
+    },
+    {
+      "round": "round1",
+      "persona": "S1",
+      "task": "A3",
+      "condition": "shadowgraph",
+      "actions": 5,
+      "seconds": 7.12,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round1",
+      "persona": "S1",
+      "task": "B1",
+      "condition": "spreadsheet",
+      "actions": 2,
+      "seconds": 10.24,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round1",
+      "persona": "S1",
+      "task": "B2",
+      "condition": "spreadsheet",
+      "actions": 1,
+      "seconds": 4.443,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round1",
+      "persona": "S1",
+      "task": "B3",
+      "condition": "spreadsheet",
+      "actions": 1,
+      "seconds": 6.033,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round1",
+      "persona": "S2",
+      "task": "A1",
+      "condition": "spreadsheet",
+      "actions": 4,
+      "seconds": 8.858,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round1",
+      "persona": "S2",
+      "task": "A2",
+      "condition": "spreadsheet",
+      "actions": 3,
+      "seconds": 5.307,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round1",
+      "persona": "S2",
+      "task": "A3",
+      "condition": "spreadsheet",
+      "actions": 2,
+      "seconds": 5.635,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round1",
+      "persona": "S2",
+      "task": "B1",
+      "condition": "shadowgraph",
+      "actions": 13,
+      "seconds": 23.104,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round1",
+      "persona": "S2",
+      "task": "B2",
+      "condition": "shadowgraph",
+      "actions": 5,
+      "seconds": 7.509,
+      "f1": 0.5,
+      "correct": false
+    },
+    {
+      "round": "round1",
+      "persona": "S2",
+      "task": "B3",
+      "condition": "shadowgraph",
+      "actions": 5,
+      "seconds": 7.376,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round1",
+      "persona": "S3",
+      "task": "B1",
+      "condition": "shadowgraph",
+      "actions": 9,
+      "seconds": 19.964,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round1",
+      "persona": "S3",
+      "task": "B2",
+      "condition": "shadowgraph",
+      "actions": 3,
+      "seconds": 7.321,
+      "f1": 0.5,
+      "correct": false
+    },
+    {
+      "round": "round1",
+      "persona": "S3",
+      "task": "B3",
+      "condition": "shadowgraph",
+      "actions": 3,
+      "seconds": 6.337,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round1",
+      "persona": "S3",
+      "task": "A1",
+      "condition": "spreadsheet",
+      "actions": 0,
+      "seconds": 0.022,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round1",
+      "persona": "S3",
+      "task": "A2",
+      "condition": "spreadsheet",
+      "actions": 1,
+      "seconds": 2.364,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round1",
+      "persona": "S3",
+      "task": "A3",
+      "condition": "spreadsheet",
+      "actions": 3,
+      "seconds": 4.421,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round1",
+      "persona": "S4",
+      "task": "B1",
+      "condition": "spreadsheet",
+      "actions": 2,
+      "seconds": 7.447,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round1",
+      "persona": "S4",
+      "task": "B2",
+      "condition": "spreadsheet",
+      "actions": 3,
+      "seconds": 2.976,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round1",
+      "persona": "S4",
+      "task": "B3",
+      "condition": "spreadsheet",
+      "actions": 2,
+      "seconds": 2.494,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round1",
+      "persona": "S4",
+      "task": "A1",
+      "condition": "shadowgraph",
+      "actions": 12,
+      "seconds": 22.987,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round1",
+      "persona": "S4",
+      "task": "A2",
+      "condition": "shadowgraph",
+      "actions": 4,
+      "seconds": 7.613,
+      "f1": 0.4,
+      "correct": false
+    },
+    {
+      "round": "round1",
+      "persona": "S4",
+      "task": "A3",
+      "condition": "shadowgraph",
+      "actions": 4,
+      "seconds": 7.703,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S5",
+      "task": "A1",
+      "condition": "shadowgraph",
+      "actions": 11,
+      "seconds": 20.943,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S5",
+      "task": "A2",
+      "condition": "shadowgraph",
+      "actions": 9,
+      "seconds": 17.672,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S5",
+      "task": "A3",
+      "condition": "shadowgraph",
+      "actions": 4,
+      "seconds": 6.918,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S5",
+      "task": "B1",
+      "condition": "spreadsheet",
+      "actions": 14,
+      "seconds": 6.302,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S5",
+      "task": "B2",
+      "condition": "spreadsheet",
+      "actions": 3,
+      "seconds": 2.371,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S5",
+      "task": "B3",
+      "condition": "spreadsheet",
+      "actions": 2,
+      "seconds": 6.727,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S6",
+      "task": "A1",
+      "condition": "spreadsheet",
+      "actions": 4,
+      "seconds": 5.228,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S6",
+      "task": "A2",
+      "condition": "spreadsheet",
+      "actions": 2,
+      "seconds": 3.975,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S6",
+      "task": "A3",
+      "condition": "spreadsheet",
+      "actions": 2,
+      "seconds": 4.643,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S6",
+      "task": "B1",
+      "condition": "shadowgraph",
+      "actions": 8,
+      "seconds": 15.8,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S6",
+      "task": "B2",
+      "condition": "shadowgraph",
+      "actions": 4,
+      "seconds": 6.851,
+      "f1": 0.5,
+      "correct": false
+    },
+    {
+      "round": "round2",
+      "persona": "S6",
+      "task": "B3",
+      "condition": "shadowgraph",
+      "actions": 4,
+      "seconds": 7.386,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S7",
+      "task": "B1",
+      "condition": "shadowgraph",
+      "actions": 13,
+      "seconds": 20.736,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S7",
+      "task": "B2",
+      "condition": "shadowgraph",
+      "actions": 4,
+      "seconds": 8.378,
+      "f1": 0.5,
+      "correct": false
+    },
+    {
+      "round": "round2",
+      "persona": "S7",
+      "task": "B3",
+      "condition": "shadowgraph",
+      "actions": 5,
+      "seconds": 9.482,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S7",
+      "task": "A1",
+      "condition": "spreadsheet",
+      "actions": 4,
+      "seconds": 5.673,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S7",
+      "task": "A2",
+      "condition": "spreadsheet",
+      "actions": 2,
+      "seconds": 4.078,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S7",
+      "task": "A3",
+      "condition": "spreadsheet",
+      "actions": 3,
+      "seconds": 6.93,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S8",
+      "task": "B1",
+      "condition": "spreadsheet",
+      "actions": 11,
+      "seconds": 8.813,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S8",
+      "task": "B2",
+      "condition": "spreadsheet",
+      "actions": 2,
+      "seconds": 6.177,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S8",
+      "task": "B3",
+      "condition": "spreadsheet",
+      "actions": 3,
+      "seconds": 5.456,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S8",
+      "task": "A1",
+      "condition": "shadowgraph",
+      "actions": 11,
+      "seconds": 24.023,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "round": "round2",
+      "persona": "S8",
+      "task": "A2",
+      "condition": "shadowgraph",
+      "actions": 5,
+      "seconds": 7.833,
+      "f1": 0.4,
+      "correct": false
+    },
+    {
+      "round": "round2",
+      "persona": "S8",
+      "task": "A3",
+      "condition": "shadowgraph",
+      "actions": 5,
+      "seconds": 7.593,
+      "f1": 1,
+      "correct": true
+    }
+  ]
+}

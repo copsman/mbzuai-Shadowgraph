@@ -33,4 +33,9 @@ export default tseslint.config(
     files: ["apps/worker/src/cli.ts", "eval/scripts/**", "scripts/**"],
     rules: { "no-console": "off" },
   },
+  {
+    files: ["**/*.cjs"],
+    languageOptions: { sourceType: "commonjs" },
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
 );

@@ -1,0 +1,19 @@
+{"t": "2026-11-29T05:17:35.352031+00:00", "tool": "mark", "event": "start", "task": "A1", "answer": null}
+{"t": "2026-11-29T05:17:35.468610+00:00", "tool": "sheet", "cmd": "columns", "args": [], "rows": 0}
+{"t": "2026-11-29T05:17:35.592887+00:00", "tool": "sheet", "cmd": "find", "args": ["Gross"], "rows": 19}
+{"t": "2026-11-29T05:17:38.381071+00:00", "tool": "sheet", "cmd": "find", "args": ["Neal"], "rows": 18}
+{"t": "2026-11-29T05:17:38.593887+00:00", "tool": "sheet", "cmd": "find", "args": ["Gross, N"], "rows": 0}
+{"t": "2026-11-29T05:17:40.692932+00:00", "tool": "mark", "event": "end", "task": "A1", "answer": "000257.rtf,000258.rtf,004156.rtf,005313.doc,006800.doc,011900.doc,018686.doc"}
+{"t": "2026-11-29T05:17:40.715512+00:00", "tool": "mark", "event": "start", "task": "A2", "answer": null}
+{"t": "2026-11-29T05:17:40.824127+00:00", "tool": "sheet", "cmd": "find", "args": ["002441.ppt"], "rows": 1}
+{"t": "2026-11-29T05:17:43.347146+00:00", "tool": "sheet", "cmd": "near", "args": ["created_at", "2003-05-13 21:27:11", "8"], "rows": 16}
+{"t": "2026-11-29T05:17:45.425184+00:00", "tool": "mark", "event": "end", "task": "A2", "answer": "006024.ppt,007638.ppt,007657.ppt,015754.ppt"}
+{"t": "2026-11-29T05:17:45.469966+00:00", "tool": "mark", "event": "start", "task": "A3", "answer": null}
+{"t": "2026-11-29T05:17:45.633306+00:00", "tool": "sheet", "cmd": "find", "args": ["006786.pdf"], "rows": 1}
+{"t": "2026-11-29T05:17:48.598024+00:00", "tool": "sheet", "cmd": "find", "args": ["296ff5c56d82eb9da49b795fb8a7206011175b4f1fcef0b2d5134c68b982"], "rows": 2}
+{"t": "2026-11-29T05:17:50.627626+00:00", "tool": "mark", "event": "end", "task": "A3", "answer": "006785.pdf"}
+{"t": "2026-11-29T05:17:50.669721+00:00", "tool": "mark", "event": "start", "task": "B1", "answer": null}
+{"t":"2026-11-29T05:17:53.657Z","tool":"browser","cmd":"open","args":["/?q=Trish Johnson"],"ok":true}
+{"t":"2026-11-29T05:17:54.688Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-11-29T05:17:57.638Z","tool":"browser","cmd":"click","args":["Trish L. Johnson"],"ok":true}
+{"t":"2026-11-29T05:17:58.673Z","tool":"browser","cmd":"read","args":[],"ok":true}

@@ -1,0 +1,15 @@
+{"t": "2026-11-29T05:17:37.694050+00:00", "tool": "mark", "event": "start", "task": "A1", "answer": null}
+{"t":"2026-11-29T05:17:38.553Z","tool":"browser","cmd":"open","args":["/?q=Neal Gross"],"ok":true}
+{"t":"2026-11-29T05:17:39.741Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-11-29T05:17:43.114Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-11-29T05:17:45.433Z","tool":"browser","cmd":"open","args":["/people/13286"],"ok":true}
+{"t":"2026-11-29T05:17:46.546Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t": "2026-11-29T05:17:51.159311+00:00", "tool": "mark", "event": "end", "task": "A1", "answer": "006800.doc,005313.doc,011900.doc,018686.doc,000258.rtf,000257.rtf,004156.rtf"}
+{"t": "2026-11-29T05:17:51.241860+00:00", "tool": "mark", "event": "start", "task": "A2", "answer": null}
+{"t":"2026-11-29T05:17:51.782Z","tool":"browser","cmd":"open","args":["/files/002441.ppt"],"ok":true}
+{"t":"2026-11-29T05:17:52.781Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-11-29T05:17:53.862Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-11-29T05:17:56.173Z","tool":"browser","cmd":"open","args":["/?q=002441"],"ok":true}
+{"t":"2026-11-29T05:17:57.238Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-11-29T05:17:59.728Z","tool":"browser","cmd":"open","args":["/files/2393"],"ok":true}
+{"t":"2026-11-29T05:18:00.721Z","tool":"browser","cmd":"read","args":[],"ok":true}

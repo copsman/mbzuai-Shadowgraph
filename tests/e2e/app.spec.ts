@@ -38,6 +38,16 @@ test("search, open a file and inspect a link's evidence (US-3, US-5)", async ({ 
   await expect(page.getByText(/\d+ nodes, \d+ links/)).toBeVisible();
 });
 
+test("a file page lists its whole work session (found by simulated users)", async ({ page }) => {
+  await login(page);
+  await page.goto("/?q=002441");
+  await page.getByRole("link", { name: "002441.ppt" }).click();
+  const session = page.getByTestId("session");
+  await expect(session).toContainText("5 files");
+  for (const f of ["006024.ppt", "007638.ppt", "007657.ppt", "015754.ppt"])
+    await expect(session).toContainText(f);
+});
+
 test("graph API returns a 2-hop neighbourhood and edge evidence", async ({ page }) => {
   await login(page);
   const g = await (await page.request.get("/api/graph?node=file:2441")).json();
