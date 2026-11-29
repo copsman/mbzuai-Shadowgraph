@@ -1,0 +1,22 @@
+/**
+ * Re-runs every evaluation. With AI_CACHE_MODE=replay no API key is needed and all AI metrics are
+ * reproduced from eval/cache. Requires the local database built by the README pipeline.
+ * --skip-perf skips timing measurements (machine-dependent; used in CI).
+ */
+import { execFileSync } from "node:child_process";
+
+const steps = [
+  "eval-extraction",
+  "eval-links",
+  "eval-decisions",
+  "eval-identity-dev",
+  "eval-nl2sql",
+  "eval-explanations",
+  "eval-ablation",
+];
+if (!process.argv.includes("--skip-perf")) steps.push("eval-perf");
+for (const s of steps) {
+  const t0 = Date.now();
+  execFileSync("npx", ["tsx", `eval/scripts/${s}.ts`], { stdio: ["ignore", "ignore", "inherit"] });
+  console.log(`${s.padEnd(20)} ok (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
+}

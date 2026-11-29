@@ -5,6 +5,8 @@
   "design.all_pairs_edges": 1531956,
   "design.edge_reduction_factor": 78.2848,
   "design.stored_edges": 19569,
+  "explanations.grounded_rate": 1,
+  "explanations.rated_correct_rate": 1,
   "extraction.files_per_second": 121.9514,
   "extraction.parse_rate": 0.9913,
   "identity.jev.accuracy": 0.7677,

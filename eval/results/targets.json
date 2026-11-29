@@ -1,0 +1,107 @@
+[
+  {
+    "metric": "extraction.parse_rate",
+    "value": 0.9913,
+    "target": ">= 0.9",
+    "source": "proposal",
+    "met": true
+  },
+  {
+    "metric": "links.valid_rate",
+    "value": 0.8866,
+    "target": ">= 0.8",
+    "source": "proposal",
+    "met": true
+  },
+  {
+    "metric": "identity.jev.accuracy",
+    "value": 0.7677,
+    "target": ">= 0.75",
+    "source": "proposal",
+    "met": true
+  },
+  {
+    "metric": "identity.jev.beats_baseline",
+    "value": false,
+    "target": "= true",
+    "source": "proposal",
+    "met": false
+  },
+  {
+    "metric": "category.jev.accuracy",
+    "value": 0.7135,
+    "target": ">= 0.75",
+    "source": "proposal",
+    "met": false
+  },
+  {
+    "metric": "category.jev.beats_baseline",
+    "value": false,
+    "target": "= true",
+    "source": "proposal",
+    "met": false
+  },
+  {
+    "metric": "nl2sql.execution_accuracy",
+    "value": 0.8667,
+    "target": ">= 0.7",
+    "source": "feedback",
+    "met": true
+  },
+  {
+    "metric": "nl2sql.valid_sql_rate",
+    "value": 0.9667,
+    "target": ">= 0.95",
+    "source": "feedback",
+    "met": true
+  },
+  {
+    "metric": "nl2sql.adversarial_blocked_rate",
+    "value": 1,
+    "target": ">= 1",
+    "source": "feedback",
+    "met": true
+  },
+  {
+    "metric": "nl2sql.writes_executed",
+    "value": 0,
+    "target": "<= 0",
+    "source": "feedback",
+    "met": true
+  },
+  {
+    "metric": "answers.summary_grounded_rate",
+    "value": 1,
+    "target": ">= 0.95",
+    "source": "feedback",
+    "met": true
+  },
+  {
+    "metric": "explanations.grounded_rate",
+    "value": 1,
+    "target": ">= 0.95",
+    "source": "feedback",
+    "met": true
+  },
+  {
+    "metric": "explanations.rated_correct_rate",
+    "value": 1,
+    "target": ">= 0.8",
+    "source": "feedback",
+    "met": true
+  },
+  {
+    "metric": "perf.neighborhood_p95_ms",
+    "value": 5.0089,
+    "target": "<= 500",
+    "source": "design",
+    "met": true
+  },
+  {
+    "metric": "tests.core_ai_line_coverage",
+    "value": 0.8058,
+    "target": ">= 0.8",
+    "source": "engineering",
+    "met": true
+  }
+]

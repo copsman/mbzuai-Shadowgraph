@@ -32,7 +32,11 @@
     "eval:explanations": "tsx eval/scripts/eval-explanations.ts",
     "eval:perf": "tsx eval/scripts/eval-perf.ts",
     "eval:ablation": "tsx eval/scripts/eval-ablation.ts",
-    "eval:gate": "tsx eval/scripts/gate.ts"
+    "eval:gate": "tsx eval/scripts/gate.ts",
+    "eval:targets": "tsx eval/scripts/gate.ts --targets",
+    "eval:identity-dev": "tsx eval/scripts/eval-identity-dev.ts",
+    "eval:study": "tsx eval/scripts/eval-study.ts",
+    "eval:coverage": "tsx eval/scripts/coverage.ts"
   },
   "devDependencies": {
     "@sg/ai": "workspace:*",

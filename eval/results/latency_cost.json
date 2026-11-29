@@ -1,0 +1,48 @@
+{
+  "measured_at": "2026-11-29T04:56:56.135Z",
+  "note": "live calls from the development sandbox (Europe/US network); OpenAI prices are list-price estimates",
+  "latency": {
+    "identity (jev-v2)": {
+      "n": 20,
+      "p50_ms": 87,
+      "p95_ms": 187
+    },
+    "identity (gpt)": {
+      "n": 20,
+      "p50_ms": 1117,
+      "p95_ms": 1581
+    },
+    "category (jev)": {
+      "n": 20,
+      "p50_ms": 82,
+      "p95_ms": 107
+    },
+    "category (gpt)": {
+      "n": 20,
+      "p50_ms": 740,
+      "p95_ms": 1384
+    },
+    "ask (end-to-end)": {
+      "n": 10,
+      "p50_ms": 1987,
+      "p95_ms": 3122
+    },
+    "explain (gpt)": {
+      "n": 10,
+      "p50_ms": 1002,
+      "p95_ms": 1304
+    }
+  },
+  "cost": {
+    "jev-1.14.0": {
+      "calls": 50,
+      "usd_per_1000_calls": 0.029596559999999994,
+      "mean_input_tokens": 704.68
+    },
+    "gpt-5.4-mini-2026-03-17": {
+      "calls": 70,
+      "usd_per_1000_calls": 0.3391314285714287,
+      "mean_input_tokens": 438.6857142857143
+    }
+  }
+}

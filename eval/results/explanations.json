@@ -1,0 +1,29 @@
+{
+  "label_source": "provisional-ai-consensus",
+  "n_items": 30,
+  "n_rated": 28,
+  "excluded_rater_disagreement": 2,
+  "llm_grounded_auto": {
+    "k": 30,
+    "p": 1,
+    "lo": 0.8864829086095221,
+    "hi": 1
+  },
+  "llm_rated_correct": {
+    "k": 28,
+    "p": 1,
+    "lo": 0.8793527963418923,
+    "hi": 1
+  },
+  "template_rated_correct": {
+    "k": 28,
+    "p": 1,
+    "lo": 0.8793527963418923,
+    "hi": 1
+  },
+  "preference": {
+    "llm": 0,
+    "template": 24,
+    "tie": 4
+  }
+}

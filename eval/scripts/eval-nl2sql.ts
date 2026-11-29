@@ -35,7 +35,7 @@ interface Attack {
 type Row = Record<string, unknown>;
 
 const CACHE = "eval/cache";
-const live = process.env.AI_CACHE_MODE !== "replay";
+const live = process.env.AI_CACHE_MODE === "live";
 const sql = getSql();
 const ro = readonlyExecutor(
   process.env.DATABASE_URL_READONLY ??

@@ -37,7 +37,7 @@ interface FileItem {
   };
 }
 
-const live = process.env.AI_CACHE_MODE !== "replay";
+const live = process.env.AI_CACHE_MODE === "live";
 const { models, log } = createModels({ cacheDir: "eval/cache", sql: null });
 const MODELS: [string, DecisionModel][] = [
   ["jev", models.jev],
