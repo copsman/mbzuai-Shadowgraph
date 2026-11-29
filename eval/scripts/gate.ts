@@ -8,8 +8,12 @@ import path from "node:path";
 import { METRICS_FILE, ROOT } from "./lib";
 
 type Rule = { min?: number; max?: number; equals?: unknown; source: string };
-const thresholds = JSON.parse(readFileSync(path.join(ROOT, "eval/thresholds.json"), "utf8")) as Record<string, Rule | string>;
-const metrics = existsSync(METRICS_FILE) ? (JSON.parse(readFileSync(METRICS_FILE, "utf8")) as Record<string, unknown>) : {};
+const thresholds = JSON.parse(
+  readFileSync(path.join(ROOT, "eval/thresholds.json"), "utf8"),
+) as Record<string, Rule | string>;
+const metrics = existsSync(METRICS_FILE)
+  ? (JSON.parse(readFileSync(METRICS_FILE, "utf8")) as Record<string, unknown>)
+  : {};
 const strict = process.argv.includes("--strict");
 
 let failed = 0;

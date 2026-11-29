@@ -8,7 +8,7 @@ import { GptDecisionModel } from "./openai/adapter";
 import { OpenAiJson } from "./openai/client";
 import type { DecisionModel } from "./types";
 
-export type ModelName = "jev" | "gpt" | "gpt-large" | "baseline";
+export type ModelName = "jev" | "jev-v2" | "gpt" | "gpt-large" | "baseline";
 
 export interface ModelFactoryOptions {
   cacheDir: string | null;
@@ -45,8 +45,14 @@ export function createModels(opts: ModelFactoryOptions) {
     cacheDir,
     log,
   });
+  const jevV2: DecisionModel = {
+    id: `${jev.id}+v2`,
+    samePerson: (i) => jev.samePersonV2(i),
+    categorize: (i) => jev.categorize(i),
+  };
   const models: Record<ModelName, DecisionModel> = {
     jev,
+    "jev-v2": jevV2,
     gpt: new GptDecisionModel(llm),
     "gpt-large": new GptDecisionModel(llmLarge),
     baseline: new RuleBaseline(),

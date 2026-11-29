@@ -131,7 +131,9 @@ export async function identityProfile(sql: Sql, identityId: number) {
   const decisions = await sql`
     select d.decision, d.p_same, d.source, a.display_name as a_name, b.display_name as b_name
     from identity_decisions d join persons a on a.id = d.person_a join persons b on b.id = d.person_b
-    where (d.person_a = any(${ids}) or d.person_b = any(${ids})) order by d.p_same desc nulls last limit 50`;
+    where (d.person_a = any(${ids}) or d.person_b = any(${ids}))
+      and d.source = (select source from identity_decisions order by created_at desc, id desc limit 1)
+    order by d.p_same desc nulls last limit 50`;
   return { identity, aliases, files, decisions };
 }
 

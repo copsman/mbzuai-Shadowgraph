@@ -115,3 +115,27 @@ describe("constrainedClusters", () => {
     expect(skipped).toBe(1);
   });
 });
+
+import { initialsConflict, nameFacts } from "../src/identity";
+describe("identity v2 facts", () => {
+  const facts = (x: string, y: string) => {
+    const a = normalizeName(x)!;
+    const b = normalizeName(y)!;
+    const fa = nameFacts(a, b.surname);
+    const fb = nameFacts(b, a.surname ?? fa.family_name);
+    return { fa, fb: b.tokens.length === 1 ? nameFacts(b, fa.family_name) : fb };
+  };
+  it.each([
+    ["William Johnson", "bjohnson", true],
+    ["Neal Davis", "sdavis", true],
+    ["michael p. shaw", "tshaw", true],
+    ["John Smith", "jsmith", false],
+    ["John Smith", "smithj", false],
+    ["John Smith", "J. Smith", false],
+    ["John Smith", "Mary Smith", true],
+    ["Dawn Wilczek", "wilczek", false],
+  ])("%s vs %s -> conflict=%s", (x, y, want) => {
+    const { fa, fb } = facts(x, y);
+    expect(initialsConflict(fa, fb)).toBe(want);
+  });
+});

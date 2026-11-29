@@ -1,0 +1,212 @@
+[
+ {
+  "item_id": "EX001",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "B",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX002",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "A",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX003",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "A",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX004",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "A",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX005",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "B",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX006",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "A",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX007",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "B",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX008",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "B",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX009",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "B",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX010",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "A",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX011",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "B",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX012",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "B",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX013",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "B",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX014",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "A",
+  "note": "both accurate; target value looks like a filename, not software"
+ },
+ {
+  "item_id": "EX015",
+  "A_correct": "no",
+  "B_correct": "yes",
+  "preference": "B",
+  "note": "A says 'shared' author metadata; not shared between items"
+ },
+ {
+  "item_id": "EX016",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "B",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX017",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "B",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX018",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "A",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX019",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "tie",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX020",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "B",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX021",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "A",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX022",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "A",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX023",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "B",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX024",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "A",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX025",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "A",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX026",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "A",
+  "note": "both accurate; target value looks like a filename, not software"
+ },
+ {
+  "item_id": "EX027",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "B",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX028",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "A",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX029",
+  "A_correct": "yes",
+  "B_correct": "yes",
+  "preference": "B",
+  "note": "both accurate; prefer concise"
+ },
+ {
+  "item_id": "EX030",
+  "A_correct": "no",
+  "B_correct": "yes",
+  "preference": "B",
+  "note": "A says 'shared' software metadata; not shared"
+ }
+]

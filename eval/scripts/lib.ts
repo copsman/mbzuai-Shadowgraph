@@ -11,11 +11,18 @@ export function readJson<T>(rel: string): T {
 }
 
 /** Writes eval/results/<name>.json (full detail) and merges headline metrics into metrics.json. */
-export function writeResult(name: string, detail: unknown, metrics: Record<string, number | boolean | null> = {}): void {
+export function writeResult(
+  name: string,
+  detail: unknown,
+  metrics: Record<string, number | boolean | null> = {},
+): void {
   mkdirSync(RESULTS, { recursive: true });
   writeFileSync(path.join(RESULTS, `${name}.json`), JSON.stringify(detail, null, 2) + "\n");
-  const all = existsSync(METRICS_FILE) ? (JSON.parse(readFileSync(METRICS_FILE, "utf8")) as Record<string, unknown>) : {};
-  for (const [k, v] of Object.entries(metrics)) all[k] = typeof v === "number" ? Math.round(v * 10000) / 10000 : v;
+  const all = existsSync(METRICS_FILE)
+    ? (JSON.parse(readFileSync(METRICS_FILE, "utf8")) as Record<string, unknown>)
+    : {};
+  for (const [k, v] of Object.entries(metrics))
+    all[k] = typeof v === "number" ? Math.round(v * 10000) / 10000 : v;
   const sorted = Object.fromEntries(Object.entries(all).sort(([a], [b]) => (a < b ? -1 : 1)));
   writeFileSync(METRICS_FILE, JSON.stringify(sorted, null, 2) + "\n");
 }

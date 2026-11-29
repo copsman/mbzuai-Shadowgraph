@@ -1,5 +1,5 @@
 import { TypeSafeClient } from "@typesafe-ai/sdk";
-import { CATEGORIES, type Category } from "@sg/core";
+import { CATEGORIES, initialsConflict, nameFacts, normalizeName, type Category } from "@sg/core";
 import { ReplayCache, type CacheMode } from "../cache";
 import type { CallLog } from "../callLog";
 import { withRetry } from "../callLog";
@@ -16,6 +16,7 @@ import {
   categoryQuestions,
   nlScreenQuestions,
   samePersonQuestions,
+  samePersonQuestionsV2,
 } from "./questions";
 
 export interface JevOptions {
@@ -51,6 +52,24 @@ export function decideIdentity(a: {
   if (a.givenOk < 0.3 || a.pSame < 0.3) return "different";
   if (a.pSame >= 0.7 && a.sameFamily >= 0.5 && a.givenOk >= 0.5) return "same";
   return "review";
+}
+
+/**
+ * Identity v2 truth table. Code decides initial conflicts; Jev's companion Noul screens out non-people;
+ * the remaining rows are the v1 table.
+ */
+export function decideIdentityV2(a: {
+  codeConflict: boolean;
+  bothPeople: number;
+  pSame: number;
+  scorePos: number;
+  sameFamily: number;
+  givenOk: number;
+}): "same" | "review" | "different" {
+  if (a.codeConflict) return "different";
+  if (a.bothPeople < 0.3) return "different";
+  const v1 = decideIdentity(a);
+  return v1 === "same" && a.bothPeople < 0.7 ? "review" : v1;
 }
 
 /** Companion-Noul rule for categories (TypeSafe skill): "other" when no option fits. */
@@ -146,6 +165,46 @@ export class JevModel implements DecisionModel {
       p_same: judgments.pSame,
       source: this.id,
       detail: { ...judgments, relation_probs: probs },
+    };
+  }
+
+  /** Identity v2 (developed on the held-out development sample; see docs/evaluation.md). */
+  async samePersonV2(input: SamePersonInput): Promise<SamePersonResult> {
+    const na = normalizeName(input.a.value);
+    const nb = normalizeName(input.b.value);
+    const fa = na ? nameFacts(na, nb?.surname ?? null) : null;
+    const fb = nb ? nameFacts(nb, na?.surname ?? fa?.family_name ?? null) : null;
+    const fa2 = na && fb && na.tokens.length === 1 ? nameFacts(na, fb.family_name) : fa;
+    const codeConflict = !!(fa2 && fb && initialsConflict(fa2, fb));
+    const parsed = (f: typeof fa) =>
+      f
+        ? {
+            given_names: f.given_names,
+            initials: f.initials,
+            family_name: f.family_name,
+            is_login_or_email: f.is_login,
+          }
+        : null;
+    const state = {
+      note: COLLECTION_NOTE,
+      name_a: { ...input.a, parsed: parsed(fa2) },
+      name_b: { ...input.b, parsed: parsed(fb) },
+    };
+    const ans = await this.ask("same_person_v2", state, samePersonQuestionsV2);
+    const probs = ans.relation!.probabilities ?? {};
+    const j = {
+      codeConflict,
+      bothPeople: ans.both_people?.noul ?? 0,
+      pSame: probs["2"] ?? 0,
+      scorePos: ans.relation!.score ?? 0,
+      sameFamily: ans.same_family_name?.noul ?? 0,
+      givenOk: ans.given_names_compatible?.noul ?? 0,
+    };
+    return {
+      decision: decideIdentityV2(j),
+      p_same: codeConflict ? 0 : j.pSame * Math.min(1, j.bothPeople / 0.7),
+      source: `${this.id}+v2`,
+      detail: { ...j, relation_probs: probs },
     };
   }
 

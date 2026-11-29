@@ -65,7 +65,15 @@ export async function explainEdge(
       "Explain to an analyst, in ONE plain sentence (max 30 words), why two items in a document-metadata graph are connected. " +
       "Use only the evidence given; quote metadata values exactly; do not speculate about intent. Say what the shared metadata is and what it suggests.",
     // Only what the analyst sees: no internal ids.
-    user: JSON.stringify({ rule: e.rule, evidence: { fields: e.evidence.fields.map(({ field, value }) => ({ field, value })), detail: e.evidence.detail }, source: e.source_label, target: e.target_label }),
+    user: JSON.stringify({
+      rule: e.rule,
+      evidence: {
+        fields: e.evidence.fields.map(({ field, value }) => ({ field, value })),
+        detail: e.evidence.detail,
+      },
+      source: e.source_label,
+      target: e.target_label,
+    }),
     schemaName: "explanation",
     schema: {
       type: "object",

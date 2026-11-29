@@ -1,0 +1,502 @@
+[
+ {
+  "item_id": "ND001",
+  "label": "different",
+  "note": "D vs S initial conflict"
+ },
+ {
+  "item_id": "ND002",
+  "label": "different",
+  "note": "R vs Beth initial conflict"
+ },
+ {
+  "item_id": "ND003",
+  "label": "same",
+  "note": "B Johnson/bjohnson; contexts differ, common name"
+ },
+ {
+  "item_id": "ND004",
+  "label": "different",
+  "note": "bare surname, contexts differ"
+ },
+ {
+  "item_id": "ND005",
+  "label": "same",
+  "note": "same doc and org"
+ },
+ {
+  "item_id": "ND006",
+  "label": "not_a_person",
+  "note": "Lockheed Martin is an organization"
+ },
+ {
+  "item_id": "ND007",
+  "label": "different",
+  "note": "N vs Mike conflict"
+ },
+ {
+  "item_id": "ND008",
+  "label": "different",
+  "note": "t vs f initial"
+ },
+ {
+  "item_id": "ND009",
+  "label": "different",
+  "note": "Yvonne vs Derrick"
+ },
+ {
+  "item_id": "ND010",
+  "label": "different",
+  "note": "Greg vs Ashley"
+ },
+ {
+  "item_id": "ND011",
+  "label": "different",
+  "note": "R vs Don"
+ },
+ {
+  "item_id": "ND012",
+  "label": "same",
+  "note": "initials vs full name, same doc"
+ },
+ {
+  "item_id": "ND013",
+  "label": "different",
+  "note": "Jon vs S initial"
+ },
+ {
+  "item_id": "ND014",
+  "label": "not_a_person",
+  "note": "ROOT software version"
+ },
+ {
+  "item_id": "ND015",
+  "label": "different",
+  "note": "Shirley vs Robert"
+ },
+ {
+  "item_id": "ND016",
+  "label": "different",
+  "note": "Barry vs D initial"
+ },
+ {
+  "item_id": "ND017",
+  "label": "different",
+  "note": "Neal vs J initial"
+ },
+ {
+  "item_id": "ND018",
+  "label": "different",
+  "note": "bare John vs johg, contexts differ"
+ },
+ {
+  "item_id": "ND019",
+  "label": "different",
+  "note": "U. vs david"
+ },
+ {
+  "item_id": "ND020",
+  "label": "different",
+  "note": "Walter vs D"
+ },
+ {
+  "item_id": "ND021",
+  "label": "different",
+  "note": "Michael vs d"
+ },
+ {
+  "item_id": "ND022",
+  "label": "different",
+  "note": "Deborah vs C"
+ },
+ {
+  "item_id": "ND023",
+  "label": "different",
+  "note": "Keara vs Bob"
+ },
+ {
+  "item_id": "ND024",
+  "label": "different",
+  "note": "L vs D initial"
+ },
+ {
+  "item_id": "ND025",
+  "label": "different",
+  "note": "ricky vs rickw"
+ },
+ {
+  "item_id": "ND026",
+  "label": "different",
+  "note": "Dan vs Andrea"
+ },
+ {
+  "item_id": "ND027",
+  "label": "same",
+  "note": "skent/Stephen Kent; weak context but matches"
+ },
+ {
+  "item_id": "ND028",
+  "label": "different",
+  "note": "Stefanie vs Eric"
+ },
+ {
+  "item_id": "ND029",
+  "label": "different",
+  "note": "c vs sang-ki"
+ },
+ {
+  "item_id": "ND030",
+  "label": "different",
+  "note": "bjones vs cjoice-jones"
+ },
+ {
+  "item_id": "ND031",
+  "label": "different",
+  "note": "Paul vs Teresa"
+ },
+ {
+  "item_id": "ND032",
+  "label": "not_a_person",
+  "note": "loaner machine accounts"
+ },
+ {
+  "item_id": "ND033",
+  "label": "different",
+  "note": "k vs a initial"
+ },
+ {
+  "item_id": "ND034",
+  "label": "not_a_person",
+  "note": "ROSS is a system/organization"
+ },
+ {
+  "item_id": "ND035",
+  "label": "not_a_person",
+  "note": "organization acronyms"
+ },
+ {
+  "item_id": "ND036",
+  "label": "same",
+  "note": "Bill/bjohnson; contexts differ, weak"
+ },
+ {
+  "item_id": "ND037",
+  "label": "not_a_person",
+  "note": "placeholder customer"
+ },
+ {
+  "item_id": "ND038",
+  "label": "not_a_person",
+  "note": "placeholder customer"
+ },
+ {
+  "item_id": "ND039",
+  "label": "different",
+  "note": "John vs d"
+ },
+ {
+  "item_id": "ND040",
+  "label": "different",
+  "note": "Annie vs e"
+ },
+ {
+  "item_id": "ND041",
+  "label": "different",
+  "note": "Dan vs Mark"
+ },
+ {
+  "item_id": "ND042",
+  "label": "different",
+  "note": "Cindy vs Marilyn"
+ },
+ {
+  "item_id": "ND043",
+  "label": "different",
+  "note": "johnsonl vs jjohnson"
+ },
+ {
+  "item_id": "ND044",
+  "label": "different",
+  "note": "bare Kyle, contexts do not overlap"
+ },
+ {
+  "item_id": "ND045",
+  "label": "same",
+  "note": "same doc"
+ },
+ {
+  "item_id": "ND046",
+  "label": "different",
+  "note": "Joseph vs Alice"
+ },
+ {
+  "item_id": "ND047",
+  "label": "different",
+  "note": "Steven vs Sandy"
+ },
+ {
+  "item_id": "ND048",
+  "label": "different",
+  "note": "m vs Sherri"
+ },
+ {
+  "item_id": "ND049",
+  "label": "different",
+  "note": "Bonnie vs Connie"
+ },
+ {
+  "item_id": "ND050",
+  "label": "different",
+  "note": "Walter vs Barry"
+ },
+ {
+  "item_id": "ND051",
+  "label": "different",
+  "note": "V vs Byron"
+ },
+ {
+  "item_id": "ND052",
+  "label": "same",
+  "note": "Jenny/Jennie Butler spelling variant, FDA contexts"
+ },
+ {
+  "item_id": "ND053",
+  "label": "different",
+  "note": "c vs Sandy"
+ },
+ {
+  "item_id": "ND054",
+  "label": "different",
+  "note": "Michael vs Marty"
+ },
+ {
+  "item_id": "ND055",
+  "label": "not_a_person",
+  "note": "office acronyms"
+ },
+ {
+  "item_id": "ND056",
+  "label": "not_a_person",
+  "note": "company/generic words"
+ },
+ {
+  "item_id": "ND057",
+  "label": "different",
+  "note": "D vs j"
+ },
+ {
+  "item_id": "ND058",
+  "label": "not_a_person",
+  "note": "DEA agency"
+ },
+ {
+  "item_id": "ND059",
+  "label": "same",
+  "note": "Lionel Hache / hachel, same files series"
+ },
+ {
+  "item_id": "ND060",
+  "label": "different",
+  "note": "t vs j"
+ },
+ {
+  "item_id": "ND061",
+  "label": "different",
+  "note": "Terry vs Charles"
+ },
+ {
+  "item_id": "ND062",
+  "label": "different",
+  "note": "Yvonne vs Donald"
+ },
+ {
+  "item_id": "ND063",
+  "label": "different",
+  "note": "W vs n"
+ },
+ {
+  "item_id": "ND064",
+  "label": "different",
+  "note": "Cheryl vs Michael"
+ },
+ {
+  "item_id": "ND065",
+  "label": "not_a_person",
+  "note": "company/generic"
+ },
+ {
+  "item_id": "ND066",
+  "label": "different",
+  "note": "Donna vs Donald"
+ },
+ {
+  "item_id": "ND067",
+  "label": "different",
+  "note": "andrew vs Keithly"
+ },
+ {
+  "item_id": "ND068",
+  "label": "different",
+  "note": "Richard vs Patricia"
+ },
+ {
+  "item_id": "ND069",
+  "label": "different",
+  "note": "Neal vs Ken"
+ },
+ {
+  "item_id": "ND070",
+  "label": "different",
+  "note": "d vs m"
+ },
+ {
+  "item_id": "ND071",
+  "label": "different",
+  "note": "Donna vs David"
+ },
+ {
+  "item_id": "ND072",
+  "label": "not_a_person",
+  "note": "library/software"
+ },
+ {
+  "item_id": "ND073",
+  "label": "same",
+  "note": "J. Scott Peterson/scott.peterson, same NRCS center"
+ },
+ {
+  "item_id": "ND074",
+  "label": "different",
+  "note": "Su Nam vs Woong"
+ },
+ {
+  "item_id": "ND075",
+  "label": "different",
+  "note": "Robin vs John W.; multi-name value"
+ },
+ {
+  "item_id": "ND076",
+  "label": "different",
+  "note": "William vs mwilliam, no overlap"
+ },
+ {
+  "item_id": "ND077",
+  "label": "different",
+  "note": "bare surname, contexts differ"
+ },
+ {
+  "item_id": "ND078",
+  "label": "different",
+  "note": "angela vs V"
+ },
+ {
+  "item_id": "ND079",
+  "label": "different",
+  "note": "T vs Kelly"
+ },
+ {
+  "item_id": "ND080",
+  "label": "not_a_person",
+  "note": "dates"
+ },
+ {
+  "item_id": "ND081",
+  "label": "different",
+  "note": "Steven vs Paul"
+ },
+ {
+  "item_id": "ND082",
+  "label": "same",
+  "note": "KELLERE/Keller, Elaine, same org"
+ },
+ {
+  "item_id": "ND083",
+  "label": "different",
+  "note": "Sandy vs Larry/Karen"
+ },
+ {
+  "item_id": "ND084",
+  "label": "different",
+  "note": "Delores vs Jeff"
+ },
+ {
+  "item_id": "ND085",
+  "label": "different",
+  "note": "Suzanne vs Rebecca"
+ },
+ {
+  "item_id": "ND086",
+  "label": "different",
+  "note": "Karl vs d"
+ },
+ {
+  "item_id": "ND087",
+  "label": "same",
+  "note": "Trish Johnson/Trish L. Johnson same doc"
+ },
+ {
+  "item_id": "ND088",
+  "label": "different",
+  "note": "Dana vs Lillian"
+ },
+ {
+  "item_id": "ND089",
+  "label": "different",
+  "note": "Brian vs Marjorie"
+ },
+ {
+  "item_id": "ND090",
+  "label": "not_a_person",
+  "note": "dates"
+ },
+ {
+  "item_id": "ND091",
+  "label": "not_a_person",
+  "note": "generic client"
+ },
+ {
+  "item_id": "ND092",
+  "label": "not_a_person",
+  "note": "generic user accounts"
+ },
+ {
+  "item_id": "ND093",
+  "label": "different",
+  "note": "h vs r"
+ },
+ {
+  "item_id": "ND094",
+  "label": "not_a_person",
+  "note": "organizational units"
+ },
+ {
+  "item_id": "ND095",
+  "label": "different",
+  "note": "Cindy vs Trish"
+ },
+ {
+  "item_id": "ND096",
+  "label": "different",
+  "note": "bare surname, contexts differ"
+ },
+ {
+  "item_id": "ND097",
+  "label": "same",
+  "note": "same org/file, login vs name"
+ },
+ {
+  "item_id": "ND098",
+  "label": "different",
+  "note": "d vs Elizabeth"
+ },
+ {
+  "item_id": "ND099",
+  "label": "different",
+  "note": "r vs c"
+ },
+ {
+  "item_id": "ND100",
+  "label": "different",
+  "note": "bare surname, contexts differ"
+ }
+]

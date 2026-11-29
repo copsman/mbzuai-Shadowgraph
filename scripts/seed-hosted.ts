@@ -6,7 +6,7 @@
  */
 import { getSql, closeSql } from "@sg/db";
 
-const TABLES = [
+const ALL = [
   "pipeline_runs",
   "files",
   "identities",
@@ -17,6 +17,8 @@ const TABLES = [
   "identity_decisions",
   "flags",
 ];
+// TABLES=a,b re-seeds only those tables (truncate them on the hosted side first).
+const TABLES = process.env.TABLES ? process.env.TABLES.split(",") : ALL;
 const url = process.env.SUPABASE_URL!;
 const key = process.env.SUPABASE_PUBLISHABLE_KEY!;
 const token = process.env.LOAD_TOKEN!;

@@ -127,7 +127,7 @@ program
 program
   .command("identities")
   .description("resolve name variants into identities (blocking + decision model + union-find)")
-  .option("--model <name>", "jev | gpt | baseline", "jev")
+  .option("--model <name>", "jev-v2 | jev | gpt | baseline", "jev-v2")
   .option("--cache <dir>", "model response cache directory", "data/cache")
   .action(async (o) => {
     const { models } = createModels({ cacheDir: o.cache, sql: getSql() });

@@ -104,3 +104,53 @@ export function baselineSamePerson(
   }
   return { same: false, score };
 }
+
+export interface NameFacts {
+  given_names: string[];
+  initials: string[];
+  family_name: string | null;
+  is_login: boolean;
+}
+
+/**
+ * Facts code can state about a name (identity v2; TypeSafe skill: "state facts your code already knows").
+ * For a single-token login, the reading is chosen relative to the other name's family name when possible
+ * ("jsmith" vs "John Smith" -> initial j, family smith; "smithj" -> initial j, family smith).
+ */
+export function nameFacts(n: NormalizedName, otherFamily: string | null = null): NameFacts {
+  if (n.tokens.length >= 2 && !n.isOrganization) {
+    const given = n.tokens.slice(0, -1).filter((t) => /[a-z]/.test(t));
+    return {
+      given_names: given.filter((g) => g.length > 1),
+      initials: [...new Set(given.map((g) => g[0]!))],
+      family_name: n.surname,
+      is_login: n.isEmailOrLogin,
+    };
+  }
+  const tok = n.tokens[0] ?? "";
+  const word = tok.replace(/\d+$/, "");
+  if (otherFamily && word.length > otherFamily.length && word.endsWith(otherFamily))
+    return {
+      given_names: [],
+      initials: [word.slice(0, word.length - otherFamily.length)[0]!],
+      family_name: otherFamily,
+      is_login: true,
+    };
+  if (otherFamily && word.length > otherFamily.length && word.startsWith(otherFamily))
+    return {
+      given_names: [],
+      initials: [word.slice(otherFamily.length)[0]!],
+      family_name: otherFamily,
+      is_login: true,
+    };
+  if (otherFamily && word === otherFamily)
+    return { given_names: [], initials: [], family_name: otherFamily, is_login: n.isEmailOrLogin };
+  return { given_names: [], initials: [], family_name: null, is_login: n.isEmailOrLogin };
+}
+
+/** True when both names carry initials and none is shared (e.g. davisb vs wdavis, bjohnson vs William Johnson). */
+export function initialsConflict(a: NameFacts, b: NameFacts): boolean {
+  if (!a.initials.length || !b.initials.length) return false;
+  if (a.family_name && b.family_name && a.family_name !== b.family_name) return false;
+  return !a.initials.some((i) => b.initials.includes(i));
+}

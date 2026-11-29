@@ -9,6 +9,7 @@ import { choice, noul, score } from "@typesafe-ai/sdk";
 
 export const JEV_PROMPT_VERSION = {
   same_person: "sp-v1",
+  same_person_v2: "sp-v2",
   category: "cat-v1",
   nl_screen: "screen-v1",
 } as const;
@@ -37,6 +38,19 @@ export const samePersonQuestions = {
       false: "They conflict, e.g. John and Mary, or initials J and M.",
     },
   ),
+};
+
+/**
+ * Identity v2: same judgments plus a companion Noul for the null case (both values must be people), with
+ * code-parsed name facts in the state. Initial conflicts are decided in code, not asked.
+ */
+export const samePersonQuestionsV2 = {
+  ...samePersonQuestions,
+  both_people: noul("Do `name_a.value` and `name_b.value` both name individual people?", {
+    true: "Both are names, initials, logins or email addresses of individual people.",
+    false:
+      "At least one is software, a device, an organization, a team, a placeholder such as 'Standard PC User', or a list of several people.",
+  }),
 };
 
 export const CATEGORY_CRITERIA = {

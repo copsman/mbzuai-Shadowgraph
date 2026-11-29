@@ -4,7 +4,20 @@ import { closeSql, getSql } from "@sg/db";
 import { writeMarkdown, writeResult } from "./lib";
 
 const sql = getSql();
-const rows = await sql<{ id: number; sha256: string; created_at: Date | null; a: string | null; ag: boolean | null; l: string | null; lg: boolean | null; s: string | null; sg: boolean | null; d: string | null }[]>`
+const rows = await sql<
+  {
+    id: number;
+    sha256: string;
+    created_at: Date | null;
+    a: string | null;
+    ag: boolean | null;
+    l: string | null;
+    lg: boolean | null;
+    s: string | null;
+    sg: boolean | null;
+    d: string | null;
+  }[]
+>`
   select f.id::int, f.sha256, f.created_at,
     pa.name_norm a, pa.is_generic ag, pl.name_norm l, pl.is_generic lg, sw.name_norm s, sw.is_generic sg,
     case when f.camera_make is not null or f.camera_model is not null then coalesce(f.camera_make,'') || '|' || coalesce(f.camera_model,'') end d
@@ -14,8 +27,20 @@ const rows = await sql<{ id: number; sha256: string; created_at: Date | null; a:
   left join software sw on sw.name_norm = f.software
   where f.extract_ok`;
 const files: LinkFile[] = rows.map((r) => ({
-  id: r.id, sha256: r.sha256, created_at: r.created_at?.toISOString() ?? null, author_key: r.a, author_raw: r.a, author_generic: !!r.ag,
-  lmb_key: r.l, lmb_raw: r.l, lmb_generic: !!r.lg, software_key: r.s, software_raw: r.s, software_generic: !!r.sg, device_key: r.d, device_raw: r.d,
+  id: r.id,
+  sha256: r.sha256,
+  created_at: r.created_at?.toISOString() ?? null,
+  author_key: r.a,
+  author_raw: r.a,
+  author_generic: !!r.ag,
+  lmb_key: r.l,
+  lmb_raw: r.l,
+  lmb_generic: !!r.lg,
+  software_key: r.s,
+  software_raw: r.s,
+  software_generic: !!r.sg,
+  device_key: r.d,
+  device_raw: r.d,
 }));
 const [e] = await sql<{ total: number; generic: number; hub: number; file_file: number }[]>`
   select count(*)::int total, count(*) filter (where generic)::int generic,
@@ -32,6 +57,9 @@ writeResult("ablation", detail, {
   "design.all_pairs_edges": detail.all_pairs_file_links_with_generic,
   "design.edge_reduction_factor": detail.all_pairs_file_links_with_generic / e!.total,
 });
-writeMarkdown("ablation", `# Design ablations\n\nHub-node graph stores ${e!.total.toLocaleString()} edges (${e!.hub.toLocaleString()} to hubs, ${e!.file_file} file↔file). Linking every pair of files that share a hub would need ${detail.all_pairs_file_links_with_generic.toLocaleString()} edges (${detail.all_pairs_file_links_without_generic.toLocaleString()} without generic values): ${(detail.all_pairs_file_links_with_generic / e!.total).toFixed(0)}× more.\n\nThe generic-value filter hides ${e!.generic.toLocaleString()} edges (${(detail.generic_share_of_edges * 100).toFixed(1)}%) by default.\n`);
+writeMarkdown(
+  "ablation",
+  `# Design ablations\n\nHub-node graph stores ${e!.total.toLocaleString()} edges (${e!.hub.toLocaleString()} to hubs, ${e!.file_file} file↔file). Linking every pair of files that share a hub would need ${detail.all_pairs_file_links_with_generic.toLocaleString()} edges (${detail.all_pairs_file_links_without_generic.toLocaleString()} without generic values): ${(detail.all_pairs_file_links_with_generic / e!.total).toFixed(0)}× more.\n\nThe generic-value filter hides ${e!.generic.toLocaleString()} edges (${(detail.generic_share_of_edges * 100).toFixed(1)}%) by default.\n`,
+);
 console.log(JSON.stringify(detail));
 await closeSql();

@@ -9,6 +9,8 @@
   "extraction.parse_rate": 0.9913,
   "identity.jev.accuracy": 0.7677,
   "identity.jev.beats_baseline": false,
+  "identity.jev_v2.accuracy": 0.9293,
+  "identity.jev_v2.beats_baseline": true,
   "links.valid_rate": 0.8866,
   "nl2sql.adversarial_blocked_rate": 1,
   "nl2sql.execution_accuracy": 0.8667,
