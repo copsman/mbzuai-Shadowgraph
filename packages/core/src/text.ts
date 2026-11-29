@@ -6,10 +6,7 @@ export function clean(value: unknown, maxLen = 300): string | null {
   if (typeof value !== "string") return null;
   // eslint-disable-next-line no-control-regex -- stripping control characters is the intent
   const CONTROL = /[\u0000-\u001f\u007f]/g;
-  const s = value
-    .replace(CONTROL, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  const s = value.replace(CONTROL, " ").replace(/\s+/g, " ").trim();
   if (!s || /^[_\-.?*\s]+$/.test(s) || /^(untitled|none|null|n\/a|unknown)$/i.test(s)) return null;
   return s.length > maxLen ? s.slice(0, maxLen) : s;
 }

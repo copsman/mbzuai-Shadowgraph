@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: shadowgraph
+          POSTGRES_PASSWORD: shadowgraph
+          POSTGRES_DB: shadowgraph_test
+        ports: ["54329:5432"]
+        options: >-
+          --health-cmd "pg_isready -U shadowgraph" --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      TEST_DATABASE_URL: postgres://shadowgraph:shadowgraph@localhost:54329/shadowgraph_test
+      TEST_DATABASE_URL_READONLY: postgres://sg_readonly:sg-readonly-local@localhost:54329/shadowgraph_test
+      AI_CACHE_MODE: replay # model calls must come from the committed cache; a miss fails the run
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Format check
+        run: pnpm format
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Unit and property tests with coverage gate (>=80% lines on core + ai)
+        run: pnpm coverage
+      - name: Integration tests (real Postgres + ExifTool fixtures)
+        run: pnpm test:integration
+      - name: AI regression gate (replayed evaluation vs pre-registered thresholds)
+        run: pnpm eval:gate
+      - name: Dependency audit
+        run: pnpm audit --prod --audit-level high
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage
+          path: coverage/

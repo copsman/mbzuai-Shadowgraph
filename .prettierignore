@@ -5,3 +5,9 @@ data/
 coverage/
 .next/
 *.md
+eval/thresholds.json
+eval/data/
+eval/labeling/
+fixtures/
+report/
+.data/
