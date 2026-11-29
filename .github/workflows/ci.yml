@@ -20,7 +20,7 @@ jobs:
           POSTGRES_DB: shadowgraph_test
         ports: ["54329:5432"]
         options: >-
-          --health-cmd "pg_isready -U shadowgraph" --health-interval 2s --health-timeout 3s --health-retries 30
+          --health-cmd "pg_isready -U shadowgraph -d shadowgraph_test" --health-interval 2s --health-timeout 3s --health-retries 30
     env:
       TEST_DATABASE_URL: postgres://shadowgraph:shadowgraph@localhost:54329/shadowgraph_test
       TEST_DATABASE_URL_READONLY: postgres://sg_readonly:sg-readonly-local@localhost:54329/shadowgraph_test

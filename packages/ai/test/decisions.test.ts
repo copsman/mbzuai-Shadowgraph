@@ -137,7 +137,14 @@ describe("call log, retry, config", () => {
 
 import { decideIdentityV2 } from "../src/jev/adapter";
 describe("identity v2 truth table", () => {
-  const base = { codeConflict: false, bothPeople: 0.95, pSame: 0.9, scorePos: 1.9, sameFamily: 0.95, givenOk: 0.9 };
+  const base = {
+    codeConflict: false,
+    bothPeople: 0.95,
+    pSame: 0.9,
+    scorePos: 1.9,
+    sameFamily: 0.95,
+    givenOk: 0.9,
+  };
   it("code conflicts and non-people override Jev", () => {
     expect(decideIdentityV2(base)).toBe("same");
     expect(decideIdentityV2({ ...base, codeConflict: true })).toBe("different");
