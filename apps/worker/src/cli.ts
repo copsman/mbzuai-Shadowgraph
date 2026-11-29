@@ -33,7 +33,7 @@ async function stage<T extends Record<string, unknown>>(name: string, params: Re
   try {
     const counts = await fn();
     if (record) await finishRun(sql, runId, "ok", { ...counts, seconds: (Date.now() - t0) / 1000 });
-    log.info({ ...counts, seconds: (Date.now() - t0) / 1000 }, "stage finished");
+    log.info({ ...(counts as Record<string, unknown>), seconds: (Date.now() - t0) / 1000 }, "stage finished");
     return counts;
   } catch (err) {
     log.error({ err }, "stage failed");

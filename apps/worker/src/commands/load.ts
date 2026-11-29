@@ -33,8 +33,12 @@ export async function loadRecords(sql: Sql, records: FileRecord[], runId: number
   await sql`truncate edges, flags, identity_decisions, persons, identities, software, devices, files restart identity cascade`;
   const batch = 1000;
   for (let i = 0; i < records.length; i += batch) {
-    const rows = records.slice(i, i + batch).map((r) => ({ ...r, raw: sql.json(r.raw as never), run_id: runId }));
-    await sql`insert into files ${sql(rows as never[], [...FILE_COLUMNS, "run_id"] as never)}`;
+    const rows = records.slice(i, i + batch).map((r) => {
+      const row: Record<string, unknown> = { run_id: runId };
+      for (const c of FILE_COLUMNS) row[c] = c === "raw" ? sql.json(r.raw as never) : r[c];
+      return row;
+    });
+    await sql`insert into files ${sql(rows as never)}`;
   }
   return records.length;
 }
