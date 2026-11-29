@@ -15,6 +15,8 @@ export async function requestContext() {
 const windows = new Map<string, { start: number; n: number }>();
 export function rateLimit(key: string, limit = 20, windowMs = 60_000): boolean {
   const now = Date.now();
+  if (windows.size > 5000)
+    for (const [k, v] of windows) if (now - v.start > windowMs) windows.delete(k);
   const w = windows.get(key);
   if (!w || now - w.start > windowMs) {
     windows.set(key, { start: now, n: 1 });

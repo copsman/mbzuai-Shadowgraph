@@ -18,7 +18,11 @@ export function groundingCheck(
   for (const n of numbers) {
     const plain = n.replace(/,/g, "");
     if (allowed.has(plain)) continue;
-    if (!hay.includes(plain) && !hay.includes(n.toLowerCase())) unsupported.push(n);
+    // whole-number match: "12" must not be supported by "2012"
+    const re = new RegExp(
+      `(^|[^0-9.])(${plain.replace(".", "\\.")}|${n.replace(/[.,]/g, (c) => "\\" + c)})(?![0-9])`,
+    );
+    if (!re.test(hay)) unsupported.push(n);
   }
   // Quoted values: double quotes only (apostrophes are not quotes). A segment that starts or ends with
   // whitespace is the text BETWEEN two quoted values, not a value, and is skipped.

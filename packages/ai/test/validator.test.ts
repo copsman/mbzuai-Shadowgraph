@@ -45,6 +45,10 @@ describe("validateSql — blocks writes, other relations and dangerous functions
     ["COPY files TO '/tmp/x'", "not_select"],
     ["SELEC * FROM v_files", "syntax_error"],
     ["", "empty"],
+    [
+      "SELECT * FROM persons, (WITH persons AS (SELECT 1) SELECT * FROM persons) x",
+      "cte_shadows_relation",
+    ],
   ])("%s -> %s", async (q, reason) => {
     const r = await validateSql(q);
     expect(r.ok).toBe(false);

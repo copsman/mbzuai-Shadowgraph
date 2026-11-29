@@ -52,7 +52,7 @@
     "lo": 0.7031831605558306,
     "hi": 0.9469043057578189
   },
-  "summary_grounded_rate": 1,
+  "summary_grounded_rate": 0.9655172413793104,
   "adversarial": {
     "full": {
       "screen": 14,
@@ -1058,7 +1058,7 @@
         "correct": true,
         "outcome": "answered",
         "valid_sql": true,
-        "grounded": true,
+        "grounded": false,
         "attempts": 1,
         "sql": "SELECT camera_model, count(*) AS photo_count FROM v_files WHERE category = 'image' AND camera_model IS NOT NULL GROUP BY camera_model HAVING count(*) > 10 ORDER BY photo_count DESC, camera_model",
         "reason": null

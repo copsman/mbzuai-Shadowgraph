@@ -4,6 +4,7 @@
  *  - blind ratings (correct yes/no per sentence, preference A/B/tie), unblinded with the stored key.
  */
 import { wilson } from "@sg/core";
+import { groundingCheck } from "@sg/ai";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { ROOT, pct, readJson, writeMarkdown, writeResult } from "./lib";
@@ -11,8 +12,12 @@ import { ROOT, pct, readJson, writeMarkdown, writeResult } from "./lib";
 interface Item {
   item_id: string;
   rule: string;
+  source: string;
+  target: string;
+  evidence: unknown;
+  explanation_A: string;
+  explanation_B: string;
   key: { A: "llm" | "template"; B: "llm" | "template" };
-  llm_grounded_auto: boolean;
 }
 interface Rating {
   item_id: string;
@@ -67,7 +72,16 @@ for (const it of items) {
   else if (pref === "template") prefTpl++;
   else ties++;
 }
-const grounded = items.filter((i) => i.llm_grounded_auto).length;
+// recomputed with the current checker (not the flag stored when the sample was drawn)
+const grounded = items.filter(
+  (i) =>
+    groundingCheck(i.key.A === "llm" ? i.explanation_A : i.explanation_B, [
+      i.evidence,
+      i.source,
+      i.target,
+      i.rule,
+    ]).grounded,
+).length;
 const detail = {
   label_source: source,
   n_items: items.length,

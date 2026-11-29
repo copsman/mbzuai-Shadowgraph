@@ -36,6 +36,10 @@ describe("groundingCheck", () => {
       groundingCheck('The file "001522.html" was made with "WordPerfect 9".', support),
     ).toMatchObject({ grounded: false, unsupported: expect.arrayContaining(["WordPerfect 9"]) });
   });
+  it("matches numbers as whole tokens", () => {
+    expect(groundingCheck("12 files", [{ y: "2012" }]).grounded).toBe(false);
+    expect(groundingCheck("in 2012", [{ y: "2012-01-01" }]).grounded).toBe(true);
+  });
   it("allows explicitly permitted values such as the row count", () => {
     expect(groundingCheck("Found 41 records.", rows, ["41"]).grounded).toBe(true);
   });

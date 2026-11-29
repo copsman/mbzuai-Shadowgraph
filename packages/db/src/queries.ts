@@ -31,13 +31,14 @@ export async function searchFiles(
   const limit = Math.min(p.limit ?? 50, 200);
   const offset = Math.max(p.offset ?? 0, 0);
   const q = p.q?.trim() ?? "";
+  const like = "%" + q.replace(/[\\%_]/g, (c) => "\\" + c) + "%";
   const where = sql`
     extract_ok
     ${
       q
         ? sql`and (to_tsvector('simple', coalesce(file_name,'') || ' ' || coalesce(title,'') || ' ' || coalesce(author,'') || ' ' ||
           coalesce(last_modified_by,'') || ' ' || coalesce(company,'') || ' ' || coalesce(software,'')) @@ plainto_tsquery('simple', ${q})
-          or title ilike ${"%" + q + "%"} or author ilike ${"%" + q + "%"} or file_name ilike ${"%" + q + "%"})`
+          or title ilike ${like} or author ilike ${like} or file_name ilike ${like})`
         : sql``
     }
     ${p.category ? sql`and category = ${p.category}` : sql``}

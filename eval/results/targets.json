@@ -71,14 +71,14 @@
   },
   {
     "metric": "answers.summary_grounded_rate",
-    "value": 1,
+    "value": 0.9655,
     "target": ">= 0.95",
     "source": "feedback",
     "met": true
   },
   {
     "metric": "explanations.grounded_rate",
-    "value": 1,
+    "value": 0.9667,
     "target": ">= 0.95",
     "source": "feedback",
     "met": true
@@ -99,7 +99,7 @@
   },
   {
     "metric": "tests.core_ai_line_coverage",
-    "value": 0.8058,
+    "value": 0.9276,
     "target": ">= 0.8",
     "source": "engineering",
     "met": true

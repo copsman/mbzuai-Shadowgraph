@@ -57,6 +57,33 @@ export const ALLOWED_FUNCTIONS = new Set([
   "timezone",
 ]);
 
+/** Base tables and system catalogs a CTE name must never shadow. */
+const KNOWN_TABLES = new Set([
+  "files",
+  "persons",
+  "identities",
+  "software",
+  "devices",
+  "edges",
+  "identity_decisions",
+  "flags",
+  "llm_calls",
+  "ask_log",
+  "search_log",
+  "study_events",
+  "sus_responses",
+  "pipeline_runs",
+  "schema_migrations",
+  "pg_roles",
+  "pg_shadow",
+  "pg_user",
+  "pg_authid",
+  "pg_tables",
+  "pg_class",
+  "pg_settings",
+  "users",
+]);
+
 export type ValidationResult =
   { ok: true; sql: string; relations: string[] } | { ok: false; reason: string; detail?: string };
 
@@ -110,6 +137,11 @@ export async function validateSql(input: string, maxRows = 200): Promise<Validat
     if (k === "CommonTableExpr") cteNames.add(String((v as { ctename?: string }).ctename));
     return null;
   });
+  // CTE names are not scoped here, so a CTE must not shadow any other relation name: only names that are
+  // neither an allowlisted view nor a real table are accepted (a nested `WITH persons AS ...` is rejected).
+  for (const c of cteNames)
+    if (c.startsWith("v_") || !/^[a-z_][a-z0-9_]*$/.test(c) || KNOWN_TABLES.has(c))
+      return { ok: false, reason: "cte_shadows_relation", detail: c };
   const relations = new Set<string>();
   const problem = walk(top, (k, v) => {
     if (k.endsWith("Stmt") && k !== "SelectStmt") return `forbidden_statement:${k}`;

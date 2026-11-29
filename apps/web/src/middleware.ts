@@ -8,6 +8,7 @@ export async function middleware(req: NextRequest) {
   const requestId = crypto.randomUUID();
   const headers = new Headers(req.headers);
   headers.set("x-request-id", requestId);
+  headers.delete("x-sg-user"); // never trust a client-supplied identity
   if (authMode() === "password" && !PUBLIC.some((re) => re.test(req.nextUrl.pathname))) {
     const user = await verifySession(req.cookies.get(SESSION_COOKIE)?.value);
     if (!user) {

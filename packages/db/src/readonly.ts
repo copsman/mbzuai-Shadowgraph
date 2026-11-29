@@ -1,6 +1,6 @@
 import { createSql, type Sql } from "./client";
 
-let ro: Sql | undefined;
+const pools = new Map<string, Sql>();
 
 /**
  * Executor for model-generated SQL (layer d): connects as sg_readonly (SELECT on the query views
@@ -10,15 +10,17 @@ export function readonlyExecutor(
   url = process.env.DATABASE_URL_READONLY,
 ): (sql: string) => Promise<Record<string, unknown>[]> {
   if (!url) throw new Error("DATABASE_URL_READONLY is not configured");
-  ro ??= createSql(url, 3);
+  const u = url;
+  if (!pools.has(u)) pools.set(u, createSql(u, 3));
+  const ro = pools.get(u)!;
   return async (text: string) =>
-    (await ro!.begin("read only", async (tx) => {
+    (await ro.begin("read only", async (tx) => {
       await tx`set local statement_timeout = 3000`;
       return tx.unsafe(text);
     })) as unknown as Record<string, unknown>[];
 }
 
 export async function closeReadonly(): Promise<void> {
-  await ro?.end({ timeout: 5 });
-  ro = undefined;
+  await Promise.all([...pools.values()].map((p) => p.end({ timeout: 5 })));
+  pools.clear();
 }

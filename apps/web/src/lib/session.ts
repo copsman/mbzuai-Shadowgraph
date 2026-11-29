@@ -65,6 +65,13 @@ export async function verifySession(
   }
 }
 
+function timingSafeEqualStr(a: string, b: string): boolean {
+  let diff = a.length ^ b.length;
+  for (let i = 0; i < Math.max(a.length, b.length); i++)
+    diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  return diff === 0;
+}
+
 export function checkCredentials(user: string, password: string): boolean {
   const entries = (process.env.AUTH_USERS ?? "")
     .split(",")
@@ -72,7 +79,7 @@ export function checkCredentials(user: string, password: string): boolean {
     .filter(Boolean);
   return entries.some((e) => {
     const i = e.indexOf(":");
-    return i > 0 && e.slice(0, i) === user && e.slice(i + 1) === password;
+    return i > 0 && e.slice(0, i) === user && timingSafeEqualStr(e.slice(i + 1), password);
   });
 }
 

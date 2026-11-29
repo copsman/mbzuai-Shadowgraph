@@ -12,8 +12,14 @@ export async function POST(req: Request) {
   const user = String(form.get("user") ?? "");
   const password = String(form.get("password") ?? "");
   const next = String(form.get("next") ?? "/");
-  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/";
   const url = new URL(req.url);
+  // Only same-origin paths: reject backslashes/control chars and anything that resolves off-site.
+  let safeNext = "/";
+  // eslint-disable-next-line no-control-regex -- rejecting control characters is the intent
+  if (next.startsWith("/") && !/[\\\u0000-\u001f]/.test(next)) {
+    const target = new URL(next, url);
+    if (target.origin === url.origin) safeNext = target.pathname + target.search;
+  }
   if (!rateLimit(`login:${req.headers.get("x-forwarded-for") ?? "local"}`, 10))
     return NextResponse.redirect(new URL(`/login?error=rate`, url), 303);
   if (!checkCredentials(user, password))
