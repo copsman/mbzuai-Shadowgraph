@@ -20,9 +20,9 @@ organization), runs a series of evidence steps, and ends with:
 | Scoring (pure) | `packages/core/src/scenarios/<name>.ts` | Transparent weighted evidence score; weights are named constants; every lead keeps its evidence list. |
 | SQL | `packages/db/src/scenarios.ts` | Parameterised. Uses indexes (`pg_trgm` for similar titles). Generic values are excluded unless asked for. |
 | API | `apps/web/src/app/api/scenarios/<name>/route.ts` | zod input, login required, logged. |
-| UI | `apps/web/src/app/investigations/<name>/`, `components/scenarios/` | Wizard steps, evidence chips, timeline, graph link. |
-| AI | `packages/ai/src/graph/*` | Summary checked with `groundingCheck`. Jev judgments only through `questions.ts` (skill `jev-questions`). |
-| Cases | `cases` table (migration 004), `/cases/[id]`, `/cases/[id]/report` | Report uses print CSS. |
+| UI | `apps/web/src/app/(app)/investigations/<name>/`, `components/scenarios/` | Shared `LeadList`, `Timeline`, `SummaryCard`, `SaveCaseButton`; graph link. Add the scenario to `components/scenarios/catalog.ts`. |
+| AI | `packages/ai/src/scenarios/summary.ts` (`CASE_SUMMARY_PROMPT_VERSION`) | Summary checked with `groundingCheck`, template fallback. Jev judgments only through `questions.ts` (skill `jev-questions`). |
+| Cases | `cases` table (migration 005), `/cases/[id]`, `/cases/[id]/report` | The case stores a snapshot of the results; the view must survive malformed snapshots. Report uses print CSS. |
 
 ## Dropped files (leak trace)
 
@@ -32,8 +32,18 @@ Read the file **in the browser**:
 - OOXML `docProps/core.xml` + `app.xml` (JSZip);
 - EXIF (exifr).
 
-Send only the extracted metadata to the server and never upload the file. Test the parsers with small
-fixtures in `fixtures/`.
+The code is in `apps/web/src/lib/readDroppedFile.ts`, and the pure parsers are in `core/scenarios/fileMeta.ts`.
+Send only the extracted metadata to the server and never upload the file. Test the parsers with small fixtures
+in `fixtures/`. `dropped-file.test.ts` runs in the Node environment because jsdom's `Blob` lacks
+`arrayBuffer()`.
+
+## Scoring rules learned the hard way
+
+- Combine evidence with noisy-OR (`noisyOr` in `evidence.ts`). One `EvidenceBoard` entry per kind and ref, so
+  the same fact cannot be counted twice.
+- Count a person once per role with their **strongest** source, and say how many sources there were. Several
+  copies of one document are not independent evidence. Compounding them pushed scores to 100.
+- Leads are suggestions to verify. The UI says so, and the score is shown out of 100 with its evidence.
 
 ## Tests and evaluation (required)
 

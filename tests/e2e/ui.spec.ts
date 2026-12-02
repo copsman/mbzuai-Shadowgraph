@@ -37,6 +37,7 @@ test("sidebar reaches every section and marks the current one", async ({ page })
   const nav = page.getByRole("navigation", { name: "Main" });
   for (const [name, url] of [
     ["Search files", /\/search$/],
+    ["Investigations", /\/investigations$/],
     ["Link analysis", /\/graph$/],
     ["People", /\/people$/],
     ["Ask a question", /\/ask$/],

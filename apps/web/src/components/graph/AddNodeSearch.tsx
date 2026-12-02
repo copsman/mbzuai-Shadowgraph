@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Command,
-  CommandEmpty,
   CommandGroup,
   CommandInput,
   CommandItem,
@@ -64,9 +63,6 @@ export function AddNodeSearch({
             aria-label="Find a file or person to add"
           />
           <CommandList>
-            <CommandEmpty>
-              {q.trim().length < 2 ? "Type at least two letters." : "No matches."}
-            </CommandEmpty>
             {res.people.length ? (
               <CommandGroup heading="People">
                 {res.people.map((p) => (
@@ -93,6 +89,13 @@ export function AddNodeSearch({
                     <span className="truncate">{f.title ?? f.file_name}</span>
                   </CommandItem>
                 ))}
+              </CommandGroup>
+            ) : null}
+            {res.people.length + res.files.length === 0 ? (
+              <CommandGroup>
+                <CommandItem disabled value="__hint">
+                  {q.trim().length < 2 ? "Type at least two letters." : "No matches."}
+                </CommandItem>
               </CommandGroup>
             ) : null}
           </CommandList>

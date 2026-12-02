@@ -122,6 +122,15 @@ Main workflow:
    
    Click any link to see the fields behind it, and an optional plain-English explanation.
 5. **Ask** a question in plain English (the SQL and the records are always shown).
+6. **Investigations** (`/investigations`, also on the Overview) are guided playbooks:
+   - **Trace a leaked document:** pick a file or drop one. A dropped file is read in your browser and never
+     uploaded.
+   - **Who wrote this document?**
+   - **Person footprint.**
+   - **Tampering and backdating check.**
+
+   Each one ranks leads with their evidence, shows a timeline and an AI summary, and can be saved as a **case**
+   with a printable report.
 
 The interface has light, dark and system themes and works at phone width; **Help** is the operator guide.
 **People → Review uncertain merges** lets an analyst accept or reject merges the model was unsure about; the next

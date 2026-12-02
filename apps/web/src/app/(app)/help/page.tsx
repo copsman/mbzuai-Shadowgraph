@@ -55,6 +55,17 @@ const TASKS: { q: string; a: React.ReactNode }[] = [
     ),
   },
   {
+    q: "Trace a leaked document or run another investigation",
+    a: (
+      <>
+        <Link href="/investigations">Investigations</Link> has four guided playbooks: trace a leaked
+        document, who wrote this document, a person&apos;s footprint, and a tampering check. For a
+        leak you can drop the leaked file itself; it is read in your browser and never uploaded.
+        Results are leads to verify, each with its evidence. Save them as a case to print a report.
+      </>
+    ),
+  },
+  {
     q: "Spot suspicious metadata",
     a: (
       <>

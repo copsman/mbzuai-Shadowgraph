@@ -21,8 +21,8 @@ _Last updated: 2 Dec 2026, during v1.1 work (deadline: final submission 5 Dec 20
   - repository conventions and automation (#26)
   - agent docs and skills (#25)
   - modern UI shell (US-12/13: #12, #13) — **merged**
-  - link-analysis workspace with AI (US-14–19: #14–#19) — PR `claude/feat/link-analysis-workspace`
-  - investigation scenarios (US-20–24: #20–#24)
+  - link-analysis workspace with AI (US-14–19: #14–#19) — **merged**, released as v1.1.0
+  - investigation scenarios (US-20–24: #20–#24) — PR `claude/feat/investigation-scenarios` (migration 005)
   - benchmarks for the new features (#27)
   - final report (#28)
 
@@ -85,11 +85,9 @@ Grader credentials are given in the final report (§4), not in the repository.
 | Verify the AI pre-annotations (sheets in `eval/labeling/` → `eval/data/verified/`) | #45 | 👤 author |
 | Run the user study with 3–5 real participants on the new UI | #46 | 👤 author |
 | Create the GitHub Projects board (2 min, steps in CONTRIBUTING.md §5) | #47 | 👤 author |
-| Protect `main` (require PR + `test` and `conventions` checks; agent tokens cannot set this) | #51 | 👤 author |
+| Protect `main` (require PR + `test`, `conventions` and `Vercel`; agent tokens cannot set this) | #51 | 👤 author |
 | Export the final report to PDF | #48 | 👤 author |
-| UI shell, dashboard | #12, #13 | agent |
-| Link-analysis workspace + AI features | #14–#19 | agent |
-| Investigation scenarios + cases | #20–#24 | agent |
+| Investigation scenarios + cases (in review) | #20–#24 | agent |
 | Benchmarks for new features (post-hoc) | #27 | agent |
 | Final report + final release | #28 | agent + author |
 | Ideas for later (email headers, private models, Arabic UI, …) | #40–#44 | Icebox |
