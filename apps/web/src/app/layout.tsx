@@ -1,38 +1,43 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { headers } from "next/headers";
+import type { Metadata, Viewport } from "next";
+import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
+import { ThemeProvider } from "@/components/theme-provider";
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Shadowgraph",
+  title: { default: "Shadowgraph", template: "%s · Shadowgraph" },
   description: "Finding hidden connections between files from their metadata",
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const user = (await headers()).get("x-sg-user");
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8f9fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#16181f" },
+  ],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>
-        <header className="top">
-          <Link href="/" className="brand">
-            Shadowgraph
-          </Link>
-          <nav>
-            <Link href="/">Search</Link>
-            <Link href="/ask">Ask</Link>
-            <Link href="/study">Study</Link>
-            <Link href="/about">About</Link>
-          </nav>
-          {user ? (
-            <form action="/api/logout" method="post" className="user">
-              {user} ·{" "}
-              <button className="secondary" style={{ padding: "2px 8px" }}>
-                Sign out
-              </button>
-            </form>
-          ) : null}
-        </header>
-        <main>{children}</main>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
+    >
+      <body className="min-h-dvh font-sans">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <TooltipProvider delayDuration={250}>
+            {children}
+            <Toaster position="bottom-right" />
+          </TooltipProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

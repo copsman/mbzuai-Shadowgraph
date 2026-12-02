@@ -21,5 +21,23 @@ Each story has acceptance criteria (AC) that map to automated tests and evaluati
 | US-10 | N | As an analyst, I want inconsistent metadata flagged (e.g. modified before created). | AC1 rule-based date checks; AC2 flags shown on the file page. |
 | US-11 | M | As an operator, I want logins, logs and reproducible runs. | AC1 hosted app requires login; AC2 every pipeline stage, model call, question and search is logged; AC3 evaluation results reproduce from the committed cache without API keys. |
 
+### v1.1 additions (tracked as GitHub issues #12–#24; acceptance criteria in each issue)
+
+| ID | Priority | Story (short) | Issue |
+|---|---|---|---|
+| US-12 | M | Modern application shell any operator can navigate (sidebar, ⌘K, light/dark, accessible) | #12 |
+| US-13 | S | Overview dashboard | #13 |
+| US-14 | M | Link-analysis workspace | #14 |
+| US-15 | S | Path finding between two entities | #15 |
+| US-16 | S | Communities and key brokers | #16 |
+| US-17 | S | AI: explain the visible graph (grounded) | #17 |
+| US-18 | S | AI: rank leads for a case | #18 |
+| US-19 | C | Identity review queue (human in the loop) | #19 |
+| US-20 | M | Scenario: trace a leaked document | #20 |
+| US-21 | S | Scenario: who wrote this document? | #21 |
+| US-22 | S | Scenario: person footprint | #22 |
+| US-23 | C | Scenario: tampering and backdating check | #23 |
+| US-24 | S | Save a case and print a report | #24 |
+
 Non-functional requirements: public data only; no secrets in the repository; model calls replayable offline;
 edges presented as leads to verify, not conclusions; the system works on metadata only (no content indexing).

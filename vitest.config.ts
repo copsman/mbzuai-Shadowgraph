@@ -1,7 +1,9 @@
+import path from "node:path";
+import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
-// Two projects: fast unit tests (no I/O) and integration tests that need a real Postgres
-// (DATABASE_URL) and ExifTool. CI runs both; `pnpm test` runs unit only.
+// Three projects: fast unit tests (no I/O), web component tests (React + jsdom), and integration tests that need
+// a real Postgres (DATABASE_URL) and ExifTool. `pnpm test` runs unit + web; CI also runs integration.
 export default defineConfig({
   test: {
     fileParallelism: false,
@@ -16,6 +18,17 @@ export default defineConfig({
             "scripts/repo/**/*.test.ts",
           ],
           exclude: ["**/*.int.test.ts", "**/node_modules/**"],
+        },
+      },
+      {
+        plugins: [react()],
+        resolve: { alias: { "@": path.resolve(__dirname, "apps/web/src") } },
+        test: {
+          name: "web",
+          include: ["apps/web/test/**/*.test.{ts,tsx}"],
+          environment: "jsdom",
+          setupFiles: ["apps/web/test/setup.ts"],
+          css: false,
         },
       },
       {

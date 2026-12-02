@@ -1,32 +1,30 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { login, signedOut } from "./helpers";
 
-async function login(page: Page) {
-  await page.goto("/login");
-  await page.getByLabel("user").fill("e2e");
-  await page.getByLabel("password").fill("e2e-password");
-  await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page).toHaveURL(/\/$/);
-}
+test.describe("signed out", () => {
+  test.use(signedOut);
 
-test("pages and APIs require login (US-11)", async ({ page, request }) => {
-  await page.goto("/");
-  await expect(page).toHaveURL(/\/login\?next=/);
-  expect((await request.get("/api/graph?node=file:1")).status()).toBe(401);
-  expect((await request.get("/api/health")).status()).toBe(200);
-});
+  test("pages and APIs require login (US-11)", async ({ page, request }) => {
+    await page.goto("/");
+    await expect(page).toHaveURL(/\/login\?next=/);
+    expect((await request.get("/api/graph?node=file:1")).status()).toBe(401);
+    expect((await request.get("/api/health")).status()).toBe(200);
+  });
 
-test("wrong password is rejected", async ({ page }) => {
-  await page.goto("/login");
-  await page.getByLabel("user").fill("e2e");
-  await page.getByLabel("password").fill("wrong");
-  await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.getByText("Wrong user name or password")).toBeVisible();
+  test("wrong password is rejected", async ({ page }) => {
+    await page.goto("/login");
+    await page.getByLabel("user").fill("e2e");
+    await page.getByLabel("password").fill("wrong");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page.getByText("Wrong user name or password")).toBeVisible();
+  });
 });
 
 test("search, open a file and inspect a link's evidence (US-3, US-5)", async ({ page }) => {
   await login(page);
-  await page.getByLabel("search").fill("ticks");
-  await page.getByRole("button", { name: "Search" }).click();
+  await page.goto("/search");
+  await page.getByLabel("Search text").fill("ticks");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
   await page
     .getByRole("link", { name: /\.pdf$/ })
     .first()
@@ -40,7 +38,7 @@ test("search, open a file and inspect a link's evidence (US-3, US-5)", async ({ 
 
 test("a file page lists its whole work session (found by simulated users)", async ({ page }) => {
   await login(page);
-  await page.goto("/?q=002441");
+  await page.goto("/search?q=002441");
   await page.getByRole("link", { name: "002441.ppt" }).click();
   const session = page.getByTestId("session");
   await expect(session).toContainText("5 files");
@@ -62,14 +60,14 @@ test("identity profile lists name variants (US-6)", async ({ page }) => {
   await login(page);
   const r = await page.request.get("/api/graph?node=identity:1");
   expect(r.status()).toBe(200);
-  await page.goto("/");
-  await page.getByLabel("search").fill("Neal");
-  await page.getByRole("button", { name: "Search" }).click();
+  await page.goto("/search");
+  await page.getByLabel("Search text").fill("Neal");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
   await page
     .getByRole("link", { name: /\.(doc|rtf)$/ })
     .first()
     .click();
-  await page.getByRole("link", { name: /neal/i }).first().click();
+  await page.getByRole("main").getByRole("link", { name: /neal/i }).first().click();
   await expect(page.getByRole("heading", { name: "Name variants" })).toBeVisible();
 });
 

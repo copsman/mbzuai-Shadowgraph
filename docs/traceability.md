@@ -13,3 +13,5 @@
 | US-9 safe questions | validator, `sg_readonly`, Jev screen | `validator.test.ts` (31 cases + properties), `readonly.int.test.ts`, e2e refusal | `eval-nl2sql`: adversarial neutralized, per-layer tests, writes = 0 |
 | US-10 flags | `core/inconsistency.ts` | `links.test.ts` (flags), `pipeline.int.test.ts` | 216 flags; shown on file pages |
 | US-11 login, logs, reproducibility | `apps/web/src/middleware.ts`, `lib/session.ts`; `pipeline_runs`, `llm_calls`, `ask_log`, `search_log`; `ai/cache.ts` | e2e login wall; `decisions.test.ts` (cache) | CI replays all evaluations without keys; `eval:gate` |
+| US-12 application shell | `app/(app)/layout.tsx`, `components/shell/*` (sidebar, top bar, ⌘K palette, theme), `app/api/search` (`quickSearch`) | `apps/web/test/nav.test.ts`, `shell.test.tsx`, `api-search.test.ts`, `queries.int.test.ts`; e2e `ui.spec.ts` (sidebar, palette, theme, phone layout) | axe: 0 serious/critical violations on 10 pages, light and dark (e2e) |
+| US-13 overview dashboard | `app/(app)/page.tsx`, `components/charts/BarChartCard.tsx`, `overviewStats` | `components.test.tsx` (chart ↔ table), `queries.int.test.ts` (overviewStats); e2e "overview …" | — |

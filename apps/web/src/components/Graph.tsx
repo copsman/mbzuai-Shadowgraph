@@ -2,6 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Core } from "cytoscape";
+import { Sparkles } from "lucide-react";
+import { useTheme } from "next-themes";
+import Link from "next/link";
+import { EvidenceChips } from "@/components/EvidenceChips";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { themeColors } from "@/lib/colors";
 
 interface GNode {
   id: string;
@@ -32,12 +42,19 @@ interface EdgeInfo {
   explanation_source: string | null;
 }
 
-const COLORS: Record<string, string> = {
-  file: "#2457c5",
-  person: "#b3541e",
-  software: "#6b46c1",
-  device: "#11806a",
-};
+/** Node colours come from theme tokens so the graph follows light/dark mode. */
+const NODE_TOKENS = {
+  file: "--node-file",
+  person: "--node-person",
+  software: "--node-software",
+  device: "--node-device",
+  fg: "--foreground",
+  muted: "--muted-foreground",
+  line: "--border",
+  strong: "--destructive",
+  ring: "--ring",
+} as const;
+const NODE_TYPES = ["file", "person", "software", "device"] as const;
 const RULE_LABEL: Record<string, string> = {
   authored_by: "author",
   last_modified_by: "last editor",
@@ -63,6 +80,7 @@ export default function Graph({ start }: { start: string }) {
   const [counts, setCounts] = useState({ nodes: 0, edges: 0 });
   const [edge, setEdge] = useState<EdgeInfo | null>(null);
   const [explaining, setExplaining] = useState(false);
+  const { resolvedTheme } = useTheme();
 
   useEffect(() => {
     let cancelled = false;
@@ -75,6 +93,8 @@ export default function Graph({ start }: { start: string }) {
       if (!res.ok) return setState("error");
       const data = (await res.json()) as { nodes: GNode[]; edges: GEdge[] };
       if (cancelled || !ref.current) return;
+      const C = themeColors(NODE_TOKENS);
+      const COLORS: Record<string, string> = C;
       setCounts({ nodes: data.nodes.length, edges: data.edges.length });
       cyRef.current?.destroy();
       const cy = cytoscape.default({
@@ -83,7 +103,7 @@ export default function Graph({ start }: { start: string }) {
           ...data.nodes.map((n) => ({
             data: {
               ...n,
-              color: COLORS[n.type] ?? "#999",
+              color: COLORS[n.type] ?? C.muted,
               isStart: n.id === start || (start.startsWith("identity") && n.type === "person"),
             },
           })),
@@ -100,35 +120,35 @@ export default function Graph({ start }: { start: string }) {
               "text-max-width": "110px",
               width: 14,
               height: 14,
-              color: "#333",
+              color: C.fg,
             },
           },
           {
             selector: "node[?isStart]",
-            style: { width: 24, height: 24, "border-width": 3, "border-color": "#111" },
+            style: { width: 24, height: 24, "border-width": 3, "border-color": C.ring },
           },
           { selector: "node[?generic]", style: { opacity: 0.45 } },
           {
             selector: "edge",
             style: {
               width: 1.5,
-              "line-color": "#b8bec6",
+              "line-color": C.line,
               "curve-style": "bezier",
               label: "data(label)",
               "font-size": 7,
-              color: "#777",
+              color: C.muted,
               "text-rotation": "autorotate",
             },
           },
           {
             selector: "edge[rule = 'created_near'], edge[rule = 'duplicate_of']",
-            style: { "line-color": "#d14d4d", width: 2.5 },
+            style: { "line-color": C.strong, width: 2.5 },
           },
           {
             selector: "edge[rule = 'same_person']",
-            style: { "line-style": "dashed", "line-color": "#b3541e" },
+            style: { "line-style": "dashed", "line-color": C.person },
           },
-          { selector: "edge:selected", style: { "line-color": "#111", width: 3 } },
+          { selector: "edge:selected", style: { "line-color": C.ring, width: 3 } },
         ],
         layout: {
           name: "cose",
@@ -170,7 +190,7 @@ export default function Graph({ start }: { start: string }) {
     return () => {
       cancelled = true;
     };
-  }, [start, generic]);
+  }, [start, generic, resolvedTheme]);
 
   async function explain() {
     if (!edge) return;
@@ -181,66 +201,87 @@ export default function Graph({ start }: { start: string }) {
   }
 
   return (
-    <div className="grid2" style={{ gridTemplateColumns: "minmax(0, 2fr) minmax(0, 1fr)" }}>
-      <div>
-        <div className="legend small" style={{ marginBottom: 6 }}>
-          {Object.entries(COLORS).map(([k, c]) => (
-            <span key={k}>
-              <i style={{ background: c }} />
-              {k}
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <Card className="gap-3 py-4">
+        <CardHeader className="px-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+            <ul className="flex flex-wrap items-center gap-3" aria-label="Legend">
+              {NODE_TYPES.map((k) => (
+                <li key={k} className="flex items-center gap-1.5 capitalize">
+                  <span
+                    className="size-2.5 rounded-full"
+                    style={{ background: `var(--node-${k})` }}
+                    aria-hidden
+                  />
+                  {k}
+                </li>
+              ))}
+            </ul>
+            <div className="flex items-center gap-2">
+              <Checkbox
+                id={`generic-${start}`}
+                checked={generic}
+                onCheckedChange={(v) => setGeneric(v === true)}
+              />
+              <Label htmlFor={`generic-${start}`} className="text-xs font-normal">
+                Show generic values
+              </Label>
+            </div>
+            <span className="text-muted-foreground" aria-live="polite">
+              {counts.nodes} nodes, {counts.edges} links
+              {state === "loading" ? " · loading…" : state === "error" ? " · failed to load" : ""}
             </span>
-          ))}
-          <label style={{ marginLeft: 12 }}>
-            <input
-              type="checkbox"
-              checked={generic}
-              onChange={(e) => setGeneric(e.target.checked)}
-            />{" "}
-            show generic values
-          </label>
-          <span className="muted">
-            {" "}
-            · {counts.nodes} nodes, {counts.edges} links{" "}
-            {state === "loading" ? "· loading…" : state === "error" ? "· failed to load" : ""}
-          </span>
-        </div>
-        <div ref={ref} className="graph" data-testid="graph" />
-      </div>
-      <div className="panel" data-testid="edge-panel">
-        <h2 style={{ marginTop: 0 }}>Why are these connected?</h2>
-        {!edge ? (
-          <p className="muted small">
-            Click a link in the graph to see the metadata fields that created it. Click a node to
-            open it.
-          </p>
-        ) : (
-          <>
+          </div>
+        </CardHeader>
+        <CardContent className="px-4">
+          <div
+            ref={ref}
+            className="h-[460px] w-full rounded-lg border bg-muted/30"
+            data-testid="graph"
+            role="img"
+            aria-label="Two-hop neighbourhood graph. Click a link to see why it exists, or a node to open it."
+          />
+        </CardContent>
+      </Card>
+      <Card className="gap-3 py-4" data-testid="edge-panel">
+        <CardHeader className="px-4">
+          <CardTitle className="text-base">Why are these connected?</CardTitle>
+          {!edge ? (
+            <CardDescription>
+              Click a link in the graph to see the metadata fields that created it. Click a node to
+              open it.
+            </CardDescription>
+          ) : null}
+        </CardHeader>
+        {edge ? (
+          <CardContent className="space-y-3 px-4 text-sm">
             <p>
-              <b>{edge.source_label}</b> → <b>{edge.target_label}</b>
-              <br />
-              <span className="tag">{RULE_LABEL[edge.rule] ?? edge.rule}</span>
-              {edge.generic ? <span className="tag generic">generic value</span> : null}
+              <span className="font-medium">{edge.source_label}</span>
+              <span className="text-muted-foreground"> → </span>
+              <span className="font-medium">{edge.target_label}</span>
             </p>
-            <table>
-              <thead>
-                <tr>
-                  <th>Field</th>
-                  <th>Value</th>
-                  <th>File</th>
-                </tr>
-              </thead>
-              <tbody>
-                {edge.evidence.fields.map((f, i) => (
-                  <tr key={i}>
-                    <td>{f.field}</td>
-                    <td>{f.value}</td>
-                    <td>{f.file_id ? <a href={`/files/${f.file_id}`}>#{f.file_id}</a> : ""}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <div className="flex flex-wrap gap-1.5">
+              <Badge variant="secondary">{RULE_LABEL[edge.rule] ?? edge.rule}</Badge>
+              {edge.generic ? <Badge variant="outline">generic value</Badge> : null}
+            </div>
+            <EvidenceChips evidence={edge.evidence} max={10} />
+            {edge.evidence.fields.some((f) => f.file_id) ? (
+              <p className="text-xs text-muted-foreground">
+                From file{" "}
+                {[...new Set(edge.evidence.fields.map((f) => f.file_id).filter(Boolean))].map(
+                  (id, i) => (
+                    <span key={id}>
+                      {i ? ", " : ""}
+                      <Link className="underline" href={`/files/${id}`}>
+                        #{id}
+                      </Link>
+                    </span>
+                  ),
+                )}
+              </p>
+            ) : null}
             {edge.evidence.detail ? (
-              <p className="small muted">
+              <p className="text-xs text-muted-foreground">
                 {Object.entries(edge.evidence.detail)
                   .map(([k, v]) => `${k}: ${String(v)}`)
                   .join(" · ")}
@@ -248,22 +289,26 @@ export default function Graph({ start }: { start: string }) {
             ) : null}
             {edge.id ? (
               edge.explanation ? (
-                <p data-testid="explanation">
+                <p data-testid="explanation" className="rounded-md border bg-accent/40 p-3">
+                  <Sparkles className="mr-1 inline size-3.5 text-primary" aria-hidden />
                   {edge.explanation}{" "}
-                  <span className="muted small">({edge.explanation_source})</span>
+                  <span className="text-xs text-muted-foreground">
+                    (AI, {edge.explanation_source}; checked against the evidence)
+                  </span>
                 </p>
               ) : (
-                <button className="secondary" onClick={explain} disabled={explaining}>
+                <Button variant="outline" size="sm" onClick={explain} disabled={explaining}>
+                  <Sparkles className="size-4" aria-hidden />
                   {explaining ? "Explaining…" : "Explain in plain English"}
-                </button>
+                </Button>
               )
             ) : null}
-            <p className="note" style={{ marginTop: 10 }}>
+            <p className="rounded-md bg-warning px-3 py-2 text-xs text-warning-foreground">
               A lead to verify, not a conclusion.
             </p>
-          </>
-        )}
-      </div>
+          </CardContent>
+        ) : null}
+      </Card>
     </div>
   );
 }

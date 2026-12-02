@@ -109,9 +109,16 @@ pnpm sg db:readonly-password                  # uses SG_READONLY_PASSWORD from .
 pnpm build && pnpm start                      # http://localhost:3000  (or: pnpm dev)
 ```
 
-Main workflow: **search** (text, category, type) → open a **file** (metadata, flags, connections) → open a
-**person** (name variants merged by identity resolution) → explore the **2-hop graph** and click a link to see the
-fields behind it (and an optional plain-English explanation) → **Ask** a question (the SQL and the records are shown).
+Main workflow:
+1. Start on the **Overview** (collection in numbers, charts, flags, most active people and software).
+2. **Search files** (text, category, type) or press **Ctrl/⌘ + K** to jump to any page, file or person.
+3. Open a **file** (metadata, flags, work session, connections with their evidence), then a **person** (name
+   variants merged by identity resolution; also listed under **People**).
+4. Explore the **2-hop graph** and click a link to see the fields behind it (and an optional plain-English
+   explanation).
+5. **Ask** a question in plain English (the SQL and the records are always shown).
+
+The interface has light, dark and system themes and works at phone width; **Help** is the operator guide.
 `/study` is the facilitator page for the user study ([protocol](docs/user-study-protocol.md)).
 
 ### 3. Re-extract from raw Govdocs1 files (optional, ≈6 GB download)

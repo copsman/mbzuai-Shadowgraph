@@ -68,6 +68,6 @@ The TypeSafe skill was also installed as a Claude Code plugin at the start of th
 | Tailwind CSS | none from Tailwind Labs (only community) | not installed; the `shadcn` and `modern-web-guidance` skills cover usage |
 | Sigma.js / graphology | none from the maintainers (community skills under 200 installs) | not installed; usage documented in the `ui-components` skill and code comments |
 | Recharts | none from the maintainers | not installed |
-| zod, pino, postgres.js, fast-check, exiftool-vendored, libpg-query, cmdk, next-themes, sonner, lucide, exifr, pdf-lib, JSZip | none from the maintainers | not installed |
+| zod, pino, postgres.js, fast-check, exiftool-vendored, libpg-query, cmdk, next-themes, sonner, lucide, geist, radix-ui, Testing Library, axe-core, exifr, pdf-lib, JSZip | none from the maintainers | not installed |
 
 Registry searched with `npx skills find <library>` (skills.sh) on 2 Dec 2026.

@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest";
+import { cssColorToHex, themeColors, toHex } from "@/lib/colors";
+import { FLAG_INFO, flagLabel, fmtDate, humanize, linkLabel } from "@/lib/labels";
+
+describe("labels", () => {
+  it("names every consistency flag the pipeline produces", () => {
+    for (const rule of [
+      "modified_before_created",
+      "date_after_collection",
+      "created_before_software_release",
+    ]) {
+      expect(FLAG_INFO[rule]?.description.length).toBeGreaterThan(20);
+      expect(flagLabel(rule)).not.toContain("_");
+    }
+    expect(flagLabel("new_rule")).toBe("New rule");
+  });
+  it("labels link rules in plain words", () => {
+    expect(linkLabel("created_near")).toBe("same work session");
+    expect(linkLabel("duplicate_of")).toBe("exact duplicate");
+    expect(linkLabel("some_rule")).toBe("Some rule");
+  });
+  it("humanizes identifiers", () => {
+    expect(humanize("last_modified_by")).toBe("Last modified by");
+    expect(humanize("")).toBe("");
+  });
+  it("formats dates in UTC and handles missing values", () => {
+    expect(fmtDate("2004-03-01T10:20:30Z")).toBe("2004-03-01 10:20");
+    expect(fmtDate(new Date("2004-03-01T10:20:30Z"), false)).toBe("2004-03-01");
+    expect(fmtDate(null)).toBe("—");
+    expect(fmtDate("not a date")).toBe("—");
+  });
+});
+
+describe("theme colours for canvas renderers", () => {
+  it("formats rgb as hex with clamping", () => {
+    expect(toHex(255, 0, 16)).toBe("#ff0010");
+    expect(toHex(300, -5, 7.6)).toBe("#ff0008");
+  });
+  it("falls back when no canvas is available (jsdom, server)", () => {
+    expect(cssColorToHex("oklch(0.5 0.2 268)", "#123456")).toBe("#123456");
+    expect(themeColors({ a: "--missing" }, "#000000")).toEqual({ a: "#000000" });
+  });
+});

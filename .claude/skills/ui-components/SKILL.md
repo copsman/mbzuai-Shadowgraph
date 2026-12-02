@@ -35,6 +35,11 @@ Then apply the `shadcn` skill (components), `vercel-react-best-practices` (perfo
   - No information carried by colour alone (graph legends use shape or label too).
 - Responsive down to tablet width. Tables scroll horizontally inside their card, never the page.
 - Do not upload user files. Browser-side parsing only (scenarios).
+- `loading.tsx` goes on detail routes only (`files/[id]`, `people/[id]`, …). One on the whole `(app)` shell made
+  list → detail navigations hang in production (Next.js 15.5).
+- Charts: one measure per chart, theme tokens (`var(--chart-1)`), hover tooltips, and a table view
+  (`components/charts/BarChartCard.tsx`). Canvas/WebGL renderers get colours via `themeColors()` in
+  `lib/colors.ts`.
 
 ## Tests (required)
 
