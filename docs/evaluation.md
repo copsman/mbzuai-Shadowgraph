@@ -89,6 +89,38 @@ any of these benchmarks ran. Samples are drawn with fixed seeds by `eval/scripts
 - **Criterion.** ≥ 95% for each kind of text.
 - **Recording.** Model responses are recorded once and replayed in CI, like every other evaluation.
 
+### Simulated users, round 3 (agent personas: not human data)
+- **Setup.**
+  - Three agent personas: a records officer, a junior analyst and a senior investigator.
+  - Each had its own browser and no access to code or answers.
+  - Four v1.2 tasks in a Latin-square order: a leak trace (L1), who wrote this (W1), a link path between two
+    people (P1) and an Ask question (Q1).
+  - The answers were written down after the run (`eval/data/simulated/round3/tasks.json`).
+- **Scoring.** `pnpm tsx eval/scripts/eval-simulated-features.ts` writes `eval/results/simulated_users_v12.md`.
+
+| Task | Correct | Reached the feature | Used the feature | Failed actions |
+|---|---|---|---|---|
+| L1 leak trace | 3/3 | 3/3 | **0/3** | 10 |
+| W1 who wrote this | 3/3 | 3/3 | **0/3** | 10 |
+| P1 link path | 3/3 | 0/3 (solved on person and file pages) | 0/3 | 0 |
+| Q1 Ask | 3/3 | 3/3 | 3/3 | 0 |
+
+- **Answers.** Every answer was right, but for L1 and W1 only because the personas fell back to plain search.
+- **All three personas hit the same blocker.** The file search box in both investigation wizards has an
+  accessible name but no visible label: only a placeholder. Their attempts to type into it failed (20 failed
+  actions), so none of them could start a leak trace or an author ranking.
+- **Two personas (S13, S14) found a design gap.** The leak wizard cannot take a description of the leaked copy
+  (title, organization, software, time) without a file.
+- **Smaller findings** (as GitHub issues):
+  - "1 files" and "1 people";
+  - no year filter in Search;
+  - implausible 2015 dates first in the default list;
+  - names in a file's metadata block and titles in search results are not links;
+  - jargon on person pages ("p(same)", the model version);
+  - no "start an investigation" action on a file page.
+- **Tool limitation, not an app defect.** The persona tool's `links` command listed only links inside `main`, so
+  the sidebar (Help, People, Link analysis) was invisible to it. It is fixed before the next round.
+
 ### Accessibility
 Every page, in light and dark mode, must have 0 serious or critical axe violations. The end-to-end suite enforces
 this on every pull request. The report gives the number of pages scanned.

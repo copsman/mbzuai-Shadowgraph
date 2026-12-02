@@ -89,3 +89,10 @@ export function discordant(a: readonly boolean[], b: readonly boolean[]) {
   });
   return { b: onlyA, c: onlyB };
 }
+
+/**
+ * Simulated-user answers: correct when, for every gold group, the answer contains at least one of the group's
+ * strings (case-insensitive). Example: [["000727"], ["hecker"]] needs both the file and the author.
+ */
+export const correctAnswer = (answer: string, gold: string[][]) =>
+  gold.every((group) => group.some((g) => answer.toLowerCase().includes(g.toLowerCase())));

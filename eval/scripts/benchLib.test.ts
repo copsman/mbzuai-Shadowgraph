@@ -3,6 +3,7 @@ import fc from "fast-check";
 import { mulberry32, titleWords, type CandidateFile } from "@sg/core";
 import {
   ADDED_WORDS,
+  correctAnswer,
   discordant,
   fakeSha,
   inTop,
@@ -114,5 +115,19 @@ describe("title-only baseline", () => {
       c(4, "Budget plan"),
     ]);
     expect(r.map((x) => x.item.id)).toEqual([1, 3, 2]);
+  });
+});
+
+describe("simulated-user answer scoring", () => {
+  it("needs every gold group, any alternative within a group, ignoring case", () => {
+    const gold = [["000727"], ["hecker"]];
+    expect(correctAnswer("000727.ppt, written by Mike Hecker", gold)).toBe(true);
+    expect(correctAnswer("000727.ppt", gold)).toBe(false);
+    expect(
+      correctAnswer("ASTROBIOLOGY Field Laboratory report", [
+        ["000677", "astrobiology field laboratory"],
+      ]),
+    ).toBe(true);
+    expect(correctAnswer("gave up", [["493"]])).toBe(false);
   });
 });
