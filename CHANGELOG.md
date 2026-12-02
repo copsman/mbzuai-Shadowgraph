@@ -17,6 +17,14 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 - **Figures and screenshots for the report:** a compact v1.2 architecture figure, the detailed figure updated for
   v1.2, and new screenshots (Overview, link-analysis workspace, leak trace, file page).
 
+### Fixed
+- **Names that looked like links now are links (#62).** In a file's Metadata block, the author, last editor,
+  software and camera open their pages, like the names under Connections. A last editor who is the author under
+  another spelling links to the author. Titles in search results open the file too.
+- **Jargon explained (#62).** Model ids read "TypeSafe Jev 1.14.0 with identity rules v2" instead of
+  `jev-1.14.0+v2`; "p(same)" reads "same-person probability"; every "generic" badge explains itself and links to
+  new Help entries (`/help#generic`, `/help#models`). Found by simulated users (round 3, not human data).
+
 ### Changed
 - **Title:** "Shadowgraph: Finding Hidden Connections Between Files from Their Metadata". Email headers were dropped
   from the title and kept on the roadmap (#40, milestone "M5 Next").

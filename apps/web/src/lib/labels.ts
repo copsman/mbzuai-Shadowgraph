@@ -52,3 +52,20 @@ export function fmtDate(d: unknown, withTime = true): string {
 export function noun(n: number, one: string, many = `${one}s`): string {
   return n === 1 ? one : many;
 }
+
+/** What "generic" means wherever the badge appears (#62). */
+export const GENERIC_TEXT =
+  "A shared account or default value (such as “Administrator” or very common software). It is kept but not used to link files.";
+
+/**
+ * The model behind a decision, in words: "jev-1.14.0+v2" → "TypeSafe Jev 1.14.0 with identity rules v2"
+ * (#62: operators read the raw version string as jargon).
+ */
+export function modelLabel(source: unknown): string {
+  const s = typeof source === "string" ? source.trim() : "";
+  if (!s) return "not decided";
+  const jev = /^jev-(\d+(?:\.\d+)*)(?:\+v(\d+))?$/.exec(s);
+  if (jev) return `TypeSafe Jev ${jev[1]}${jev[2] ? ` with identity rules v${jev[2]}` : ""}`;
+  if (/^gpt-/i.test(s)) return `OpenAI GPT (${s})`;
+  return s;
+}
