@@ -75,7 +75,9 @@ test("Ask shows the SQL and the records (US-8)", async ({ page }) => {
   test.skip(!process.env.OPENAI_API_KEY, "needs OPENAI_API_KEY");
   await login(page);
   await page.goto("/ask");
-  await page.getByLabel("question").fill("How many PowerPoint files have more than 50 slides?");
+  await page
+    .getByRole("textbox", { name: "question" })
+    .fill("How many PowerPoint files have more than 50 slides?");
   await page.getByRole("button", { name: "Ask", exact: true }).click();
   await expect(page.getByTestId("ask-result")).toBeVisible({ timeout: 45_000 });
   await expect(page.getByTestId("sql")).toContainText(/select/i);
