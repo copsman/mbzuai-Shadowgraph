@@ -38,6 +38,12 @@ export function normalizeName(value: unknown): NormalizedName | null {
   if (comma && !ORG_WORDS.test(fold(s))) s = `${comma[2]} ${comma[1]}`;
   const f = fold(s).replace(HONORIFICS, " ").replace(/\s+/g, " ").trim();
   if (!f) return null;
+  // A value that becomes a bare address only after cleaning ("jsmith@agency.gov !", "Mr jsmith@agency.gov") is
+  // treated like that address, so normalizing a normalized name never changes it (property-tested).
+  if (!email && /^[^@\s]+@[^@\s]+$/.test(f)) {
+    const r = normalizeName(f);
+    return r ? { ...r, raw } : null;
+  }
   const tokens = f.split(" ").filter(Boolean);
   const isOrganization = ORG_WORDS.test(f) || tokens.length > 5;
   const alpha = tokens.filter((t) => /[a-z]/.test(t));
