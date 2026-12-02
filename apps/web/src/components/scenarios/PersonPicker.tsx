@@ -33,13 +33,13 @@ export function PersonPicker({ basePath }: { basePath: string }) {
     };
   }, [q]);
   return (
-    <Command shouldFilter={false} className="rounded-lg border">
-      <CommandInput
-        value={q}
-        onValueChange={setQ}
-        placeholder="Type part of a name or login…"
-        aria-label="Find a person"
-      />
+    <Command
+      shouldFilter={false}
+      label="Search people by name or login"
+      data-visible-label=""
+      className="rounded-lg border"
+    >
+      <CommandInput value={q} onValueChange={setQ} placeholder="e.g. Nash or jsmith" />
       <CommandList className="max-h-64">
         <CommandGroup heading="People">
           {people.map((p) => (

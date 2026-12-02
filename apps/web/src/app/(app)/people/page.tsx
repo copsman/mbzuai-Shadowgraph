@@ -19,6 +19,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { db } from "@/lib/server";
+import { noun } from "@/lib/labels";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "People" };
@@ -90,7 +91,7 @@ export default async function PeoplePage({
         <span className="font-medium text-foreground tabular-nums">
           {r.total.toLocaleString("en-US")}
         </span>{" "}
-        people
+        {noun(r.total, "person", "people")}
       </p>
       {r.items.length === 0 ? (
         <EmptyState icon={UserX} title="Nobody matches">

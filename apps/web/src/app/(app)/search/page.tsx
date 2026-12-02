@@ -19,7 +19,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { fmtDate, humanize } from "@/lib/labels";
+import { fmtDate, humanize, noun } from "@/lib/labels";
 import { db, requestContext } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
@@ -132,7 +132,7 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
         <span className="font-medium text-foreground tabular-nums">
           {result.total.toLocaleString("en-US")}
         </span>{" "}
-        files · {latency} ms
+        {noun(result.total, "file")} · {latency} ms
       </p>
 
       {result.items.length === 0 ? (

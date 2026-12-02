@@ -65,7 +65,7 @@ async function show(p) {
     else if (cmd === "press") await p.keyboard.press(args[0] || "Enter");
     else if (cmd === "links") {
       const links = await p
-        .locator("main a")
+        .locator("nav a, main a")
         .evaluateAll((as) => as.map((a) => `${a.textContent.trim()} -> ${a.getAttribute("href")}`));
       console.log(links.slice(0, 120).join("\n"));
       log({ ok: true });

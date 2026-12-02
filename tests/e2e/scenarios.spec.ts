@@ -35,7 +35,7 @@ test("trace a leak from a file in the collection, save the case and print the re
 }) => {
   await login(page);
   await page.goto("/investigations/leak");
-  await page.getByRole("combobox", { name: "Find the file in the collection" }).fill("002441");
+  await page.getByLabel("Search the collection by title or file name").fill("002441");
   await page.getByRole("option", { name: /002441\.ppt/ }).click();
   await page.getByRole("button", { name: "Trace the leak" }).click();
   const results = page.getByTestId("leak-results");
@@ -93,7 +93,7 @@ test("trace a leak from a dropped file: read in the browser, never uploaded", as
 test("who wrote this ranks people with evidence", async ({ page }) => {
   await login(page);
   await page.goto("/investigations/author");
-  await page.getByRole("combobox", { name: "Find the file in the collection" }).fill("002441");
+  await page.getByLabel("Search the collection by title or file name").fill("002441");
   await page.getByRole("option", { name: /002441\.ppt/ }).click();
   await page.getByRole("button", { name: "Find likely authors" }).click();
   await expect(page.getByTestId("author-results")).toBeVisible({ timeout: 30_000 });
@@ -103,7 +103,7 @@ test("who wrote this ranks people with evidence", async ({ page }) => {
 test("person footprint shows activity, collaborators and files", async ({ page }) => {
   await login(page);
   await page.goto("/investigations/footprint");
-  await page.getByRole("combobox", { name: "Find a person" }).fill("Nash");
+  await page.getByLabel("Search people by name or login").fill("Nash");
   await page.getByRole("option", { name: /Patricia A\. Nash/ }).click();
   await expect(page).toHaveURL(/identity=\d+/);
   await expect(page.getByTestId("footprint-kpis")).toContainText("Files");
@@ -126,6 +126,49 @@ test("tampering check lists files whose metadata contradicts itself", async ({ p
   await page.getByLabel(/Limit to an organization/).fill("zzz-no-such-organization");
   await page.getByRole("button", { name: "Check" }).click();
   await expect(page.getByText("Nothing suspicious found.")).toBeVisible();
+});
+
+test("the wizard search box has a visible label (regression #60)", async ({ page }) => {
+  await login(page);
+  await page.goto("/investigations/author");
+  const label = page.getByText("Search the collection by title or file name", { exact: true });
+  await expect(label).toBeVisible();
+  const box = await label.boundingBox();
+  expect(box!.width).toBeGreaterThan(100); // not the 1-pixel visually hidden label
+  await label.click(); // clicking the label focuses the box
+  await expect(page.getByLabel("Search the collection by title or file name")).toBeFocused();
+});
+
+test("trace a leak described by its metadata alone (regression #61)", async ({ page }) => {
+  await login(page);
+  await page.goto("/investigations/leak");
+  await page.getByRole("tab", { name: "Describe it" }).click();
+  await page.getByRole("button", { name: "Describe the leaked copy" }).click();
+  await expect(page.getByRole("button", { name: "Trace the leak" })).toBeDisabled();
+  await page.getByLabel("Title").fill("Exploration Spiral Acquisition Strategy final");
+  await page.getByLabel("Organization").fill("ESMD");
+  await page.getByLabel("Software").fill("Microsoft PowerPoint");
+  await page.getByRole("button", { name: "Trace the leak" }).click();
+  await expect(page.getByTestId("leak-sources")).toContainText("000727.ppt", { timeout: 30_000 });
+  await expect(page.getByTestId("leak-results")).toContainText("Mike Hecker");
+});
+
+test("a file page starts an investigation with the file already chosen (regression #62)", async ({
+  page,
+}) => {
+  await login(page);
+  await page.goto("/files/3301");
+  await page.getByRole("link", { name: "Who wrote this?" }).click();
+  await expect(page).toHaveURL(/\/investigations\/author\?file=3301$/);
+  await expect(page.getByText("From the collection")).toBeVisible();
+  await page.getByRole("button", { name: "Find likely authors" }).click();
+  await expect(page.getByTestId("author-results")).toContainText("Jeff McFadden", {
+    timeout: 30_000,
+  });
+  await page.goto("/files/713");
+  await page.getByRole("link", { name: "Trace as a leak" }).click();
+  await expect(page).toHaveURL(/\/investigations\/leak\?file=713$/);
+  await expect(page.getByRole("button", { name: "Trace the leak" })).toBeEnabled();
 });
 
 test("investigation pages have no serious accessibility violations", async ({ page }) => {

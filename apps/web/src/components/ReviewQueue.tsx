@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { noun } from "@/lib/labels";
 
 export interface QueueItem {
   a: { id: number; name: string; norm: string; file_count: number; identity: number | null };
@@ -40,7 +41,9 @@ export function ReviewQueue({ items }: { items: QueueItem[] }) {
       ) : (
         <span className="font-medium">{p.name}</span>
       )}
-      <span className="block text-xs text-muted-foreground">{p.file_count} files</span>
+      <span className="block text-xs text-muted-foreground">
+        {p.file_count} {noun(Number(p.file_count), "file")}
+      </span>
     </span>
   );
   return (

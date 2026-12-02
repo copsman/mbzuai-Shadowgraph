@@ -47,3 +47,8 @@ export function fmtDate(d: unknown, withTime = true): string {
   const iso = date.toISOString();
   return withTime ? iso.slice(0, 16).replace("T", " ") : iso.slice(0, 10);
 }
+
+/** "1 file", "2 files", "1 person", "3 people": the noun for a count. */
+export function noun(n: number, one: string, many = `${one}s`): string {
+  return n === 1 ? one : many;
+}

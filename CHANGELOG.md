@@ -42,6 +42,12 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
   - scores written as one-decimal percentages (88.5%).
 
   In production, about 90% of AI case summaries were replaced by the template. Found by the grounding benchmark.
+- Investigation wizards, found by simulated users (round 3, agent personas):
+  - The file and person search boxes had no visible label, so none of the three personas could start a leak trace
+    or an author ranking (#60).
+  - The leak wizard can now trace a copy described by its metadata alone ("Describe it", #61).
+  - File pages offer "Trace as a leak" and "Who wrote this?", which open the wizard with the file already chosen.
+  - Counts read "1 file" and "1 person" (#62).
 
 ## [1.1.0] — 2026-12-02
 ### Added

@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, FileUp, ShieldCheck } from "lucide-react";
+import { FileText, FileUp, PencilLine, ShieldCheck } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import {
   Command,
@@ -9,21 +9,30 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
+import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { readDroppedFile } from "@/lib/readDroppedFile";
 import { cn } from "@/lib/utils";
 import type { DroppedMeta } from "@sg/core/scenarios/fileMeta";
 
 export type Picked =
-  { kind: "collection"; file_id: number; label: string } | { kind: "dropped"; meta: DroppedMeta };
+  | { kind: "collection"; file_id: number; label: string }
+  | { kind: "dropped"; meta: DroppedMeta }
+  | { kind: "described" };
 
-/** Choose the document under investigation: a file in the collection, or a file dropped from disk (read locally). */
+/**
+ * Choose the document under investigation: a file in the collection, a file dropped from disk (read locally) or,
+ * with `describe`, no file at all (the operator types what they know in the next step).
+ */
 export function FilePicker({
   onPick,
   dropHint,
+  describe,
 }: {
   onPick: (p: Picked) => void;
   dropHint?: string;
+  /** offer "Describe it": the text says what the operator will fill in */
+  describe?: string;
 }) {
   const [q, setQ] = useState("");
   const [files, setFiles] = useState<
@@ -64,17 +73,24 @@ export function FilePicker({
       <TabsList>
         <TabsTrigger value="collection">Find in the collection</TabsTrigger>
         <TabsTrigger value="drop">Drop a file</TabsTrigger>
+        {describe ? <TabsTrigger value="describe">Describe it</TabsTrigger> : null}
       </TabsList>
       <TabsContent value="collection" className="mt-3">
-        <Command shouldFilter={false} className="rounded-lg border">
+        {/* cmdk renders `label` as the input's <label>, visually hidden; data-visible-label shows it, because
+            simulated users could not find this box with only a placeholder (#60). */}
+        <Command
+          shouldFilter={false}
+          label="Search the collection by title or file name"
+          data-visible-label=""
+          className="rounded-lg border"
+        >
           <CommandInput
             value={q}
             onValueChange={setQ}
-            placeholder="Type part of a title or file name…"
-            aria-label="Find the file in the collection"
+            placeholder="e.g. budget 2004 or 000727.ppt"
           />
           <CommandList className="max-h-64">
-            <CommandGroup heading="Files">
+            <CommandGroup heading="Matches">
               {files.map((f) => (
                 <CommandItem
                   key={f.id}
@@ -144,6 +160,14 @@ export function FilePicker({
           </p>
         ) : null}
       </TabsContent>
+      {describe ? (
+        <TabsContent value="describe" className="mt-3 space-y-3">
+          <p className="text-sm text-muted-foreground">{describe}</p>
+          <Button variant="outline" onClick={() => onPick({ kind: "described" })}>
+            <PencilLine className="size-4" aria-hidden /> Describe the leaked copy
+          </Button>
+        </TabsContent>
+      ) : null}
     </Tabs>
   );
 }
