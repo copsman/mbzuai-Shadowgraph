@@ -36,6 +36,16 @@ const TASKS: { q: string; a: React.ReactNode }[] = [
     ),
   },
   {
+    q: "Find how two people or files are connected",
+    a: (
+      <>
+        Open <Link href="/graph">Link analysis</Link>, choose the <b>Path</b> tab and type the two
+        names or titles in <b>From</b> and <b>To</b>, then <b>Find path</b>. The shortest chains of
+        evidence are drawn on the graph; generic values such as “Administrator” are left out.
+      </>
+    ),
+  },
+  {
     q: "Find files made together",
     a: (
       <>

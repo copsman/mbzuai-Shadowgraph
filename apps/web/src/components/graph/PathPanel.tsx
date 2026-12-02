@@ -4,14 +4,19 @@ import { ArrowRight, Loader2, Route, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/native-select";
-import type { WNode } from "@/lib/graph/analysis";
 import { linkLabel } from "@/lib/labels";
+import { EntityPicker, type Endpoint } from "./EntityPicker";
 import type { PathResponse } from "./useGraphData";
 
-/** "How are A and B connected?" — pick two items, find the shortest evidence paths, show them on the graph. */
+/**
+ * "How are A and B connected?" — type two names (or use "Path from" / "Path to" on items in the graph), find the
+ * shortest evidence paths, show them on the graph.
+ */
 export function PathPanel({
   from,
   to,
+  onFrom,
+  onTo,
   hops,
   onHops,
   onClear,
@@ -22,8 +27,10 @@ export function PathPanel({
   onShow,
   onSelect,
 }: {
-  from: WNode | null;
-  to: WNode | null;
+  from: Endpoint | null;
+  to: Endpoint | null;
+  onFrom: (v: Endpoint | null) => void;
+  onTo: (v: Endpoint | null) => void;
   hops: number;
   onHops: (n: number) => void;
   onClear: () => void;
@@ -37,14 +44,10 @@ export function PathPanel({
   return (
     <div className="space-y-3 text-sm" data-testid="path-panel">
       <p className="text-xs text-muted-foreground">
-        Select an item and choose “Path from” / “Path to”, or use the buttons on two items.
+        Type two names or titles, or select items in the graph and choose “Path from” / “Path to”.
       </p>
-      <dl className="grid grid-cols-[auto_1fr] items-center gap-x-2 gap-y-1">
-        <dt className="text-xs text-muted-foreground">From</dt>
-        <dd className="truncate font-medium">{from?.label ?? "—"}</dd>
-        <dt className="text-xs text-muted-foreground">To</dt>
-        <dd className="truncate font-medium">{to?.label ?? "—"}</dd>
-      </dl>
+      <EntityPicker label="From (file or person)" value={from} onChange={onFrom} />
+      <EntityPicker label="To (file or person)" value={to} onChange={onTo} />
       <div className="flex items-end gap-2">
         <div className="w-28">
           <label htmlFor="path-hops" className="text-xs text-muted-foreground">

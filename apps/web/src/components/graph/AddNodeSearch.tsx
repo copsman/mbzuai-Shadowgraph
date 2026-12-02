@@ -1,7 +1,7 @@
 "use client";
 
 import { FileText, Plus, User } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Command,
@@ -11,11 +11,7 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-
-interface QuickResult {
-  files: { id: number; file_name: string; title: string | null }[];
-  people: { id: number; display_name: string; file_count: number }[];
-}
+import { useQuickSearch } from "@/lib/useQuickSearch";
 
 /** Find a file or person and add it (with its neighbourhood) to the workspace. */
 export function AddNodeSearch({
@@ -27,21 +23,7 @@ export function AddNodeSearch({
 }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
-  const [res, setRes] = useState<QuickResult>({ files: [], people: [] });
-  useEffect(() => {
-    if (q.trim().length < 2) return setRes({ files: [], people: [] });
-    const ctrl = new AbortController();
-    const t = setTimeout(() => {
-      fetch(`/api/search?q=${encodeURIComponent(q.trim())}`, { signal: ctrl.signal })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((j) => j && setRes(j as QuickResult))
-        .catch(() => {});
-    }, 180);
-    return () => {
-      clearTimeout(t);
-      ctrl.abort();
-    };
-  }, [q]);
+  const res = useQuickSearch(q);
   const pick = (key: string) => {
     setOpen(false);
     setQ("");
@@ -55,13 +37,9 @@ export function AddNodeSearch({
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-80 p-0" align="start">
-        <Command shouldFilter={false}>
-          <CommandInput
-            value={q}
-            onValueChange={setQ}
-            placeholder="File title or person…"
-            aria-label="Find a file or person to add"
-          />
+        {/* a visible label, not only a placeholder (#65) */}
+        <Command shouldFilter={false} label="Find a file or person to add" data-visible-label="">
+          <CommandInput value={q} onValueChange={setQ} placeholder="e.g. a title or a name" />
           <CommandList>
             {res.people.length ? (
               <CommandGroup heading="People">
