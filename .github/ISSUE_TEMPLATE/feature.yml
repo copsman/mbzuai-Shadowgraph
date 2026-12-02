@@ -1,0 +1,23 @@
+name: ✨ Feature
+description: A new capability or improvement.
+labels: ["type:feature", "status:backlog"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+    validations: { required: true }
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      value: |
+        - [ ] behaviour …
+        - [ ] backend tests (unit/integration)
+        - [ ] frontend tests (component/e2e) if the UI changes
+        - [ ] docs updated
+    validations: { required: true }
+  - type: input
+    id: requirement
+    attributes:
+      label: Related requirement (US-NN / #issue)

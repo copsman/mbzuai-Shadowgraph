@@ -3,5 +3,5 @@
   "framework": "nextjs",
   "regions": ["fra1"],
   "installCommand": "cd ../.. && pnpm install --frozen-lockfile",
-  "buildCommand": "next build"
+  "buildCommand": "pnpm --dir ../.. test && next build"
 }

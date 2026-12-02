@@ -13,6 +13,7 @@ export default defineConfig({
             "packages/*/test/**/*.test.ts",
             "apps/worker/test/**/*.test.ts",
             "eval/scripts/**/*.test.ts",
+            "scripts/repo/**/*.test.ts",
           ],
           exclude: ["**/*.int.test.ts", "**/node_modules/**"],
         },

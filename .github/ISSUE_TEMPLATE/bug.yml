@@ -1,0 +1,30 @@
+name: 🐛 Bug
+description: Something does not work as specified.
+labels: ["type:bug", "status:backlog"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened and what you expected
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open … 2. Click … 3. See …"
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes:
+      label: Where (URL, command, commit)
+  - type: dropdown
+    id: found
+    attributes:
+      label: Found by
+      options: [person, CI, code review, AI agent, simulated user, evaluation]
+  - type: textarea
+    id: test
+    attributes:
+      label: Regression test
+      description: The fix PR must add a test that fails before the fix and passes after it.
+      value: "- [ ] regression test added"

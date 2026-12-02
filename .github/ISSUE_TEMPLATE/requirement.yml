@@ -1,0 +1,31 @@
+name: 📘 Requirement (user story)
+description: A user story with testable acceptance criteria.
+title: "US-NN "
+labels: ["type:requirement", "status:backlog"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      placeholder: As an <operator/analyst/investigator>, I want <capability> so that <benefit>.
+    validations: { required: true }
+  - type: textarea
+    id: ac
+    attributes:
+      label: Acceptance criteria (each must be testable)
+      value: |
+        - [ ] AC1
+        - [ ] AC2
+    validations: { required: true }
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority (MoSCoW)
+      options: ["P0 — must", "P1 — should", "P2 — could"]
+    validations: { required: true }
+  - type: textarea
+    id: tests
+    attributes:
+      label: How it will be tested / evaluated
+      description: Unit, integration, e2e, evaluation metric and threshold.
+    validations: { required: true }

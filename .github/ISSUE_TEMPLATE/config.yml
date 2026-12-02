@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Roadmap & Kanban
+    url: https://github.com/copsman/mbzuai-Shadowgraph/issues?q=is%3Aissue+label%3Aboard
+    about: The auto-updated board (status of every requirement, feature, bug and task).

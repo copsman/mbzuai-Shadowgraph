@@ -11,7 +11,7 @@
   },
   "scripts": {
     "dev": "pnpm --filter @sg/web dev",
-    "build": "pnpm --filter @sg/web build",
+    "build": "pnpm test && pnpm --filter @sg/web build",
     "start": "pnpm --filter @sg/web start",
     "sg": "tsx apps/worker/src/cli.ts",
     "db:migrate": "tsx apps/worker/src/cli.ts db:migrate",
@@ -38,7 +38,11 @@
     "eval:study": "tsx eval/scripts/eval-study.ts",
     "eval:coverage": "tsx eval/scripts/coverage.ts",
     "check": "pnpm lint && pnpm format && pnpm typecheck && pnpm test",
-    "eval:simulated": "tsx eval/scripts/eval-simulated.ts"
+    "eval:simulated": "tsx eval/scripts/eval-simulated.ts",
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
+    "repo:board": "tsx scripts/repo/update-board.ts",
+    "release:dry-run": "tsx scripts/repo/publish-releases.ts --dry-run",
+    "release:draft": "tsx scripts/repo/publish-releases.ts --draft"
   },
   "devDependencies": {
     "@sg/ai": "workspace:*",

@@ -1,0 +1,40 @@
+name: Roadmap & Kanban
+
+# Regenerates the "📋 Roadmap & Kanban (auto-updated)" issue. No commits (main is protected).
+on:
+  issues:
+    types: [opened, edited, closed, reopened, labeled, unlabeled, milestoned, demilestoned, deleted]
+  pull_request:
+    types: [opened, closed, reopened]
+  milestone:
+    types: [created, edited, closed, opened, deleted]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: board
+  cancel-in-progress: false
+
+jobs:
+  board:
+    # the board issue's own edits would otherwise retrigger the workflow
+    if: github.event_name != 'issues' || !contains(github.event.issue.labels.*.name, 'board')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Update board issue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm tsx scripts/repo/update-board.ts
