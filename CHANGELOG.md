@@ -23,6 +23,19 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
   file, person, software/device, Ask, study and login pages.
 - Frontend tests: Vitest + Testing Library component tests (`apps/web/test`, run by `pnpm test`), Playwright UI
   flows and axe accessibility scans of every main page in light and dark mode; e2e reuse one signed-in session.
+- **Link-analysis workspace (US-14 – US-19), `/graph`:**
+  - Sigma.js (WebGL) + graphology.
+  - Expand items, pin and hide.
+  - Filters for link type, item type, generic values and a timeline.
+  - Colour by type or group (Louvain); size by links or bridges (betweenness).
+  - Shortest evidence paths between two items (bidirectional BFS, at most 6 hops).
+  - Evidence and plain-English explanation of any link; export as PNG or JSON; a keyboard-accessible list view.
+- **AI in the workspace:**
+  - "Explain what I see": grounded GPT summary and group names, with a template fallback.
+  - "Rank people for a question": a Jev judgment combined with links and evidence, weights fixed in code.
+  - "Ask the graph": NL-to-SQL results loaded into the graph.
+- **Identity review queue** (`/people/review`): analysts accept or reject uncertain merges. Verdicts
+  (migration 004) override the model on the next `sg identities` run. ADR-010.
 ### Fixed
 - Vercel deployments failed for the UI-redesign merge (production kept serving v1.0): the build runs the tests with
   `NODE_ENV=production`, where React has no `act`. Tests now always run in test mode, CI repeats them with

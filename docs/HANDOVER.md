@@ -20,8 +20,8 @@ _Last updated: 2 Dec 2026, during v1.1 work (deadline: final submission 5 Dec 20
 - **In progress: v1.1/v1.2** (plan and status: the 📋 Roadmap & Kanban issue, label `board`):
   - repository conventions and automation (#26)
   - agent docs and skills (#25)
-  - modern UI shell (US-12/13: #12, #13)
-  - link-analysis workspace with AI (US-14–19: #14–#19)
+  - modern UI shell (US-12/13: #12, #13) — **merged**
+  - link-analysis workspace with AI (US-14–19: #14–#19) — PR `claude/feat/link-analysis-workspace`
   - investigation scenarios (US-20–24: #20–#24)
   - benchmarks for the new features (#27)
   - final report (#28)

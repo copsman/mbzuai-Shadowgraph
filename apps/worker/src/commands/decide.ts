@@ -1,7 +1,7 @@
-import { constrainedClusters, mapPool } from "@sg/core";
+import { constrainedClusters, constraintsWithFeedback, mapPool } from "@sg/core";
 import type { CategoryInput, DecisionModel } from "@sg/ai";
 import type { Sql } from "@sg/db";
-import { logger } from "@sg/db";
+import { identityFeedback, logger } from "@sg/db";
 import { blockedPairs, personContexts } from "./sample";
 
 /** Resolves identities: blocking -> per-pair decision -> union-find over "same" (ADR-004). */
@@ -41,14 +41,34 @@ export async function resolveIdentities(sql: Sql, model: DecisionModel, concurre
     await sql`insert into identity_decisions ${sql(rows.slice(i, i + 1000) as never[])}`;
 
   const persons = await sql<
-    { id: string; display_name: string; file_count: number; is_generic: boolean }[]
-  >`select id, display_name, file_count, is_generic from persons`;
+    {
+      id: string;
+      display_name: string;
+      file_count: number;
+      is_generic: boolean;
+      name_norm: string;
+    }[]
+  >`select id, display_name, file_count, is_generic, name_norm from persons`;
+  // Human verdicts from the review queue (US-19) override the model for the pairs they cover.
+  const idByNorm = new Map(persons.map((p) => [p.name_norm, Number(p.id)]));
+  const human = (await identityFeedback(sql)).flatMap((f) => {
+    const a = idByNorm.get(f.name_a);
+    const b = idByNorm.get(f.name_b);
+    return a && b ? [{ a, b, verdict: f.verdict }] : [];
+  });
+  const constraints = constraintsWithFeedback(
+    rows.map((r) => ({
+      a: r.person_a,
+      b: r.person_b,
+      decision: r.decision as "same" | "review" | "different",
+      p_same: r.p_same,
+    })),
+    human,
+  );
   const { groups: clusters, skipped } = constrainedClusters(
     persons.map((p) => Number(p.id)),
-    rows
-      .filter((r) => r.decision === "same")
-      .map((r) => ({ a: r.person_a, b: r.person_b, score: r.p_same })),
-    rows.filter((r) => r.decision === "different").map((r) => ({ a: r.person_a, b: r.person_b })),
+    constraints.mustLink,
+    constraints.cannotLink,
   );
   const byId = new Map(persons.map((p) => [Number(p.id), p]));
   await sql`update persons set identity_id = null`;
@@ -87,6 +107,8 @@ export async function resolveIdentities(sql: Sql, model: DecisionModel, concurre
     identities: identityRows.length,
     merged_identities: merged,
     merges_blocked_by_cannot_link: skipped,
+    human_verdicts_applied: constraints.applied,
+    human_verdicts_overriding_model: constraints.overridden,
     ...Object.fromEntries(Object.entries(decisions).map(([k, v]) => [`decision_${k}`, v])),
   };
 }

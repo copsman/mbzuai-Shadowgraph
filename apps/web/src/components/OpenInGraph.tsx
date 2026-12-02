@@ -2,13 +2,13 @@ import Link from "next/link";
 import { Network } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-/** Jump from any entity page to its neighbourhood (the link-analysis workspace extends this). */
+/** Opens an item in the link-analysis workspace. */
 export function OpenInGraph({ node }: { node: string }) {
   return (
     <Button asChild variant="outline" size="sm">
-      <Link href={`#graph`} data-node={node}>
+      <Link href={`/graph?node=${encodeURIComponent(node)}`}>
         <Network className="size-4" aria-hidden />
-        Show neighbourhood
+        Open in link analysis
       </Link>
     </Button>
   );

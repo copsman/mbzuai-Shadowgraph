@@ -13,3 +13,6 @@ export * from "./types";
 export * from "./unionFind";
 export * from "./async";
 export * from "./study";
+export * from "./graph/paths";
+export * from "./identityFeedback";
+export * from "./leads";

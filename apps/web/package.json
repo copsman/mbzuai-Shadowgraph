@@ -12,6 +12,7 @@
     "@sg/ai": "workspace:*",
     "@sg/core": "workspace:*",
     "@sg/db": "workspace:*",
+    "@sigma/export-image": "^3.0.0",
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.58.0",
     "@tailwindcss/postcss": "^4.3.5",
@@ -20,6 +21,11 @@
     "cmdk": "^1.1.1",
     "cytoscape": "^3.33.0",
     "geist": "^1.9.2",
+    "graphology": "^0.26.0",
+    "graphology-communities-louvain": "^2.0.2",
+    "graphology-layout-forceatlas2": "^0.10.1",
+    "graphology-layout-noverlap": "^0.4.2",
+    "graphology-metrics": "^2.4.2",
     "libpg-query": "17.8.3",
     "lucide-react": "^1.85.0",
     "next": "15.5.29",
@@ -30,6 +36,7 @@
     "react-dom": "^19.1.0",
     "recharts": "^3.11.3",
     "server-only": "0.0.1",
+    "sigma": "^3.0.3",
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.3.5",
@@ -40,6 +47,7 @@
     "@types/cytoscape": "^3.21.9",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
+    "graphology-types": "^0.24.8",
     "typescript": "~5.9.3"
   }
 }

@@ -13,3 +13,4 @@ export * from "./nl2sql/grounding";
 export * from "./nl2sql/pipeline";
 export * from "./nl2sql/schemaCard";
 export * from "./nl2sql/validator";
+export * from "./graph/explain";
