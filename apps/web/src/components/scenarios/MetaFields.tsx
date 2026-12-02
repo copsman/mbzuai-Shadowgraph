@@ -3,14 +3,9 @@
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-export interface EditableMeta {
-  title: string;
-  author: string;
-  last_modified_by: string;
-  company: string;
-  software: string;
-  created_at: string;
-}
+import type { EditableMeta } from "@/lib/clues";
+
+export type { EditableMeta };
 
 const FIELDS: [keyof EditableMeta, string, string][] = [
   ["title", "Title", "e.g. Budget plan 2005"],
@@ -21,26 +16,46 @@ const FIELDS: [keyof EditableMeta, string, string][] = [
   ["created_at", "Created (date and time, UTC)", "e.g. 2004-03-01 10:00"],
 ];
 
-/** The metadata used for the search: read from the file, and correctable by the operator. */
+/**
+ * The metadata used for the search: read from the file, and correctable by the operator. With `own` (a collection
+ * file's values), each field says what an empty field stands for, as visible text tied to the input (#66).
+ */
 export function MetaFields({
   value,
   onChange,
+  own = null,
+  fields,
 }: {
   value: EditableMeta;
   onChange: (v: EditableMeta) => void;
+  own?: EditableMeta | null;
+  /** the fields to show (default: all) */
+  fields?: (keyof EditableMeta)[];
 }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
-      {FIELDS.map(([k, label, ph]) => (
+      {FIELDS.filter(([k]) => !fields || fields.includes(k)).map(([k, label, ph]) => (
         <div key={k} className="grid gap-1.5">
           <Label htmlFor={`meta-${k}`}>{label}</Label>
           <Input
             id={`meta-${k}`}
             value={value[k]}
-            placeholder={ph}
+            placeholder={own?.[k] ? "Same as the file" : ph}
             onChange={(e) => onChange({ ...value, [k]: e.target.value })}
             autoComplete="off"
+            aria-describedby={own ? `meta-${k}-own` : undefined}
           />
+          {own ? (
+            <p id={`meta-${k}-own`} className="text-xs break-words text-muted-foreground">
+              {own[k] ? (
+                <>
+                  In the file: <span className="text-foreground">{own[k]}</span>
+                </>
+              ) : (
+                "Not recorded in the file."
+              )}
+            </p>
+          ) : null}
         </div>
       ))}
     </div>
