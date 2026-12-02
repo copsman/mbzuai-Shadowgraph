@@ -40,6 +40,31 @@ describe("groundingCheck", () => {
     expect(groundingCheck("12 files", [{ y: "2012" }]).grounded).toBe(false);
     expect(groundingCheck("in 2012", [{ y: "2012-01-01" }]).grounded).toBe(true);
   });
+  it("checks identifiers such as version strings as whole tokens (regression: v1.2 benchmark)", () => {
+    const support = [
+      { label: "Eastman Kodak Company KODAK DIGITAL SCIENCE DC260 (V01.00)" },
+      { id: "NSIAD-00-70" },
+    ];
+    // quoting a device name exactly is grounded; its "00" is not a separate number
+    expect(
+      groundingCheck('The camera "KODAK DIGITAL SCIENCE DC260 (V01.00)" took 2 photos.', [
+        ...support,
+        "2",
+      ]).grounded,
+    ).toBe(true);
+    expect(groundingCheck("The file NSIAD-00-70 is linked.", support).grounded).toBe(true);
+    // an invented identifier, or a prefix of a real one, is still rejected
+    expect(groundingCheck("The camera DC290 (V02.00) took it.", support)).toMatchObject({
+      grounded: false,
+      unsupported: expect.arrayContaining(["DC290", "V02.00"]),
+    });
+    expect(groundingCheck("Model DC26 was used.", support).grounded).toBe(false);
+    // numbers next to an identifier are still checked on their own
+    expect(groundingCheck("In 2005 the DC260 (V01.00) took 99 photos.", support)).toMatchObject({
+      grounded: false,
+      unsupported: ["2005", "99"],
+    });
+  });
   it("allows explicitly permitted values such as the row count", () => {
     expect(groundingCheck("Found 41 records.", rows, ["41"]).grounded).toBe(true);
   });

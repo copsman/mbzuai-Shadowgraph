@@ -83,10 +83,11 @@ export async function summarizeCase(
       properties: { summary: { type: "string" } },
     },
   });
-  // scores may be quoted as percentages (0.82 -> 82%)
-  const percents = [...facts.leads, ...(facts.related ?? [])].map((l) =>
-    String(Math.round(l.score * 100)),
-  );
+  // scores may be quoted as percentages, whole or with one decimal (0.885 -> 89% or 88.5%)
+  const percents = [...facts.leads, ...(facts.related ?? [])].flatMap((l) => [
+    String(Math.round(l.score * 100)), // 89
+    (Math.round(l.score * 1000) / 10).toFixed(1), // 88.5, 75.0
+  ]);
   const check = groundingCheck(value.summary, [facts], percents);
   return check.grounded
     ? { summary: value.summary, source: llm.model, grounded: true, unsupported: [] }

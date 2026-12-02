@@ -14,7 +14,16 @@ export function groundingCheck(
     .toLowerCase();
   const allowed = new Set(extraAllowed.map((x) => x.toLowerCase()));
   const unsupported: string[] = [];
-  const numbers = text.match(/\b\d[\d,]*(?:\.\d+)?\b/g) ?? [];
+  // Identifiers that mix letters and digits ("DC260", "V01.00", "NSIAD-00-70") are checked as whole tokens, so
+  // the "00" of a quoted version string is not taken for a separate number, and a near-miss ("DC26") still fails.
+  const IDENT = /\b[A-Za-z][A-Za-z-]*\d[\w.-]*?(?=[^\w.-]|[.-](?![\w])|$)/g;
+  for (const id of text.match(IDENT) ?? []) {
+    const p = id.toLowerCase();
+    if (allowed.has(p)) continue;
+    const re = new RegExp(`(^|[^a-z0-9])${p.replace(/[.*+?^${}()|[\]\\-]/g, "\\$&")}(?![a-z0-9])`);
+    if (!re.test(hay)) unsupported.push(id);
+  }
+  const numbers = text.replace(IDENT, " ").match(/\b\d[\d,]*(?:\.\d+)?\b/g) ?? [];
   for (const n of numbers) {
     const plain = n.replace(/,/g, "");
     if (allowed.has(plain)) continue;
