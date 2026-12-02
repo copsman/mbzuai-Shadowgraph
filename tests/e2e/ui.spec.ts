@@ -146,6 +146,13 @@ for (const scheme of ["light", "dark"] as const) {
       "/ask",
       "/help",
       "/study",
+      "/graph?nodes=file:2441",
+      "/people/review",
+      "/investigations",
+      "/investigations/leak",
+      "/investigations/author",
+      "/investigations/footprint",
+      "/investigations/tampering",
     ]) {
       await page.goto(url);
       await page.waitForLoadState("networkidle");

@@ -4,10 +4,10 @@
   "n_rated": 28,
   "excluded_rater_disagreement": 2,
   "llm_grounded_auto": {
-    "k": 29,
-    "p": 0.9666666666666667,
-    "lo": 0.8332924860304112,
-    "hi": 0.9940915620051425
+    "k": 30,
+    "p": 1,
+    "lo": 0.8864829086095221,
+    "hi": 1
   },
   "llm_rated_correct": {
     "k": 28,

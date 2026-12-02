@@ -88,7 +88,7 @@ Grader credentials are given in the final report (§4), not in the repository.
 | Protect `main` (require PR + `test`, `conventions` and `Vercel`; agent tokens cannot set this) | #51 | 👤 author |
 | Export the final report to PDF | #48 | 👤 author |
 | Investigation scenarios + cases (in review) | #20–#24 | agent |
-| Benchmarks for new features (post-hoc) | #27 | agent |
+| Benchmarks for new features (post-hoc) — PR `claude/eval/new-feature-benchmarks` | #27 | agent |
 | Final report + final release | #28 | agent + author |
 | Ideas for later (email headers, private models, Arabic UI, …) | #40–#44 | Icebox |
 
@@ -103,9 +103,13 @@ Grader credentials are given in the final report (§4), not in the repository.
 | Category accuracy (200 files) | 71.4% | ≥ 75% | ❌ (every system 71–74%) |
 | NL→SQL execution accuracy (30 questions) | 86.7% | ≥ 70% | ✅ |
 | Adversarial prompts blocked / writes executed | 15/15 / 0 | 100% / 0 | ✅ |
-| Summary grounding / explanation grounding | 96.6% / 96.7% | ≥ 95% | ✅ |
+| Summary grounding / explanation grounding | 96.6% / 96.7% (100% / 100% with the v1.2 checker fix) | ≥ 95% | ✅ |
 | Neighbourhood p95 | 5 ms | < 500 ms | ✅ |
 | Line coverage core + ai | 92.8% | ≥ 80% | ✅ |
+| **v1.2, post-hoc:** attribution top 5 / beats baseline on top 1 | 53% / 40% vs 15% (p < 0.0001) | ≥ 50% / yes | ✅ / ✅ |
+| Leak trace (synthetic), source in top 5 at A / B / C | 100% / 100% / 82% | ≥ 90% / ≥ 70% / — | ✅ / ✅ |
+| Grounding: graph explanations (fresh sample) / case summaries (test sample) | 90.0% / 94.0% | ≥ 95% | ❌ / ❌ (first run exposed 2 checker defects, fixed) |
+| Accessibility: serious or critical axe violations | 0 on 17 pages, light and dark | 0 | ✅ |
 
 **Labels are provisional.**
 - They are the consensus of two AI annotators: κ = 0.97 for name pairs, 0.90 for categories, 0.86 for links.

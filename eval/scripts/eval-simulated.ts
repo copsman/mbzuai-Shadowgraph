@@ -31,6 +31,8 @@ const base = path.join(ROOT, "eval/data/simulated");
 if (!existsSync(base)) process.exit(0);
 const rounds = readdirSync(base)
   .filter((d) => /^round\d+$/.test(d))
+  // feature rounds (own tasks.json, v1.2+) are scored by eval-simulated-features.ts
+  .filter((d) => !existsSync(path.join(base, d, "tasks.json")))
   .sort();
 const gold = new Map(STUDY_TASKS.map((t) => [t.id, t]));
 const rows: Row[] = [];

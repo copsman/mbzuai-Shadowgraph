@@ -1,0 +1,507 @@
+{
+  "seed": 20261203,
+  "selection": "files authored by a non-generic person whose identity has >= 2 authored files; author hidden",
+  "n": 100,
+  "items": [
+    {
+      "file_id": 62,
+      "file_name": "000062.html",
+      "author_norm": "leon minton"
+    },
+    {
+      "file_id": 150,
+      "file_name": "000151.doc",
+      "author_norm": "avr enterprise"
+    },
+    {
+      "file_id": 274,
+      "file_name": "000276.doc",
+      "author_norm": "akoenig"
+    },
+    {
+      "file_id": 339,
+      "file_name": "000341.pdf",
+      "author_norm": "randy schnepf"
+    },
+    {
+      "file_id": 402,
+      "file_name": "000405.xls",
+      "author_norm": "jnwill00"
+    },
+    {
+      "file_id": 963,
+      "file_name": "000982.ppt",
+      "author_norm": "warzalar"
+    },
+    {
+      "file_id": 1215,
+      "file_name": "001237.ps",
+      "author_norm": "pagemaker 6 5"
+    },
+    {
+      "file_id": 1346,
+      "file_name": "001374.pdf",
+      "author_norm": "lloyd mclaughlin"
+    },
+    {
+      "file_id": 1607,
+      "file_name": "001639.ppt",
+      "author_norm": "mc"
+    },
+    {
+      "file_id": 1613,
+      "file_name": "001645.doc",
+      "author_norm": "kenneth butcher"
+    },
+    {
+      "file_id": 1619,
+      "file_name": "001651.doc",
+      "author_norm": "f goodman"
+    },
+    {
+      "file_id": 1702,
+      "file_name": "001735.html",
+      "author_norm": "uspto"
+    },
+    {
+      "file_id": 1856,
+      "file_name": "001891.ppt",
+      "author_norm": "preferred user"
+    },
+    {
+      "file_id": 1979,
+      "file_name": "002021.pdf",
+      "author_norm": "elizabeth haines"
+    },
+    {
+      "file_id": 2103,
+      "file_name": "002146.doc",
+      "author_norm": "lynn ditizio"
+    },
+    {
+      "file_id": 2406,
+      "file_name": "002454.pdf",
+      "author_norm": "slimjimbob"
+    },
+    {
+      "file_id": 2624,
+      "file_name": "002673.pdf",
+      "author_norm": "ataylor"
+    },
+    {
+      "file_id": 2638,
+      "file_name": "002688.ppt",
+      "author_norm": "los alamos nat l"
+    },
+    {
+      "file_id": 2986,
+      "file_name": "003038.pdf",
+      "author_norm": "saic"
+    },
+    {
+      "file_id": 3004,
+      "file_name": "003056.html",
+      "author_norm": "pubmeddev"
+    },
+    {
+      "file_id": 3301,
+      "file_name": "003355.ppt",
+      "author_norm": "jeff mcfadden"
+    },
+    {
+      "file_id": 3307,
+      "file_name": "003361.ppt",
+      "author_norm": "rleon"
+    },
+    {
+      "file_id": 3580,
+      "file_name": "003637.doc",
+      "author_norm": "jon heal"
+    },
+    {
+      "file_id": 3641,
+      "file_name": "003700.pdf",
+      "author_norm": "javier crespo"
+    },
+    {
+      "file_id": 4098,
+      "file_name": "004163.xls",
+      "author_norm": "jsc user"
+    },
+    {
+      "file_id": 4497,
+      "file_name": "004564.doc",
+      "author_norm": "roger connolly"
+    },
+    {
+      "file_id": 4513,
+      "file_name": "004580.doc",
+      "author_norm": "all employees"
+    },
+    {
+      "file_id": 4530,
+      "file_name": "004597.ppt",
+      "author_norm": "saa"
+    },
+    {
+      "file_id": 4621,
+      "file_name": "004688.xls",
+      "author_norm": "mark jaski"
+    },
+    {
+      "file_id": 4873,
+      "file_name": "004946.pdf",
+      "author_norm": "melspas"
+    },
+    {
+      "file_id": 4938,
+      "file_name": "005011.pdf",
+      "author_norm": "tweber"
+    },
+    {
+      "file_id": 5132,
+      "file_name": "005207.ppt",
+      "author_norm": "eric linder"
+    },
+    {
+      "file_id": 5432,
+      "file_name": "005515.pdf",
+      "author_norm": "patrick o grady"
+    },
+    {
+      "file_id": 5461,
+      "file_name": "005545.pdf",
+      "author_norm": "linda sherman design"
+    },
+    {
+      "file_id": 7046,
+      "file_name": "007147.doc",
+      "author_norm": "david p smith"
+    },
+    {
+      "file_id": 7095,
+      "file_name": "007196.pdf",
+      "author_norm": "booz allen user"
+    },
+    {
+      "file_id": 7619,
+      "file_name": "007726.xls",
+      "author_norm": "kaimatzoglouvi"
+    },
+    {
+      "file_id": 7631,
+      "file_name": "007741.xls",
+      "author_norm": "marilyn b ten brink"
+    },
+    {
+      "file_id": 7879,
+      "file_name": "007989.pdf",
+      "author_norm": "jim hollister"
+    },
+    {
+      "file_id": 7886,
+      "file_name": "007996.doc",
+      "author_norm": "bjones"
+    },
+    {
+      "file_id": 7955,
+      "file_name": "008065.html",
+      "author_norm": "pubmeddev"
+    },
+    {
+      "file_id": 8224,
+      "file_name": "008336.doc",
+      "author_norm": "valued gateway client"
+    },
+    {
+      "file_id": 8716,
+      "file_name": "008832.doc",
+      "author_norm": "ba h user"
+    },
+    {
+      "file_id": 9145,
+      "file_name": "009264.ppt",
+      "author_norm": "divita"
+    },
+    {
+      "file_id": 9151,
+      "file_name": "009270.xls",
+      "author_norm": "shipsys"
+    },
+    {
+      "file_id": 9302,
+      "file_name": "009421.ppt",
+      "author_norm": "corporate"
+    },
+    {
+      "file_id": 9395,
+      "file_name": "009517.html",
+      "author_norm": "public affairs"
+    },
+    {
+      "file_id": 9558,
+      "file_name": "009680.pdf",
+      "author_norm": "mismith"
+    },
+    {
+      "file_id": 9713,
+      "file_name": "009836.ppt",
+      "author_norm": "adnet"
+    },
+    {
+      "file_id": 9735,
+      "file_name": "009858.ppt",
+      "author_norm": "michael a heroux"
+    },
+    {
+      "file_id": 9758,
+      "file_name": "009884.pdf",
+      "author_norm": "nelson barber"
+    },
+    {
+      "file_id": 9799,
+      "file_name": "009926.xls",
+      "author_norm": "nelson barber"
+    },
+    {
+      "file_id": 10289,
+      "file_name": "010422.pdf",
+      "author_norm": "stacy anderson"
+    },
+    {
+      "file_id": 10345,
+      "file_name": "010481.xls",
+      "author_norm": "battelle"
+    },
+    {
+      "file_id": 10577,
+      "file_name": "010719.pdf",
+      "author_norm": "bhutchins"
+    },
+    {
+      "file_id": 10603,
+      "file_name": "010745.xls",
+      "author_norm": "robin sam"
+    },
+    {
+      "file_id": 10621,
+      "file_name": "010763.xls",
+      "author_norm": "cynthia nickerson andrea cattaneo"
+    },
+    {
+      "file_id": 10966,
+      "file_name": "011111.pdf",
+      "author_norm": "cleonard"
+    },
+    {
+      "file_id": 11671,
+      "file_name": "011829.pdf",
+      "author_norm": "gains"
+    },
+    {
+      "file_id": 11788,
+      "file_name": "011948.xls",
+      "author_norm": "jnwill00"
+    },
+    {
+      "file_id": 12143,
+      "file_name": "012308.ppt",
+      "author_norm": "nlibby"
+    },
+    {
+      "file_id": 12401,
+      "file_name": "012567.pdf",
+      "author_norm": "richard"
+    },
+    {
+      "file_id": 12419,
+      "file_name": "012585.doc",
+      "author_norm": "akoenig"
+    },
+    {
+      "file_id": 12423,
+      "file_name": "012589.doc",
+      "author_norm": "bps"
+    },
+    {
+      "file_id": 12792,
+      "file_name": "012962.pdf",
+      "author_norm": "dwashington"
+    },
+    {
+      "file_id": 12860,
+      "file_name": "013030.doc",
+      "author_norm": "jon heal"
+    },
+    {
+      "file_id": 13307,
+      "file_name": "013482.pdf",
+      "author_norm": "occ"
+    },
+    {
+      "file_id": 13349,
+      "file_name": "013526.doc",
+      "author_norm": "bjohnso4"
+    },
+    {
+      "file_id": 13358,
+      "file_name": "013535.pdf",
+      "author_norm": "sharon stevens"
+    },
+    {
+      "file_id": 13386,
+      "file_name": "013563.ppt",
+      "author_norm": "joyce mortimer"
+    },
+    {
+      "file_id": 13472,
+      "file_name": "013650.html",
+      "author_norm": "shannon bell"
+    },
+    {
+      "file_id": 13628,
+      "file_name": "013806.pdf",
+      "author_norm": "rxd7"
+    },
+    {
+      "file_id": 13842,
+      "file_name": "014028.pdf",
+      "author_norm": "bobh"
+    },
+    {
+      "file_id": 13992,
+      "file_name": "014182.xls",
+      "author_norm": "jacqueline strasser"
+    },
+    {
+      "file_id": 14077,
+      "file_name": "014267.pdf",
+      "author_norm": "mgcrawf"
+    },
+    {
+      "file_id": 14368,
+      "file_name": "014561.pdf",
+      "author_norm": "infante"
+    },
+    {
+      "file_id": 14414,
+      "file_name": "014607.pdf",
+      "author_norm": "nlrbuser"
+    },
+    {
+      "file_id": 14941,
+      "file_name": "015143.doc",
+      "author_norm": "bjohnso4"
+    },
+    {
+      "file_id": 14954,
+      "file_name": "015156.ppt",
+      "author_norm": "vamc"
+    },
+    {
+      "file_id": 15874,
+      "file_name": "016092.ppt",
+      "author_norm": "mshank"
+    },
+    {
+      "file_id": 16285,
+      "file_name": "016505.xls",
+      "author_norm": "valued gateway client"
+    },
+    {
+      "file_id": 16580,
+      "file_name": "016807.doc",
+      "author_norm": "wawb"
+    },
+    {
+      "file_id": 16667,
+      "file_name": "016894.xls",
+      "author_norm": "diana espinosa"
+    },
+    {
+      "file_id": 16811,
+      "file_name": "017039.pdf",
+      "author_norm": "debbie haugan"
+    },
+    {
+      "file_id": 16895,
+      "file_name": "017123.doc",
+      "author_norm": "soelr 2000"
+    },
+    {
+      "file_id": 17141,
+      "file_name": "017370.doc",
+      "author_norm": "pnash"
+    },
+    {
+      "file_id": 17357,
+      "file_name": "017591.pdf",
+      "author_norm": "suzanne mendez"
+    },
+    {
+      "file_id": 17394,
+      "file_name": "017628.pdf",
+      "author_norm": "gains"
+    },
+    {
+      "file_id": 17642,
+      "file_name": "017877.pdf",
+      "author_norm": "sdouville"
+    },
+    {
+      "file_id": 17895,
+      "file_name": "018136.ppt",
+      "author_norm": "localadmin"
+    },
+    {
+      "file_id": 17936,
+      "file_name": "018178.pdf",
+      "author_norm": "gains"
+    },
+    {
+      "file_id": 17955,
+      "file_name": "018197.ps",
+      "author_norm": "gmt"
+    },
+    {
+      "file_id": 17969,
+      "file_name": "018211.pdf",
+      "author_norm": "schumpertg"
+    },
+    {
+      "file_id": 18608,
+      "file_name": "018854.pdf",
+      "author_norm": "wtmurph"
+    },
+    {
+      "file_id": 18793,
+      "file_name": "019043.pdf",
+      "author_norm": "shelby laubhan"
+    },
+    {
+      "file_id": 19048,
+      "file_name": "019303.pdf",
+      "author_norm": "cioboss"
+    },
+    {
+      "file_id": 19248,
+      "file_name": "019511.html",
+      "author_norm": "pubmeddev"
+    },
+    {
+      "file_id": 19270,
+      "file_name": "019533.ppt",
+      "author_norm": "john lyons"
+    },
+    {
+      "file_id": 19563,
+      "file_name": "019829.pdf",
+      "author_norm": "j scott peterson"
+    },
+    {
+      "file_id": 19656,
+      "file_name": "019924.pdf",
+      "author_norm": "kgoodwin"
+    }
+  ]
+}

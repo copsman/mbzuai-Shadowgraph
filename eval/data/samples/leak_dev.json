@@ -1,0 +1,182 @@
+{
+  "seed": 20261204,
+  "selection": "files with >= 2 significant title words and a creation time; leaked copies built per level",
+  "n": 25,
+  "items": [
+    {
+      "file_id": 1021,
+      "file_name": "001039.pdf",
+      "title": "5_Generic Drugs.indd",
+      "sha256": "242c30c27cf1b8b44891d12c4ef81369b05403e3c47714d99379e44748e7b7d7",
+      "author_norm": null
+    },
+    {
+      "file_id": 3109,
+      "file_name": "003162.doc",
+      "title": "Visual Identity Paragraph Style Template (Draft)",
+      "sha256": "c9104201b29a1e405a08ec7873ee8caf7b7ca8a809520d4edca1dae83fea549b",
+      "author_norm": "garias"
+    },
+    {
+      "file_id": 3642,
+      "file_name": "003701.pdf",
+      "title": "House v. Bell",
+      "sha256": "ffa4375bea822a652f6f7637f760ef70b4d4f05b9cc9f17f9802d2e7dd47cf35",
+      "author_norm": null
+    },
+    {
+      "file_id": 4008,
+      "file_name": "004073.doc",
+      "title": "Gulf Coast's rebuilding bills expose a GOP split",
+      "sha256": "da241752ebfe86b007009d18f311a6a09a5fd9eeb7f2657c6c6e698e35a5a873",
+      "author_norm": null
+    },
+    {
+      "file_id": 5389,
+      "file_name": "005470.ppt",
+      "title": "DBOE Overview",
+      "sha256": "83002ecf1d9ce94bfe1c078655eeed92863bb9e470ea95840fd6c2aa727a83ed",
+      "author_norm": null
+    },
+    {
+      "file_id": 5668,
+      "file_name": "005756.pdf",
+      "title": "CMS Manual System",
+      "sha256": "bbe44984e89bc467a12200e5fdd7489dab26bb37d0713c628998afef48442581",
+      "author_norm": null
+    },
+    {
+      "file_id": 7833,
+      "file_name": "007943.pdf",
+      "title": "C:\\GAINSrvr\\data\\BR5004.PDF",
+      "sha256": "93a416628e7e6aa5616c820167ce916aaa131ec4c3e25b80b1f603c0711b0967",
+      "author_norm": "gains"
+    },
+    {
+      "file_id": 8409,
+      "file_name": "008524.ppt",
+      "title": "Subproject DOE Rev talk v1.0",
+      "sha256": "ea4f528fa3d7e24f427baaf7c62af42c9eabc52bd6228a567e09fa574370ce9a",
+      "author_norm": "andy romero"
+    },
+    {
+      "file_id": 9269,
+      "file_name": "009388.doc",
+      "title": "Space Link Extension—Forward CLTU Service Specification",
+      "sha256": "dde3a04f60ec5cdf83319fe262e5bef05ae6ea66c32b528e2a1b9535e6a062bd",
+      "author_norm": "ccsds"
+    },
+    {
+      "file_id": 9984,
+      "file_name": "010113.pdf",
+      "title": "Armstrong – Table of Contents",
+      "sha256": "da23d424f9a2004aa57fcf0cdb7690934ac39aa0674518f2504c1a6ec8a8b368",
+      "author_norm": null
+    },
+    {
+      "file_id": 10479,
+      "file_name": "010621.doc",
+      "title": "13248 RULES AND REGULATIONS",
+      "sha256": "169f86c93ea6ff5d9e9676b9572e59fb44f79c5fdd48aaa0a2d10aad23143d5c",
+      "author_norm": "sharon webb"
+    },
+    {
+      "file_id": 10578,
+      "file_name": "010720.pdf",
+      "title": "Actions Needed To Enhance Pipeline Security",
+      "sha256": "0e6ef2be1ac45f3b8a1a4175f4aee9fda2bd31f2ddb4b451e1259acafd497c5c",
+      "author_norm": null
+    },
+    {
+      "file_id": 11006,
+      "file_name": "011151.html",
+      "title": "Your prepared statement should display the following information on the first page:",
+      "sha256": "c542171da68f3e884affa1e1555bf6bebb07b331f63c5c9134c036ed8358b3b6",
+      "author_norm": "neil watkins"
+    },
+    {
+      "file_id": 12940,
+      "file_name": "013112.pdf",
+      "title": "E20 - Happy Halloween (PDF)",
+      "sha256": "561a55d5200d29186b58e2833711f7805d9603f164943b8574b4d45deb1d2fda",
+      "author_norm": "tj zark"
+    },
+    {
+      "file_id": 14045,
+      "file_name": "014235.pdf",
+      "title": "\\376\\377\\000m\\000i\\000c\\000h\\000e\\000l",
+      "sha256": "f419740192c9ec732681eb0c57a60595c69769e494c5fd586da4ceab94099176",
+      "author_norm": "schunck"
+    },
+    {
+      "file_id": 14549,
+      "file_name": "014743.pdf",
+      "title": "RIDGE Project Summaries, 2007: Food Assistance and Nutrition Research Innovation and Development Grants in Economics Program",
+      "sha256": "aa5e9c0161012e0a36cd5181aecd3a31baddfc6ff8a696495e08d9320f40e19f",
+      "author_norm": "t alexander majchrowicz"
+    },
+    {
+      "file_id": 14641,
+      "file_name": "014835.pdf",
+      "title": "How Policy Variables Influence the Timing of Applications for Social Security Disability Insurance",
+      "sha256": "5b8cfd53601ede9302835d080cf1e75d30c6ae4539338e5eaac149942d719296",
+      "author_norm": null
+    },
+    {
+      "file_id": 14960,
+      "file_name": "015162.pdf",
+      "title": "Occupational Stress: Counts and Rates",
+      "sha256": "af1d55b9e0f17aab8dd7d33d2b13afac8a7f13a747891ed78fe3a25c6cdb8567",
+      "author_norm": "bruce bergman timothy webster"
+    },
+    {
+      "file_id": 15571,
+      "file_name": "015778.pdf",
+      "title": "Microsoft Word - Final LAKE field notes2.doc",
+      "sha256": "c4336ddd279c5a13d7294178114ed41d8fa35e83cca285b1dc23d2ae85cc016f",
+      "author_norm": null
+    },
+    {
+      "file_id": 16791,
+      "file_name": "017019.pdf",
+      "title": "GRP Map Maker: A user's guide to spatial models of fish habitat combining acoustic data and bioenergetics models.",
+      "sha256": "848f925b19a5dc14faf1b63bf6efe9549ab829d95ad155fa267a2d9237a1f4ce",
+      "author_norm": "j a tyler"
+    },
+    {
+      "file_id": 16976,
+      "file_name": "017204.ppt",
+      "title": "VA/DoD Patient Reception Course",
+      "sha256": "8277cc6d1cee9626005db64180c123020be7c3b5aac1234174a93bc040b128c8",
+      "author_norm": "j rex oxner"
+    },
+    {
+      "file_id": 17952,
+      "file_name": "018194.pdf",
+      "title": "Hand Signals for Agricultural Safety",
+      "sha256": "1796809efe5d89c6e0f182319929b2d0fdfe7a5e5b7ea70f99931c4bc39be497",
+      "author_norm": null
+    },
+    {
+      "file_id": 18142,
+      "file_name": "018385.doc",
+      "title": "National Irrigation Water Quality Program",
+      "sha256": "105d449c1243b1bab5a40b1e4951f954070aac0091e3457fb915db2c46baae05",
+      "author_norm": "tyna petersen"
+    },
+    {
+      "file_id": 18485,
+      "file_name": "018728.ppt",
+      "title": "Lead in Pharmaceutical Products Background and Introduction",
+      "sha256": "af41af4d2b466b3f1b392afde17c618ff8e251c7d35dba299921e4bd809690dc",
+      "author_norm": "norman schmuff"
+    },
+    {
+      "file_id": 19581,
+      "file_name": "019848.pdf",
+      "title": "Microsoft Word - swedish_mutants.doc",
+      "sha256": "873718f8180c025ce41e640eeca3687db14ee39283324f1dd540a7ed147acff3",
+      "author_norm": "vcarollo"
+    }
+  ]
+}

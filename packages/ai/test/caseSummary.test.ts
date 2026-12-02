@@ -51,6 +51,25 @@ describe("case summaries", () => {
     );
     expect(r).toMatchObject({ source: "gpt-test", grounded: true });
   });
+  it("accepts scores written as percentages with one decimal (regression: v1.2 benchmark)", async () => {
+    const facts: CaseFacts = {
+      ...leak,
+      leads: [{ label: "Budget 2005 (final)", score: 0.885, evidence: ["title matches"] }],
+      related: [
+        { label: "John Smith", score: 0.708, evidence: ["author of “Budget 2005 (final)”"] },
+        { label: "Jane Doe", score: 0.75, evidence: ["last editor of “Budget 2005 (final)”"] },
+      ],
+    };
+    const ok = await summarizeCase(
+      facts,
+      llm(
+        "“Budget 2005 (final)” scores 88.5%, John Smith 70.8% and Jane Doe 75.0% (about 89%, 71% and 75%).",
+      ),
+    );
+    expect(ok).toMatchObject({ grounded: true, source: "gpt-test" });
+    const bad = await summarizeCase(facts, llm("“Budget 2005 (final)” scores 88.4%."));
+    expect(bad).toMatchObject({ grounded: false, unsupported: ["88.4"] });
+  });
   it("replaces a summary with invented names or numbers", async () => {
     const r = await summarizeCase(leak, llm("Mary Jones leaked 12 files."));
     expect(r.source).toBe("template");

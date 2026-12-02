@@ -1,0 +1,39 @@
+{"t":"2026-12-02T04:18:30.533Z","tool":"browser","cmd":"open","args":["/"],"ok":true}
+{"t": "2026-12-02T04:18:33.712686+00:00", "tool": "mark", "event": "start", "task": "L1", "answer": null}
+{"t":"2026-12-02T04:18:33.972Z","tool":"browser","cmd":"click","args":["Trace a leaked document"],"ok":true}
+{"t":"2026-12-02T04:18:37.373Z","tool":"browser","cmd":"click","args":["Drop a file"],"ok":true}
+{"t":"2026-12-02T04:18:40.776Z","tool":"browser","cmd":"click","args":["Find in the collection"],"ok":true}
+{"t":"2026-12-02T04:19:11.385Z","tool":"browser","cmd":"fill","args":["Files","Exploration Spiral Acquisition Strategy"],"ok":false,"error":"locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Files').first()\u001b[22m\n\u001b[2m    - locator resolved to <input name=\"q\" type=\"search\" data-slot=\"input\" aria-label=\"Search "}
+{"t":"2026-12-02T04:19:15.600Z","tool":"browser","cmd":"fill","args":["Find in the collection","Exploration Spiral Acquisition Strategy"],"ok":false,"error":"locator.fill: Error: Element is not an <input>, <textarea>, <select> or [contenteditable] and does not have a role allowing [aria-readonly]\nCall log:\n\u001b[2m  - waiting for getByLabel('Find in the collec"}
+{"t":"2026-12-02T04:19:47.567Z","tool":"browser","cmd":"fill","args":["Type at least two letters.","Exploration Spiral Acquisition Strategy"],"ok":false,"error":"locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Type at least two letters.').first()\u001b[22m\n"}
+{"t":"2026-12-02T04:20:19.680Z","tool":"browser","cmd":"fill","args":["Search","Exploration Spiral Acquisition Strategy"],"ok":false,"error":"locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Search').first()\u001b[22m\n\u001b[2m    - locator resolved to <input name=\"q\" type=\"search\" data-slot=\"input\" aria-label=\"Search"}
+{"t":"2026-12-02T04:20:22.082Z","tool":"browser","cmd":"click","args":["Files"],"ok":true}
+{"t":"2026-12-02T04:20:27.475Z","tool":"browser","cmd":"fill","args":["Search text","Exploration Spiral Acquisition Strategy"],"ok":true}
+{"t":"2026-12-02T04:20:28.115Z","tool":"browser","cmd":"press","args":["Enter"],"ok":true}
+{"t":"2026-12-02T04:20:31.764Z","tool":"browser","cmd":"click","args":["000727.ppt"],"ok":true}
+{"t": "2026-12-02T04:20:37.901858+00:00", "tool": "mark", "event": "end", "task": "L1", "answer": "Original file: 000727.ppt (Exploration Spiral I Acquisition Strategy, ESMD, PowerPoint, created 2003-03-13 20:36). Most likely writer: Mike Hecker (author; last modified by Alex Pline)."}
+{"t": "2026-12-02T04:20:40.418164+00:00", "tool": "mark", "event": "start", "task": "W1", "answer": null}
+{"t":"2026-12-02T04:20:40.695Z","tool":"browser","cmd":"open","args":["/"],"ok":true}
+{"t":"2026-12-02T04:20:41.684Z","tool":"browser","cmd":"click","args":["Who wrote this?"],"ok":true}
+{"t":"2026-12-02T04:21:16.882Z","tool":"browser","cmd":"fill","args":["Files","003355"],"ok":false,"error":"locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Files').first()\u001b[22m\n\u001b[2m    - locator resolved to <input name=\"q\" type=\"search\" data-slot=\"input\" aria-label=\"Search "}
+{"t":"2026-12-02T04:21:50.006Z","tool":"browser","cmd":"fill","args":["Which document?","003355"],"ok":false,"error":"locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Which document?').first()\u001b[22m\n"}
+{"t":"2026-12-02T04:22:23.500Z","tool":"browser","cmd":"fill","args":["Find a file","003355"],"ok":false,"error":"locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Find a file').first()\u001b[22m\n"}
+{"t":"2026-12-02T04:22:26.089Z","tool":"browser","cmd":"open","args":["/search?q=003355"],"ok":true}
+{"t":"2026-12-02T04:22:29.692Z","tool":"browser","cmd":"click","args":["003355.ppt"],"ok":true}
+{"t":"2026-12-02T04:22:34.076Z","tool":"browser","cmd":"click","args":["Jeff McFadden"],"ok":true}
+{"t":"2026-12-02T04:22:37.087Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-12-02T04:22:39.801Z","tool":"browser","cmd":"open","args":["/people/person-1394"],"ok":true}
+{"t": "2026-12-02T04:22:43.761739+00:00", "tool": "mark", "event": "end", "task": "W1", "answer": "Jeff McFadden (author field of 003355.ppt; NIST; last modified by generic 'Default')"}
+{"t": "2026-12-02T04:22:46.042735+00:00", "tool": "mark", "event": "start", "task": "P1", "answer": null}
+{"t":"2026-12-02T04:22:46.351Z","tool":"browser","cmd":"open","args":["/"],"ok":true}
+{"t":"2026-12-02T04:22:47.191Z","tool":"browser","cmd":"click","args":["Browse people"],"ok":true}
+{"t":"2026-12-02T04:22:50.326Z","tool":"browser","cmd":"fill","args":["Name or spelling","Andrew Steele"],"ok":true}
+{"t":"2026-12-02T04:22:51.140Z","tool":"browser","cmd":"click","args":["Find people"],"ok":true}
+{"t":"2026-12-02T04:22:53.710Z","tool":"browser","cmd":"click","args":["Andrew Steele"],"ok":true}
+{"t":"2026-12-02T04:22:56.823Z","tool":"browser","cmd":"click","args":["ASTROBIOLOGY FIELD LABORATORY SCIENCE STEERING GROUP FINAL REPORT"],"ok":true}
+{"t": "2026-12-02T04:22:59.496866+00:00", "tool": "mark", "event": "end", "task": "P1", "answer": "000677.doc (ASTROBIOLOGY FIELD LABORATORY SCIENCE STEERING GROUP FINAL REPORT): Andrew Steele is the author, David Beaty the last editor"}
+{"t": "2026-12-02T04:23:02.105120+00:00", "tool": "mark", "event": "start", "task": "Q1", "answer": null}
+{"t":"2026-12-02T04:23:02.386Z","tool":"browser","cmd":"open","args":["/"],"ok":true}
+{"t":"2026-12-02T04:23:03.292Z","tool":"browser","cmd":"click","args":["Type a question in plain English and check the query behind the answer."],"ok":true}
+{"t":"2026-12-02T04:23:05.911Z","tool":"browser","cmd":"click","args":["How many PDF files were created in 2004?"],"ok":true}
+{"t": "2026-12-02T04:23:12.635689+00:00", "tool": "mark", "event": "end", "task": "Q1", "answer": "493"}

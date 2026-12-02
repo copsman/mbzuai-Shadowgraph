@@ -1,0 +1,50 @@
+{"t":"2026-12-02T04:18:32.797Z","tool":"browser","cmd":"open","args":["/"],"ok":true}
+{"t": "2026-12-02T04:18:33.633750+00:00", "tool": "mark", "event": "start", "task": "W1", "answer": null}
+{"t":"2026-12-02T04:18:36.303Z","tool":"browser","cmd":"press","args":["Control+k"],"ok":true}
+{"t":"2026-12-02T04:18:48.072Z","tool":"browser","cmd":"click","args":["Who wrote this?"],"ok":false,"error":"locator.click: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Who wrote this?').first()\u001b[22m\n\u001b[2m    - locator resolved to <span class=\"flex items-center gap-2 font-medium\">…</span>"}
+{"t":"2026-12-02T04:18:50.816Z","tool":"browser","cmd":"press","args":["Escape"],"ok":true}
+{"t":"2026-12-02T04:18:51.624Z","tool":"browser","cmd":"click","args":["Who wrote this?"],"ok":true}
+{"t":"2026-12-02T04:19:26.333Z","tool":"browser","cmd":"fill","args":["Files","003355"],"ok":false,"error":"locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Files').first()\u001b[22m\n\u001b[2m    - locator resolved to <input name=\"q\" type=\"search\" data-slot=\"input\" aria-label=\"Search "}
+{"t":"2026-12-02T04:19:28.474Z","tool":"browser","cmd":"fill","args":["Find in the collection","003355"],"ok":false,"error":"locator.fill: Error: Element is not an <input>, <textarea>, <select> or [contenteditable] and does not have a role allowing [aria-readonly]\nCall log:\n\u001b[2m  - waiting for getByLabel('Find in the collec"}
+{"t":"2026-12-02T04:19:31.116Z","tool":"browser","cmd":"click","args":["Find in the collection"],"ok":true}
+{"t":"2026-12-02T04:20:04.343Z","tool":"browser","cmd":"fill","args":["Search files","003355"],"ok":false,"error":"locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Search files').first()\u001b[22m\n\u001b[2m    - locator resolved to <input name=\"q\" type=\"search\" data-slot=\"input\" aria-label=\""}
+{"t":"2026-12-02T04:20:37.663Z","tool":"browser","cmd":"fill","args":["Search","003355"],"ok":false,"error":"locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Search').first()\u001b[22m\n\u001b[2m    - locator resolved to <input name=\"q\" type=\"search\" data-slot=\"input\" aria-label=\"Search"}
+{"t":"2026-12-02T04:21:11.893Z","tool":"browser","cmd":"fill","args":["Type at least two letters","003355"],"ok":false,"error":"locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Type at least two letters').first()\u001b[22m\n"}
+{"t":"2026-12-02T04:21:14.456Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-12-02T04:21:16.863Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-12-02T04:21:50.970Z","tool":"browser","cmd":"fill","args":["File","003355"],"ok":false,"error":"locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('File').first()\u001b[22m\n\u001b[2m    - locator resolved to <input name=\"q\" type=\"search\" data-slot=\"input\" aria-label=\"Search f"}
+{"t":"2026-12-02T04:21:53.495Z","tool":"browser","cmd":"open","args":["/search"],"ok":true}
+{"t":"2026-12-02T04:21:56.606Z","tool":"browser","cmd":"fill","args":["Search text","003355"],"ok":true}
+{"t":"2026-12-02T04:21:57.281Z","tool":"browser","cmd":"press","args":["Enter"],"ok":true}
+{"t":"2026-12-02T04:22:01.528Z","tool":"browser","cmd":"click","args":["003355.ppt"],"ok":true}
+{"t": "2026-12-02T04:22:05.864784+00:00", "tool": "mark", "event": "end", "task": "W1", "answer": "Jeff McFadden"}
+{"t": "2026-12-02T04:22:05.881292+00:00", "tool": "mark", "event": "start", "task": "P1", "answer": null}
+{"t":"2026-12-02T04:22:09.121Z","tool":"browser","cmd":"open","args":["/search"],"ok":true}
+{"t":"2026-12-02T04:22:10.021Z","tool":"browser","cmd":"fill","args":["Search text","Andrew Steele"],"ok":true}
+{"t":"2026-12-02T04:22:10.717Z","tool":"browser","cmd":"press","args":["Enter"],"ok":true}
+{"t":"2026-12-02T04:22:14.031Z","tool":"browser","cmd":"click","args":["000677.doc"],"ok":true}
+{"t": "2026-12-02T04:22:17.693592+00:00", "tool": "mark", "event": "end", "task": "P1", "answer": "000677.doc (author Andrew Steele, last modified by David Beaty)"}
+{"t": "2026-12-02T04:22:17.713783+00:00", "tool": "mark", "event": "start", "task": "Q1", "answer": null}
+{"t":"2026-12-02T04:22:20.847Z","tool":"browser","cmd":"open","args":["/"],"ok":true}
+{"t":"2026-12-02T04:22:21.926Z","tool":"browser","cmd":"click","args":["Ask a question"],"ok":true}
+{"t":"2026-12-02T04:22:25.243Z","tool":"browser","cmd":"click","args":["How many PDF files were created in 2004?"],"ok":true}
+{"t": "2026-12-02T04:22:32.201500+00:00", "tool": "mark", "event": "end", "task": "Q1", "answer": "493"}
+{"t": "2026-12-02T04:22:32.220839+00:00", "tool": "mark", "event": "start", "task": "L1", "answer": null}
+{"t":"2026-12-02T04:22:34.970Z","tool":"browser","cmd":"open","args":["/"],"ok":true}
+{"t":"2026-12-02T04:22:35.859Z","tool":"browser","cmd":"click","args":["Trace a leaked document"],"ok":true}
+{"t":"2026-12-02T04:22:39.561Z","tool":"browser","cmd":"click","args":["Drop a file"],"ok":true}
+{"t":"2026-12-02T04:22:46.299Z","tool":"browser","cmd":"click","args":["Find in the collection"],"ok":true}
+{"t":"2026-12-02T04:22:46.888Z","tool":"browser","cmd":"press","args":["Tab"],"ok":true}
+{"t":"2026-12-02T04:22:50.232Z","tool":"browser","cmd":"press","args":["S"],"ok":true}
+{"t":"2026-12-02T04:22:50.938Z","tool":"browser","cmd":"press","args":["p"],"ok":true}
+{"t":"2026-12-02T04:22:51.632Z","tool":"browser","cmd":"press","args":["i"],"ok":true}
+{"t":"2026-12-02T04:22:52.348Z","tool":"browser","cmd":"press","args":["r"],"ok":true}
+{"t":"2026-12-02T04:22:53.053Z","tool":"browser","cmd":"press","args":["a"],"ok":true}
+{"t":"2026-12-02T04:22:53.776Z","tool":"browser","cmd":"press","args":["l"],"ok":true}
+{"t":"2026-12-02T04:22:54.470Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-12-02T04:23:00.213Z","tool":"browser","cmd":"open","args":["/search"],"ok":true}
+{"t":"2026-12-02T04:23:01.010Z","tool":"browser","cmd":"fill","args":["Search text","Exploration Spiral Acquisition Strategy"],"ok":true}
+{"t":"2026-12-02T04:23:01.676Z","tool":"browser","cmd":"press","args":["Enter"],"ok":true}
+{"t":"2026-12-02T04:23:05.843Z","tool":"browser","cmd":"click","args":["000727.ppt"],"ok":true}
+{"t":"2026-12-02T04:23:10.412Z","tool":"browser","cmd":"open","args":["/search?q=ESMD&category=&type="],"ok":true}
+{"t": "2026-12-02T04:23:14.044008+00:00", "tool": "mark", "event": "end", "task": "L1", "answer": "000727.ppt, written by Mike Hecker (last edited by Alex Pline)"}

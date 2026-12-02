@@ -9,6 +9,7 @@ import {
   frequencyBaseline,
   gapMinutes,
   exifDateToIso,
+  leakCaseFacts,
   leakTimeline,
   monthlyActivity,
   noisyOr,
@@ -149,6 +150,93 @@ describe("leaked-document trace", () => {
     expect(r.suspects).toHaveLength(1);
     expect(r.suspects[0]!.score).toBe(r.sources[0]!.score);
     expect(r.suspects[0]!.evidence[0]!.text).toMatch(/author of 2 likely sources, strongest/);
+  });
+
+  it("builds summary facts from the top 5 sources and suspects with their evidence", () => {
+    const people: PersonLink[] = [
+      { file_id: exact.id, identity_id: 11, name: "John Smith", role: "author", generic: false },
+    ];
+    const r = traceLeak(leak, [exact], people);
+    const f = leakCaseFacts("Budget plan", r);
+    expect(f.scenario).toBe("leak");
+    expect(f.subject).toBe("Budget plan");
+    expect(f.leads[0]).toMatchObject({
+      label: exact.title ?? exact.file_name,
+      score: r.sources[0]!.score,
+    });
+    expect(f.leads[0]!.evidence).toEqual(r.sources[0]!.evidence.map((e) => e.text));
+    expect(f.related[0]!.label).toBe("John Smith");
+    expect(leakCaseFacts("x", { sources: [], suspects: [] })).toMatchObject({
+      leads: [],
+      related: [],
+    });
+  });
+
+  it("breaks ties between people by name, not by identity id (ids change when the graph is rebuilt)", () => {
+    const files: AuthoredFile[] = [
+      {
+        file_id: 1,
+        title: "x",
+        company: "EPA",
+        software: "word",
+        created_at: null,
+        identity_id: 900,
+        name: "Zoe Ray",
+        generic: false,
+      },
+      {
+        file_id: 2,
+        title: "x",
+        company: "EPA",
+        software: "word",
+        created_at: null,
+        identity_id: 1000,
+        name: "Abe Ito",
+        generic: false,
+      },
+    ];
+    const t = { company: "EPA", software: "word" };
+    for (const ids of [
+      [900, 1000],
+      [1000, 900],
+      [5, 40],
+    ]) {
+      const fs = files.map((f, i) => ({ ...f, identity_id: ids[i]! }));
+      expect(rankAuthors(t, fs).map((l) => l.item.name)).toEqual(["Abe Ito", "Zoe Ray"]);
+      expect(frequencyBaseline(t, fs).map((b) => b.name)).toEqual(["Abe Ito", "Zoe Ray"]);
+    }
+  });
+
+  it("does not depend on the order candidate and people rows arrive in (property; CI replay regression)", () => {
+    // two sources with equal scores and two people on them: a database may return rows in any order
+    const a = file(21, {
+      sha256: "1".repeat(64),
+      title: "Annual Water Quality Report",
+      company: "EPA",
+    });
+    const b = file(22, {
+      sha256: "2".repeat(64),
+      title: "Report: Annual Water Quality", // same words, so the same score, but a different label
+      company: "EPA",
+    });
+    const c = file(23, { sha256: "3".repeat(64), title: "Water Quality", company: "EPA" });
+    const people: PersonLink[] = [
+      { file_id: 21, identity_id: 7, name: "Ann Lee", role: "author", generic: false },
+      { file_id: 22, identity_id: 7, name: "Ann Lee", role: "author", generic: false },
+      { file_id: 22, identity_id: 8, name: "Bo Diaz", role: "last_editor", generic: false },
+      { file_id: 23, identity_id: 8, name: "Bo Diaz", role: "author", generic: false },
+    ];
+    const input = { title: "Annual Water Quality Report", company: "EPA" };
+    const ref = JSON.stringify(traceLeak(input, [a, b, c], people));
+    fc.assert(
+      fc.property(
+        fc.shuffledSubarray([a, b, c], { minLength: 3, maxLength: 3 }),
+        fc.shuffledSubarray(people, { minLength: 4, maxLength: 4 }),
+        (cs, ps) => {
+          expect(JSON.stringify(traceLeak(input, cs, ps))).toBe(ref);
+        },
+      ),
+    );
   });
 
   it("orders the timeline by date", () => {

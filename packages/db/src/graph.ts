@@ -362,7 +362,8 @@ export async function subgraph(sql: Sql, keys: string[], opts: { includeGeneric?
   const rows = fileIds.length
     ? await sql<EdgeRow[]>`
         select id::int, src_type, src_id::int, dst_type, dst_id::int, rule, generic from edges
-        where src_type = 'file' and src_id = any(${fileIds}) ${opts.includeGeneric ? sql`` : sql`and not generic`}`
+        where src_type = 'file' and src_id = any(${fileIds}) ${opts.includeGeneric ? sql`` : sql`and not generic`}
+        order by id`
     : [];
   const edges = rows.map(toEdge).filter((e) => info.has(e.source) && info.has(e.target));
   const persons = [...info.values()].filter((n) => n.type === "person").map((n) => n.ref);

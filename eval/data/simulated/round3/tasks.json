@@ -1,0 +1,40 @@
+{
+  "round": "round3",
+  "label": "SIMULATED users (agent personas) on the v1.2 features, not human data",
+  "written": "after all three personas had finished, so no persona could see the answers",
+  "personas": {
+    "S13": "records officer, new to link analysis, clicks labelled buttons",
+    "S14": "junior security analyst, impatient, keyboard and search boxes",
+    "S15": "senior investigator, careful, non-technical, reads Help first"
+  },
+  "tasks": [
+    {
+      "id": "L1",
+      "feature": "leak trace",
+      "feature_path": "/investigations/leak",
+      "prompt": "A leaked copy (no author) titled 'Exploration Spiral Acquisition Strategy final', organization ESMD, Microsoft PowerPoint, created 2003-03-13 ~20:36 UTC: find the original file and the person who most likely wrote it.",
+      "gold": [["000727"], ["hecker"]]
+    },
+    {
+      "id": "W1",
+      "feature": "who wrote this",
+      "feature_path": "/investigations/author",
+      "prompt": "Who most likely wrote 003355.ppt?",
+      "gold": [["mcfadden"]]
+    },
+    {
+      "id": "P1",
+      "feature": "link analysis",
+      "feature_path": "/graph",
+      "prompt": "How are Andrew Steele and David Beaty connected? Name the file that links them.",
+      "gold": [["000677", "astrobiology field laboratory"]]
+    },
+    {
+      "id": "Q1",
+      "feature": "ask",
+      "feature_path": "/ask",
+      "prompt": "How many PDF files were created in 2004?",
+      "gold": [["493"]]
+    }
+  ]
+}

@@ -186,10 +186,15 @@ export function traceLeak(
       });
     else {
       cur.files.add(p.file_id);
-      if (src.score > cur.best.score) cur.best = src;
+      // equal scores: the lower file id, so the result never depends on the order rows arrive in
+      if (
+        src.score > cur.best.score ||
+        (src.score === cur.best.score && src.item.id < cur.best.item.id)
+      )
+        cur.best = src;
     }
   }
-  const suspects = new EvidenceBoard<{ identity_id: number; name: string }>();
+  const suspects = new EvidenceBoard<{ identity_id: number; name: string }>((p) => p.name);
   for (const r of roles.values()) {
     const what = r.role === "author" ? "author" : "last editor";
     const n = r.files.size;
@@ -208,6 +213,24 @@ export function traceLeak(
     );
   }
   return { sources, suspects: suspects.ranked(20) };
+}
+
+/** Facts for the grounded case summary of a leak trace: the top 5 sources and the top 5 suspects with their evidence. */
+export function leakCaseFacts(subject: string, r: LeakResult) {
+  return {
+    scenario: "leak" as const,
+    subject,
+    leads: r.sources.slice(0, 5).map((s) => ({
+      label: label(s.item),
+      score: s.score,
+      evidence: s.evidence.map((e) => e.text),
+    })),
+    related: r.suspects.slice(0, 5).map((s) => ({
+      label: s.item.name,
+      score: s.score,
+      evidence: s.evidence.map((e) => e.text),
+    })),
+  };
 }
 
 /** Chronological events of the top sources (for the case timeline). */

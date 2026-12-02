@@ -1,5 +1,5 @@
 import "server-only";
-import { leakTimeline, rankAuthors, traceLeak, type LeakInput } from "@sg/core";
+import { leakCaseFacts, leakTimeline, rankAuthors, traceLeak, type LeakInput } from "@sg/core";
 import { summarizeCase } from "@sg/ai";
 import {
   authorCandidates,
@@ -52,20 +52,7 @@ export async function runLeakTrace(req: z.infer<typeof ScenarioRequest>) {
   );
   const r = traceLeak(input, candidates, people);
   const subject = input.title || input.file_name || "the leaked file";
-  const facts = {
-    scenario: "leak" as const,
-    subject,
-    leads: r.sources.slice(0, 5).map((s) => ({
-      label: s.item.title || s.item.file_name,
-      score: s.score,
-      evidence: s.evidence.map((e) => e.text),
-    })),
-    related: r.suspects.slice(0, 5).map((s) => ({
-      label: s.item.name,
-      score: s.score,
-      evidence: s.evidence.map((e) => e.text),
-    })),
-  };
+  const facts = leakCaseFacts(subject, r);
   const summary = await summarizeCase(facts, llm()).catch(() => summarizeCase(facts, null));
   return {
     input,
