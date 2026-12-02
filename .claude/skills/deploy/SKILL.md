@@ -42,6 +42,14 @@ Names only in docs; values never in git or chat.
 ## Verify after a deploy
 
 - `GET /api/health` returns 200 with database ok.
-- Vercel runtime errors are empty (MCP `get_runtime_errors`).
+- The merge commit's `Vercel` commit status is `success` (a green CI is not enough).
+- Vercel runtime errors since the deploy are empty (MCP `get_runtime_errors`, `since` = the deploy time). Load
+  every new page once first: a page can render and still log errors, as in #58.
+- **Bundling rule:** Vercel ships each route as its own function with only the files traced for it.
+  - A dependency that reads a file at import time (WASM, native binaries, data files) must be imported lazily,
+    where it is used.
+  - Add the file in `outputFileTracingIncludes` for exactly that route.
+  - Check with `apps/web/.next/server/app/<route>.js.nft.json` after `pnpm build`.
+  - Example: `libpg-query` is loaded in `validateSql` and traced only for `/api/ask`.
 - Log in and click through the main flows; take screenshots for the record.
 - Never use the production database for tests.

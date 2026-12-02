@@ -24,6 +24,9 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
   A random property test could therefore fail any build, including Vercel's. None of the 6,843 real names are
   affected, so the graph and evaluations are unchanged. A regression test was added.
 - The Ask end-to-end test matched two elements by label; it runs only with an OpenAI key, so CI had skipped it.
+- Production logged `ENOENT … libpg-query.wasm` on the person-footprint and tampering pages (#58). Importing
+  `@sg/ai` loaded the SQL parser, whose WASM file Vercel ships only with `/api/ask`. The parser now loads when a
+  query is validated, and a regression test checks this.
 
 ## [1.1.0] — 2026-12-02
 ### Added

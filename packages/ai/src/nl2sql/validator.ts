@@ -1,5 +1,11 @@
-import { parse } from "libpg-query";
+import type * as LibPgQuery from "libpg-query";
 import { ALLOWED_RELATIONS } from "./schemaCard";
+
+// libpg-query starts loading its WASM build when the module is imported. Only /api/ask bundles that file on Vercel
+// (next.config.ts), so the parser is loaded on first use: pages that import @sg/ai for anything else never touch
+// it (#58).
+let parser: Promise<typeof LibPgQuery> | undefined;
+const loadParser = (): Promise<typeof LibPgQuery> => (parser ??= import("libpg-query"));
 
 /** Functions model-generated SQL may call (allowlist, not denylist). */
 export const ALLOWED_FUNCTIONS = new Set([
@@ -119,6 +125,7 @@ const names = (list: unknown): string[] =>
 export async function validateSql(input: string, maxRows = 200): Promise<ValidationResult> {
   const text = input.trim().replace(/;\s*$/, "");
   if (!text) return { ok: false, reason: "empty" };
+  const { parse } = await loadParser(); // a parser that cannot load is an error, not invalid SQL
   let tree: { stmts?: { stmt: Record<string, unknown> }[] };
   try {
     tree = (await parse(text)) as typeof tree;
