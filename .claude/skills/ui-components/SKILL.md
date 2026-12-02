@@ -1,0 +1,45 @@
+---
+name: ui-components
+description: Build or change the Shadowgraph web UI (Next.js App Router, Tailwind CSS v4, shadcn/ui, lucide icons, next-themes light/dark, cmdk command palette, Sigma.js graph) so it stays modern, accessible and easy for any operator. Use for any page, component, layout, theme or interaction change in apps/web.
+---
+
+# UI components
+
+Before writing UI code, search the `modern-web-guidance` skill:
+`npx -y modern-web-guidance@latest search "<2–5 word pattern>"`.
+Then apply the `shadcn` skill (components), `vercel-react-best-practices` (performance),
+`web-design-guidelines` (review) and `vercel-react-view-transitions` (page transitions).
+
+## Structure (apps/web/src)
+
+- `app/`: routes; server components by default, `"use client"` only where interaction needs it.
+- `components/ui/`: shadcn/ui primitives (generated, then owned by us).
+- `components/shell/`: sidebar, top bar, command palette, theme toggle, breadcrumbs.
+- `components/graph/`: the Sigma.js workspace and graph panels.
+- `components/scenarios/`: investigation wizards.
+- `lib/`: server helpers (`server.ts`, `session.ts`, `ai.ts`) and client utilities.
+
+## Rules for an operator-friendly UI
+
+- Every page has a title, one sentence of explanation, a primary action, and empty / loading (skeleton) /
+  error states.
+- Navigation: the sidebar lists every feature, breadcrumbs show where you are, ⌘K / Ctrl+K reaches files,
+  people, scenarios and Ask.
+- **Evidence everywhere:** a link, suspect or AI sentence shows *why*, as field chips (`field = value`). AI text
+  is labelled AI and grounded.
+- **Accessibility:**
+  - Semantic HTML and Radix primitives.
+  - A visible focus ring.
+  - WCAG AA contrast in **both** themes; colours are theme tokens (CSS variables), never hard-coded hex.
+  - `prefers-reduced-motion` respected.
+  - No information carried by colour alone (graph legends use shape or label too).
+- Responsive down to tablet width. Tables scroll horizontally inside their card, never the page.
+- Do not upload user files. Browser-side parsing only (scenarios).
+
+## Tests (required)
+
+- **Component test:** `apps/web/test/<Component>.test.tsx` (Testing Library, jsdom), covering states and
+  keyboard interaction.
+- **e2e flow:** `tests/e2e/*.spec.ts`, with an axe scan of every new page (0 serious/critical), and a check of
+  dark mode for new colour tokens.
+- `pnpm check`, `pnpm build && pnpm e2e` green before the PR.

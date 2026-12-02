@@ -1,6 +1,10 @@
 #!/usr/bin/env sh
-# Runs before every `git push` (humans and AI agents): lint, format, typecheck and all unit tests.
-# Enabled by `pnpm install` (prepare script sets core.hooksPath=.githooks).
-# Skip only in an emergency with `git push --no-verify`; CI runs the same checks and blocks the merge.
+# Runs before every `git push` (people and AI agents): branch-name and tests-included rules, then
+# lint, format, typecheck and all unit/component tests.
+# Enabled by `pnpm install` (the prepare script sets core.hooksPath=.githooks).
+# CI runs the same checks and blocks the merge, so bypassing this hook (--no-verify) only delays the failure.
+set -e
+echo "pre-push: conventions (branch name, tests included)…"
+pnpm -s tsx scripts/repo/check-local.ts
 echo "pre-push: pnpm check (lint, format, typecheck, unit tests)…"
 pnpm check || { echo "pre-push: checks failed — fix them before pushing."; exit 1; }
