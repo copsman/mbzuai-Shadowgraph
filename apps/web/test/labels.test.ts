@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { cssColorToHex, themeColors, toHex } from "@/lib/colors";
-import { FLAG_INFO, flagLabel, fmtDate, humanize, linkLabel } from "@/lib/labels";
+import {
+  FLAG_INFO,
+  GENERIC_TEXT,
+  flagLabel,
+  fmtDate,
+  humanize,
+  linkLabel,
+  modelLabel,
+} from "@/lib/labels";
 
 describe("labels", () => {
   it("names every consistency flag the pipeline produces", () => {
@@ -49,5 +57,19 @@ describe("noun (#62: '1 files')", () => {
     expect(`0 ${noun(0, "file")}`).toBe("0 files");
     expect(`2 ${noun(2, "person", "people")}`).toBe("2 people");
     expect(`1 ${noun(1, "person", "people")}`).toBe("1 person");
+  });
+});
+
+describe("modelLabel (#62: model ids read as jargon)", () => {
+  it("names the decision model in words", () => {
+    expect(modelLabel("jev-1.14.0+v2")).toBe("TypeSafe Jev 1.14.0 with identity rules v2");
+    expect(modelLabel("jev-1.14.0")).toBe("TypeSafe Jev 1.14.0");
+    expect(modelLabel("gpt-5.4-mini-2026-03-17")).toBe("OpenAI GPT (gpt-5.4-mini-2026-03-17)");
+    expect(modelLabel(null)).toBe("not decided");
+    expect(modelLabel("  ")).toBe("not decided");
+    expect(modelLabel("rules")).toBe("rules");
+  });
+  it("explains generic values in plain words", () => {
+    expect(GENERIC_TEXT).toMatch(/not used to link files/);
   });
 });
