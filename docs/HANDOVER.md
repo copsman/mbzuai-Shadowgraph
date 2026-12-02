@@ -28,8 +28,14 @@ _Last updated: 2 Dec 2026, at release v1.2.0 (deadline: final submission 5 Dec 2
   - read `get_runtime_errors` (skill `deploy`).
 
   #58 was found this way.
-- **Next:** the final report and release v1.2.1 (#28). Open agent-side issues: #62, #63, #65, #66 (usability, from
-  simulated users). Plan and status: the 📋 Roadmap & Kanban issue (label `board`).
+- **Final report:** generated from the committed results (`pnpm report`, `pnpm report:check`; see §6.1). The main
+  body fits in 4 pages with about 5 lines to spare for the user-study results.
+- **Next:**
+  - 4 Dec: import the author's verified labels and real study results (#45, #46), re-run the evaluations and
+    regenerate the report (§6.1);
+  - release v1.2.1 and build the submission copy (#28); the author exports the PDF (#48).
+  - Open agent-side issues: #62, #63, #65, #66 (usability, from simulated users). Plan and status: the
+    📋 Roadmap & Kanban issue (label `board`).
 
 ## 2. Architecture in one page
 
@@ -109,7 +115,7 @@ Grader credentials are given in the final report (§4), not in the repository.
 | Adversarial prompts blocked / writes executed | 15/15 / 0 | 100% / 0 | ✅ |
 | Summary grounding / explanation grounding | 96.6% / 96.7% (100% / 100% with the v1.2 checker fix) | ≥ 95% | ✅ |
 | Neighbourhood p95 | 5 ms | < 500 ms | ✅ |
-| Line coverage core + ai | 92.8% | ≥ 80% | ✅ |
+| Line coverage core + ai | 94.9% | ≥ 80% | ✅ |
 | **v1.2, post-hoc:** attribution top 5 / beats baseline on top 1 | 53% / 40% vs 15% (p < 0.0001) | ≥ 50% / yes | ✅ / ✅ |
 | Leak trace (synthetic), source in top 5 at A / B / C | 100% / 100% / 82% | ≥ 90% / ≥ 70% / — | ✅ / ✅ |
 | Grounding: graph explanations (fresh sample) / case summaries (test sample) | 90.0% / 94.0% | ≥ 95% | ❌ / ❌ (first run exposed 2 checker defects, fixed) |
@@ -121,6 +127,26 @@ Grader credentials are given in the final report (§4), not in the repository.
   labels automatically (`import_verified.py`).
 - **User study:** 0 real sessions so far (#46).
 - **Simulated-user rounds** (agent personas, labelled simulated) are in `eval/results/simulated_users.md`.
+
+### 6.1 The final report
+
+- `scripts/report/content.ts` holds the text and takes every number from `eval/results/*.json`,
+  `eval/thresholds.json` and `report/data/inventory.json`; `scripts/report/load.ts` reads them. Nothing is typed by
+  hand.
+- Wording follows provenance: "provisional" labels until every label set is author-verified, the study "pending"
+  until `eval/results/study.json` has participants, and simulated users always "not human data".
+- `report/build-report.ts` renders the brief's exact format with `docx`. `report/check.sh` converts to PDF with
+  LibreOffice (Liberation Serif has Times New Roman's metrics) and fails if the page is not A4, if more than 4 pages
+  come before Appendix A, if a section is missing or out of order, if the repository URL or the exact commit is
+  missing, or if a secret value appears. It prints the room left on page 4.
+- **4 Dec, after the author's uploads:**
+  1. `python3 eval/scripts/import_verified.py`, then `AI_CACHE_MODE=replay pnpm eval:all --skip-perf` and
+     `pnpm eval:study`;
+  2. `pnpm report:collect` (test counts) and `pnpm report:check`. If page 4 overflows, cut words in `content.ts`,
+     never the type size, margins or spacing.
+- **Submission:** after release v1.2.1, `pnpm report:check --commit v1.2.1 --submission` writes
+  `report/out/Shadowgraph_Final_Report_submission.docx` with the grader login. `report/out/` is git-ignored; never
+  commit or share that file outside the submission. The author opens it in Word and exports the PDF (#48).
 
 ## 7. Known pitfalls (and fixes already in place)
 

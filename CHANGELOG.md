@@ -3,6 +3,22 @@
 All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
+### Added
+- **Final report generator (#28).** `pnpm report` builds the course report as a Word document in the brief's exact
+  format, from the committed results only. The wording follows provenance: provisional labels until the author's
+  verification is imported, the user study "pending" until real results exist, and the grader login only in the
+  submission copy (`--submission`, git-ignored). `pnpm report:check` converts it to PDF and fails if the page is not
+  A4, the main body exceeds 4 pages, a section is missing or out of order, the repository URL or exact commit is
+  missing, or a secret value appears. Tests: `scripts/report/content.test.ts`, `scripts/report/pdf-checks.test.ts`.
+- **Figures and screenshots for the report:** a compact v1.2 architecture figure, the detailed figure updated for
+  v1.2, and new screenshots (Overview, link-analysis workspace, leak trace, file page).
+
+### Changed
+- **Title:** "Shadowgraph: Finding Hidden Connections Between Files from Their Metadata". Email headers were dropped
+  from the title and kept on the roadmap (#40, milestone "M5 Next").
+- **README:** the team row and the AI-assistance note now state that label verification (#45) and the real user
+  study (#46) are in progress, instead of describing them as done.
+- **Coverage record:** `eval/results/coverage.json` refreshed to 94.9% (was 92.8% at v1.0).
 
 ## [1.2.0] — 2026-12-02
 ### Added

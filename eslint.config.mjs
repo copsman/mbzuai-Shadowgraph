@@ -32,7 +32,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ["apps/worker/src/cli.ts", "eval/scripts/**", "scripts/**"],
+    files: ["apps/worker/src/cli.ts", "eval/scripts/**", "scripts/**", "report/**"],
     rules: { "no-console": "off" },
   },
   {

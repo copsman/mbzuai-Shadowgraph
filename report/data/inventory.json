@@ -1,0 +1,14 @@
+{
+  "tests": {
+    "unit": 287,
+    "web": 101,
+    "integration": 34,
+    "e2e": 39,
+    "a11yPages": 17
+  },
+  "data": {
+    "edges": 19569,
+    "identities": 6440,
+    "persons": 6696
+  }
+}
