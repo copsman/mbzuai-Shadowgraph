@@ -7,6 +7,9 @@ export interface SearchParams {
   category?: string;
   fileType?: string;
   hasAuthor?: boolean;
+  /** creation year range, inclusive (UTC) */
+  createdFrom?: number;
+  createdTo?: number;
   limit?: number;
   offset?: number;
 }
@@ -22,6 +25,8 @@ export interface FileListItem {
   software: string | null;
   created_at: Date | null;
   category: string | null;
+  /** the file carries the `date_after_collection` flag (its date is implausible) */
+  date_flag?: boolean;
 }
 
 export async function searchFiles(
@@ -43,13 +48,18 @@ export async function searchFiles(
     }
     ${p.category ? sql`and category = ${p.category}` : sql``}
     ${p.fileType ? sql`and file_type = ${p.fileType}` : sql``}
-    ${p.hasAuthor ? sql`and author is not null` : sql``}`;
+    ${p.hasAuthor ? sql`and author is not null` : sql``}
+    ${p.createdFrom ? sql`and created_at >= make_timestamptz(${p.createdFrom}::int, 1, 1, 0, 0, 0, 'UTC')` : sql``}
+    ${p.createdTo ? sql`and created_at < make_timestamptz(${p.createdTo}::int + 1, 1, 1, 0, 0, 0, 'UTC')` : sql``}`;
   const [count] = await sql<{ n: number }[]>`select count(*)::int as n from files where ${where}`;
   const items = await sql<FileListItem[]>`
     select f.id::int, f.file_name, f.file_type, f.title, f.author, f.company, f.software, f.created_at, f.category,
            (select p.identity_id::int from edges e join persons p on p.id = e.dst_id
-             where e.src_type = 'file' and e.src_id = f.id and e.rule = 'authored_by' limit 1) as author_identity_id
-    from files f where ${where} order by (f.author is null), f.created_at desc nulls last, f.id limit ${limit} offset ${offset}`;
+             where e.src_type = 'file' and e.src_id = f.id and e.rule = 'authored_by' limit 1) as author_identity_id,
+           exists(select 1 from flags fl where fl.file_id = f.id and fl.rule = 'date_after_collection') as date_flag
+    from files f where ${where}
+    -- implausible dates (after the collection) would otherwise top the newest-first list (#63)
+    order by (f.author is null), date_flag, f.created_at desc nulls last, f.id limit ${limit} offset ${offset}`;
   return { total: count!.n, items };
 }
 

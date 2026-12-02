@@ -114,7 +114,7 @@ pnpm build && pnpm start                      # http://localhost:3000  (or: pnpm
 
 Main workflow:
 1. Start on the **Overview** (collection in numbers, charts, flags, most active people and software).
-2. **Search files** (text, category, type) or press **Ctrl/⌘ + K** to jump to any page, file or person.
+2. **Search files** (text, category, type, creation years) or press **Ctrl/⌘ + K** to jump to any page, file or person.
 3. Open a **file** (metadata, flags, work session, connections with their evidence), then a **person** (name
    variants merged by identity resolution; also listed under **People**).
 4. **Open in link analysis** (`/graph`):
