@@ -39,8 +39,8 @@ interface LeakResponse {
 }
 
 /** Leaked-document trace (US-20): 1. what leaked → 2. check the metadata → 3. sources, suspects, timeline, summary. */
-export function LeakTrace() {
-  const [picked, setPicked] = useState<Picked | null>(null);
+export function LeakTrace({ initial = null }: { initial?: Picked | null }) {
+  const [picked, setPicked] = useState<Picked | null>(initial);
   const [meta, setMeta] = useState<EditableMeta>(emptyMeta);
   const [res, setRes] = useState<LeakResponse | null>(null);
   const [busy, setBusy] = useState(false);
@@ -86,7 +86,15 @@ export function LeakTrace() {
       );
     setRes((await r.json()) as LeakResponse);
   };
-  const label = picked ? (picked.kind === "collection" ? picked.label : picked.meta.file_name) : "";
+  const label = !picked
+    ? ""
+    : picked.kind === "collection"
+      ? picked.label
+      : picked.kind === "dropped"
+        ? picked.meta.file_name
+        : "The leaked copy, described below";
+  // a described copy needs at least one known field before it can be traced
+  const nothingKnown = picked?.kind === "described" && !Object.values(meta).some((v) => v.trim());
 
   return (
     <div className="space-y-6">
@@ -96,15 +104,20 @@ export function LeakTrace() {
             1. What leaked?
           </CardTitle>
           <CardDescription>
-            Find the document in the collection, or drop the copy you have. A dropped file is read
-            in your browser and never uploaded.
+            Choose the leaked document itself: find it in the collection (it is then left out of the
+            results), drop the copy you have, or type in its details if you have no file. A dropped
+            file is read in your browser and never uploaded.
           </CardDescription>
         </CardHeader>
         <CardContent className="px-5">
           {picked ? (
             <div className="flex flex-wrap items-center gap-3 text-sm">
               <Badge variant="secondary">
-                {picked.kind === "collection" ? "From the collection" : "Dropped file"}
+                {picked.kind === "collection"
+                  ? "From the collection"
+                  : picked.kind === "dropped"
+                    ? "Dropped file"
+                    : "Described"}
               </Badge>
               <span className="font-medium break-all">{label}</span>
               {picked.kind === "dropped" ? (
@@ -112,12 +125,22 @@ export function LeakTrace() {
                   SHA-256 {picked.meta.sha256.slice(0, 16)}…
                 </span>
               ) : null}
-              <Button variant="ghost" size="sm" onClick={() => setPicked(null)}>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setPicked(null);
+                  setRes(null); // old results must not stay under a new input
+                }}
+              >
                 <ArrowLeft className="size-4" aria-hidden /> Choose another
               </Button>
             </div>
           ) : (
-            <FilePicker onPick={pick} />
+            <FilePicker
+              onPick={pick}
+              describe="No file at hand? In the next step you type the title, author, organization, software or creation time you know."
+            />
           )}
         </CardContent>
       </Card>
@@ -131,12 +154,14 @@ export function LeakTrace() {
             <CardDescription>
               {picked.kind === "collection"
                 ? "The file's own metadata is used. Fill in anything you know that differs in the leaked copy (for example a changed title); leave the rest empty."
-                : `Read from the file: ${picked.meta.read.join(", ")}. Correct or complete the fields if you know more.`}
+                : picked.kind === "dropped"
+                  ? `Read from the file: ${picked.meta.read.join(", ")}. Correct or complete the fields if you know more.`
+                  : "Fill in what you know about the leaked copy. One field is enough to start; more fields give better leads."}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4 px-5">
             <MetaFields value={meta} onChange={setMeta} />
-            <Button onClick={trace} disabled={busy}>
+            <Button onClick={trace} disabled={busy || nothingKnown}>
               {busy ? (
                 <Loader2 className="size-4 animate-spin" aria-hidden />
               ) : (
@@ -195,13 +220,18 @@ export function LeakTrace() {
                   Where it likely came from
                 </CardTitle>
                 <CardDescription className="text-xs">
-                  {res.candidates} files compared; the strongest matches first.
+                  {res.candidates} files compared; {res.sources.length} had enough evidence to list,
+                  strongest first.
                 </CardDescription>
               </CardHeader>
               <CardContent className="px-4">
                 <LeadList
                   testId="leak-sources"
-                  empty="No file in the collection resembles it closely. Try adding a title or author you know."
+                  empty={
+                    picked?.kind === "collection"
+                      ? "No other file resembles it closely. If the file you chose is the original rather than the leaked copy, choose another and use “Describe it” instead."
+                      : "No file in the collection resembles it closely. Try adding a title or author you know."
+                  }
                   leads={res.sources.map((s) => ({
                     key: `f${s.item.id}`,
                     label: s.item.title || s.item.file_name,

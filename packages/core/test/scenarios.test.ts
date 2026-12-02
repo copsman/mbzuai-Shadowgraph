@@ -2,6 +2,7 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
   AUTHOR_WEIGHTS,
+  authorEvidence,
   EvidenceBoard,
   LEAK_WEIGHTS,
   collaborators,
@@ -172,6 +173,27 @@ describe("leaked-document trace", () => {
     });
   });
 
+  it("says which file each piece of author evidence comes from (simulated users saw repeated, anonymous lines)", () => {
+    const f: AuthoredFile = {
+      file_id: 4,
+      title: "Budget plan",
+      company: "EPA",
+      software: "word",
+      created_at: null,
+      identity_id: 1,
+      name: "Ann",
+      generic: false,
+    };
+    const texts = [
+      ...authorEvidence({ software: "word" }, f).map((e) => e.text),
+      ...authorEvidence({ company: "EPA" }, f).map((e) => e.text),
+    ];
+    expect(texts).toEqual([
+      "same software “word” in “Budget plan”",
+      "same organization “EPA” in “Budget plan”",
+    ]);
+  });
+
   it("breaks ties between people by name, not by identity id (ids change when the graph is rebuilt)", () => {
     const files: AuthoredFile[] = [
       {
@@ -242,6 +264,14 @@ describe("leaked-document trace", () => {
   it("orders the timeline by date", () => {
     const r = traceLeak(leak, [session, exact, sameTitle], []);
     expect(leakTimeline(r.sources).map((t) => t.file_id)).toEqual([3]);
+  });
+
+  it("gives every timeline event its file name (regression: the timeline showed 'undefined')", () => {
+    const r = traceLeak(leak, [session, exact, sameTitle], []);
+    for (const t of leakTimeline(r.sources)) {
+      expect(t.file_name).toBe(file(t.file_id).file_name);
+      expect(t.file_name).toBeTruthy();
+    }
   });
 
   it("a file never scores lower when the leak shares more with it (property)", () => {

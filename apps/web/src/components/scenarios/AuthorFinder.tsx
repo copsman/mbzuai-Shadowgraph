@@ -26,8 +26,8 @@ interface AuthorResponse {
 }
 
 /** Who wrote this document? (US-21) */
-export function AuthorFinder() {
-  const [picked, setPicked] = useState<Picked | null>(null);
+export function AuthorFinder({ initial = null }: { initial?: Picked | null }) {
+  const [picked, setPicked] = useState<Picked | null>(initial);
   const [meta, setMeta] = useState<EditableMeta>(emptyMeta);
   const [res, setRes] = useState<AuthorResponse | null>(null);
   const [busy, setBusy] = useState(false);
@@ -71,7 +71,13 @@ export function AuthorFinder() {
       );
     setRes((await r.json()) as AuthorResponse);
   };
-  const label = picked ? (picked.kind === "collection" ? picked.label : picked.meta.file_name) : "";
+  const label = !picked
+    ? ""
+    : picked.kind === "collection"
+      ? picked.label
+      : picked.kind === "dropped"
+        ? picked.meta.file_name
+        : "";
   return (
     <div className="space-y-6">
       <Card className="gap-4 py-5">
@@ -90,7 +96,14 @@ export function AuthorFinder() {
                 {picked.kind === "collection" ? "From the collection" : "Dropped file"}
               </Badge>
               <span className="font-medium break-all">{label}</span>
-              <Button variant="ghost" size="sm" onClick={() => setPicked(null)}>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setPicked(null);
+                  setRes(null);
+                }}
+              >
                 <ArrowLeft className="size-4" aria-hidden /> Choose another
               </Button>
             </div>

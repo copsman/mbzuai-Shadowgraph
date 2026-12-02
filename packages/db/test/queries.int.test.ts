@@ -78,6 +78,18 @@ describe("quickSearch (command palette)", () => {
       ]);
     });
   });
+  it("matches every word in any order, so a slightly different title still finds the file (regression)", async () => {
+    await withRows(async (tx) => {
+      // simulated users typed the leaked copy's title; the real title has words in between
+      expect(
+        (await quickSearch(tx, "Annual Quality Report")).files.map((f) => f.file_name),
+      ).toEqual(["water_report.pdf"]);
+      expect((await quickSearch(tx, "Report Water")).files.map((f) => f.file_name)).toEqual([
+        "water_report.pdf",
+      ]);
+      expect((await quickSearch(tx, "Annual budget")).files).toEqual([]); // every word must occur
+    });
+  });
   it("treats LIKE wildcards literally and ignores very short input", async () => {
     await withRows(async (tx) => {
       expect((await quickSearch(tx, "100%")).files.map((f) => f.file_name)).toEqual([

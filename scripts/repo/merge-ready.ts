@@ -23,7 +23,14 @@ export function mergeReadiness(
   required: string[] = ["test", "conventions", "Vercel"],
 ): { ready: boolean; problems: string[] } {
   const problems: string[] = [];
+  // All runs are for the PR's head commit. A cancelled run is superseded when another run of the same check on
+  // that commit was not cancelled (e.g. editing the PR re-runs a workflow and cancels the earlier run). That
+  // other run then decides: success passes, anything else still blocks.
+  const superseded = (c: CheckRun) =>
+    c.conclusion === "cancelled" &&
+    checks.some((o) => o !== c && o.name === c.name && o.conclusion !== "cancelled");
   for (const c of checks) {
+    if (superseded(c)) continue;
     if (c.status !== "completed") problems.push(`check "${c.name}" is ${c.status}`);
     else if (!["success", "neutral", "skipped"].includes(c.conclusion ?? ""))
       problems.push(`check "${c.name}" ${c.conclusion}`);

@@ -16,7 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { fmtDate, humanize } from "@/lib/labels";
+import { fmtDate, humanize, noun } from "@/lib/labels";
 import { db } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
@@ -81,7 +81,7 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
                   <li key={a.id} className="flex flex-wrap items-baseline gap-x-2">
                     <span className="font-medium">{a.display_name}</span>
                     <span className="text-xs text-muted-foreground">
-                      {a.file_count} files
+                      {a.file_count} {noun(Number(a.file_count), "file")}
                       {a.variants.length > 1
                         ? ` · spellings: ${a.variants.slice(0, 4).join(", ")}`
                         : ""}
@@ -179,7 +179,7 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
             <CardDescription className="text-xs">
               {d.files.length > 100
                 ? `First 100 of ${d.files.length}.`
-                : `${d.files.length} files.`}{" "}
+                : `${d.files.length} ${noun(d.files.length, "file")}.`}{" "}
               Role says how the person appears in each file.
             </CardDescription>
           </CardHeader>

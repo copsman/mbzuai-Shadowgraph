@@ -41,3 +41,13 @@ describe("theme colours for canvas renderers", () => {
     expect(themeColors({ a: "--missing" }, "#000000")).toEqual({ a: "#000000" });
   });
 });
+
+describe("noun (#62: '1 files')", () => {
+  it("uses the singular for exactly one", async () => {
+    const { noun } = await import("@/lib/labels");
+    expect(`1 ${noun(1, "file")}`).toBe("1 file");
+    expect(`0 ${noun(0, "file")}`).toBe("0 files");
+    expect(`2 ${noun(2, "person", "people")}`).toBe("2 people");
+    expect(`1 ${noun(1, "person", "people")}`).toBe("1 person");
+  });
+});

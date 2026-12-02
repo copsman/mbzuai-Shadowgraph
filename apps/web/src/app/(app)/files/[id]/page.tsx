@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, Clock, Link2 } from "lucide-react";
+import { AlertTriangle, Clock, FileSearch, Link2, UserSearch } from "lucide-react";
 import { fileDetail } from "@sg/db";
 import { EvidenceChips } from "@/components/EvidenceChips";
 import Graph from "@/components/Graph";
 import { OpenInGraph } from "@/components/OpenInGraph";
 import { PageHeader } from "@/components/PageHeader";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Table,
@@ -66,7 +67,22 @@ export default async function FilePage({ params }: { params: Promise<{ id: strin
         eyebrow={`${String(f.file_type ?? "File")} · ${String(f.source_path)}`}
         title={String(f.title ?? f.file_name)}
         description={f.title ? String(f.file_name) : undefined}
-        actions={<OpenInGraph node={`file:${id}`} />}
+        actions={
+          <div className="flex flex-wrap gap-2">
+            <OpenInGraph node={`file:${id}`} />
+            {/* start an investigation from the file at hand (found missing by simulated users, #62) */}
+            <Button asChild variant="outline" size="sm">
+              <Link href={`/investigations/leak?file=${id}`}>
+                <FileSearch className="size-4" aria-hidden /> Trace as a leak
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="sm">
+              <Link href={`/investigations/author?file=${id}`}>
+                <UserSearch className="size-4" aria-hidden /> Who wrote this?
+              </Link>
+            </Button>
+          </div>
+        }
       />
       {d.flags.length ? (
         <div role="note" className="mb-4 flex flex-wrap gap-2">

@@ -11,5 +11,9 @@ could not find).
 | round3 | W1 | who wrote this | 3/3 | 3/3 | 0/3 | 10 | 10 | 123 |
 | round3 | P1 | link analysis | 3/3 | 0/3 | 0/3 | 0 | 6 | 13 |
 | round3 | Q1 | ask | 3/3 | 3/3 | 3/3 | 0 | 3 | 14 |
+| round4 | L1 | leak trace | 3/3 | 3/3 | 3/3 | 1 | 23 | 80 |
+| round4 | W1 | who wrote this | 3/3 | 3/3 | 3/3 | 0 | 5 | 18 |
+| round4 | P1 | link analysis | 3/3 | 3/3 | 0/3 | 9 | 15 | 133 |
+| round4 | Q1 | ask | 3/3 | 3/3 | 3/3 | 1 | 2 | 10 |
 
 Usability findings and fixes: docs/evaluation.md ("Simulated users").
