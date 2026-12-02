@@ -98,8 +98,8 @@ at branches, PRs, the board or the release notes can tell agent work from human 
   evaluation impact, and author disclosure.
 - **Merging:**
   - Run `pnpm repo:merge-ready <pr>` and merge only when it prints **READY**. It checks the GitHub check runs
-    (**CI / test**, **Conventions / conventions**) **and** the commit statuses, where the **Vercel deployment**
-    reports.
+    (**CI / test**, **Conventions / conventions**), the commit statuses, where the **Vercel deployment**
+    reports, **and** that the PR is open with no merge conflicts.
   - A green CI with a failed Vercel deployment is not ready. Two PRs were once merged that way, and production
     kept the old build.
   - Fix failures; never skip or disable a test to get green.

@@ -53,7 +53,7 @@ The **Conventions** check fails a pull request whose branch breaks the rule, and
    - **CI / test** and **Conventions / conventions** (check runs);
    - the **Vercel** deployment (a commit status).
    
-   `pnpm repo:merge-ready <pr>` checks all three. Merge with a merge commit.
+   `pnpm repo:merge-ready <pr>` checks all three, and that the PR has no merge conflicts. Merge with a merge commit.
 5. Branches are kept after merge for history.
 
 ## 5. Roadmap and kanban

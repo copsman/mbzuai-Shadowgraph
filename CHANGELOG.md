@@ -18,6 +18,9 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
   v1.2, and new screenshots (Overview, link-analysis workspace, leak trace, file page).
 
 ### Fixed
+- **`pnpm repo:merge-ready` missed merge conflicts.** It printed READY for #71, whose checks were green but whose
+  CHANGELOG conflicted with a PR merged just before. It now also requires the PR to be open and conflict-free, and
+  waits while GitHub is still computing mergeability. Regression tests in `scripts/repo/merge-ready.test.ts`.
 - **Names that looked like links now are links (#62).** In a file's Metadata block, the author, last editor,
   software and camera open their pages, like the names under Connections. A last editor who is the author under
   another spelling links to the author. Titles in search results open the file too.
