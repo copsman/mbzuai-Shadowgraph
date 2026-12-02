@@ -1,0 +1,357 @@
+{
+  "seed": 20261205,
+  "selection": "files with >= 2 significant title words and a creation time; leaked copies built per level",
+  "n": 50,
+  "items": [
+    {
+      "file_id": 150,
+      "file_name": "000151.doc",
+      "title": "On May 1, 2003, the State Civil Aviation Authority of the Russian Federation (SCAA) in cooperation with the Federal Aviation A",
+      "sha256": "ee08adc04c1e08fc1cb8a537425957a458460ea9f4a1632aa0b7029ae5b59df7",
+      "author_norm": "avr enterprise"
+    },
+    {
+      "file_id": 295,
+      "file_name": "000297.ppt",
+      "title": "The Importance of Aviation Internships",
+      "sha256": "5f2c0626ba5b8b7ddca4787b28bcd4da648058428645244ab836d89bb91ede9f",
+      "author_norm": null
+    },
+    {
+      "file_id": 1031,
+      "file_name": "001049.pdf",
+      "title": "Microsoft Word - Drug List Updated - Sandia Formulary Change Letter.doc",
+      "sha256": "e850d2a5d2e53d69859447e62a7b6e590e0006fe5b89fbfa6f26c22e0b95e2df",
+      "author_norm": "jjardell"
+    },
+    {
+      "file_id": 1264,
+      "file_name": "001291.pdf",
+      "title": "Narrow and Wide Strip Tillage Production for Peanut",
+      "sha256": "1f16453dec97f19d12955be9d495ac76664cf97779e8723e2f885cbbeb6dc797",
+      "author_norm": "k s balkcom"
+    },
+    {
+      "file_id": 1636,
+      "file_name": "001668.pdf",
+      "title": "Smoke-free Homes Community Action Kit",
+      "sha256": "11ec543de9872c281b237b8bfafd0be240fe95e517992b11f6b10b3337f71ff8",
+      "author_norm": null
+    },
+    {
+      "file_id": 2634,
+      "file_name": "002683.pdf",
+      "title": "tenyear history 7_10_07 for web.xls",
+      "sha256": "662560f462d2d47947f29dfb306a48b1370b3c411311ecadc9375462dd6dbe99",
+      "author_norm": "knewby"
+    },
+    {
+      "file_id": 2793,
+      "file_name": "002843.pdf",
+      "title": "Microsoft Word - Boletin de Prensa EFuncionarios Mesa Redonda con Tom Shannon _2_.doc",
+      "sha256": "442acb656d184d279bbdc6c4ce094069c0716a127462a99478daba0b1ebea4af",
+      "author_norm": "berghuissr"
+    },
+    {
+      "file_id": 3117,
+      "file_name": "003170.pdf",
+      "title": "Stereo Photo Guide for Estimating Canopy Fuel Characteristics in Conifer Stands",
+      "sha256": "b792cecb23e137e962414fb37eba6f84713397afa0ec0a42c83dcc680fadb766",
+      "author_norm": null
+    },
+    {
+      "file_id": 3134,
+      "file_name": "003188.pdf",
+      "title": "M:\\bill reports\\109\\bill reports\\hr-2287.wpd",
+      "sha256": "f4dfebc119094ccf795a8de109a4ced5178a9c0360403b211229838d4e421cb6",
+      "author_norm": "daniel shepherdson"
+    },
+    {
+      "file_id": 3581,
+      "file_name": "003638.pdf",
+      "title": "Q:\\In Progress\\1-In Production (Kath)\\ACBOStudy\\ALoansDavidTorregrosa\\To Production\\Front Matter to Kath.wpd",
+      "sha256": "0961e23d92b6d58d189532417cb5768313aa02f85c0573961f5e2eddfc22c5ba",
+      "author_norm": null
+    },
+    {
+      "file_id": 3635,
+      "file_name": "003694.pdf",
+      "title": "[PDF] November 2007 - CSREES Administrator's Report to the Partnership",
+      "sha256": "fc4e7d6d8ae15dc5caa8e3f0af7d7992f1c7f90038a4c2e520020aa216fb22f0",
+      "author_norm": null
+    },
+    {
+      "file_id": 3774,
+      "file_name": "003836.pdf",
+      "title": "Changing retirement age: ups and downs",
+      "sha256": "edd67e7777e0b066e646926cfedfbdcc0e0af24a279f81dc2fc6a8a86306a71d",
+      "author_norm": "khan i"
+    },
+    {
+      "file_id": 3778,
+      "file_name": "003840.pdf",
+      "title": "Population characteristics of humpback whales in Glacier Bay and adjacent waters: 1998",
+      "sha256": "59911dfd28b35061a7635d0586a548068e0a171add76f02181b8a4897b9704eb",
+      "author_norm": "nps2"
+    },
+    {
+      "file_id": 4533,
+      "file_name": "004600.ppt",
+      "title": "Week in Review: 03/03/03-03/09/03",
+      "sha256": "4f68a5dd0fafca941b41f754a4bcc448908f43784a50f9a51f7edec82f94102a",
+      "author_norm": "ronmoore"
+    },
+    {
+      "file_id": 5161,
+      "file_name": "005236.pdf",
+      "title": "Orphan Works comment 0125",
+      "sha256": "35148a00636daa01f8cdca92048e737280a6e19de08e0b7c44bd1cefac136c7a",
+      "author_norm": "luke melia"
+    },
+    {
+      "file_id": 5962,
+      "file_name": "006053.pdf",
+      "title": "Mobile Bearing Knees Reclassification Petition",
+      "sha256": "8056fd452a6496f060af7cfd1e925455eb88a51b67bb101fdd76d7a435c5960d",
+      "author_norm": "stephen mckelvey"
+    },
+    {
+      "file_id": 6426,
+      "file_name": "006522.pdf",
+      "title": "CDS Web Quick Reference Guide",
+      "sha256": "a9ef0a2c84ecad84d09ec722b136f754790d6a15bd5861ff5298b06e002fe4d0",
+      "author_norm": null
+    },
+    {
+      "file_id": 6842,
+      "file_name": "006943.pdf",
+      "title": "Z:\\home\\pub\\Private\\SRVR_REPORTS\\data_report\\annual\\ADR2003WY\\eps\\adr01_11by17.eps",
+      "sha256": "7ce43b52c588bbe6de1c4dd26423df6e22ec288d732daac1b0ada6778b14e1b1",
+      "author_norm": null
+    },
+    {
+      "file_id": 7550,
+      "file_name": "007657.ppt",
+      "title": "Spotlight Case [MONTH] 2003",
+      "sha256": "2782db6620a69679029c9126beb18b661daed7b35d1bca4bf6c73803bbbbc5a1",
+      "author_norm": "erin hartman"
+    },
+    {
+      "file_id": 7830,
+      "file_name": "007940.pdf",
+      "title": "C:\\GAINSrvr\\data\\RS7051 Program of Ag Dev.PDF",
+      "sha256": "66e063af41e444fdbf68976fb6cc92277db5ea5de1b6fe76b91bb64c5d805b7e",
+      "author_norm": "gains"
+    },
+    {
+      "file_id": 8156,
+      "file_name": "008268.pdf",
+      "title": "GAO-07-934SP Highlights of a Forum: Modernizing Federal Disability Policy",
+      "sha256": "9e564369969208f707bfe932fc38b65143feedceb0ff70314e674f5d5c61ad5c",
+      "author_norm": null
+    },
+    {
+      "file_id": 8252,
+      "file_name": "008365.ppt",
+      "title": "FY2005 First Quarter Results",
+      "sha256": "01141bf2ceec08d23f68169e04cb7ab50d1d0b356a945df2663c0262d15b835f",
+      "author_norm": null
+    },
+    {
+      "file_id": 8938,
+      "file_name": "009056.pdf",
+      "title": "03172003_1-01CV0345S_BEACON_MUTUAL_INSURANCE_COMPANY_V_ONEBEACON_INSURANCE_GROUP_.PDF",
+      "sha256": "43114f0b1865ff0bf86bf0a4dbba7bca70ed3d9ae262c597dc644151bc9d1780",
+      "author_norm": "jetchell"
+    },
+    {
+      "file_id": 9271,
+      "file_name": "009390.ppt",
+      "title": "9911 - CPRS/BCMA Throw Down, Department of Veterans Affairs",
+      "sha256": "14ee59dbdd0403bd44a758719f695772ae540ec5229bd50d39de056289031da1",
+      "author_norm": null
+    },
+    {
+      "file_id": 9277,
+      "file_name": "009396.ppt",
+      "title": "Gene Therapy and Transgenic Animals",
+      "sha256": "eb9cef56a9d212f1687b1344a97e9bf59a6344de5a6a99f21e167472441faaf2",
+      "author_norm": "karen marie hauda"
+    },
+    {
+      "file_id": 9686,
+      "file_name": "009808.doc",
+      "title": "Cover from graphic designer",
+      "sha256": "c23df0a29f7585a98470a726a35061bda834237849aaeb49f1c22e38fddaf742",
+      "author_norm": "tim peck"
+    },
+    {
+      "file_id": 10252,
+      "file_name": "010384.doc",
+      "title": "NHL Nomination Form (WP51)",
+      "sha256": "72f66430c021b9bcd6daadc18f534fe6af44921c530233189c90f02009f42853",
+      "author_norm": null
+    },
+    {
+      "file_id": 10663,
+      "file_name": "010805.html",
+      "title": "JOINT PIPELINE OFFICE",
+      "sha256": "2f11869ff41d6e8eeedc5ce22cc4db26cd0a80e7d4088a010ca98c944288b1c7",
+      "author_norm": "rhea dobosh"
+    },
+    {
+      "file_id": 11108,
+      "file_name": "011253.pdf",
+      "title": "PEAK OIL -- (House of Representatives - June 15, 2007)",
+      "sha256": "0fa5b057cb096e3c2cc3755def140ba3aa2e9b06020163f7d105959a572ab3fa",
+      "author_norm": "staylor1"
+    },
+    {
+      "file_id": 11419,
+      "file_name": "011570.pdf",
+      "title": "Microsoft Word - Iyer Testimony.doc",
+      "sha256": "be922fabedd4318cef473a03f01d7f49091667507056647e3273139755d85f1b",
+      "author_norm": "bstaub"
+    },
+    {
+      "file_id": 11517,
+      "file_name": "011674.doc",
+      "title": "1 PROJECT OVERVIEW",
+      "sha256": "84a19d5da4ec5485ad159f28b9dab57715b9a823d202f980a6b64d03efbee832",
+      "author_norm": "cara"
+    },
+    {
+      "file_id": 11747,
+      "file_name": "011907.ppt",
+      "title": "Healthcare Networking in Rural Communities",
+      "sha256": "f60f0fab2f97d43b27cb10d7d3018be74f07e84766db2b008bebe5a63f3ee9b1",
+      "author_norm": "gregory bonk"
+    },
+    {
+      "file_id": 12205,
+      "file_name": "012371.pdf",
+      "title": "Telebrands Corp.",
+      "sha256": "e65f1dbbf7e9298f685e95cbf004f35d73dadedf63e7cf7a58d76012728e1228",
+      "author_norm": null
+    },
+    {
+      "file_id": 12469,
+      "file_name": "012636.pdf",
+      "title": "Microsoft Word - Passing the Torch.doc",
+      "sha256": "c22f1c12d03e1f156eef9e90eb9d6de997cdb0a6df53eb0c1dccad1eb923809b",
+      "author_norm": "jdg"
+    },
+    {
+      "file_id": 13265,
+      "file_name": "013440.pdf",
+      "title": "\\\\ca6cin4\\opinions\\OPINS.TXT\\08a0241p-06.txt",
+      "sha256": "f1c94b214c359993fc9a79407b6154e4d16ef96289b11d6888e9c70cd569d16b",
+      "author_norm": "martinlk"
+    },
+    {
+      "file_id": 13706,
+      "file_name": "013884.pdf",
+      "title": "MIPP_ChamberElec.PDF",
+      "sha256": "ba82dce7fa6eae368a7514e8e958688040c7299476acf661cdd1f850d5f099a4",
+      "author_norm": "raja"
+    },
+    {
+      "file_id": 13738,
+      "file_name": "013916.pdf",
+      "title": "G:\\DCB Research\\NCI-DCB\\TASK-101\\NTP Summary Sheets\\NTP-magnesium oxide.wpd",
+      "sha256": "5666133d61b2afeafbc5f2ce08aece2221ad5ed7193c9077f5da9162256d5c25",
+      "author_norm": "tjunghan"
+    },
+    {
+      "file_id": 13974,
+      "file_name": "014164.doc",
+      "title": "Updated Program",
+      "sha256": "082feb69adc9cbbbfbca3d027c53f2b931ed84300952b82e01b2337298f1966a",
+      "author_norm": "jason shergur"
+    },
+    {
+      "file_id": 14724,
+      "file_name": "014920.ppt",
+      "title": "Relation between the Polyakov loop and the chiral order parameter",
+      "sha256": "ec9b5c222fd3f4962a6541ff749a2731324b1da02075452e8a64a2b7c6044fb5",
+      "author_norm": null
+    },
+    {
+      "file_id": 14978,
+      "file_name": "015180.pdf",
+      "title": "AMERICAN EMBASSY KAMPALA",
+      "sha256": "63025f7800ba95223e2a46c182958eaf5ea0abe4247f9737cbad6f73a0ab1a33",
+      "author_norm": "stallingscm"
+    },
+    {
+      "file_id": 15094,
+      "file_name": "015297.doc",
+      "title": "Environmental Assessment for Hunting at",
+      "sha256": "cd4fb413dcf36ccb6eb74f9ec752a27e408b5fcaefe3eac45e1e246004cdd695",
+      "author_norm": "tom comish"
+    },
+    {
+      "file_id": 15499,
+      "file_name": "015705.doc",
+      "title": "GLOSSARY FOR THE MYOSITIS DISEASE ACTIVITY ASSESSMENT TOOL (MITAX)",
+      "sha256": "8545107a90b210006fca81ba207bb2359a30eef285dcb865f2e8791d29cfed09",
+      "author_norm": "oddis"
+    },
+    {
+      "file_id": 15844,
+      "file_name": "016061.doc",
+      "title": "Guidelines for RT-03 Transcription",
+      "sha256": "9f158bc7f53a7a6ea98c649451a98a446aa437e25a71e9e3011fb71179e92867",
+      "author_norm": "stephanie strassel"
+    },
+    {
+      "file_id": 16620,
+      "file_name": "016847.pdf",
+      "title": "ICD-9-CM Conversion Table FY08",
+      "sha256": "6529ed897833f1d761b2b6ded157ca1dbd4a5c399299ea2d2b58e76fbdbe39e0",
+      "author_norm": "llw4"
+    },
+    {
+      "file_id": 17638,
+      "file_name": "017873.pdf",
+      "title": "Differences in Air Bag Performance with Children in Various Restraint Configurations and Vehicle Types",
+      "sha256": "bbb2264f9784202af47d82c4e3ef0e8628d450fd1fdcdf6b90760914e4297e75",
+      "author_norm": null
+    },
+    {
+      "file_id": 18183,
+      "file_name": "018426.ppt",
+      "title": "Geoneutrino Radiometric Analysis For Geosciences [GRAFG]",
+      "sha256": "39a7adaaf0cea8678d9de3704936e0933d3c4444b77f4e10fb256ea53678b802",
+      "author_norm": "p ila"
+    },
+    {
+      "file_id": 18793,
+      "file_name": "019043.pdf",
+      "title": "Baltimore County, MD, Department of Environmental Protection & Resource Management",
+      "sha256": "5ca53d7e5d66b3cf23da8468f8e4a0fc0910607933303e6caebd743a0f73587e",
+      "author_norm": "shelby laubhan"
+    },
+    {
+      "file_id": 18817,
+      "file_name": "019067.pdf",
+      "title": "Microsoft Word - 3rd Quarter 05 NPS-shen-bigmeadows-fuels_reduction.doc",
+      "sha256": "042988748708d7cba047015531ff70c403b54be174f67d5fb92415f60db61c1f",
+      "author_norm": "jhedman"
+    },
+    {
+      "file_id": 18822,
+      "file_name": "019072.pdf",
+      "title": "Exercise Book Text Full.pdf",
+      "sha256": "79ca36c5c5c920c38a4e1758cefd70a9270d3a080a5380b1208a7ed10c2f0e71",
+      "author_norm": null
+    },
+    {
+      "file_id": 19684,
+      "file_name": "019953.pdf",
+      "title": "2002 Federal Register, 67 FR 16491; Centralized Library: U.S. Fish & Wildlife Service",
+      "sha256": "2eb89e1601e8ea8d0b55ca685f4af5af1da56c5abef1cec6189f9e45803381f0",
+      "author_norm": null
+    }
+  ]
+}

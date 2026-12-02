@@ -1,0 +1,118 @@
+import { describe, expect, it } from "vitest";
+import fc from "fast-check";
+import { mulberry32, titleWords, type CandidateFile } from "@sg/core";
+import {
+  ADDED_WORDS,
+  discordant,
+  fakeSha,
+  inTop,
+  makeLeak,
+  perturbTitle,
+  rankOf,
+  rate,
+  titleOnlyRanking,
+} from "./benchLib";
+
+const src: CandidateFile = {
+  id: 7,
+  file_name: "000007.doc",
+  title: "Annual Water Quality Report for Springfield",
+  sha256: "a".repeat(64),
+  author: "Smith, John",
+  last_modified_by: "jdoe",
+  company: "EPA",
+  software: "Microsoft Word 10.0",
+  created_at: "2004-03-01T10:00:00.000Z",
+};
+
+describe("rank helpers", () => {
+  it("gives a 1-based rank of the first hit, or null", () => {
+    expect(rankOf([3, 5, 7], (x) => x === 5)).toBe(2);
+    expect(rankOf([3, 5, 7], (x) => x === 9)).toBeNull();
+    expect(inTop(5, 5)).toBe(true);
+    expect(inTop(6, 5)).toBe(false);
+    expect(inTop(null, 5)).toBe(false);
+  });
+  it("counts rates and the discordant pairs McNemar needs", () => {
+    expect(rate([true, false, true, true])).toEqual({ k: 3, n: 4, p: 0.75 });
+    expect(rate([])).toEqual({ k: 0, n: 0, p: 0 });
+    expect(discordant([true, true, false, false], [true, false, true, false])).toEqual({
+      b: 1,
+      c: 1,
+    });
+  });
+});
+
+describe("synthetic leaked copies (pre-registered levels)", () => {
+  it("A keeps the title, organization and time but removes the names and changes the hash", () => {
+    const l = makeLeak(src, "A", mulberry32(1));
+    expect(l).toMatchObject({
+      title: src.title,
+      company: "EPA",
+      created_at: src.created_at,
+      author: null,
+      last_modified_by: null,
+    });
+    expect(l.sha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(l.sha256).not.toBe(src.sha256);
+  });
+  it("B perturbs the title; C also removes organization and time", () => {
+    const b = makeLeak(src, "B", mulberry32(2));
+    expect(b.title).not.toBe(src.title);
+    expect(b.company).toBe("EPA");
+    const c = makeLeak(src, "C", mulberry32(2));
+    expect(c).toMatchObject({ company: null, created_at: null, software: src.software });
+  });
+  it("is reproducible from the seed", () => {
+    expect(makeLeak(src, "B", mulberry32(9))).toEqual(makeLeak(src, "B", mulberry32(9)));
+    expect(fakeSha(mulberry32(3))).toBe(fakeSha(mulberry32(3)));
+  });
+  it("drops exactly one significant word and adds one listed word (property)", () => {
+    fc.assert(
+      fc.property(
+        fc.array(
+          fc.constantFrom(
+            "annual",
+            "water",
+            "quality",
+            "report",
+            "budget",
+            "plan",
+            "the",
+            "of",
+            "2004",
+          ),
+          {
+            minLength: 2,
+            maxLength: 8,
+          },
+        ),
+        fc.integer(),
+        (words, seed) => {
+          const title = words.join(" ");
+          const out = perturbTitle(title, mulberry32(seed));
+          if (new Set(titleWords(title)).size < 2) {
+            expect(out).toBe(title);
+          } else {
+            const tokens = out.split(" ");
+            expect(ADDED_WORDS).toContain(tokens[tokens.length - 1]);
+            expect(tokens.length).toBe(words.length);
+          }
+        },
+      ),
+    );
+  });
+});
+
+describe("title-only baseline", () => {
+  it("ranks candidates by title similarity, ties by id, and drops unrelated titles", () => {
+    const c = (id: number, title: string) => ({ ...src, id, title });
+    const r = titleOnlyRanking({ title: "Water Quality Report" }, [
+      c(3, "Water Quality Report"),
+      c(1, "Water Quality Report"),
+      c(2, "Water Report"),
+      c(4, "Budget plan"),
+    ]);
+    expect(r.map((x) => x.item.id)).toEqual([1, 3, 2]);
+  });
+});

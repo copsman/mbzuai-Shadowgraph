@@ -1,0 +1,257 @@
+{
+  "seed": 20261202,
+  "selection": "files authored by a non-generic person whose identity has >= 2 authored files; author hidden",
+  "n": 50,
+  "items": [
+    {
+      "file_id": 129,
+      "file_name": "000130.doc",
+      "author_norm": "j scott peterson"
+    },
+    {
+      "file_id": 567,
+      "file_name": "000572.pdf",
+      "author_norm": "dave harmon"
+    },
+    {
+      "file_id": 1666,
+      "file_name": "001698.xls",
+      "author_norm": "mit"
+    },
+    {
+      "file_id": 2090,
+      "file_name": "002133.jpg",
+      "author_norm": "thomas hartwell"
+    },
+    {
+      "file_id": 2286,
+      "file_name": "002330.html",
+      "author_norm": "michele"
+    },
+    {
+      "file_id": 2626,
+      "file_name": "002675.pdf",
+      "author_norm": "kcleek"
+    },
+    {
+      "file_id": 3652,
+      "file_name": "003711.pdf",
+      "author_norm": "fdic"
+    },
+    {
+      "file_id": 3903,
+      "file_name": "003968.pdf",
+      "author_norm": "scarboroughz"
+    },
+    {
+      "file_id": 4086,
+      "file_name": "004151.pdf",
+      "author_norm": "steve"
+    },
+    {
+      "file_id": 4493,
+      "file_name": "004560.doc",
+      "author_norm": "all employees"
+    },
+    {
+      "file_id": 4917,
+      "file_name": "004990.pdf",
+      "author_norm": "electrochemical"
+    },
+    {
+      "file_id": 5458,
+      "file_name": "005542.xls",
+      "author_norm": "mms"
+    },
+    {
+      "file_id": 6356,
+      "file_name": "006450.ppt",
+      "author_norm": "cjoice jones"
+    },
+    {
+      "file_id": 6435,
+      "file_name": "006531.xls",
+      "author_norm": "bhill"
+    },
+    {
+      "file_id": 7908,
+      "file_name": "008018.pdf",
+      "author_norm": "johnstond"
+    },
+    {
+      "file_id": 8446,
+      "file_name": "008561.ppt",
+      "author_norm": "ba h user"
+    },
+    {
+      "file_id": 8463,
+      "file_name": "008578.pdf",
+      "author_norm": "ginam"
+    },
+    {
+      "file_id": 9258,
+      "file_name": "009377.doc",
+      "author_norm": "odin"
+    },
+    {
+      "file_id": 9348,
+      "file_name": "009468.pdf",
+      "author_norm": "www"
+    },
+    {
+      "file_id": 9553,
+      "file_name": "009675.doc",
+      "author_norm": "maria twitchell"
+    },
+    {
+      "file_id": 9704,
+      "file_name": "009826.doc",
+      "author_norm": "robert hinkle"
+    },
+    {
+      "file_id": 9796,
+      "file_name": "009923.xls",
+      "author_norm": "information technology"
+    },
+    {
+      "file_id": 10141,
+      "file_name": "010273.xls",
+      "author_norm": "shipsys"
+    },
+    {
+      "file_id": 10316,
+      "file_name": "010450.pdf",
+      "author_norm": "garciaa"
+    },
+    {
+      "file_id": 10540,
+      "file_name": "010682.ppt",
+      "author_norm": "tsa standard pc user"
+    },
+    {
+      "file_id": 10561,
+      "file_name": "010703.pdf",
+      "author_norm": "ebzymek"
+    },
+    {
+      "file_id": 11307,
+      "file_name": "011453.pdf",
+      "author_norm": "gbaker"
+    },
+    {
+      "file_id": 12715,
+      "file_name": "012884.html",
+      "author_norm": "unists"
+    },
+    {
+      "file_id": 13137,
+      "file_name": "013311.html",
+      "author_norm": "pubmeddev"
+    },
+    {
+      "file_id": 13188,
+      "file_name": "013362.pdf",
+      "author_norm": "fas user"
+    },
+    {
+      "file_id": 13256,
+      "file_name": "013431.pdf",
+      "author_norm": "514343"
+    },
+    {
+      "file_id": 13342,
+      "file_name": "013519.jpg",
+      "author_norm": "ryan k morris"
+    },
+    {
+      "file_id": 13394,
+      "file_name": "013571.pdf",
+      "author_norm": "dnfsb"
+    },
+    {
+      "file_id": 13733,
+      "file_name": "013911.html",
+      "author_norm": "pubmeddev"
+    },
+    {
+      "file_id": 13814,
+      "file_name": "013994.pdf",
+      "author_norm": "atsdr"
+    },
+    {
+      "file_id": 13924,
+      "file_name": "014113.xls",
+      "author_norm": "authorized gateway customer"
+    },
+    {
+      "file_id": 14004,
+      "file_name": "014194.ppt",
+      "author_norm": "kephart"
+    },
+    {
+      "file_id": 14261,
+      "file_name": "014451.pdf",
+      "author_norm": "slovtang"
+    },
+    {
+      "file_id": 14608,
+      "file_name": "014802.doc",
+      "author_norm": "gary knight"
+    },
+    {
+      "file_id": 15951,
+      "file_name": "016170.xls",
+      "author_norm": "otis"
+    },
+    {
+      "file_id": 15958,
+      "file_name": "016177.xls",
+      "author_norm": "american institutes for research"
+    },
+    {
+      "file_id": 15960,
+      "file_name": "016179.xls",
+      "author_norm": "american institutes for research"
+    },
+    {
+      "file_id": 16129,
+      "file_name": "016349.html",
+      "author_norm": "george thuronyi"
+    },
+    {
+      "file_id": 16853,
+      "file_name": "017081.ppt",
+      "author_norm": "tempuser"
+    },
+    {
+      "file_id": 16940,
+      "file_name": "017168.pdf",
+      "author_norm": "corprew"
+    },
+    {
+      "file_id": 17631,
+      "file_name": "017866.pdf",
+      "author_norm": "vhacokazenc"
+    },
+    {
+      "file_id": 18756,
+      "file_name": "019005.pdf",
+      "author_norm": "jai motwane"
+    },
+    {
+      "file_id": 18786,
+      "file_name": "019036.pdf",
+      "author_norm": "smoloney"
+    },
+    {
+      "file_id": 19078,
+      "file_name": "019335.ppt",
+      "author_norm": "eric prebys"
+    },
+    {
+      "file_id": 19457,
+      "file_name": "019723.pdf",
+      "author_norm": "pawb"
+    }
+  ]
+}

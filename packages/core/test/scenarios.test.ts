@@ -9,6 +9,7 @@ import {
   frequencyBaseline,
   gapMinutes,
   exifDateToIso,
+  leakCaseFacts,
   leakTimeline,
   monthlyActivity,
   noisyOr,
@@ -149,6 +150,26 @@ describe("leaked-document trace", () => {
     expect(r.suspects).toHaveLength(1);
     expect(r.suspects[0]!.score).toBe(r.sources[0]!.score);
     expect(r.suspects[0]!.evidence[0]!.text).toMatch(/author of 2 likely sources, strongest/);
+  });
+
+  it("builds summary facts from the top 5 sources and suspects with their evidence", () => {
+    const people: PersonLink[] = [
+      { file_id: exact.id, identity_id: 11, name: "John Smith", role: "author", generic: false },
+    ];
+    const r = traceLeak(leak, [exact], people);
+    const f = leakCaseFacts("Budget plan", r);
+    expect(f.scenario).toBe("leak");
+    expect(f.subject).toBe("Budget plan");
+    expect(f.leads[0]).toMatchObject({
+      label: exact.title ?? exact.file_name,
+      score: r.sources[0]!.score,
+    });
+    expect(f.leads[0]!.evidence).toEqual(r.sources[0]!.evidence.map((e) => e.text));
+    expect(f.related[0]!.label).toBe("John Smith");
+    expect(leakCaseFacts("x", { sources: [], suspects: [] })).toMatchObject({
+      leads: [],
+      related: [],
+    });
   });
 
   it("orders the timeline by date", () => {
