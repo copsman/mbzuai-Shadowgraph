@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { login } from "./helpers";
+import { login, seriousViolations } from "./helpers";
 
 // Link-analysis workspace (US-14–US-19) against the committed graph. File 2441 ("A Tale of Ticks and Taq") is
 // stable across rebuilds; the second file is found through the API so the test does not depend on other ids.
@@ -60,6 +60,38 @@ test("find the shortest evidence path between two files", async ({ page }) => {
   await expect(panel).toContainText(/Path 1 · 2 hops/);
   await expect(panel).toContainText(hub!.label);
 });
+
+test("find a path by typing two names on an empty workspace (#65)", async ({ page }) => {
+  await login(page);
+  await page.goto("/graph");
+  await page.getByRole("button", { name: "Or find how two items are connected" }).click();
+  const panel = page.getByTestId("path-panel");
+  // visible labels, not only placeholders
+  await expect(panel.getByText("From (file or person)")).toBeVisible();
+  await expect(panel.getByText("To (file or person)")).toBeVisible();
+  await page.getByLabel("From (file or person)").fill("ticks");
+  await page.getByRole("option", { name: /A Tale of Ticks and Taq/ }).click();
+  await page.getByLabel("To (file or person)").fill("map11");
+  await page.getByRole("option", { name: /map11/ }).first().click();
+  await expect(page.getByRole("group", { name: "To (file or person)" })).toContainText("map11");
+  await page.getByRole("button", { name: "Find path" }).click();
+  await expect(panel).toContainText(/Path 1 · \d+ hops?/, { timeout: 20_000 });
+  // the path is drawn on the (previously empty) graph
+  await expect(page.getByTestId("graph-stats")).toHaveText(/[1-9]\d* items/, { timeout: 20_000 });
+});
+
+for (const scheme of ["light", "dark"] as const) {
+  test(`the Path tab has no serious accessibility violations (${scheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+    await login(page);
+    await page.goto("/graph?nodes=file:2441");
+    await expect(page.getByTestId("graph-stats")).toHaveText(/[1-9]\d* items/, { timeout: 20_000 });
+    await page.getByRole("tab", { name: "Path" }).click();
+    await page.getByLabel("From (file or person)").fill("ticks");
+    await expect(page.getByRole("option", { name: /Ticks and Taq/ })).toBeVisible();
+    expect(await seriousViolations(page)).toEqual([]);
+  });
+}
 
 test("AI explains the visible graph (template without a key) and groups are listed", async ({
   page,

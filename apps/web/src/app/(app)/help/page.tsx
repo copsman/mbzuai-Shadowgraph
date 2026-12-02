@@ -37,6 +37,16 @@ const TASKS: { q: string; a: React.ReactNode }[] = [
     ),
   },
   {
+    q: "Find how two people or files are connected",
+    a: (
+      <>
+        Open <Link href="/graph">Link analysis</Link>, choose the <b>Path</b> tab and type the two
+        names or titles in <b>From</b> and <b>To</b>, then <b>Find path</b>. The shortest chains of
+        evidence are drawn on the graph; generic values such as “Administrator” are left out.
+      </>
+    ),
+  },
+  {
     q: "Find files made together",
     a: (
       <>
@@ -136,13 +146,23 @@ export default function HelpPage() {
               <p>
                 Files link to <b>people</b>, <b>software</b> and <b>devices</b>. Files link to each
                 other only when they are exact duplicates or were created within 10 minutes on the
-                same device or software. Very common values such as “Administrator” are treated as{" "}
-                <b>generic</b> and hidden unless you show them.
+                same device or software.
               </p>
-              <p>
-                Name variants are merged into people by Jev, a decision model from TypeSafe AI;
-                categories are assigned the same way. Plain-English questions use an OpenAI model to
-                write SQL that is checked and run with read-only rights.
+              <p id="generic" className="scroll-mt-20">
+                <b>Generic</b> values are shared accounts or defaults, such as “Administrator” or
+                very common software. They are kept and shown with a “generic” badge, but they are
+                not used to link files, because thousands of unrelated files share them. The graph
+                hides them unless you show them.
+              </p>
+              <p id="models" className="scroll-mt-20">
+                Name variants are merged into people by <b>TypeSafe Jev</b>, a decision model that
+                answers typed questions with a calibrated probability; “with identity rules v2”
+                means its answers are combined with the second version of the rules in code. The{" "}
+                <b>same-person probability</b> on a person page is Jev&apos;s estimate that two
+                names belong to one person: higher means more likely, but it is an estimate to
+                check, not proof. Categories are assigned the same way, with a confidence.
+                Plain-English questions use an OpenAI GPT model to write SQL that is checked and run
+                with read-only rights.
               </p>
               <p className="rounded-md bg-warning px-3 py-2 text-warning-foreground">
                 Links and merges are <b>leads to verify, not conclusions</b>. Metadata can be wrong,

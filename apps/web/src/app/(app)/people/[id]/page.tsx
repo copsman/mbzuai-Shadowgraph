@@ -6,6 +6,7 @@ import Graph from "@/components/Graph";
 import { OpenInGraph } from "@/components/OpenInGraph";
 import { PageHeader } from "@/components/PageHeader";
 import { StatCard } from "@/components/StatCard";
+import { GenericBadge } from "@/components/GenericBadge";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -16,7 +17,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { fmtDate, humanize, noun } from "@/lib/labels";
+import { fmtDate, humanize, modelLabel, noun } from "@/lib/labels";
 import { db } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
@@ -86,7 +87,7 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
                         ? ` · spellings: ${a.variants.slice(0, 4).join(", ")}`
                         : ""}
                     </span>
-                    {a.is_generic ? <Badge variant="outline">generic</Badge> : null}
+                    {a.is_generic ? <GenericBadge /> : null}
                   </li>
                 ))}
               </ul>
@@ -136,8 +137,12 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
                   Identity decisions
                 </CardTitle>
                 <CardDescription className="text-xs">
-                  Decided by {String(d.decisions[0]!.source)}; p(same) is the model&apos;s
-                  calibrated probability.
+                  Decided by{" "}
+                  <Link href="/help#models" className="underline-offset-2 hover:underline">
+                    {modelLabel(d.decisions[0]!.source)}
+                  </Link>
+                  . The same-person probability is the model&apos;s calibrated estimate that the two
+                  names belong to one person.
                 </CardDescription>
               </CardHeader>
               <CardContent className="px-0">
@@ -146,7 +151,7 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
                     <TableRow>
                       <TableHead className="pl-4">Pair</TableHead>
                       <TableHead>Decision</TableHead>
-                      <TableHead className="pr-4 text-right">p(same)</TableHead>
+                      <TableHead className="pr-4 text-right">Same-person probability</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>

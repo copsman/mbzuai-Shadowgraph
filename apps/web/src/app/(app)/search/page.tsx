@@ -206,7 +206,14 @@ export default async function SearchPage({ searchParams }: { searchParams: SP })
                     <div className="text-xs text-muted-foreground">{f.file_type}</div>
                   </TableCell>
                   <TableCell className="max-w-[320px] truncate whitespace-normal">
-                    {f.title ?? <span className="text-muted-foreground">—</span>}
+                    {/* the title opens the file too: simulated users clicked it (#62) */}
+                    {f.title ? (
+                      <Link href={`/files/${f.id}`} className="hover:underline">
+                        {f.title}
+                      </Link>
+                    ) : (
+                      <span className="text-muted-foreground">—</span>
+                    )}
                   </TableCell>
                   <TableCell>
                     {f.author ? (

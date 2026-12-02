@@ -119,7 +119,7 @@ Main workflow:
    variants merged by identity resolution; also listed under **People**).
 4. **Open in link analysis** (`/graph`):
    - expand items, filter by link type and time;
-   - find the path between two items;
+   - find the path between two items: type both names in the **Path** tab, or pick them in the graph;
    - colour by group, size by bridges;
    - let AI explain the view or rank people for a question.
    

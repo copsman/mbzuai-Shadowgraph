@@ -61,7 +61,7 @@ export function ReviewQueue({ items }: { items: QueueItem[] }) {
                   {person(it.b)}
                 </div>
                 <span className="text-xs text-muted-foreground tabular-nums">
-                  p(same) {Number(it.p_same ?? 0).toFixed(2)}
+                  same-person probability {Number(it.p_same ?? 0).toFixed(2)}
                 </span>
                 {verdict ? (
                   <Badge variant={verdict === "same" ? "default" : "secondary"}>

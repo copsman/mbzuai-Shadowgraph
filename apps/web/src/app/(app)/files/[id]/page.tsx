@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { AlertTriangle, Clock, FileSearch, Link2, UserSearch } from "lucide-react";
 import { fileDetail } from "@sg/db";
 import { EvidenceChips } from "@/components/EvidenceChips";
+import { GenericBadge } from "@/components/GenericBadge";
 import Graph from "@/components/Graph";
 import { OpenInGraph } from "@/components/OpenInGraph";
 import { PageHeader } from "@/components/PageHeader";
@@ -17,7 +18,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { FLAG_INFO, flagLabel, fmtDate, humanize, linkLabel } from "@/lib/labels";
+import { FLAG_INFO, flagLabel, fmtDate, humanize, linkLabel, modelLabel } from "@/lib/labels";
+import { hubHref, metadataLinks } from "@/lib/metadataLinks";
 import { db } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
@@ -54,12 +56,9 @@ export default async function FilePage({ params }: { params: Promise<{ id: strin
   const d = await fileDetail(db(), id);
   if (!d) notFound();
   const f = d.file as Record<string, unknown>;
-  const hrefFor = (type: string, otherId: number) =>
-    type === "file"
-      ? `/files/${otherId}`
-      : type === "person"
-        ? `/people/person-${otherId}`
-        : `/hubs/${type}/${otherId}`;
+  const hrefFor = hubHref;
+  // names in the Metadata block link like the ones in Connections (#62)
+  const fieldLinks = metadataLinks(f, d.connections);
 
   return (
     <>
@@ -120,11 +119,29 @@ export default async function FilePage({ params }: { params: Promise<{ id: strin
                         : "break-words"
                     }
                   >
-                    {k.endsWith("_at")
-                      ? fmtDate(f[k])
-                      : k === "category"
-                        ? `${humanize(String(f[k]))} (${String(f.category_source)}, p = ${Number(f.category_confidence ?? 0).toFixed(2)})`
-                        : String(f[k])}
+                    {k.endsWith("_at") ? (
+                      fmtDate(f[k])
+                    ) : k === "category" ? (
+                      <>
+                        {humanize(String(f[k]))}{" "}
+                        <span className="text-xs text-muted-foreground">
+                          (decided by{" "}
+                          <Link href="/help#models" className="underline-offset-2 hover:underline">
+                            {modelLabel(f.category_source)}
+                          </Link>
+                          , confidence {Number(f.category_confidence ?? 0).toFixed(2)})
+                        </span>
+                      </>
+                    ) : fieldLinks[k] ? (
+                      <Link
+                        href={fieldLinks[k]}
+                        className="font-medium text-primary hover:underline"
+                      >
+                        {String(f[k])}
+                      </Link>
+                    ) : (
+                      String(f[k])
+                    )}
                   </dd>
                 </div>
               ))}
@@ -203,7 +220,7 @@ export default async function FilePage({ params }: { params: Promise<{ id: strin
                         <TableCell className="pl-4 align-top">
                           <div className="flex flex-wrap gap-1">
                             <Badge variant="secondary">{linkLabel(c.rule)}</Badge>
-                            {c.generic ? <Badge variant="outline">generic</Badge> : null}
+                            {c.generic ? <GenericBadge /> : null}
                           </div>
                         </TableCell>
                         <TableCell className="max-w-[220px] align-top whitespace-normal">

@@ -178,10 +178,62 @@ describe("PathPanel", () => {
     active: null,
     onShow: vi.fn(),
     onSelect: vi.fn(),
+    onFrom: vi.fn(),
+    onTo: vi.fn(),
   };
+  const end = (key: string, label: string) => ({ key, label });
   it("needs both ends before searching", () => {
-    render(<PathPanel {...props} from={node("file:1", "A")} to={null} result={null} />);
+    render(<PathPanel {...props} from={end("file:1", "A")} to={null} result={null} />);
     expect(screen.getByRole("button", { name: "Find path" })).toBeDisabled();
+    expect(
+      within(screen.getByRole("group", { name: "From (file or person)" })).getByText("A"),
+    ).toBeInTheDocument();
+  });
+  it("lets the operator type both ends (#65)", async () => {
+    const fetchMock = vi.fn(async () =>
+      json({
+        files: [{ id: 2441, file_name: "002441.ppt", title: "A Tale of Ticks and Taq" }],
+        people: [{ id: 7, display_name: "John Smith", file_count: 3 }],
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const onFrom = vi.fn();
+    const onTo = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <PathPanel {...props} onFrom={onFrom} onTo={onTo} from={null} to={null} result={null} />,
+    );
+    expect(screen.getByRole("button", { name: "Find path" })).toBeDisabled();
+    await user.type(screen.getByLabelText("From (file or person)"), "ticks");
+    await user.click(await screen.findByRole("option", { name: /A Tale of Ticks and Taq/ }));
+    expect(onFrom).toHaveBeenCalledWith({ key: "file:2441", label: "A Tale of Ticks and Taq" });
+    await user.type(screen.getByLabelText("To (file or person)"), "smith");
+    await user.click(await screen.findByRole("option", { name: /John Smith/ }));
+    expect(onTo).toHaveBeenCalledWith({ key: "identity:7", label: "John Smith" });
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining("/api/search?q=smith"),
+      expect.anything(),
+    );
+    vi.unstubAllGlobals();
+  });
+  it("enables the search once both ends are set and can change an end", async () => {
+    const onFind = vi.fn();
+    const onFrom = vi.fn();
+    const user = userEvent.setup();
+    render(
+      <PathPanel
+        {...props}
+        onFind={onFind}
+        onFrom={onFrom}
+        from={end("file:1", "A")}
+        to={end("identity:7", "John Smith")}
+        result={null}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "Find path" }));
+    expect(onFind).toHaveBeenCalled();
+    await user.click(screen.getByRole("button", { name: "Change From (file or person)" }));
+    expect(onFrom).toHaveBeenCalledWith(null);
   });
   it("lists each path hop by hop and can show it on the graph", async () => {
     const onShow = vi.fn();
@@ -190,8 +242,8 @@ describe("PathPanel", () => {
       <PathPanel
         {...props}
         onShow={onShow}
-        from={node("file:1", "A")}
-        to={node("file:2", "B")}
+        from={end("file:1", "A")}
+        to={end("file:2", "B")}
         result={{
           hops: 2,
           truncated: false,
@@ -231,8 +283,8 @@ describe("PathPanel", () => {
     render(
       <PathPanel
         {...props}
-        from={node("file:1", "A")}
-        to={node("file:2", "B")}
+        from={end("file:1", "A")}
+        to={end("file:2", "B")}
         result={{ hops: null, truncated: false, visited: 3, paths: [] }}
       />,
     );

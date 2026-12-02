@@ -36,6 +36,25 @@ test("search, open a file and inspect a link's evidence (US-3, US-5)", async ({ 
   await expect(page.getByText(/\d+ nodes, \d+ links/)).toBeVisible();
 });
 
+test("names in a file's metadata and titles in search results are links; jargon is explained (#62)", async ({
+  page,
+}) => {
+  await login(page);
+  await page.goto("/search?q=ticks");
+  await page.getByRole("link", { name: "A Tale of Ticks and Taq" }).first().click();
+  await expect(page).toHaveURL(/\/files\/2441$/);
+  // the author in the Metadata block opens the person, like the name under Connections
+  await page.locator("dl").getByRole("link", { name: "map11" }).click();
+  await expect(page).toHaveURL(/\/people\//);
+  await expect(page.getByRole("heading", { name: "Name variants" })).toBeVisible();
+
+  await page.goto("/files/2441");
+  await expect(page.locator("dl")).toContainText("decided by TypeSafe Jev");
+  await page.goto("/help#generic");
+  await expect(page.locator("#generic")).toContainText("not used to link files");
+  await expect(page.locator("#models")).toContainText("same-person probability");
+});
+
 test("search by creation year; implausible dates are flagged and listed last (#63)", async ({
   page,
 }) => {
