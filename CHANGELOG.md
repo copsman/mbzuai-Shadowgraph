@@ -4,6 +4,10 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
 ### Added
+- **Find a path by typing two names (#65).** The Path tab in link analysis has labelled **From** and **To**
+  fields that search files and people, so "how are A and B connected?" no longer needs both items in the graph
+  first. An empty workspace offers "Or find how two items are connected". The add-item search now has a visible
+  label. Found by simulated users (round 4, not human data): none of three personas could start a path.
 - **Final report generator (#28).** `pnpm report` builds the course report as a Word document in the brief's exact
   format, from the committed results only. The wording follows provenance: provisional labels until the author's
   verification is imported, the user study "pending" until real results exist, and the grader login only in the

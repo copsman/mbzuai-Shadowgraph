@@ -36,6 +36,7 @@ import {
 } from "@/lib/graph/analysis";
 import { cn } from "@/lib/utils";
 import { AddNodeSearch } from "./AddNodeSearch";
+import type { Endpoint } from "./EntityPicker";
 import { FALLBACK_COLORS, groupColor, resolveGraphColors, type GraphColors } from "./colors";
 import { DetailsPanel, TYPE_NAME } from "./DetailsPanel";
 import { FiltersPanel } from "./FiltersPanel";
@@ -103,8 +104,9 @@ export function GraphWorkspace({ seeds }: { seeds: string[] }) {
   const [hover, setHover] = useState<string | null>(null);
   const [pinned, setPinned] = useState<Set<string>>(new Set());
   const [groupNames, setGroupNames] = useState<Record<number, string>>({});
-  const [pathFrom, setPathFrom] = useState<string | null>(null);
-  const [pathTo, setPathTo] = useState<string | null>(null);
+  // path ends are chosen by name or from the graph; a typed person (identity:N) need not be a node in the graph
+  const [pathFrom, setPathFrom] = useState<Endpoint | null>(null);
+  const [pathTo, setPathTo] = useState<Endpoint | null>(null);
   const [hops, setHops] = useState(4);
   const [pathResult, setPathResult] = useState<PathResponse | null>(null);
   const [activePath, setActivePath] = useState<number | null>(null);
@@ -196,9 +198,11 @@ export function GraphWorkspace({ seeds }: { seeds: string[] }) {
   const keep = useMemo(
     () =>
       new Set(
-        [selected?.kind === "node" ? selected.id : "", pathFrom ?? "", pathTo ?? ""].filter(
-          Boolean,
-        ),
+        [
+          selected?.kind === "node" ? selected.id : "",
+          pathFrom?.key ?? "",
+          pathTo?.key ?? "",
+        ].filter(Boolean),
       ),
     [selected, pathFrom, pathTo],
   );
@@ -345,9 +349,19 @@ export function GraphWorkspace({ seeds }: { seeds: string[] }) {
     },
     [data, select],
   );
+  const endpointOf = (id: string): Endpoint => ({
+    key: id,
+    label: data.nodes.get(id)?.label ?? id,
+  });
+  // a new end makes the last result stale
+  const setEnd = (which: "from" | "to", v: Endpoint | null) => {
+    (which === "from" ? setPathFrom : setPathTo)(v);
+    setPathResult(null);
+    setActivePath(null);
+  };
   const findPath = useCallback(async () => {
     if (!pathFrom || !pathTo) return;
-    const r = await data.run(() => api.path(pathFrom, pathTo, hops, filters.showGeneric));
+    const r = await data.run(() => api.path(pathFrom.key, pathTo.key, hops, filters.showGeneric));
     setPathResult(r);
     if (r?.paths.length) {
       data.merge({
@@ -548,6 +562,9 @@ export function GraphWorkspace({ seeds }: { seeds: string[] }) {
                 connect to. Every link shows the metadata behind it.
               </p>
               <AddNodeSearch onAdd={addNode} label="Find a file or person" />
+              <Button size="sm" variant="link" onClick={() => setTab("path")}>
+                Or find how two items are connected
+              </Button>
             </div>
           ) : null}
           <ul
@@ -637,19 +654,21 @@ export function GraphWorkspace({ seeds }: { seeds: string[] }) {
                 })
               }
               onPathFrom={(id) => {
-                setPathFrom(id);
+                setEnd("from", endpointOf(id));
                 setTab("path");
               }}
               onPathTo={(id) => {
-                setPathTo(id);
+                setEnd("to", endpointOf(id));
                 setTab("path");
               }}
             />
           </TabsContent>
           <TabsContent value="path">
             <PathPanel
-              from={pathFrom ? (data.nodes.get(pathFrom) ?? null) : null}
-              to={pathTo ? (data.nodes.get(pathTo) ?? null) : null}
+              from={pathFrom}
+              to={pathTo}
+              onFrom={(v) => setEnd("from", v)}
+              onTo={(v) => setEnd("to", v)}
               hops={hops}
               onHops={setHops}
               onClear={() => {
