@@ -41,6 +41,27 @@ export function mergeReadiness(
   return { ready: problems.length === 0, problems };
 }
 
+export type Run = (args: string[]) => string;
+
+/**
+ * Reads a PR's head commit, check runs and commit statuses through the `gh` CLI. Every jq expression is wrapped in
+ * an array so the output is always JSON (gh prints a bare string result without quotes).
+ */
+export function readPrSignals(pr: string, repo: string, run: Run) {
+  const json = <T>(path: string, jq: string): T =>
+    JSON.parse(run(["api", path, "--jq", `[${jq}]`]))[0] as T;
+  const sha = json<string>(`repos/${repo}/pulls/${pr}`, ".head.sha");
+  const checks = json<CheckRun[]>(
+    `repos/${repo}/commits/${sha}/check-runs?per_page=100`,
+    "[.check_runs[] | {name, status, conclusion}]",
+  );
+  const statuses = json<CommitStatus[]>(
+    `repos/${repo}/commits/${sha}/statuses?per_page=100`,
+    "[.[] | {context, state, description}]",
+  );
+  return { sha, checks, statuses };
+}
+
 if (process.argv[1]?.endsWith("merge-ready.ts")) {
   const pr = process.argv[2];
   const repo = process.env.GITHUB_REPOSITORY ?? "copsman/mbzuai-Shadowgraph";
@@ -48,16 +69,8 @@ if (process.argv[1]?.endsWith("merge-ready.ts")) {
     console.error("usage: pnpm repo:merge-ready <pr-number>");
     process.exit(2);
   }
-  const gh = (path: string, jq: string) =>
-    JSON.parse(execFileSync("gh", ["api", path, "--jq", jq], { encoding: "utf8" }) || "null");
-  const sha: string = gh(`repos/${repo}/pulls/${pr}`, ".head.sha");
-  const checks: CheckRun[] = gh(
-    `repos/${repo}/commits/${sha}/check-runs?per_page=100`,
-    "[.check_runs[] | {name, status, conclusion}]",
-  );
-  const statuses: CommitStatus[] = gh(
-    `repos/${repo}/commits/${sha}/statuses?per_page=100`,
-    "[.[] | {context, state, description}]",
+  const { sha, checks, statuses } = readPrSignals(pr, repo, (args) =>
+    execFileSync("gh", args, { encoding: "utf8" }),
   );
   const r = mergeReadiness(checks, statuses);
   console.log(`PR #${pr} @ ${sha.slice(0, 7)}: ${r.ready ? "READY to merge" : "NOT ready"}`);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mergeReadiness } from "./merge-ready";
+import { mergeReadiness, readPrSignals } from "./merge-ready";
 
 const ok = [
   { name: "test", status: "completed", conclusion: "success" },
@@ -39,5 +39,24 @@ describe("mergeReadiness", () => {
         [vercel("success")],
       ).problems,
     ).toEqual(['check "board" failure']);
+  });
+});
+
+describe("readPrSignals", () => {
+  // what `gh api … --jq '[expr]'` prints: JSON arrays (a bare `.head.sha` would print an unquoted string)
+  const fakeGh = (args: string[]) => {
+    const [, path, , jq] = args;
+    expect(jq!.startsWith("[")).toBe(true);
+    if (path!.endsWith("/pulls/55")) return '["abc1234def"]\n';
+    if (path!.includes("/check-runs"))
+      return '[[{"name":"test","status":"completed","conclusion":"success"}]]\n';
+    return '[[{"context":"Vercel","state":"pending","description":"Building"}]]\n';
+  };
+  it("reads the head commit, check runs and commit statuses as JSON", () => {
+    const r = readPrSignals("55", "o/r", fakeGh);
+    expect(r.sha).toBe("abc1234def");
+    expect(r.checks).toEqual([{ name: "test", status: "completed", conclusion: "success" }]);
+    expect(r.statuses).toEqual([{ context: "Vercel", state: "pending", description: "Building" }]);
+    expect(mergeReadiness(r.checks, r.statuses).ready).toBe(false);
   });
 });
