@@ -16,10 +16,14 @@ const steps = [
   "eval-attribution",
   "eval-leak",
   "eval-graph-ai",
+  "eval-graph-ai --confirm",
 ];
 if (!process.argv.includes("--skip-perf")) steps.push("eval-perf");
 for (const s of steps) {
   const t0 = Date.now();
-  execFileSync("npx", ["tsx", `eval/scripts/${s}.ts`], { stdio: ["ignore", "ignore", "inherit"] });
+  const [script, ...args] = s.split(" ");
+  execFileSync("npx", ["tsx", `eval/scripts/${script}.ts`, ...args], {
+    stdio: ["ignore", "ignore", "inherit"],
+  });
   console.log(`${s.padEnd(20)} ok (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
 }

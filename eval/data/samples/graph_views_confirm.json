@@ -1,0 +1,127 @@
+{
+  "seed": 20261207,
+  "selection": "as graph_views, disjoint from it; drawn after the first grounding results to confirm the corrected check",
+  "n": 30,
+  "items": [
+    {
+      "file_id": 42,
+      "file_name": "000042.xls"
+    },
+    {
+      "file_id": 1333,
+      "file_name": "001361.doc"
+    },
+    {
+      "file_id": 1733,
+      "file_name": "001766.pdf"
+    },
+    {
+      "file_id": 1836,
+      "file_name": "001871.pdf"
+    },
+    {
+      "file_id": 1900,
+      "file_name": "001936.doc"
+    },
+    {
+      "file_id": 4004,
+      "file_name": "004069.doc"
+    },
+    {
+      "file_id": 4942,
+      "file_name": "005015.pdf"
+    },
+    {
+      "file_id": 5076,
+      "file_name": "005150.doc"
+    },
+    {
+      "file_id": 5213,
+      "file_name": "005290.jpg"
+    },
+    {
+      "file_id": 5440,
+      "file_name": "005523.pdf"
+    },
+    {
+      "file_id": 7165,
+      "file_name": "007268.xls"
+    },
+    {
+      "file_id": 7535,
+      "file_name": "007642.ppt"
+    },
+    {
+      "file_id": 7686,
+      "file_name": "007796.html"
+    },
+    {
+      "file_id": 8249,
+      "file_name": "008362.ppt"
+    },
+    {
+      "file_id": 8322,
+      "file_name": "008437.doc"
+    },
+    {
+      "file_id": 8873,
+      "file_name": "008990.pdf"
+    },
+    {
+      "file_id": 9270,
+      "file_name": "009389.doc"
+    },
+    {
+      "file_id": 10310,
+      "file_name": "010444.pdf"
+    },
+    {
+      "file_id": 10765,
+      "file_name": "010907.pdf"
+    },
+    {
+      "file_id": 11738,
+      "file_name": "011898.pdf"
+    },
+    {
+      "file_id": 12916,
+      "file_name": "013088.ppt"
+    },
+    {
+      "file_id": 13192,
+      "file_name": "013366.pdf"
+    },
+    {
+      "file_id": 13418,
+      "file_name": "013595.pdf"
+    },
+    {
+      "file_id": 15276,
+      "file_name": "015480.pdf"
+    },
+    {
+      "file_id": 15414,
+      "file_name": "015620.html"
+    },
+    {
+      "file_id": 17641,
+      "file_name": "017876.pdf"
+    },
+    {
+      "file_id": 18147,
+      "file_name": "018390.doc"
+    },
+    {
+      "file_id": 18663,
+      "file_name": "018909.doc"
+    },
+    {
+      "file_id": 19050,
+      "file_name": "019305.pdf"
+    },
+    {
+      "file_id": 19292,
+      "file_name": "019555.pdf"
+    }
+  ]
+}

@@ -1,0 +1,526 @@
+{
+  "model": "gpt-5.4-mini-2026-03-17",
+  "graph": {
+    "sample": {
+      "seed": 20261207,
+      "n": 30
+    },
+    "grounded": {
+      "k": 27,
+      "n": 30,
+      "p": 0.9,
+      "lo": 0.7437855868473339,
+      "hi": 0.9654007400402839
+    },
+    "group_names": {
+      "k": 15,
+      "n": 15,
+      "p": 1
+    },
+    "rows": [
+      {
+        "file_id": 42,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 1333,
+        "nodes": 4,
+        "links": 3,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 1733,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 1836,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "16,22"
+        ],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 1900,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 4004,
+        "nodes": 4,
+        "links": 3,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 4942,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 5076,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 5213,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 5440,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "2"
+        ],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 7165,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 7535,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 7686,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "2"
+        ],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 8249,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 8322,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 8873,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 9270,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 10310,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 10765,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 11738,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 12916,
+        "nodes": 5,
+        "links": 4,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 13192,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 13418,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 15276,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 15414,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 17641,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 18147,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 18663,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 19050,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 19292,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      }
+    ]
+  },
+  "cases": {
+    "sample": {
+      "seed": 20261204,
+      "n": 25,
+      "level": "A"
+    },
+    "grounded": {
+      "k": 23,
+      "n": 25,
+      "p": 0.92,
+      "lo": 0.7503348787704218,
+      "hi": 0.977780066308908
+    },
+    "rows": [
+      {
+        "file_id": 1021,
+        "leads": 3,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 3109,
+        "leads": 5,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "same organization ‘USGS’",
+          "same software ‘microsoft word 9’",
+          "author of ‘Visual Identity Paragraph Style Template (Draft)’ (source score 0.90)"
+        ]
+      },
+      {
+        "file_id": 3642,
+        "leads": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 4008,
+        "leads": 5,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 5389,
+        "leads": 5,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 5668,
+        "leads": 5,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 7833,
+        "leads": 5,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 8409,
+        "leads": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 9269,
+        "leads": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 9984,
+        "leads": 5,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 10479,
+        "leads": 5,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 10578,
+        "leads": 5,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 11006,
+        "leads": 3,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 12940,
+        "leads": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 14045,
+        "leads": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 14549,
+        "leads": 5,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 14641,
+        "leads": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 14960,
+        "leads": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 15571,
+        "leads": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 16791,
+        "leads": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 16976,
+        "leads": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 17952,
+        "leads": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 18142,
+        "leads": 5,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 18485,
+        "leads": 5,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "author of ‘Lead in Pharmaceutical Products Background and Introduction’"
+        ]
+      },
+      {
+        "file_id": 19581,
+        "leads": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      }
+    ]
+  }
+}

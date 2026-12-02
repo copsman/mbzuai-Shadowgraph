@@ -6,8 +6,11 @@
  *  - case summaries: the 50 level-A leak traces of the leak test sample.
  * Model calls go through the record/replay cache (eval/cache), so CI reproduces the numbers without keys.
  *
- *   AI_CACHE_MODE=auto NODE_USE_ENV_PROXY=1 pnpm eval:graph-ai   (record once, with OPENAI_API_KEY)
- *   AI_CACHE_MODE=replay pnpm eval:graph-ai                      (replay)
+ * --confirm: the confirmation run added after the first results: 30 new views (graph_views_confirm) and the case
+ * summaries of the 25 leak development sources (level A), none of which any grounding benchmark had used.
+ *
+ *   AI_CACHE_MODE=auto NODE_USE_ENV_PROXY=1 pnpm eval:graph-ai [--confirm]   (record once, with OPENAI_API_KEY)
+ *   AI_CACHE_MODE=replay pnpm eval:graph-ai [--confirm]                      (replay)
  */
 import { buildGraphFacts, createModels, explainGraph, summarizeCase } from "@sg/ai";
 import { leakCaseFacts, mulberry32, traceLeak, wilson, type CandidateFile } from "@sg/core";
@@ -24,12 +27,15 @@ import { analyse, buildGraph } from "../../apps/web/src/lib/graph/analysis";
 import { makeLeak, rate } from "./benchLib";
 import { pct, readJson, writeMarkdown, writeResult } from "./lib";
 
+const confirm = process.argv.includes("--confirm");
+const name = confirm ? "graph_ai_confirm" : "graph_ai";
+const suffix = confirm ? "_confirm" : "";
 const sql = getSql();
 const { llm } = createModels({ cacheDir: "eval/cache", sql: null });
 
 // Graph explanations
 const views = readJson<{ seed: number; items: { file_id: number }[] }>(
-  "eval/data/samples/graph_views.json",
+  `eval/data/samples/graph_views${suffix}.json`,
 );
 const graphRows = [];
 for (const v of views.items) {
@@ -59,7 +65,7 @@ for (const v of views.items) {
 
 // Case summaries of the level-A leak traces (test sample)
 const leaks = readJson<{ seed: number; items: { file_id: number; sha256: string }[] }>(
-  "eval/data/samples/leak_test.json",
+  `eval/data/samples/leak_${confirm ? "dev" : "test"}.json`,
 );
 const caseRows = [];
 for (const it of leaks.items) {
@@ -101,7 +107,7 @@ const groupNames = (() => {
 })();
 
 writeResult(
-  "graph_ai",
+  name,
   {
     model: llm.model,
     graph: {
@@ -117,23 +123,23 @@ writeResult(
     },
   },
   {
-    "graph.summary_grounded_rate": graphGrounded.p,
-    "graph.group_names_accepted_rate": groupNames.p,
-    "cases.summary_grounded_rate": caseGrounded.p,
+    [`graph.summary_grounded_rate${suffix}`]: graphGrounded.p,
+    [`graph.group_names_accepted_rate${suffix}`]: groupNames.p,
+    [`cases.summary_grounded_rate${suffix}`]: caseGrounded.p,
   },
 );
 const failures = [...graphRows, ...caseRows].filter((r) => r.model_used && !r.grounded);
 writeMarkdown(
-  "graph_ai",
-  `# Grounding of the new AI text (post-hoc)
+  name,
+  `# Grounding of the new AI text (post-hoc${confirm ? ", confirmation sample" : ""})
 
 Model: \`${llm.model}\`. The rate counts **raw model outputs** that pass \`groundingCheck\` before any fallback.
 In the app, an ungrounded text is replaced by the template.
 
 | Text | Model outputs | Grounded | Rate [95% CI] |
 |---|---|---|---|
-| Graph explanations (30 views, seed ${views.seed}) | ${graphGrounded.n} | ${graphGrounded.k} | ${pct(graphGrounded.p)} [${pct(graphGrounded.lo)}, ${pct(graphGrounded.hi)}] |
-| Case summaries (50 level-A leak traces, seed ${leaks.seed}) | ${caseGrounded.n} | ${caseGrounded.k} | ${pct(caseGrounded.p)} [${pct(caseGrounded.lo)}, ${pct(caseGrounded.hi)}] |
+| Graph explanations (${graphRows.length} views, seed ${views.seed}) | ${graphGrounded.n} | ${graphGrounded.k} | ${pct(graphGrounded.p)} [${pct(graphGrounded.lo)}, ${pct(graphGrounded.hi)}] |
+| Case summaries (${caseRows.length} level-A leak traces, seed ${leaks.seed}) | ${caseGrounded.n} | ${caseGrounded.k} | ${pct(caseGrounded.p)} [${pct(caseGrounded.lo)}, ${pct(caseGrounded.hi)}] |
 
 Group names proposed by the model and accepted by \`groupNameGrounded\`: ${groupNames.k}/${groupNames.n}
 (${pct(groupNames.p)}); the others fall back to template names.
@@ -142,6 +148,6 @@ ${failures.length ? `## Ungrounded outputs\n\n${failures.map((f) => `- file ${f.
 `,
 );
 console.log(
-  `graph_ai: graph grounded ${pct(graphGrounded.p)} (${graphGrounded.k}/${graphGrounded.n}), cases ${pct(caseGrounded.p)} (${caseGrounded.k}/${caseGrounded.n}), group names ${pct(groupNames.p)}`,
+  `${name}: graph grounded ${pct(graphGrounded.p)} (${graphGrounded.k}/${graphGrounded.n}), cases ${pct(caseGrounded.p)} (${caseGrounded.k}/${caseGrounded.n}), group names ${pct(groupNames.p)}`,
 );
 await closeSql();

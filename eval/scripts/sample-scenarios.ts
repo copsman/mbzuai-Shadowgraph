@@ -115,6 +115,27 @@ save(
   ),
 );
 
+// Confirmation views, added after the first grounding results (docs/evaluation.md): disjoint from graph_views.
+const firstViews = new Set(
+  draw(
+    linked.filter((r) => !EXCLUDED.has(r.file_id)),
+    30,
+    SEEDS.graph_views,
+    new Set(),
+  ).map((v) => v.file_id),
+);
+save(
+  "graph_views_confirm",
+  20261207,
+  "as graph_views, disjoint from it; drawn after the first grounding results to confirm the corrected check",
+  draw(
+    linked.filter((r) => !EXCLUDED.has(r.file_id)),
+    30,
+    20261207,
+    firstViews,
+  ),
+);
+
 console.log(
   `pools: attribution ${attrPool.length}, leak ${leakPool.length}, graph ${linked.length}; samples written`,
 );
