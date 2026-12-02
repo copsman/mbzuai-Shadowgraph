@@ -28,14 +28,22 @@ _Last updated: 2 Dec 2026, at release v1.2.0 (deadline: final submission 5 Dec 2
   - read `get_runtime_errors` (skill `deploy`).
 
   #58 was found this way.
+- **Since v1.2.0 (2 Dec, on `main`, released with v1.2.1):**
+  - typing two names finds a path (#65);
+  - search by creation year, with implausible dates flagged and listed last (#63);
+  - metadata names and search titles are links, and jargon is explained (#62);
+  - clue fields show the file's own values (#66, first part);
+  - `repo:merge-ready` now also blocks on merge conflicts (#74).
+  - Each change was verified in production. **Code freeze: end of 3 Dec**; after that, only the 4 Dec evaluation
+    import and the release.
 - **Final report:** generated from the committed results (`pnpm report`, `pnpm report:check`; see §6.1). The main
   body fits in 4 pages with about 5 lines to spare for the user-study results.
 - **Next:**
   - 4 Dec: import the author's verified labels and real study results (#45, #46), re-run the evaluations and
     regenerate the report (§6.1);
   - release v1.2.1 and build the submission copy (#28); the author exports the PDF (#48).
-  - Open agent-side issues: #62, #63, #65, #66 (usability, from simulated users). Plan and status: the
-    📋 Roadmap & Kanban issue (label `board`).
+  - Open agent-side issue: the rest of #66 (it changes benchmark inputs) is in milestone "M5 Next (after
+    submission)". Plan and status: the 📋 Roadmap & Kanban issue (label `board`).
 
 ## 2. Architecture in one page
 
@@ -98,7 +106,7 @@ Grader credentials are given in the final report (§4), not in the repository.
 | Create the GitHub Projects board (2 min, steps in CONTRIBUTING.md §5) | #47 | 👤 author |
 | Protect `main` (require PR + `test`, `conventions` and `Vercel`; agent tokens cannot set this) | #51 | 👤 author |
 | Export the final report to PDF | #48 | 👤 author |
-| Usability issues from simulated users (path by typing names, evidence wording, links, date filter) | #62, #63, #65, #66 | agent |
+| Rest of #66: evidence wording, generic accounts in "Who wrote this", "blank in the copy" (changes benchmark inputs; after submission) | #66 | agent |
 | Final report + final release | #28 | agent + author |
 | Ideas for later (email headers, private models, Arabic UI, …) | #40–#44 | Icebox |
 
@@ -119,7 +127,7 @@ Grader credentials are given in the final report (§4), not in the repository.
 | **v1.2, post-hoc:** attribution top 5 / beats baseline on top 1 | 53% / 40% vs 15% (p < 0.0001) | ≥ 50% / yes | ✅ / ✅ |
 | Leak trace (synthetic), source in top 5 at A / B / C | 100% / 100% / 82% | ≥ 90% / ≥ 70% / — | ✅ / ✅ |
 | Grounding: graph explanations (fresh sample) / case summaries (test sample) | 90.0% / 94.0% | ≥ 95% | ❌ / ❌ (first run exposed 2 checker defects, fixed) |
-| Accessibility: serious or critical axe violations | 0 on 17 pages, light and dark | 0 | ✅ |
+| Accessibility: serious or critical axe violations | 0 on 18 pages in the main sweep (plus the Path tab and the `?file=` wizard pages), light and dark | 0 | ✅ |
 
 **Labels are provisional.**
 - They are the consensus of two AI annotators: κ = 0.97 for name pairs, 0.90 for categories, 0.86 for links.
@@ -152,6 +160,9 @@ Grader credentials are given in the final report (§4), not in the repository.
 
 | Symptom | Cause | Fix |
 |---|---|---|
+| `merge-ready` said READY but GitHub refused the merge | Two PRs both added a CHANGELOG entry at the top of Unreleased; green checks say nothing about conflicts | Fixed in #74: `merge-ready` checks `mergeable`. Merge `origin/main` into the branch, keep both entries, re-run the checks |
+| `pnpm typecheck` fails on `.next/types/...` for a route that does not exist on this branch | Stale Next.js build types from another branch's build | Delete `apps/web/.next/types` (generated, git-ignored), or rebuild |
+| e2e "Timed out waiting … from config.webServer" | The sandbox's local PostgreSQL stopped (worker restart) | `pg_isready -h /tmp -p 54329`; restart the cluster, then re-run |
 | Replay results differ between machines | text collation and unordered rows | C.UTF-8 database locale everywhere; canonical row sort before summaries |
 | `CacheMissError` in CI | prompt, model or input changed | re-record with `AI_CACHE_MODE=auto` and keys; commit the cache |
 | Live model calls hang in the sandbox | Node `fetch` ignores the proxy | `NODE_USE_ENV_PROXY=1` |

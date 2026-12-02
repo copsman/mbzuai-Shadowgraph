@@ -1,10 +1,10 @@
 {
   "tests": {
-    "unit": 287,
-    "web": 101,
-    "integration": 34,
-    "e2e": 39,
-    "a11yPages": 17
+    "unit": 290,
+    "web": 120,
+    "integration": 36,
+    "e2e": 45,
+    "a11yPages": 18
   },
   "data": {
     "edges": 19569,
