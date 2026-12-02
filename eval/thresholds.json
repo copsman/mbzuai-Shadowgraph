@@ -14,5 +14,13 @@
   "explanations.grounded_rate": { "min": 0.95, "source": "feedback" },
   "explanations.rated_correct_rate": { "min": 0.80, "source": "feedback" },
   "perf.neighborhood_p95_ms": { "max": 500, "source": "design" },
-  "tests.core_ai_line_coverage": { "min": 0.80, "source": "engineering" }
+  "tests.core_ai_line_coverage": { "min": 0.80, "source": "engineering" },
+  "$comment_v12": "Post-hoc criteria for the v1.2 features (investigation scenarios, graph AI), committed before their benchmarks first ran (see git history and docs/evaluation.md, 'v1.2 feature benchmarks'). They are reported as post-hoc, never as pre-registered proposal targets.",
+  "attribution.code.top5_rate": { "min": 0.50, "source": "post-hoc v1.2", "post_hoc": true },
+  "attribution.code.beats_baseline_top1": { "equals": true, "source": "post-hoc v1.2", "post_hoc": true },
+  "leak.A.source_top5_rate": { "min": 0.90, "source": "post-hoc v1.2", "post_hoc": true },
+  "leak.B.source_top5_rate": { "min": 0.70, "source": "post-hoc v1.2", "post_hoc": true },
+  "leak.A.author_top3_rate": { "min": 0.70, "source": "post-hoc v1.2", "post_hoc": true },
+  "graph.summary_grounded_rate": { "min": 0.95, "source": "post-hoc v1.2", "post_hoc": true },
+  "cases.summary_grounded_rate": { "min": 0.95, "source": "post-hoc v1.2", "post_hoc": true }
 }
