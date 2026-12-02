@@ -16,6 +16,18 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
   (`.claude/skills`, `.agents/skills`), `docs/agent-skills.md`, `docs/HANDOVER.md`,
   `docs/agentic-development.md`; tests keep the skills index and the documented branch rule in sync with CI.
 - `pre-push` hook also checks the branch name and the tests-included rule locally (`scripts/repo/check-local.ts`).
+- **New interface (US-12, US-13):** Tailwind CSS v4 + shadcn/ui shell with a collapsible sidebar, breadcrumbs, a
+  ⌘K / Ctrl+K command palette (pages, live files and people, search, Ask, theme), light/dark/system themes, skip
+  link, phone layout; Overview dashboard (KPIs, files by year, categories, file types with a table view,
+  consistency flags, most active people and software); People directory; Help (operator guide); restyled search,
+  file, person, software/device, Ask, study and login pages.
+- Frontend tests: Vitest + Testing Library component tests (`apps/web/test`, run by `pnpm test`), Playwright UI
+  flows and axe accessibility scans of every main page in light and dark mode; e2e reuse one signed-in session.
+### Fixed
+- Chart toggle buttons got their capital letter only from CSS (wrong accessible name); charts were focusable
+  while hidden from screen readers; sidebar group labels had low contrast (found by the new tests).
+- A shell-wide `loading.tsx` made some list → detail navigations hang in production builds (Next.js 15.5);
+  skeletons now live on detail pages only (found by the new e2e test).
 
 ## [1.0.0] — 2026-11-30
 ### Added

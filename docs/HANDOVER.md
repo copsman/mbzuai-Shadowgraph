@@ -128,6 +128,8 @@ Grader credentials are given in the final report (§4), not in the repository.
 | `gh pr` / `gh issue` fail | GraphQL refused for agent tokens | `gh api` REST endpoints |
 | Tag push or release API refused for the agent | session token limits | releases come from `.github/workflows/release.yml` on merge |
 | Grounding accepted "12" because of "2012" | substring matching | whole-number matching (#31) |
+| Clicking a person in a filtered People list sometimes did nothing (production build only) | a `loading.tsx` on the whole `(app)` shell (Next.js 15.5 router) | put `loading.tsx` on detail routes only; e2e "people directory" guards it |
+| Production server returns 400 for `/_next/static/*` | `next dev` was started in the same folder and overwrote `.next` | never run `next dev` and `next start` side by side; rebuild |
 
 ## 8. Decisions log
 

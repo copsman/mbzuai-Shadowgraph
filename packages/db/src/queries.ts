@@ -381,3 +381,87 @@ export async function logAsk(
   await sql`insert into ask_log (user_ref, question, outcome, blocked_layer, sql, row_count, latency_ms, error)
     values (${entry.user_ref}, ${entry.question}, ${entry.outcome}, ${entry.blocked_layer}, ${entry.sql}, ${entry.row_count}, ${entry.latency_ms}, ${entry.error})`;
 }
+
+const likePattern = (q: string) => "%" + q.replace(/[\\%_]/g, (c) => "\\" + c) + "%";
+
+/** Overview dashboard: files by year (embedded creation dates, plausible range), flags by rule, top identities/software. */
+export async function overviewStats(sql: Sql) {
+  const years = await sql<{ year: number; n: number }[]>`
+    select extract(year from created_at)::int as year, count(*)::int as n from files
+    where extract_ok and created_at >= '1985-01-01' and created_at < '2011-01-01' group by 1 order by 1`;
+  const [undated] = await sql<{ n: number }[]>`
+    select count(*)::int as n from files
+    where extract_ok and (created_at is null or created_at < '1985-01-01' or created_at >= '2011-01-01')`;
+  const flags = await sql<{ rule: string; n: number }[]>`
+    select rule, count(*)::int as n from flags group by 1 order by 2 desc, 1`;
+  const topIdentities = await sql<{ id: number; display_name: string; file_count: number }[]>`
+    select i.id::int, i.display_name, i.file_count from identities i
+    where exists (select 1 from persons p where p.identity_id = i.id and not p.is_generic)
+    order by i.file_count desc, i.id limit 8`;
+  const topSoftware = await sql<{ id: number; display_name: string; file_count: number }[]>`
+    select id::int, display_name, file_count from software where not is_generic
+    order by file_count desc, id limit 8`;
+  const flagged = await sql<
+    { id: number; file_name: string; title: string | null; rule: string }[]
+  >`
+    select f.id::int, f.file_name, f.title, fl.rule from flags fl join files f on f.id = fl.file_id
+    order by fl.id limit 6`;
+  return { years, undated: undated!.n, flags, topIdentities, topSoftware, flagged };
+}
+
+export interface QuickResult {
+  files: { id: number; file_name: string; title: string | null; file_type: string | null }[];
+  people: { id: number; display_name: string; file_count: number }[];
+}
+
+/** Command palette (⌘K): a few files and identities whose title / name contains the text. */
+export async function quickSearch(sql: Sql, q: string, limit = 6): Promise<QuickResult> {
+  const text = q.trim().slice(0, 100);
+  if (text.length < 2) return { files: [], people: [] };
+  const like = likePattern(text);
+  const n = Math.min(Math.max(limit, 1), 20);
+  const files = await sql<QuickResult["files"]>`
+    select id::int, file_name, title, file_type from files
+    where extract_ok and (title ilike ${like} or file_name ilike ${like})
+    order by (title ilike ${likePattern(text).slice(1)}) desc, id limit ${n}`;
+  const people = await sql<QuickResult["people"]>`
+    select i.id::int, i.display_name, i.file_count from identities i
+    where i.display_name ilike ${like}
+       or exists (select 1 from persons p where p.identity_id = i.id and p.display_name ilike ${like})
+    order by i.file_count desc, i.id limit ${n}`;
+  return { files, people };
+}
+
+export interface IdentityListItem {
+  id: number;
+  display_name: string;
+  member_count: number;
+  file_count: number;
+  generic: boolean;
+  variants: string[];
+}
+
+/** People directory: identities by number of files, optionally filtered by name or variant. */
+export async function listIdentities(
+  sql: Sql,
+  p: { q?: string; limit?: number; offset?: number; includeGeneric?: boolean },
+): Promise<{ total: number; items: IdentityListItem[] }> {
+  const limit = Math.min(p.limit ?? 50, 200);
+  const offset = Math.max(p.offset ?? 0, 0);
+  const q = p.q?.trim() ?? "";
+  const where = sql`
+    true
+    ${q ? sql`and (i.display_name ilike ${likePattern(q)} or exists (select 1 from persons p where p.identity_id = i.id and p.display_name ilike ${likePattern(q)}))` : sql``}
+    ${p.includeGeneric ? sql`` : sql`and exists (select 1 from persons p where p.identity_id = i.id and not p.is_generic)`}`;
+  const [count] = await sql<
+    { n: number }[]
+  >`select count(*)::int as n from identities i where ${where}`;
+  const items = await sql<IdentityListItem[]>`
+    select i.id::int, i.display_name, i.member_count, i.file_count,
+           coalesce(bool_and(p.is_generic), false) as generic,
+           coalesce(array_agg(p.display_name order by p.file_count desc, p.id) filter (where p.id is not null), '{}') as variants
+    from identities i left join persons p on p.identity_id = i.id
+    where ${where}
+    group by i.id order by i.file_count desc, i.id limit ${limit} offset ${offset}`;
+  return { total: count!.n, items };
+}

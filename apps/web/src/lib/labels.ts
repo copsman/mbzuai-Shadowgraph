@@ -1,0 +1,49 @@
+/** Plain-language labels shared by pages, the graph and tests (one wording for operators). */
+export const FLAG_INFO: Record<string, { label: string; description: string }> = {
+  modified_before_created: {
+    label: "Modified before created",
+    description:
+      "The embedded modification date is earlier than the creation date — possible clock error or editing of metadata.",
+  },
+  date_after_collection: {
+    label: "Date after collection",
+    description:
+      "A date is later than when the corpus was collected — the clock or the metadata was wrong.",
+  },
+  created_before_software_release: {
+    label: "Older than its software",
+    description:
+      "The file claims a creation date before the software that made it was released — a sign of backdating.",
+  },
+};
+
+export function flagLabel(rule: string): string {
+  return FLAG_INFO[rule]?.label ?? humanize(rule);
+}
+
+export const LINK_LABEL: Record<string, string> = {
+  authored_by: "author",
+  last_modified_by: "last editor",
+  created_with: "software",
+  captured_with: "camera",
+  duplicate_of: "exact duplicate",
+  created_near: "same work session",
+  same_person: "same person",
+};
+
+export function linkLabel(rule: string): string {
+  return LINK_LABEL[rule] ?? humanize(rule);
+}
+
+export function humanize(s: string): string {
+  const t = s.replace(/[_-]+/g, " ").trim();
+  return t ? t[0]!.toUpperCase() + t.slice(1) : t;
+}
+
+export function fmtDate(d: unknown, withTime = true): string {
+  if (!d) return "—";
+  const date = d instanceof Date ? d : new Date(String(d));
+  if (Number.isNaN(date.getTime())) return "—";
+  const iso = date.toISOString();
+  return withTime ? iso.slice(0, 16).replace("T", " ") : iso.slice(0, 10);
+}

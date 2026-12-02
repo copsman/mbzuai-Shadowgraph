@@ -1,0 +1,117 @@
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { createSql, listIdentities, migrate, overviewStats, quickSearch, type Sql } from "../src";
+
+// Read-side queries used by the redesigned UI (overview, ⌘K palette, people directory).
+// Each test runs inside a transaction that is rolled back, so it neither needs nor disturbs other data.
+const url =
+  process.env.TEST_DATABASE_URL ??
+  "postgres://shadowgraph:shadowgraph@localhost:54329/shadowgraph_test";
+let sql: Sql;
+class Rollback extends Error {}
+
+async function withRows(fn: (tx: Sql) => Promise<void>) {
+  await sql
+    .begin(async (tx) => {
+      const t = tx as unknown as Sql;
+      await t`delete from flags`;
+      await t`delete from edges`;
+      await t`update persons set identity_id = null`;
+      await t`delete from identities`;
+      await t`delete from persons`;
+      await t`delete from software`;
+      await t`delete from files`;
+      const ids = await t<{ id: number }[]>`
+        insert into files (source_path, file_name, sha256, title, extract_ok, created_at, file_type) values
+          ('t/1.pdf', 'water_report.pdf', ${"a".repeat(64)}, 'Annual Water Quality Report', true, '2004-03-01', 'PDF'),
+          ('t/2.doc', 'budget_100%.doc', ${"b".repeat(64)}, 'Budget 100% final', true, '2004-06-01', 'DOC'),
+          ('t/3.doc', 'memo.doc', ${"c".repeat(64)}, null, true, '1601-01-01', 'DOC'),
+          ('t/4.bin', 'broken.bin', ${"d".repeat(64)}, 'Water broken', false, null, null)
+        returning id::int`;
+      const [smith, admin] = await t<{ id: number }[]>`
+        insert into identities (display_name, member_count, file_count) values ('John Smith', 2, 5), ('Administrator', 1, 9)
+        returning id::int`;
+      await t`insert into persons (name_norm, display_name, file_count, identity_id, is_generic) values
+        ('smith john', 'Smith, John', 3, ${smith!.id}, false), ('jsmith', 'jsmith', 2, ${smith!.id}, false),
+        ('administrator', 'Administrator', 9, ${admin!.id}, true)`;
+      await t`insert into software (name_norm, display_name, file_count, is_generic) values
+        ('word 10', 'Microsoft Word 10', 900, true), ('acrobat distiller 5', 'Acrobat Distiller 5', 40, false)`;
+      await t`insert into flags (file_id, rule, detail) values (${ids[0]!.id}, 'modified_before_created', '{}'),
+        (${ids[1]!.id}, 'modified_before_created', '{}'), (${ids[2]!.id}, 'implausible_date', '{}')`;
+      await fn(t);
+      throw new Rollback();
+    })
+    .catch((e) => {
+      if (!(e instanceof Rollback)) throw e;
+    });
+}
+
+beforeAll(async () => {
+  sql = createSql(url);
+  await migrate(sql);
+});
+afterAll(async () => sql?.end({ timeout: 5 }));
+
+describe("overviewStats", () => {
+  it("counts plausible years, undated files, flags and non-generic top lists", async () => {
+    await withRows(async (tx) => {
+      const o = await overviewStats(tx);
+      expect(o.years).toEqual([{ year: 2004, n: 2 }]);
+      expect(o.undated).toBe(1); // 1601 is implausible; the unparsed file is not counted
+      expect(o.flags).toEqual([
+        { rule: "modified_before_created", n: 2 },
+        { rule: "implausible_date", n: 1 },
+      ]);
+      expect(o.topIdentities.map((i) => i.display_name)).toEqual(["John Smith"]);
+      expect(o.topSoftware.map((s) => s.display_name)).toEqual(["Acrobat Distiller 5"]);
+      expect(o.flagged).toHaveLength(3);
+    });
+  });
+});
+
+describe("quickSearch (command palette)", () => {
+  it("finds parsed files by title or name and people by any name variant", async () => {
+    await withRows(async (tx) => {
+      const r = await quickSearch(tx, "water");
+      expect(r.files.map((f) => f.file_name)).toEqual(["water_report.pdf"]); // unparsed file excluded
+      expect((await quickSearch(tx, "jsmith")).people.map((p) => p.display_name)).toEqual([
+        "John Smith",
+      ]);
+    });
+  });
+  it("treats LIKE wildcards literally and ignores very short input", async () => {
+    await withRows(async (tx) => {
+      expect((await quickSearch(tx, "100%")).files.map((f) => f.file_name)).toEqual([
+        "budget_100%.doc",
+      ]);
+      expect((await quickSearch(tx, "%")).files).toEqual([]);
+      expect(await quickSearch(tx, "_")).toEqual({ files: [], people: [] });
+    });
+  });
+});
+
+describe("listIdentities (people directory)", () => {
+  it("hides generic identities by default and lists variants by frequency", async () => {
+    await withRows(async (tx) => {
+      const r = await listIdentities(tx, {});
+      expect(r.total).toBe(1);
+      expect(r.items[0]).toMatchObject({
+        display_name: "John Smith",
+        generic: false,
+        variants: ["Smith, John", "jsmith"],
+      });
+      const all = await listIdentities(tx, { includeGeneric: true });
+      expect(all.items.map((i) => i.display_name)).toEqual(["Administrator", "John Smith"]);
+      expect(all.items[0]!.generic).toBe(true);
+    });
+  });
+  it("filters by name or variant and pages", async () => {
+    await withRows(async (tx) => {
+      expect((await listIdentities(tx, { q: "jsmi" })).items).toHaveLength(1);
+      expect((await listIdentities(tx, { q: "nobody" })).total).toBe(0);
+      expect(
+        (await listIdentities(tx, { includeGeneric: true, limit: 1, offset: 1 })).items[0]!
+          .display_name,
+      ).toBe("John Smith");
+    });
+  });
+});

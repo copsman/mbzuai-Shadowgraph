@@ -8,6 +8,14 @@ export default defineConfig({
   retries: 0,
   reporter: [["list"]],
   use: { baseURL: "http://localhost:3100", trace: "off", ...devices["Desktop Chrome"] },
+  projects: [
+    { name: "setup", testMatch: /auth\.setup\.ts/ },
+    {
+      name: "chromium",
+      dependencies: ["setup"],
+      use: { ...devices["Desktop Chrome"], storageState: "tests/e2e/.auth/e2e.json" },
+    },
+  ],
   webServer: {
     command: "pnpm --filter @sg/web exec next start -p 3100",
     url: "http://localhost:3100/api/health",
