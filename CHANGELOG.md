@@ -3,6 +3,8 @@
 All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
+
+## [1.2.0] — 2026-12-02
 ### Added
 - **Investigation scenarios (US-20 – US-24), `/investigations`:** four guided playbooks, each ending with ranked
   leads and their evidence, a timeline, a grounded AI summary (template fallback) and "Open in link analysis".

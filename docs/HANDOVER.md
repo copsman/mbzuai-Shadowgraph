@@ -4,27 +4,32 @@ Read this, then [`AGENTS.md`](../AGENTS.md). Together they are everything you ne
 without the chat history of earlier sessions. Keep this file current: update it in the PR that changes
 something listed here.
 
-_Last updated: 2 Dec 2026, during v1.1 work (deadline: final submission 5 Dec 2026)._
+_Last updated: 2 Dec 2026, at release v1.2.0 (deadline: final submission 5 Dec 2026)._
 
 ## 1. State in one minute
 
-- **v1.1.0** (modern UI, link-analysis workspace with AI, agent tooling) is released. **v1.0.0 (MVP)** was complete and deployed at https://shadowgraph-blond.vercel.app (login required).
+- **v1.2.0** is released and deployed at https://shadowgraph-blond.vercel.app (login required). It adds
+  investigation playbooks (leak trace, who wrote this, footprint, tampering), saved cases with reports, and
+  post-hoc benchmarks. Earlier releases:
+  - v1.1.0: modern UI, link-analysis workspace with AI, agent tooling;
+  - v1.0.0: the MVP.
+- **Hosting:**
   - Vercel project `shadowgraph`, region fra1, deploys `main`.
-  - Supabase project ref `vjthzcxnaobgonciolss`, eu-central-1.
-- **Data:** 19,726 Govdocs1 files (threads 000–019), 99.1% parsed, 19,569 edges, 6,269 identities.
+  - Supabase project ref `vjthzcxnaobgonciolss`, eu-central-1; migrations 001–005 applied.
+- **Data:** 19,726 Govdocs1 files (threads 000–019), 99.1% parsed, 19,569 edges, 6,440 identities (identity v2).
 - **CI** (GitHub Actions) does everything with no API keys, using replay:
   - lint, format, typecheck, unit + coverage, integration;
   - rebuilds the full graph;
   - replays every evaluation and gates regressions;
-  - builds the web app, then runs e2e.
-- **In progress: v1.1/v1.2** (plan and status: the 📋 Roadmap & Kanban issue, label `board`):
-  - repository conventions and automation (#26)
-  - agent docs and skills (#25)
-  - modern UI shell (US-12/13: #12, #13) — **merged**
-  - link-analysis workspace with AI (US-14–19: #14–#19) — **merged**, released as v1.1.0
-  - investigation scenarios (US-20–24: #20–#24) — PR `claude/feat/investigation-scenarios` (migration 005)
-  - benchmarks for the new features (#27)
-  - final report (#28)
+  - builds the web app, then runs e2e with axe.
+- **After every merge:**
+  - check the merge commit's Vercel status;
+  - smoke-test production;
+  - read `get_runtime_errors` (skill `deploy`).
+
+  #58 was found this way.
+- **Next:** the final report and release v1.2.1 (#28). Open agent-side issues: #62, #63, #65, #66 (usability, from
+  simulated users). Plan and status: the 📋 Roadmap & Kanban issue (label `board`).
 
 ## 2. Architecture in one page
 
@@ -87,8 +92,7 @@ Grader credentials are given in the final report (§4), not in the repository.
 | Create the GitHub Projects board (2 min, steps in CONTRIBUTING.md §5) | #47 | 👤 author |
 | Protect `main` (require PR + `test`, `conventions` and `Vercel`; agent tokens cannot set this) | #51 | 👤 author |
 | Export the final report to PDF | #48 | 👤 author |
-| Investigation scenarios + cases (in review) | #20–#24 | agent |
-| Benchmarks for new features (post-hoc) — PR `claude/eval/new-feature-benchmarks` | #27 | agent |
+| Usability issues from simulated users (path by typing names, evidence wording, links, date filter) | #62, #63, #65, #66 | agent |
 | Final report + final release | #28 | agent + author |
 | Ideas for later (email headers, private models, Arabic UI, …) | #40–#44 | Icebox |
 
