@@ -93,7 +93,7 @@ ${line("Evidence scorer, top-5", summary.code.top5)}
 ${line("Frequency baseline, top-1", summary.baseline.top1)}
 ${line("Frequency baseline, top-5", summary.baseline.top5)}
 
-Top-1, paired: scorer only ${d1.b}, baseline only ${d1.c}; exact McNemar p = ${p1.toFixed(4)}.
+Top-1, paired: scorer only ${d1.b}, baseline only ${d1.c}; exact McNemar p ${p1 < 0.0001 ? "< 0.0001" : `= ${p1.toFixed(4)}`}.
 Criterion "beats the baseline on top-1" (higher rate and p < 0.05): **${beats ? "met" : "not met"}**.
 `,
 );

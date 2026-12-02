@@ -1,0 +1,834 @@
+{
+  "model": "gpt-5.4-mini-2026-03-17",
+  "graph": {
+    "sample": {
+      "seed": 20261206,
+      "n": 30
+    },
+    "grounded": {
+      "k": 28,
+      "n": 30,
+      "p": 0.9333333333333333,
+      "lo": 0.7867618227892791,
+      "hi": 0.9815233646723066
+    },
+    "group_names": {
+      "k": 17,
+      "n": 17,
+      "p": 1
+    },
+    "rows": [
+      {
+        "file_id": 698,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 958,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 1462,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 1767,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 2409,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 3340,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 3657,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 4268,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 4609,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 4754,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "00",
+          "00"
+        ],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 5211,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "00"
+        ],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 5451,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 5585,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 7404,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 7485,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 7604,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 7656,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 9691,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 12397,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 14091,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 14300,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 14812,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 16215,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 16286,
+        "nodes": 4,
+        "links": 3,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 16550,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 17031,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 17572,
+        "nodes": 3,
+        "links": 2,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 1,
+        "groups_named_by_model": 1
+      },
+      {
+        "file_id": 18223,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 18830,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      },
+      {
+        "file_id": 19695,
+        "nodes": 2,
+        "links": 1,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": [],
+        "groups": 0,
+        "groups_named_by_model": 0
+      }
+    ]
+  },
+  "cases": {
+    "sample": {
+      "seed": 20261205,
+      "n": 50,
+      "level": "A"
+    },
+    "grounded": {
+      "k": 5,
+      "n": 50,
+      "p": 0.1,
+      "lo": 0.04347512399157111,
+      "hi": 0.2136049033478839
+    },
+    "rows": [
+      {
+        "file_id": 150,
+        "leads": 5,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 295,
+        "leads": 1,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5",
+          "70.8"
+        ]
+      },
+      {
+        "file_id": 1031,
+        "leads": 4,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5",
+          "88.5",
+          "17.2"
+        ]
+      },
+      {
+        "file_id": 1264,
+        "leads": 1,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5",
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 1636,
+        "leads": 1,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 2634,
+        "leads": 4,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 2793,
+        "leads": 1,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 3117,
+        "leads": 5,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 3134,
+        "leads": 5,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5",
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 3581,
+        "leads": 2,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 3635,
+        "leads": 2,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 3774,
+        "leads": 2,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5",
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 3778,
+        "leads": 1,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 4533,
+        "leads": 5,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "89.9",
+          "89.9",
+          "27.1"
+        ]
+      },
+      {
+        "file_id": 5161,
+        "leads": 5,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5",
+          "77.5"
+        ]
+      },
+      {
+        "file_id": 5962,
+        "leads": 2,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5",
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 6426,
+        "leads": 4,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 6842,
+        "leads": 2,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5",
+          "Z:\\\\home\\\\pub\\\\Private\\\\SRVR_REPORTS\\\\data_report\\\\annual\\\\ADR2003WY\\\\eps\\\\adr01_11by17.eps",
+          "Z:\\\\home\\\\pub\\\\Private\\\\SRVR_REPORTS\\\\data_report\\\\annual\\\\ADR2003WY\\\\eps\\\\adr01_11by17.eps",
+          "C:\\\\GAINSrvr\\\\data\\\\FAIRS04.PDF",
+          "C:\\\\GAINSrvr\\\\data\\\\FAIRS04.PDF"
+        ]
+      },
+      {
+        "file_id": 7550,
+        "leads": 5,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 7830,
+        "leads": 1,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5",
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 8156,
+        "leads": 2,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 8252,
+        "leads": 3,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 8938,
+        "leads": 4,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5",
+          "88.5",
+          "author of ‘03172003_1-01CV0345S_BEACON_MUTUAL_INSURANCE_COMPANY_V_ONEBEACON_INSURANCE_GROUP_.PDF’"
+        ]
+      },
+      {
+        "file_id": 9271,
+        "leads": 1,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5",
+          "70.8"
+        ]
+      },
+      {
+        "file_id": 9277,
+        "leads": 3,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "89.9",
+          "89.9",
+          "71.9",
+          "19.0"
+        ]
+      },
+      {
+        "file_id": 9686,
+        "leads": 4,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "89.9",
+          "71.9"
+        ]
+      },
+      {
+        "file_id": 10252,
+        "leads": 3,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "89.9"
+        ]
+      },
+      {
+        "file_id": 10663,
+        "leads": 4,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "89.9",
+          "75.0",
+          "89.9",
+          "10.0"
+        ]
+      },
+      {
+        "file_id": 11108,
+        "leads": 3,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "89.9",
+          "89.9"
+        ]
+      },
+      {
+        "file_id": 11419,
+        "leads": 5,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5",
+          "88.5",
+          "44.2"
+        ]
+      },
+      {
+        "file_id": 11517,
+        "leads": 5,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "89.9",
+          "75.0",
+          "89.9",
+          "60.0",
+          "50.0"
+        ]
+      },
+      {
+        "file_id": 11747,
+        "leads": 2,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5",
+          "88.5",
+          "70.8"
+        ]
+      },
+      {
+        "file_id": 12205,
+        "leads": 1,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 12469,
+        "leads": 1,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 13265,
+        "leads": 5,
+        "model_used": true,
+        "grounded": true,
+        "unsupported": []
+      },
+      {
+        "file_id": 13706,
+        "leads": 1,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5",
+          "88.5",
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 13738,
+        "leads": 2,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5",
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 13974,
+        "leads": 5,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "89.9",
+          "89.9"
+        ]
+      },
+      {
+        "file_id": 14724,
+        "leads": 2,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "89.9"
+        ]
+      },
+      {
+        "file_id": 14978,
+        "leads": 1,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "89.9",
+          "89.9"
+        ]
+      },
+      {
+        "file_id": 15094,
+        "leads": 5,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "89.9",
+          "81.8",
+          "89.9"
+        ]
+      },
+      {
+        "file_id": 15499,
+        "leads": 3,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "89.9",
+          "89.9",
+          "71.9"
+        ]
+      },
+      {
+        "file_id": 15844,
+        "leads": 1,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "89.9",
+          "89.9",
+          "71.9"
+        ]
+      },
+      {
+        "file_id": 16620,
+        "leads": 3,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "89.9",
+          "89.9",
+          "17.2"
+        ]
+      },
+      {
+        "file_id": 17638,
+        "leads": 1,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 18183,
+        "leads": 1,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5",
+          "88.5",
+          "70.8"
+        ]
+      },
+      {
+        "file_id": 18793,
+        "leads": 2,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5",
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 18817,
+        "leads": 1,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 18822,
+        "leads": 1,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5"
+        ]
+      },
+      {
+        "file_id": 19684,
+        "leads": 5,
+        "model_used": true,
+        "grounded": false,
+        "unsupported": [
+          "88.5"
+        ]
+      }
+    ]
+  }
+}

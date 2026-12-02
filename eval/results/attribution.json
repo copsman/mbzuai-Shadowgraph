@@ -1,0 +1,753 @@
+{
+  "sample": {
+    "seed": 20261203,
+    "n": 100
+  },
+  "summary": {
+    "n": 100,
+    "code": {
+      "top1": {
+        "k": 40,
+        "n": 100,
+        "p": 0.4,
+        "lo": 0.3093997461136028,
+        "hi": 0.4979992153815976
+      },
+      "top5": {
+        "k": 54,
+        "n": 100,
+        "p": 0.54,
+        "lo": 0.44264685393523856,
+        "hi": 0.6343935614666815
+      }
+    },
+    "baseline": {
+      "top1": {
+        "k": 15,
+        "n": 100,
+        "p": 0.15,
+        "lo": 0.09305903191162297,
+        "hi": 0.23283733332157835
+      },
+      "top5": {
+        "k": 32,
+        "n": 100,
+        "p": 0.32,
+        "lo": 0.2366901081545688,
+        "hi": 0.4166280225367919
+      }
+    },
+    "no_candidates": {
+      "k": 1,
+      "n": 100,
+      "p": 0.01
+    },
+    "mcnemar_top1": {
+      "b": 25,
+      "c": 0,
+      "p": 5.96046447753906e-8
+    }
+  },
+  "rows": [
+    {
+      "file_id": 62,
+      "file_name": "000062.html",
+      "candidates": 222,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 150,
+      "file_name": "000151.doc",
+      "candidates": 600,
+      "code_rank": 1,
+      "baseline_rank": 3
+    },
+    {
+      "file_id": 274,
+      "file_name": "000276.doc",
+      "candidates": 557,
+      "code_rank": 4,
+      "baseline_rank": 5
+    },
+    {
+      "file_id": 339,
+      "file_name": "000341.pdf",
+      "candidates": 27,
+      "code_rank": 1,
+      "baseline_rank": 1
+    },
+    {
+      "file_id": 402,
+      "file_name": "000405.xls",
+      "candidates": 600,
+      "code_rank": 1,
+      "baseline_rank": 1
+    },
+    {
+      "file_id": 963,
+      "file_name": "000982.ppt",
+      "candidates": 600,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 1215,
+      "file_name": "001237.ps",
+      "candidates": 0,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 1346,
+      "file_name": "001374.pdf",
+      "candidates": 77,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 1607,
+      "file_name": "001639.ppt",
+      "candidates": 600,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 1613,
+      "file_name": "001645.doc",
+      "candidates": 499,
+      "code_rank": 3,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 1619,
+      "file_name": "001651.doc",
+      "candidates": 548,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 1702,
+      "file_name": "001735.html",
+      "candidates": 45,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 1856,
+      "file_name": "001891.ppt",
+      "candidates": 600,
+      "code_rank": 1,
+      "baseline_rank": 1
+    },
+    {
+      "file_id": 1979,
+      "file_name": "002021.pdf",
+      "candidates": 600,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 2103,
+      "file_name": "002146.doc",
+      "candidates": 577,
+      "code_rank": 3,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 2406,
+      "file_name": "002454.pdf",
+      "candidates": 8,
+      "code_rank": 1,
+      "baseline_rank": 1
+    },
+    {
+      "file_id": 2624,
+      "file_name": "002673.pdf",
+      "candidates": 125,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 2638,
+      "file_name": "002688.ppt",
+      "candidates": 600,
+      "code_rank": 2,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 2986,
+      "file_name": "003038.pdf",
+      "candidates": 133,
+      "code_rank": 9,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 3004,
+      "file_name": "003056.html",
+      "candidates": 117,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 3301,
+      "file_name": "003355.ppt",
+      "candidates": 600,
+      "code_rank": 1,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 3307,
+      "file_name": "003361.ppt",
+      "candidates": 600,
+      "code_rank": 8,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 3580,
+      "file_name": "003637.doc",
+      "candidates": 440,
+      "code_rank": 1,
+      "baseline_rank": 1
+    },
+    {
+      "file_id": 3641,
+      "file_name": "003700.pdf",
+      "candidates": 188,
+      "code_rank": 1,
+      "baseline_rank": 3
+    },
+    {
+      "file_id": 4098,
+      "file_name": "004163.xls",
+      "candidates": 600,
+      "code_rank": 8,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 4497,
+      "file_name": "004564.doc",
+      "candidates": 289,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 4513,
+      "file_name": "004580.doc",
+      "candidates": 429,
+      "code_rank": 1,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 4530,
+      "file_name": "004597.ppt",
+      "candidates": 600,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 4621,
+      "file_name": "004688.xls",
+      "candidates": 600,
+      "code_rank": 1,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 4873,
+      "file_name": "004946.pdf",
+      "candidates": 600,
+      "code_rank": 1,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 4938,
+      "file_name": "005011.pdf",
+      "candidates": 5,
+      "code_rank": 1,
+      "baseline_rank": 1
+    },
+    {
+      "file_id": 5132,
+      "file_name": "005207.ppt",
+      "candidates": 600,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 5432,
+      "file_name": "005515.pdf",
+      "candidates": 21,
+      "code_rank": 1,
+      "baseline_rank": 5
+    },
+    {
+      "file_id": 5461,
+      "file_name": "005545.pdf",
+      "candidates": 19,
+      "code_rank": 1,
+      "baseline_rank": 1
+    },
+    {
+      "file_id": 7046,
+      "file_name": "007147.doc",
+      "candidates": 284,
+      "code_rank": 1,
+      "baseline_rank": 7
+    },
+    {
+      "file_id": 7095,
+      "file_name": "007196.pdf",
+      "candidates": 62,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 7619,
+      "file_name": "007726.xls",
+      "candidates": 600,
+      "code_rank": 8,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 7631,
+      "file_name": "007741.xls",
+      "candidates": 600,
+      "code_rank": 10,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 7879,
+      "file_name": "007989.pdf",
+      "candidates": 267,
+      "code_rank": 10,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 7886,
+      "file_name": "007996.doc",
+      "candidates": 505,
+      "code_rank": 2,
+      "baseline_rank": 9
+    },
+    {
+      "file_id": 7955,
+      "file_name": "008065.html",
+      "candidates": 176,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 8224,
+      "file_name": "008336.doc",
+      "candidates": 432,
+      "code_rank": 7,
+      "baseline_rank": 7
+    },
+    {
+      "file_id": 8716,
+      "file_name": "008832.doc",
+      "candidates": 311,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 9145,
+      "file_name": "009264.ppt",
+      "candidates": 600,
+      "code_rank": 1,
+      "baseline_rank": 2
+    },
+    {
+      "file_id": 9151,
+      "file_name": "009270.xls",
+      "candidates": 600,
+      "code_rank": 2,
+      "baseline_rank": 3
+    },
+    {
+      "file_id": 9302,
+      "file_name": "009421.ppt",
+      "candidates": 135,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 9395,
+      "file_name": "009517.html",
+      "candidates": 163,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 9558,
+      "file_name": "009680.pdf",
+      "candidates": 600,
+      "code_rank": 2,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 9713,
+      "file_name": "009836.ppt",
+      "candidates": 600,
+      "code_rank": 1,
+      "baseline_rank": 1
+    },
+    {
+      "file_id": 9735,
+      "file_name": "009858.ppt",
+      "candidates": 600,
+      "code_rank": 2,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 9758,
+      "file_name": "009884.pdf",
+      "candidates": 40,
+      "code_rank": 3,
+      "baseline_rank": 2
+    },
+    {
+      "file_id": 9799,
+      "file_name": "009926.xls",
+      "candidates": 600,
+      "code_rank": 1,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 10289,
+      "file_name": "010422.pdf",
+      "candidates": 25,
+      "code_rank": 1,
+      "baseline_rank": 1
+    },
+    {
+      "file_id": 10345,
+      "file_name": "010481.xls",
+      "candidates": 600,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 10577,
+      "file_name": "010719.pdf",
+      "candidates": 41,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 10603,
+      "file_name": "010745.xls",
+      "candidates": 600,
+      "code_rank": 1,
+      "baseline_rank": 4
+    },
+    {
+      "file_id": 10621,
+      "file_name": "010763.xls",
+      "candidates": 291,
+      "code_rank": 1,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 10966,
+      "file_name": "011111.pdf",
+      "candidates": 179,
+      "code_rank": 1,
+      "baseline_rank": 6
+    },
+    {
+      "file_id": 11671,
+      "file_name": "011829.pdf",
+      "candidates": 102,
+      "code_rank": 1,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 11788,
+      "file_name": "011948.xls",
+      "candidates": 600,
+      "code_rank": 1,
+      "baseline_rank": 1
+    },
+    {
+      "file_id": 12143,
+      "file_name": "012308.ppt",
+      "candidates": 155,
+      "code_rank": 1,
+      "baseline_rank": 3
+    },
+    {
+      "file_id": 12401,
+      "file_name": "012567.pdf",
+      "candidates": 247,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 12419,
+      "file_name": "012585.doc",
+      "candidates": 550,
+      "code_rank": 3,
+      "baseline_rank": 5
+    },
+    {
+      "file_id": 12423,
+      "file_name": "012589.doc",
+      "candidates": 435,
+      "code_rank": 1,
+      "baseline_rank": 3
+    },
+    {
+      "file_id": 12792,
+      "file_name": "012962.pdf",
+      "candidates": 600,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 12860,
+      "file_name": "013030.doc",
+      "candidates": 433,
+      "code_rank": 1,
+      "baseline_rank": 1
+    },
+    {
+      "file_id": 13307,
+      "file_name": "013482.pdf",
+      "candidates": 180,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 13349,
+      "file_name": "013526.doc",
+      "candidates": 600,
+      "code_rank": 1,
+      "baseline_rank": 2
+    },
+    {
+      "file_id": 13358,
+      "file_name": "013535.pdf",
+      "candidates": 600,
+      "code_rank": 5,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 13386,
+      "file_name": "013563.ppt",
+      "candidates": 600,
+      "code_rank": 2,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 13472,
+      "file_name": "013650.html",
+      "candidates": 294,
+      "code_rank": 1,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 13628,
+      "file_name": "013806.pdf",
+      "candidates": 600,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 13842,
+      "file_name": "014028.pdf",
+      "candidates": 7,
+      "code_rank": 1,
+      "baseline_rank": 1
+    },
+    {
+      "file_id": 13992,
+      "file_name": "014182.xls",
+      "candidates": 600,
+      "code_rank": 1,
+      "baseline_rank": 2
+    },
+    {
+      "file_id": 14077,
+      "file_name": "014267.pdf",
+      "candidates": 140,
+      "code_rank": 4,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 14368,
+      "file_name": "014561.pdf",
+      "candidates": 600,
+      "code_rank": 9,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 14414,
+      "file_name": "014607.pdf",
+      "candidates": 17,
+      "code_rank": 3,
+      "baseline_rank": 3
+    },
+    {
+      "file_id": 14941,
+      "file_name": "015143.doc",
+      "candidates": 567,
+      "code_rank": 1,
+      "baseline_rank": 2
+    },
+    {
+      "file_id": 14954,
+      "file_name": "015156.ppt",
+      "candidates": 159,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 15874,
+      "file_name": "016092.ppt",
+      "candidates": 600,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 16285,
+      "file_name": "016505.xls",
+      "candidates": 600,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 16580,
+      "file_name": "016807.doc",
+      "candidates": 547,
+      "code_rank": 6,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 16667,
+      "file_name": "016894.xls",
+      "candidates": 600,
+      "code_rank": 1,
+      "baseline_rank": 3
+    },
+    {
+      "file_id": 16811,
+      "file_name": "017039.pdf",
+      "candidates": 600,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 16895,
+      "file_name": "017123.doc",
+      "candidates": 324,
+      "code_rank": 1,
+      "baseline_rank": 5
+    },
+    {
+      "file_id": 17141,
+      "file_name": "017370.doc",
+      "candidates": 546,
+      "code_rank": 1,
+      "baseline_rank": 1
+    },
+    {
+      "file_id": 17357,
+      "file_name": "017591.pdf",
+      "candidates": 600,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 17394,
+      "file_name": "017628.pdf",
+      "candidates": 100,
+      "code_rank": 1,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 17642,
+      "file_name": "017877.pdf",
+      "candidates": 28,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 17895,
+      "file_name": "018136.ppt",
+      "candidates": 600,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 17936,
+      "file_name": "018178.pdf",
+      "candidates": 137,
+      "code_rank": 1,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 17955,
+      "file_name": "018197.ps",
+      "candidates": 4,
+      "code_rank": 1,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 17969,
+      "file_name": "018211.pdf",
+      "candidates": 6,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 18608,
+      "file_name": "018854.pdf",
+      "candidates": 18,
+      "code_rank": 6,
+      "baseline_rank": 6
+    },
+    {
+      "file_id": 18793,
+      "file_name": "019043.pdf",
+      "candidates": 220,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 19048,
+      "file_name": "019303.pdf",
+      "candidates": 7,
+      "code_rank": 1,
+      "baseline_rank": 1
+    },
+    {
+      "file_id": 19248,
+      "file_name": "019511.html",
+      "candidates": 97,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 19270,
+      "file_name": "019533.ppt",
+      "candidates": 68,
+      "code_rank": null,
+      "baseline_rank": null
+    },
+    {
+      "file_id": 19563,
+      "file_name": "019829.pdf",
+      "candidates": 249,
+      "code_rank": 1,
+      "baseline_rank": 1
+    },
+    {
+      "file_id": 19656,
+      "file_name": "019924.pdf",
+      "candidates": 4,
+      "code_rank": null,
+      "baseline_rank": null
+    }
+  ]
+}

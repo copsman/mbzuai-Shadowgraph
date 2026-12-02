@@ -1,0 +1,1465 @@
+{
+  "sample": {
+    "seed": 20261205,
+    "n": 50
+  },
+  "levels": {
+    "A": {
+      "source_top1": {
+        "k": 49,
+        "n": 50,
+        "p": 0.98,
+        "lo": 0.8950431352816304,
+        "hi": 0.9964608319110235
+      },
+      "source_top5": {
+        "k": 50,
+        "n": 50,
+        "p": 1,
+        "lo": 0.9286499658256813,
+        "hi": 1
+      },
+      "baseline_top5": {
+        "k": 49,
+        "n": 50,
+        "p": 0.98,
+        "lo": 0.8950431352816304,
+        "hi": 0.9964608319110235
+      },
+      "mcnemar_top5": {
+        "b": 1,
+        "c": 0,
+        "p": 1
+      },
+      "author_top3": {
+        "k": 34,
+        "n": 34,
+        "p": 1,
+        "lo": 0.8984820937803899,
+        "hi": 1
+      }
+    },
+    "B": {
+      "source_top1": {
+        "k": 48,
+        "n": 50,
+        "p": 0.96,
+        "lo": 0.8653966212204534,
+        "hi": 0.9889613473391734
+      },
+      "source_top5": {
+        "k": 50,
+        "n": 50,
+        "p": 1,
+        "lo": 0.9286499658256813,
+        "hi": 1
+      },
+      "baseline_top5": {
+        "k": 43,
+        "n": 50,
+        "p": 0.86,
+        "lo": 0.738135428014719,
+        "hi": 0.9304925473797714
+      },
+      "mcnemar_top5": {
+        "b": 7,
+        "c": 0,
+        "p": 0.015625000000000003
+      },
+      "author_top3": {
+        "k": 34,
+        "n": 34,
+        "p": 1,
+        "lo": 0.8984820937803899,
+        "hi": 1
+      }
+    },
+    "C": {
+      "source_top1": {
+        "k": 39,
+        "n": 50,
+        "p": 0.78,
+        "lo": 0.6475818431054045,
+        "hi": 0.8724621377569771
+      },
+      "source_top5": {
+        "k": 41,
+        "n": 50,
+        "p": 0.82,
+        "lo": 0.6920368054529739,
+        "hi": 0.902299172675462
+      },
+      "baseline_top5": {
+        "k": 43,
+        "n": 50,
+        "p": 0.86,
+        "lo": 0.738135428014719,
+        "hi": 0.9304925473797714
+      },
+      "mcnemar_top5": {
+        "b": 1,
+        "c": 3,
+        "p": 0.625
+      },
+      "author_top3": {
+        "k": 27,
+        "n": 34,
+        "p": 0.7941176470588235,
+        "lo": 0.6320128389178601,
+        "hi": 0.8965060397764868
+      }
+    }
+  },
+  "rows": [
+    {
+      "file_id": 150,
+      "level": "A",
+      "candidates": 155,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 150,
+      "level": "B",
+      "candidates": 155,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 150,
+      "level": "C",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 295,
+      "level": "A",
+      "candidates": 15,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 295,
+      "level": "B",
+      "candidates": 31,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 295,
+      "level": "C",
+      "candidates": 15,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 1031,
+      "level": "A",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 1031,
+      "level": "B",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 1031,
+      "level": "C",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 1264,
+      "level": "A",
+      "candidates": 37,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 1264,
+      "level": "B",
+      "candidates": 24,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 1264,
+      "level": "C",
+      "candidates": 24,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 1636,
+      "level": "A",
+      "candidates": 113,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 1636,
+      "level": "B",
+      "candidates": 126,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 1636,
+      "level": "C",
+      "candidates": 110,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 2634,
+      "level": "A",
+      "candidates": 50,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 2634,
+      "level": "B",
+      "candidates": 66,
+      "source_rank": 1,
+      "baseline_rank": 4,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 2634,
+      "level": "C",
+      "candidates": 50,
+      "source_rank": 3,
+      "baseline_rank": 4,
+      "author_rank": 2,
+      "has_author": true
+    },
+    {
+      "file_id": 2793,
+      "level": "A",
+      "candidates": 3,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 2793,
+      "level": "B",
+      "candidates": 3,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 2793,
+      "level": "C",
+      "candidates": 3,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 3117,
+      "level": "A",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 3117,
+      "level": "B",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 3117,
+      "level": "C",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 3134,
+      "level": "A",
+      "candidates": 73,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 3134,
+      "level": "B",
+      "candidates": 73,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 3134,
+      "level": "C",
+      "candidates": 73,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 3581,
+      "level": "A",
+      "candidates": 83,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 3581,
+      "level": "B",
+      "candidates": 77,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 3581,
+      "level": "C",
+      "candidates": 66,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 3635,
+      "level": "A",
+      "candidates": 59,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 3635,
+      "level": "B",
+      "candidates": 18,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 3635,
+      "level": "C",
+      "candidates": 73,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 3774,
+      "level": "A",
+      "candidates": 14,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 3774,
+      "level": "B",
+      "candidates": 11,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 3774,
+      "level": "C",
+      "candidates": 11,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 3778,
+      "level": "A",
+      "candidates": 49,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 3778,
+      "level": "B",
+      "candidates": 36,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 3778,
+      "level": "C",
+      "candidates": 52,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 4533,
+      "level": "A",
+      "candidates": 148,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 4533,
+      "level": "B",
+      "candidates": 55,
+      "source_rank": 2,
+      "baseline_rank": 2,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 4533,
+      "level": "C",
+      "candidates": 54,
+      "source_rank": null,
+      "baseline_rank": 3,
+      "author_rank": null,
+      "has_author": true
+    },
+    {
+      "file_id": 5161,
+      "level": "A",
+      "candidates": 128,
+      "source_rank": 1,
+      "baseline_rank": 3,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 5161,
+      "level": "B",
+      "candidates": 143,
+      "source_rank": 1,
+      "baseline_rank": 3,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 5161,
+      "level": "C",
+      "candidates": 66,
+      "source_rank": 1,
+      "baseline_rank": 3,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 5962,
+      "level": "A",
+      "candidates": 23,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 5962,
+      "level": "B",
+      "candidates": 21,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 5962,
+      "level": "C",
+      "candidates": 38,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 6426,
+      "level": "A",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 6426,
+      "level": "B",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 6426,
+      "level": "C",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 6842,
+      "level": "A",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 6842,
+      "level": "B",
+      "candidates": 17,
+      "source_rank": 1,
+      "baseline_rank": null,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 6842,
+      "level": "C",
+      "candidates": 0,
+      "source_rank": null,
+      "baseline_rank": null,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 7550,
+      "level": "A",
+      "candidates": 64,
+      "source_rank": 5,
+      "baseline_rank": 4,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 7550,
+      "level": "B",
+      "candidates": 79,
+      "source_rank": 5,
+      "baseline_rank": 4,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 7550,
+      "level": "C",
+      "candidates": 63,
+      "source_rank": 5,
+      "baseline_rank": 4,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 7830,
+      "level": "A",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 7830,
+      "level": "B",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 7830,
+      "level": "C",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 8156,
+      "level": "A",
+      "candidates": 151,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 8156,
+      "level": "B",
+      "candidates": 151,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 8156,
+      "level": "C",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 8252,
+      "level": "A",
+      "candidates": 151,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 8252,
+      "level": "B",
+      "candidates": 151,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 8252,
+      "level": "C",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 8938,
+      "level": "A",
+      "candidates": 95,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 8938,
+      "level": "B",
+      "candidates": 17,
+      "source_rank": 1,
+      "baseline_rank": null,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 8938,
+      "level": "C",
+      "candidates": 16,
+      "source_rank": null,
+      "baseline_rank": null,
+      "author_rank": null,
+      "has_author": true
+    },
+    {
+      "file_id": 9271,
+      "level": "A",
+      "candidates": 117,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 9271,
+      "level": "B",
+      "candidates": 72,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 9271,
+      "level": "C",
+      "candidates": 111,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 9277,
+      "level": "A",
+      "candidates": 152,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 9277,
+      "level": "B",
+      "candidates": 152,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 9277,
+      "level": "C",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 9686,
+      "level": "A",
+      "candidates": 137,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 9686,
+      "level": "B",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 9686,
+      "level": "C",
+      "candidates": 112,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 10252,
+      "level": "A",
+      "candidates": 151,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 10252,
+      "level": "B",
+      "candidates": 151,
+      "source_rank": 1,
+      "baseline_rank": 2,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 10252,
+      "level": "C",
+      "candidates": 26,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 10663,
+      "level": "A",
+      "candidates": 149,
+      "source_rank": 1,
+      "baseline_rank": 2,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 10663,
+      "level": "B",
+      "candidates": 116,
+      "source_rank": 1,
+      "baseline_rank": 2,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 10663,
+      "level": "C",
+      "candidates": 116,
+      "source_rank": 1,
+      "baseline_rank": 2,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 11108,
+      "level": "A",
+      "candidates": 81,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 11108,
+      "level": "B",
+      "candidates": 81,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 11108,
+      "level": "C",
+      "candidates": 54,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 11419,
+      "level": "A",
+      "candidates": 44,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 11419,
+      "level": "B",
+      "candidates": 2,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 11419,
+      "level": "C",
+      "candidates": 18,
+      "source_rank": null,
+      "baseline_rank": 4,
+      "author_rank": null,
+      "has_author": true
+    },
+    {
+      "file_id": 11517,
+      "level": "A",
+      "candidates": 146,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 11517,
+      "level": "B",
+      "candidates": 60,
+      "source_rank": 1,
+      "baseline_rank": 13,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 11517,
+      "level": "C",
+      "candidates": 121,
+      "source_rank": null,
+      "baseline_rank": 10,
+      "author_rank": null,
+      "has_author": true
+    },
+    {
+      "file_id": 11747,
+      "level": "A",
+      "candidates": 29,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 11747,
+      "level": "B",
+      "candidates": 25,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 11747,
+      "level": "C",
+      "candidates": 25,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 12205,
+      "level": "A",
+      "candidates": 34,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 12205,
+      "level": "B",
+      "candidates": 1,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 12205,
+      "level": "C",
+      "candidates": 17,
+      "source_rank": null,
+      "baseline_rank": 4,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 12469,
+      "level": "A",
+      "candidates": 1,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 12469,
+      "level": "B",
+      "candidates": 1,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 12469,
+      "level": "C",
+      "candidates": 1,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 13265,
+      "level": "A",
+      "candidates": 49,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 13265,
+      "level": "B",
+      "candidates": 1,
+      "source_rank": 1,
+      "baseline_rank": null,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 13265,
+      "level": "C",
+      "candidates": 0,
+      "source_rank": null,
+      "baseline_rank": null,
+      "author_rank": null,
+      "has_author": true
+    },
+    {
+      "file_id": 13706,
+      "level": "A",
+      "candidates": 1,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 13706,
+      "level": "B",
+      "candidates": 1,
+      "source_rank": 1,
+      "baseline_rank": null,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 13706,
+      "level": "C",
+      "candidates": 0,
+      "source_rank": null,
+      "baseline_rank": null,
+      "author_rank": null,
+      "has_author": true
+    },
+    {
+      "file_id": 13738,
+      "level": "A",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 13738,
+      "level": "B",
+      "candidates": 107,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 13738,
+      "level": "C",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 13974,
+      "level": "A",
+      "candidates": 151,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 13974,
+      "level": "B",
+      "candidates": 152,
+      "source_rank": 1,
+      "baseline_rank": 3,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 13974,
+      "level": "C",
+      "candidates": 150,
+      "source_rank": null,
+      "baseline_rank": null,
+      "author_rank": null,
+      "has_author": true
+    },
+    {
+      "file_id": 14724,
+      "level": "A",
+      "candidates": 108,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 14724,
+      "level": "B",
+      "candidates": 54,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 14724,
+      "level": "C",
+      "candidates": 91,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 14978,
+      "level": "A",
+      "candidates": 82,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 14978,
+      "level": "B",
+      "candidates": 82,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 14978,
+      "level": "C",
+      "candidates": 82,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 15094,
+      "level": "A",
+      "candidates": 96,
+      "source_rank": 1,
+      "baseline_rank": 2,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 15094,
+      "level": "B",
+      "candidates": 47,
+      "source_rank": 1,
+      "baseline_rank": 2,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 15094,
+      "level": "C",
+      "candidates": 58,
+      "source_rank": 1,
+      "baseline_rank": 2,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 15499,
+      "level": "A",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 15499,
+      "level": "B",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 15499,
+      "level": "C",
+      "candidates": 117,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 15844,
+      "level": "A",
+      "candidates": 19,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 15844,
+      "level": "B",
+      "candidates": 35,
+      "source_rank": 1,
+      "baseline_rank": 4,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 15844,
+      "level": "C",
+      "candidates": 1,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 16620,
+      "level": "A",
+      "candidates": 151,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 16620,
+      "level": "B",
+      "candidates": 126,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 16620,
+      "level": "C",
+      "candidates": 46,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 17638,
+      "level": "A",
+      "candidates": 74,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 17638,
+      "level": "B",
+      "candidates": 65,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 17638,
+      "level": "C",
+      "candidates": 70,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 18183,
+      "level": "A",
+      "candidates": 80,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 18183,
+      "level": "B",
+      "candidates": 80,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 18183,
+      "level": "C",
+      "candidates": 80,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 18793,
+      "level": "A",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 18793,
+      "level": "B",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 18793,
+      "level": "C",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 18817,
+      "level": "A",
+      "candidates": 50,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 18817,
+      "level": "B",
+      "candidates": 35,
+      "source_rank": 1,
+      "baseline_rank": 13,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 18817,
+      "level": "C",
+      "candidates": 16,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": 1,
+      "has_author": true
+    },
+    {
+      "file_id": 18822,
+      "level": "A",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 18822,
+      "level": "B",
+      "candidates": 135,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 18822,
+      "level": "C",
+      "candidates": 98,
+      "source_rank": 1,
+      "baseline_rank": 1,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 19684,
+      "level": "A",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 7,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 19684,
+      "level": "B",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 7,
+      "author_rank": null,
+      "has_author": false
+    },
+    {
+      "file_id": 19684,
+      "level": "C",
+      "candidates": 150,
+      "source_rank": 1,
+      "baseline_rank": 7,
+      "author_rank": null,
+      "has_author": false
+    }
+  ]
+}

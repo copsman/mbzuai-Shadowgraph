@@ -77,27 +77,28 @@ const ci = (xs: boolean[]) => {
   const r = rate(xs);
   return { ...r, ...wilson(r.k, r.n) };
 };
-const levels = Object.fromEntries(
-  LEAK_LEVELS.map((level) => {
-    const rs = rows.filter((r) => r.level === level);
-    const src5 = rs.map((r) => inTop(r.source_rank, 5));
-    const base5 = rs.map((r) => inTop(r.baseline_rank, 5));
-    const d = discordant(src5, base5);
-    return [
-      level,
-      {
-        source_top1: ci(rs.map((r) => inTop(r.source_rank, 1))),
-        source_top5: ci(src5),
-        baseline_top5: ci(base5),
-        mcnemar_top5: { ...d, p: mcnemarExact(d.b, d.c) },
-        author_top3: ci(rs.filter((r) => r.has_author).map((r) => inTop(r.author_rank, 3))),
-      },
-    ];
-  }),
-) as Record<
-  LeakLevel,
-  Record<string, ReturnType<typeof ci>> & { mcnemar_top5: { b: number; c: number; p: number } }
->;
+type Ci = ReturnType<typeof ci>;
+interface LevelSummary {
+  source_top1: Ci;
+  source_top5: Ci;
+  baseline_top5: Ci;
+  mcnemar_top5: { b: number; c: number; p: number };
+  author_top3: Ci;
+}
+const levels = {} as Record<LeakLevel, LevelSummary>;
+for (const level of LEAK_LEVELS) {
+  const rs = rows.filter((r) => r.level === level);
+  const src5 = rs.map((r) => inTop(r.source_rank, 5));
+  const base5 = rs.map((r) => inTop(r.baseline_rank, 5));
+  const d = discordant(src5, base5);
+  levels[level] = {
+    source_top1: ci(rs.map((r) => inTop(r.source_rank, 1))),
+    source_top5: ci(src5),
+    baseline_top5: ci(base5),
+    mcnemar_top5: { ...d, p: mcnemarExact(d.b, d.c) },
+    author_top3: ci(rs.filter((r) => r.has_author).map((r) => inTop(r.author_rank, 3))),
+  };
+}
 
 writeResult(
   name,

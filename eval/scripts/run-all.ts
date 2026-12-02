@@ -13,6 +13,9 @@ const steps = [
   "eval-nl2sql",
   "eval-explanations",
   "eval-ablation",
+  "eval-attribution",
+  "eval-leak",
+  "eval-graph-ai",
 ];
 if (!process.argv.includes("--skip-perf")) steps.push("eval-perf");
 for (const s of steps) {
