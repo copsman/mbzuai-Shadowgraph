@@ -129,6 +129,7 @@ Grader credentials are given in the final report (§4), not in the repository.
 | Tag push or release API refused for the agent | session token limits | releases come from `.github/workflows/release.yml` on merge |
 | Grounding accepted "12" because of "2012" | substring matching | whole-number matching (#31) |
 | Clicking a person in a filtered People list sometimes did nothing (production build only) | a `loading.tsx` on the whole `(app)` shell (Next.js 15.5 router) | put `loading.tsx` on detail routes only; e2e "people directory" guards it |
+| Vercel deployment fails while CI is green ("React.act is not a function") | Vercel builds with `NODE_ENV=production` and runs the tests first; React's production bundle has no `act` | `vitest.config.ts` forces test mode; CI runs `NODE_ENV=production pnpm test`; merge only when `pnpm repo:merge-ready` (which checks the Vercel status) says READY |
 | Production server returns 400 for `/_next/static/*` | `next dev` was started in the same folder and overwrote `.next` | never run `next dev` and `next start` side by side; rebuild |
 
 ## 8. Decisions log

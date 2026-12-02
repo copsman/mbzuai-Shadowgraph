@@ -37,6 +37,9 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 - **Identity review queue** (`/people/review`): analysts accept or reject uncertain merges. Verdicts
   (migration 004) override the model on the next `sg identities` run. ADR-010.
 ### Fixed
+- Vercel deployments failed for the UI-redesign merge (production kept serving v1.0): the build runs the tests with
+  `NODE_ENV=production`, where React has no `act`. Tests now always run in test mode, CI repeats them with
+  `NODE_ENV=production`, and `pnpm repo:merge-ready` blocks merges until the Vercel deployment has succeeded.
 - Chart toggle buttons got their capital letter only from CSS (wrong accessible name); charts were focusable
   while hidden from screen readers; sidebar group labels had low contrast (found by the new tests).
 - A shell-wide `loading.tsx` made some list → detail navigations hang in production builds (Next.js 15.5);

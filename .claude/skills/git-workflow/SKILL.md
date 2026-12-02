@@ -43,15 +43,21 @@ use `--no-verify`.
 gh api repos/copsman/mbzuai-Shadowgraph/pulls -f title="feat(graph): …" -f head=<branch> -f base=main -F body=@pr.md
 ```
 
-## 5. CI, then merge
+## 5. CI and the Vercel deployment, then merge
 
 ```bash
-gh api repos/copsman/mbzuai-Shadowgraph/commits/<head-sha>/check-runs --jq '.check_runs[] | "\(.name) \(.status) \(.conclusion)"'
+pnpm repo:merge-ready <n>          # check runs AND commit statuses; exit 0 only when everything succeeded
 gh api -X PUT repos/copsman/mbzuai-Shadowgraph/pulls/<n>/merge -f merge_method=merge
 ```
 
-- Required checks: `test` (CI) and `conventions`.
-- On a failure, read the job log, fix the cause and push again. Never skip, disable or weaken a test to get
+- **What must pass:**
+  - The check runs: `test` (CI) and `conventions`.
+  - The **`Vercel` commit status**: the preview deployment. It is a commit *status*, not a check run, so
+    `check-runs` alone does not show it. "Vercel Preview Comments" passing does not mean the deployment built.
+- **When the deployment failed:** read its build log (Vercel MCP `list_deployment_events` with `builds: 1`, or
+  `npx vercel inspect <id> --logs`), reproduce it locally, and add a regression test.
+  - Example: Vercel builds with `NODE_ENV=production`; CI now also runs `NODE_ENV=production pnpm test`.
+- **On any failure:** read the log, fix the cause and push again. Never skip, disable or weaken a test to get
   green.
-- Merge only when every check is green. Keep the branch after merging.
+- Merge only when `merge-ready` says READY. Keep the branch after merging.
 - Never force-push a shared branch or rewrite `main`.

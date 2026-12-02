@@ -64,6 +64,8 @@ jobs:
           pnpm eval:all --skip-perf
           pnpm eval:gate
           git diff --exit-code -- eval/results/metrics.json
+      - name: Unit tests exactly as the Vercel build runs them (NODE_ENV=production)
+        run: NODE_ENV=production pnpm test
       - name: Build the web app (only reached when every test above passed)
         run: pnpm --filter @sg/web build
       - name: End-to-end tests (Playwright against the production build)
