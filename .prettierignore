@@ -11,3 +11,6 @@ eval/labeling/
 fixtures/
 report/
 .data/
+.claude/skills/
+.agents/
+skills-lock.json

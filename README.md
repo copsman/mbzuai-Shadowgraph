@@ -50,6 +50,11 @@ report/          report sources and figures
 
 Architecture and design rationale: [`docs/architecture.md`](docs/architecture.md) and [`docs/adr/`](docs/adr).
 
+**Working on the code (people and AI agents):** [`CONTRIBUTING.md`](CONTRIBUTING.md) (branches, tests required,
+PRs, releases, board) · [`AGENTS.md`](AGENTS.md) (instructions for AI coding agents) ·
+[`docs/HANDOVER.md`](docs/HANDOVER.md) (current state and open items) ·
+[`docs/agent-skills.md`](docs/agent-skills.md) (agent skills).
+
 ## Prerequisites
 
 | Item | Version used / requirement |

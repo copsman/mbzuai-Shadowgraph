@@ -1,0 +1,144 @@
+# Handover for AI agents (and people)
+
+Read this, then [`AGENTS.md`](../AGENTS.md). Together they are everything you need to continue the project
+without the chat history of earlier sessions. Keep this file current: update it in the PR that changes
+something listed here.
+
+_Last updated: 2 Dec 2026, during v1.1 work (deadline: final submission 5 Dec 2026)._
+
+## 1. State in one minute
+
+- **v1.0.0 (MVP)** is complete and deployed at https://shadowgraph-blond.vercel.app (login required).
+  - Vercel project `shadowgraph`, region fra1, deploys `main`.
+  - Supabase project ref `vjthzcxnaobgonciolss`, eu-central-1.
+- **Data:** 19,726 Govdocs1 files (threads 000–019), 99.1% parsed, 19,569 edges, 6,269 identities.
+- **CI** (GitHub Actions) does everything with no API keys, using replay:
+  - lint, format, typecheck, unit + coverage, integration;
+  - rebuilds the full graph;
+  - replays every evaluation and gates regressions;
+  - builds the web app, then runs e2e.
+- **In progress: v1.1/v1.2** (plan and status: the 📋 Roadmap & Kanban issue, label `board`):
+  - repository conventions and automation (#26)
+  - agent docs and skills (#25)
+  - modern UI shell (US-12/13: #12, #13)
+  - link-analysis workspace with AI (US-14–19: #14–#19)
+  - investigation scenarios (US-20–24: #20–#24)
+  - benchmarks for the new features (#27)
+  - final report (#28)
+
+## 2. Architecture in one page
+
+```
+Govdocs1 zips ─► sg extract (ExifTool) ─► metadata.jsonl.gz ─► sg load ─► files
+                                                         sg link ─► persons/software/devices hubs + edges(evidence) + flags
+                                     sg identities (blocking → Jev → truth table → constrained clustering) ─► identities
+                                     sg categorize (Jev Choice + Noul) ─► files.category
+Next.js app ─► packages/db queries (sg_app role, RLS) ─► search, file/person/hub pages, graph, scenarios
+            └► Ask: Jev screen → GPT SQL → AST validator → sg_readonly (read-only, 3 s) → grounded summary
+packages/ai: DecisionModel (Jev | GPT | baseline), record/replay cache, call log
+eval/: pre-registered thresholds → samples → AI pre-annotation (disclosed) → human verification → metrics gate
+```
+
+Decisions and their reasons: `docs/adr/001–009`. Diagram: `docs/diagrams/`. Details: `docs/architecture.md`.
+
+## 3. First 30 minutes
+
+1. Install and enable the hooks: `corepack enable && pnpm install --frozen-lockfile`. Then `cp .env.example
+   .env`.
+2. Database:
+   - `docker compose up -d && pnpm db:migrate`.
+   - No Docker in your sandbox? Use a PostgreSQL 16 cluster on :54329 created with `initdb --locale=C.UTF-8`.
+3. Rebuild the graph with no API keys, about 2 minutes:
+
+   ```bash
+   pnpm sg load && pnpm sg link
+   AI_CACHE_MODE=replay pnpm sg identities && AI_CACHE_MODE=replay pnpm sg categorize
+   pnpm sg db:readonly-password
+   ```
+
+4. Prove you can reproduce everything:
+
+   ```bash
+   pnpm check && pnpm test:integration
+   AI_CACHE_MODE=replay pnpm eval:all --skip-perf && pnpm eval:gate && git diff --exit-code eval/results/metrics.json
+   pnpm build && pnpm e2e
+   ```
+
+5. Pick work from the board issue (label `board`). Branch as `<your-agent>/<type>/<topic>` (skill
+   `git-workflow`). Load the skill for the area.
+
+## 4. Where secrets live (names only — never copy values into git, PRs or chat)
+
+| Where | Names |
+|---|---|
+| Local `.env` (git-ignored) | `DATABASE_URL`, `DATABASE_URL_READONLY`, `SG_READONLY_PASSWORD`, `AI_CACHE_MODE`, `JEV_API_KEY`, `OPENAI_API_KEY`, `AUTH_*` |
+| `.data/secrets.env` (git-ignored, generated) | `SG_APP_PASSWORD`, `SG_READONLY_PASSWORD`, `AUTH_SECRET`, grader/study login passwords, `LOAD_TOKEN` |
+| Vercel project env | `DATABASE_URL`, `DATABASE_URL_READONLY`, `AUTH_MODE`, `AUTH_SECRET`, `AUTH_USERS`, `OPENAI_API_KEY`, `OPENAI_MODEL`, `JEV_API_KEY`, `JEV_MODEL` |
+| Agent environment (cloud) | `JEV_API_KEY`, `OPENAI_API_KEY` |
+
+Grader credentials are given in the final report (§4), not in the repository.
+
+## 5. Open items
+
+| Item | Issue | Who |
+|---|---|---|
+| Verify the AI pre-annotations (sheets in `eval/labeling/` → `eval/data/verified/`) | #45 | 👤 author |
+| Run the user study with 3–5 real participants on the new UI | #46 | 👤 author |
+| Create the GitHub Projects board (2 min, steps in CONTRIBUTING.md §5) | #47 | 👤 author |
+| Protect `main` (require PR + `test` and `conventions` checks; agent tokens cannot set this) | #51 | 👤 author |
+| Export the final report to PDF | #48 | 👤 author |
+| UI shell, dashboard | #12, #13 | agent |
+| Link-analysis workspace + AI features | #14–#19 | agent |
+| Investigation scenarios + cases | #20–#24 | agent |
+| Benchmarks for new features (post-hoc) | #27 | agent |
+| Final report + final release | #28 | agent + author |
+| Ideas for later (email headers, private models, Arabic UI, …) | #40–#44 | Icebox |
+
+## 6. Evaluation status
+
+| Metric | Result | Pre-registered target | |
+|---|---|---|---|
+| Extraction parse rate | 99.1% | ≥ 90% | ✅ |
+| Link validity (100 links) | 88.7% | ≥ 80% | ✅ |
+| Identity accuracy, Jev v1 (100 pairs) | 76.8% | ≥ 75% **and** beat baseline | ✅ / ❌ (baseline is better) |
+| Identity, Jev v2 (post-hoc, built on a separate dev sample) | 92.9% | — | post-hoc |
+| Category accuracy (200 files) | 71.4% | ≥ 75% | ❌ (every system 71–74%) |
+| NL→SQL execution accuracy (30 questions) | 86.7% | ≥ 70% | ✅ |
+| Adversarial prompts blocked / writes executed | 15/15 / 0 | 100% / 0 | ✅ |
+| Summary grounding / explanation grounding | 96.6% / 96.7% | ≥ 95% | ✅ |
+| Neighbourhood p95 | 5 ms | < 500 ms | ✅ |
+| Line coverage core + ai | 92.8% | ≥ 80% | ✅ |
+
+**Labels are provisional.**
+- They are the consensus of two AI annotators: κ = 0.97 for name pairs, 0.90 for categories, 0.86 for links.
+- `eval/data/verified/` is empty until the author verifies them (#45). The scripts then switch to the gold
+  labels automatically (`import_verified.py`).
+- **User study:** 0 real sessions so far (#46).
+- **Simulated-user rounds** (agent personas, labelled simulated) are in `eval/results/simulated_users.md`.
+
+## 7. Known pitfalls (and fixes already in place)
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Replay results differ between machines | text collation and unordered rows | C.UTF-8 database locale everywhere; canonical row sort before summaries |
+| `CacheMissError` in CI | prompt, model or input changed | re-record with `AI_CACHE_MODE=auto` and keys; commit the cache |
+| Live model calls hang in the sandbox | Node `fetch` ignores the proxy | `NODE_USE_ENV_PROXY=1` |
+| UI change not visible after rebuild | old `next-server` still running | `pkill -f next-server` before `next start` |
+| Local Postgres gone after a container restart | sandbox restarts kill background processes | restart the cluster (`pg_ctl -D <dir> start`); check with `pg_isready -p 54329` |
+| `gh pr` / `gh issue` fail | GraphQL refused for agent tokens | `gh api` REST endpoints |
+| Tag push or release API refused for the agent | session token limits | releases come from `.github/workflows/release.yml` on merge |
+| Grounding accepted "12" because of "2012" | substring matching | whole-number matching (#31) |
+
+## 8. Decisions log
+
+- **Design:** ADRs in `docs/adr/`.
+- **Process decisions taken with the author:**
+  - Jev is the primary decision model and GPT the comparison.
+  - New Supabase project plus a Vercel deploy.
+  - AI pre-annotation is disclosed and verified by the author.
+  - Simulated users are reported separately.
+  - One PR per feature; agent branch prefix.
+  - Releases are published by a workflow.
+  - Sigma.js for the graph; light and dark themes; all four scenarios.
+- **Requirements:** `docs/requirements.md`. **Traceability:** `docs/traceability.md`.
+- **Course reflection on agent use:** `docs/agentic-development.md`.

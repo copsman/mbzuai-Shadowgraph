@@ -14,6 +14,8 @@ export default tseslint.config(
       "data/**",
       "report/build/**",
       "playwright-report/**",
+      ".claude/skills/**",
+      ".agents/**",
     ],
   },
   js.configs.recommended,
