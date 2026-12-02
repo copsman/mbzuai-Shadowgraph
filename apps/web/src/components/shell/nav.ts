@@ -3,6 +3,7 @@ import {
   LayoutDashboard,
   LifeBuoy,
   MessageSquareText,
+  Network,
   Search,
   Users,
   type LucideIcon,
@@ -40,6 +41,13 @@ export const NAV: NavGroup[] = [
         icon: Search,
         description: "Find files by title, author, organization or software",
         keywords: ["find", "files", "documents"],
+      },
+      {
+        href: "/graph",
+        label: "Link analysis",
+        icon: Network,
+        description: "Interactive graph: expand, filter, find paths, AI insights",
+        keywords: ["graph", "network", "links", "path", "connections"],
       },
       {
         href: "/people",
@@ -97,6 +105,7 @@ const SECTION: Record<string, { label: string; href: string }> = {
   search: { label: "Search files", href: "/search" },
   files: { label: "Search files", href: "/search" },
   people: { label: "People", href: "/people" },
+  graph: { label: "Link analysis", href: "/graph" },
   hubs: { label: "Search files", href: "/search" },
   ask: { label: "Ask a question", href: "/ask" },
   study: { label: "User study", href: "/study" },
@@ -122,6 +131,7 @@ export function breadcrumbs(pathname: string): Crumb[] {
   const section = SECTION[parts[0]!];
   if (section) out.push({ label: section.label, href: section.href });
   if (parts[0] === "hubs" && parts[1]) out.push({ label: DETAIL[parts[1]] ?? "Hub" });
+  else if (parts[0] === "people" && parts[1] === "review") out.push({ label: "Review merges" });
   else if (parts.length > 1 && DETAIL[parts[0]!]) out.push({ label: DETAIL[parts[0]!]! });
   const last = out[out.length - 1]!;
   return [...out.slice(0, -1), { label: last.label }];

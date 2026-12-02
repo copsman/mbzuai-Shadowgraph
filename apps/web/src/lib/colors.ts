@@ -12,8 +12,11 @@ export function toHex(r: number, g: number, b: number): string {
 
 let ctx: CanvasRenderingContext2D | null | undefined;
 
-/** Any CSS colour → "#rrggbb" (via a 1×1 canvas, which converts wide-gamut colours to sRGB). */
-export function cssColorToHex(color: string, fallback = "#888888"): string {
+/**
+ * Any CSS colour → "#rrggbb" (via a 1×1 canvas, which converts wide-gamut colours to sRGB). Translucent colours are
+ * composited over `over` (the page background), because WebGL renderers draw opaque colours.
+ */
+export function cssColorToHex(color: string, fallback = "#888888", over?: string): string {
   if (typeof document === "undefined") return fallback;
   if (ctx === undefined) {
     const c = document.createElement("canvas");
@@ -26,6 +29,10 @@ export function cssColorToHex(color: string, fallback = "#888888"): string {
   }
   if (!ctx || !color) return fallback;
   ctx.clearRect(0, 0, 1, 1);
+  if (over) {
+    ctx.fillStyle = over;
+    ctx.fillRect(0, 0, 1, 1);
+  }
   ctx.fillStyle = "#000";
   ctx.fillStyle = color;
   ctx.fillRect(0, 0, 1, 1);
@@ -40,8 +47,9 @@ export function themeColors<K extends string>(
 ): Record<K, string> {
   const out = {} as Record<K, string>;
   const style = typeof document === "undefined" ? null : getComputedStyle(document.documentElement);
+  const bg = style?.getPropertyValue("--background").trim() || undefined;
   for (const [k, v] of Object.entries(tokens) as [K, string][]) {
-    out[k] = cssColorToHex(style?.getPropertyValue(v).trim() ?? "", fallback);
+    out[k] = cssColorToHex(style?.getPropertyValue(v).trim() ?? "", fallback, bg);
   }
   return out;
 }

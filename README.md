@@ -114,11 +114,18 @@ Main workflow:
 2. **Search files** (text, category, type) or press **Ctrl/⌘ + K** to jump to any page, file or person.
 3. Open a **file** (metadata, flags, work session, connections with their evidence), then a **person** (name
    variants merged by identity resolution; also listed under **People**).
-4. Explore the **2-hop graph** and click a link to see the fields behind it (and an optional plain-English
-   explanation).
+4. **Open in link analysis** (`/graph`):
+   - expand items, filter by link type and time;
+   - find the path between two items;
+   - colour by group, size by bridges;
+   - let AI explain the view or rank people for a question.
+   
+   Click any link to see the fields behind it, and an optional plain-English explanation.
 5. **Ask** a question in plain English (the SQL and the records are always shown).
 
 The interface has light, dark and system themes and works at phone width; **Help** is the operator guide.
+**People → Review uncertain merges** lets an analyst accept or reject merges the model was unsure about; the next
+`pnpm sg identities` run follows those decisions.
 `/study` is the facilitator page for the user study ([protocol](docs/user-study-protocol.md)).
 
 ### 3. Re-extract from raw Govdocs1 files (optional, ≈6 GB download)

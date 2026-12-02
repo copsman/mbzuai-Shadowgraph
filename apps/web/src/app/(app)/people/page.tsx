@@ -5,6 +5,7 @@ import { EmptyState } from "@/components/EmptyState";
 import { PageHeader } from "@/components/PageHeader";
 import { Pager } from "@/components/Pager";
 import { Badge } from "@/components/ui/badge";
+import { UserCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -49,6 +50,13 @@ export default async function PeoplePage({
       <PageHeader
         title="People"
         description="Every person behind the files. Spellings such as “jsmith”, “J. Smith” and “Smith, John” are merged into one identity by identity resolution."
+        actions={
+          <Button asChild variant="outline">
+            <Link href="/people/review">
+              <UserCheck className="size-4" aria-hidden /> Review uncertain merges
+            </Link>
+          </Button>
+        }
       />
       <Card className="mb-4 py-4">
         <CardContent className="px-4">
