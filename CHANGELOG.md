@@ -3,6 +3,8 @@
 All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
+
+## [1.1.0] — 2026-12-02
 ### Added
 - Repository conventions: branch rule that marks agent work (`<agent>/<type>/<topic>`), Conventional Commit PR
   titles, author labels, issue and PR templates, `CONTRIBUTING.md`.

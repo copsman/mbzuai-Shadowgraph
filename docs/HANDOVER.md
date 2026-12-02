@@ -8,7 +8,7 @@ _Last updated: 2 Dec 2026, during v1.1 work (deadline: final submission 5 Dec 20
 
 ## 1. State in one minute
 
-- **v1.0.0 (MVP)** is complete and deployed at https://shadowgraph-blond.vercel.app (login required).
+- **v1.1.0** (modern UI, link-analysis workspace with AI, agent tooling) is released. **v1.0.0 (MVP)** was complete and deployed at https://shadowgraph-blond.vercel.app (login required).
   - Vercel project `shadowgraph`, region fra1, deploys `main`.
   - Supabase project ref `vjthzcxnaobgonciolss`, eu-central-1.
 - **Data:** 19,726 Govdocs1 files (threads 000–019), 99.1% parsed, 19,569 edges, 6,269 identities.
