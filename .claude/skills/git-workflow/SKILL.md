@@ -46,7 +46,7 @@ gh api repos/copsman/mbzuai-Shadowgraph/pulls -f title="feat(graph): …" -f hea
 ## 5. CI and the Vercel deployment, then merge
 
 ```bash
-pnpm repo:merge-ready <n>          # check runs AND commit statuses; exit 0 only when everything succeeded
+pnpm repo:merge-ready <n>          # check runs, commit statuses AND no merge conflicts; exit 0 only when all pass
 gh api -X PUT repos/copsman/mbzuai-Shadowgraph/pulls/<n>/merge -f merge_method=merge
 ```
 

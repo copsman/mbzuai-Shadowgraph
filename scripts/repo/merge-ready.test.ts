@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mergeReadiness, readPrSignals } from "./merge-ready";
+import { mergeReadiness, pullProblems, readPrSignals } from "./merge-ready";
 
 const ok = [
   { name: "test", status: "completed", conclusion: "success" },
@@ -75,12 +75,42 @@ describe("superseded runs", () => {
   });
 });
 
+describe("the pull request itself", () => {
+  const open = { state: "open", merged: false, mergeable: true, mergeable_state: "clean" };
+  it("blocks a PR with a merge conflict even when every signal is green (the #71 miss)", () => {
+    const dirty = { ...open, mergeable: false, mergeable_state: "dirty" };
+    const r = mergeReadiness(ok, [vercel("success")], undefined, dirty);
+    expect(r.ready).toBe(false);
+    expect(r.problems).toEqual([
+      "the branch has merge conflicts with its base: merge the base in and resolve them",
+    ]);
+  });
+  it("waits while GitHub is still computing mergeability, and refuses a closed or merged PR", () => {
+    expect(pullProblems({ ...open, mergeable: null, mergeable_state: "unknown" })).toEqual([
+      "GitHub has not computed mergeability yet: run this again in a moment",
+    ]);
+    expect(pullProblems({ ...open, state: "closed", merged: true })).toEqual([
+      "the PR is already merged",
+    ]);
+    expect(pullProblems({ ...open, state: "closed" })).toEqual(["the PR is closed"]);
+  });
+  it("accepts an open, conflict-free PR, including one that is only behind its base", () => {
+    expect(pullProblems(open)).toEqual([]);
+    expect(pullProblems({ ...open, mergeable_state: "behind" })).toEqual([]);
+    expect(mergeReadiness(ok, [vercel("success")], undefined, open)).toEqual({
+      ready: true,
+      problems: [],
+    });
+  });
+});
+
 describe("readPrSignals", () => {
   // what `gh api … --jq '[expr]'` prints: JSON arrays (a bare `.head.sha` would print an unquoted string)
   const fakeGh = (args: string[]) => {
     const [, path, , jq] = args;
     expect(jq!.startsWith("[")).toBe(true);
-    if (path!.endsWith("/pulls/55")) return '["abc1234def"]\n';
+    if (path!.endsWith("/pulls/55"))
+      return '[{"sha":"abc1234def","state":"open","merged":false,"mergeable":false,"mergeable_state":"dirty"}]\n';
     if (path!.includes("/check-runs"))
       return '[[{"name":"test","status":"completed","conclusion":"success"}]]\n';
     return '[[{"context":"Vercel","state":"pending","description":"Building"}]]\n';
@@ -91,5 +121,11 @@ describe("readPrSignals", () => {
     expect(r.checks).toEqual([{ name: "test", status: "completed", conclusion: "success" }]);
     expect(r.statuses).toEqual([{ context: "Vercel", state: "pending", description: "Building" }]);
     expect(mergeReadiness(r.checks, r.statuses).ready).toBe(false);
+    expect(r.pull).toEqual({
+      state: "open",
+      merged: false,
+      mergeable: false,
+      mergeable_state: "dirty",
+    });
   });
 });
