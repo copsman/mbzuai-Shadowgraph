@@ -18,6 +18,14 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
   - **Cases:** save any result with notes (migration 005, `cases` with RLS), reopen it under `/cases/[id]`, and
     print a report (`/cases/[id]/report`).
   - The Overview gets "Start an investigation" cards; the sidebar gets **Investigations**.
+- **v1.2 feature benchmarks** (post-hoc criteria committed before the runs; `docs/evaluation.md`):
+  - attribution (`eval-attribution`): top 5 54%, and it beats the frequency baseline on top 1 (40% vs 15%);
+  - synthetic leak trace (`eval-leak`): source in the top 5 at 100% / 100% / 82% across the three difficulty
+    levels;
+  - grounding of the new AI text (`eval-graph-ai`, with a `--confirm` fresh sample): 90.0% and 92.0%, which
+    misses the 95% target;
+  - simulated-user round 3 on the new features (labelled simulated);
+  - axe scans now also cover `/graph`, `/people/review` and the investigation pages in dark mode.
 ### Fixed
 - Inactive tabs and empty picker lists failed axe contrast and ARIA checks (found by the new scenario e2e tests).
 - `normalizeName` was not idempotent for values that become a bare address only after cleaning (`"0@0 !"`).
@@ -27,6 +35,13 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 - Production logged `ENOENT … libpg-query.wasm` on the person-footprint and tampering pages (#58). Importing
   `@sg/ai` loaded the SQL parser, whose WASM file Vercel ships only with `/api/ask`. The parser now loads when a
   query is validated, and a regression test checks this.
+- "Who wrote this" dropped relevant candidates: `authorCandidates` cut its candidates by file id, not by
+  relevance. Found on the attribution development sample.
+- The grounding check rejected faithful text:
+  - quoted version strings such as "DC260 (V01.00)";
+  - scores written as one-decimal percentages (88.5%).
+
+  In production, about 90% of AI case summaries were replaced by the template. Found by the grounding benchmark.
 
 ## [1.1.0] — 2026-12-02
 ### Added

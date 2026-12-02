@@ -181,6 +181,26 @@ pnpm eval:gate                                # regression gate used in CI
 | `eval-perf`, `eval-ablation` | neighbourhood/search latency; hub vs all-pairs edges; generic-filter share |
 | `eval-latency` | live latency and cost per model call (needs keys; not replayable by design) |
 | `eval-study` | real user-study sessions (time, correctness, SUS) |
+| `eval-attribution` *(v1.2, post-hoc)* | "Who wrote this?" with the author hidden: evidence scorer vs frequency baseline, top-1/top-5 (100 test files, 50 dev) |
+| `eval-leak` *(v1.2, post-hoc)* | synthetic leaked copies at three difficulty levels: source in top 5, author in top 3, vs a title-only baseline |
+| `eval-graph-ai` *(v1.2, post-hoc)* | grounding of raw model output for graph explanations and case summaries; `--confirm` = fresh confirmation sample |
+
+**v1.2 feature results (post-hoc criteria committed before the runs; test samples run once):**
+
+| Benchmark | Result | Criterion | |
+|---|---|---|---|
+| Attribution: evidence scorer, top 5 | 54% [44%, 63%] | ≥ 50% | met |
+| Attribution: scorer vs baseline, top 1 | 40% vs 15%, McNemar p < 0.0001 | beats the baseline | met |
+| Leak trace A / B: source in top 5 | 100% / 100% | ≥ 90% / ≥ 70% | met |
+| Leak trace A: author in top 3 | 100% (34/34) | ≥ 70% | met |
+| Leak trace C, reported only | 82% (title-only baseline 86%, p = 0.63) | — | — |
+| Grounding of graph explanations: first run → fixed checker → fresh sample | 93.3% → 100% → **90.0%** | ≥ 95% | **not met** |
+| Grounding of case summaries: first run → fixed checker → fresh sample | 10% → 96% → **92.0%** | ≥ 95% | **not met** |
+| Accessibility (axe): serious or critical violations | 0 on 17 pages, light and dark | 0 | met |
+
+The first grounding run exposed two checker defects (version strings, one-decimal percentages), which are fixed
+with tests. The fresh sample shows the remaining failures: derived counts and changed quotation marks, with no
+invented names or facts. Details: [`docs/evaluation.md`](docs/evaluation.md#v12-results).
 
 Method details, label provenance and limitations: [`docs/evaluation.md`](docs/evaluation.md). Requirement → test →
 metric mapping: [`docs/traceability.md`](docs/traceability.md).

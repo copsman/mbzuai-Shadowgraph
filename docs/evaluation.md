@@ -93,9 +93,99 @@ any of these benchmarks ran. Samples are drawn with fixed seeds by `eval/scripts
 Every page, in light and dark mode, must have 0 serious or critical axe violations. The end-to-end suite enforces
 this on every pull request. The report gives the number of pages scanned.
 
+## v1.2 results
+
+All of these are **post-hoc**. The criteria and protocol above were committed (`bd1a113`) before any of these
+benchmarks ran. The order of work is visible in the git history:
+1. dev runs;
+2. a fix found on dev (`9dda008`);
+3. the test runs, once (`9c0ef0a`);
+4. the checker fixes (`2c7dd61`);
+5. the confirmation (`fb6045b`).
+
+### Attribution (US-21)
+- **Development sample (n = 50).**
+  - 21 files hit the 600-candidate cap of `authorCandidates`, which kept the lowest file ids. 13 of the 20 misses
+    were among them.
+  - Candidates are now ordered by relevance before the cap: organization, day, title words, then software.
+  - Dev top-5 went from 60% to 64%; top-1 stayed at 48%.
+  - This was the only change made from the development sample.
+- **Test sample (n = 100), run once:**
+
+  | System | Top 1 | Top 5 |
+  |---|---|---|
+  | Evidence scorer (`rankAuthors`) | 40% [30.9, 49.8] | 54% [44.3, 63.4] |
+  | Frequency baseline | 15% [9.3, 23.3] | 32% [23.7, 41.7] |
+
+  - Paired top-1: 25 files are right only with the scorer and 0 only with the baseline (exact McNemar
+    p < 0.0001).
+  - 1% of the files had no candidate.
+  - **Both criteria are met.**
+- **Reading the result.** About half the time the true author is among the five suggestions, and the scorer
+  clearly beats "the most prolific author in the same organization and software". For 46% of files the author is
+  not in the top 5, because metadata alone (organization, software, time, title) often cannot single a person
+  out. This is why the page presents leads, not answers.
+
+### Leak trace (US-20; synthetic leaks, n = 50 per level)
+| Level | Source in top 1 | Source in top 5 | Title-only baseline, top 5 | McNemar p | Author in top 3 |
+|---|---|---|---|---|---|
+| A: title kept | 98% | **100%** | 98% | 1.00 | **100%** (34/34) |
+| B: title perturbed | 96% | **100%** | 86% | 0.016 | 100% (34/34) |
+| C: B without organization and time | 78% | 82% | 86% | 0.63 | 79% (27/34) |
+
+- The criteria for A and B are **met**.
+- At level C, the trace is slightly below the title-only baseline (not significant). With no organization or time
+  left, its extra evidence (same software) can promote other files above the source. This is reported, not
+  tuned.
+- The leaks are synthetic, so real copies may change metadata in other ways.
+
+### Grounding of the new AI text (US-17, US-20 – US-24)
+| Run | Graph explanations | Case summaries |
+|---|---|---|
+| 1. First run, test sample, checker v1 | 28/30 = 93.3% | 5/50 = 10.0% |
+| 2. Same recorded outputs, checker v2 | 30/30 = 100% | 48/50 = 96.0% |
+| 3. Fresh confirmation sample, checker v2 | **27/30 = 90.0%** [74.4, 96.5] | **23/25 = 92.0%** [75.0, 97.8] |
+
+- **Run 1** exposed two defects in the grounding check, not in the model:
+  - The "00" of an exactly quoted version string, e.g. "DC260 (V01.00)", counted as an unsupported number.
+  - Scores written as one-decimal percentages (88.5%, 75.0%) were rejected, although the pre-registered rule
+    allows percentages.
+
+  In production, the second defect replaced about 90% of AI case summaries with the template. Both are fixed,
+  with regression tests (`2c7dd61`).
+- **Run 2:** the corrected check on the same outputs is optimistic, because the fix was made after seeing those
+  outputs.
+- **Run 3, the honest estimate:** a fresh sample that no grounding benchmark had used, with the checker unchanged
+  after it. **Both stay below the 95% criterion: not met.**
+  - The 5 failures: 2 derived but correct counts ("those 2 items" = 1 file + 1 software item), 2 changed quotation
+    marks inside quoted evidence, and 1 checker false positive ("p.16,22" in a quoted title).
+  - None invents a name or a fact.
+  - In the app, ungrounded text always falls back to the template, so users see only grounded text or the
+    template.
+- **Group names:** 32 of 32 names proposed by the model passed `groupNameGrounded`.
+- **Effect on v1.0 metrics.** The same check also scores the v1.0 Ask summaries and edge explanations. With
+  checker v2, they rise from 96.6% to 100% and from 96.7% to 100%. Each item that flipped quotes a camera version
+  string exactly (M03 "DC260 (V01.00)", EX018 "(V05.32)"). The originally reported values already met the 95%
+  target; both values are reported.
+
+### Accessibility
+- **Pages scanned:** 17, in light and dark mode, with 0 serious or critical axe violations. They are:
+  - the login page;
+  - Overview, Search, a file, People, a person, a software hub, Ask, Help, the study page;
+  - the link-analysis workspace and the review queue;
+  - the investigations hub and its four playbooks.
+- A saved case report and a footprint result are scanned as well.
+- `/graph` and `/people/review` were added to the scans in this release. They had been listed as scanned without
+  being scanned.
+
 ## Limitations
 - AI-assisted labels, although verified by the author, may share annotator biases; inter-annotator κ is reported.
 - The identity test sample is imbalanced (7 "same" of 99): accuracy is dominated by the majority class, so F1 and
   McNemar tests are reported alongside.
 - Categorization from metadata alone tops out around 72% for every system (content would be needed for HTML/TXT pages).
 - The user study is small (3–5 people) and indicative only.
+- v1.2 benchmarks:
+  - The leaks are synthetic.
+  - Attribution is measured only on authors with at least two files, since no metadata method can attribute a
+    one-off author.
+  - The grounding check is lexical: it catches invented names and numbers, not wrong but literal statements.

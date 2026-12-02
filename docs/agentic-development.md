@@ -59,6 +59,8 @@ agents as part of software engineering, so this note records:
 | The agent merged two PRs whose Vercel deployment had failed; CI was green | the user, looking at Vercel | `pnpm repo:merge-ready` checks commit statuses as well as check runs; merging requires READY (#55) |
 | A page logged a missing-WASM error in production only; local builds have every file | the post-merge check of Vercel runtime errors (added after the incident above) | lazy parser import plus a regression test (#58); the deploy skill now explains how Vercel bundles each route |
 | A random property test (`normalizeName` idempotency) failed one build in many | the property test itself, on a new random seed | fixed with a regression test for the shrunk counterexample; flaky-looking failures are investigated, not re-run |
+| Two defects in the grounding check rejected faithful AI text; in production, about 90% of case summaries fell back to the template | the post-hoc grounding benchmark, run on the recorded model outputs | checker fixed with regression tests; first-run numbers kept, and a fresh confirmation sample reported (90–92%, a miss) instead of the optimistic corrected rerun |
+| `/graph` and `/people/review` were listed as accessibility-scanned but were not | writing up the v1.2 accessibility results | both pages added to the light and dark axe scans |
 | Agent tokens could not create tags or releases | GitHub API refusal | releases moved into a repository workflow, which is better practice anyway |
 
 ## Lessons
@@ -71,5 +73,8 @@ agents as part of software engineering, so this note records:
   implementing session had missed.
 - **Integrity has to be designed in.** AI-produced labels and simulated users are useful, but only when they
   are disclosed, verified by a person and kept apart from human data.
+- **Measure the measuring tool.** The first grounding run "failed" mostly because the checker was wrong. Fixing
+  the checker and then reporting the same sample would have looked like success. Keeping the first numbers and
+  confirming on fresh data kept the result honest.
 - **Write the knowledge down for the next agent.** `AGENTS.md`, the skills and this handover replace chat
   history that the next session will not have.
