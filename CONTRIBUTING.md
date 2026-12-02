@@ -38,7 +38,8 @@ The **Conventions** check fails a pull request whose branch breaks the rule, and
   (component tests in `apps/web/test`, Playwright e2e in `tests/e2e`). The **Conventions** check fails otherwise;
   there is no opt-out label.
 - A bug fix includes a regression test that fails before the fix.
-- **Tests run before any build**: `pnpm build` and the Vercel build command run the unit tests first, CI builds the
+- **Tests run before any build**: `pnpm build` and the Vercel build command run the unit tests first (always in
+  test mode, even when the build sets `NODE_ENV=production`; CI repeats them that way), CI builds the
   web app only after lint, typecheck, unit, integration and evaluation-replay steps have passed, and the
   `pre-push` git hook runs `pnpm check` before every push (enabled automatically by `pnpm install`).
 - Coverage gate: ≥80% lines on `packages/core` and `packages/ai`.
@@ -48,7 +49,11 @@ The **Conventions** check fails a pull request whose branch breaks the rule, and
 1. Open an issue (templates: requirement, feature, bug) or pick one from the board.
 2. Branch from `main` using the rule above.
 3. Open a PR using the template; link the issue with `Closes #n` (the issue moves to *In review*).
-4. Required checks: **CI / test** and **Conventions / conventions**. Merge with a merge commit once both are green.
+4. Required before merging:
+   - **CI / test** and **Conventions / conventions** (check runs);
+   - the **Vercel** deployment (a commit status).
+   
+   `pnpm repo:merge-ready <pr>` checks all three. Merge with a merge commit.
 5. Branches are kept after merge for history.
 
 ## 5. Roadmap and kanban

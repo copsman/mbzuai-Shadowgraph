@@ -42,7 +42,8 @@
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
     "repo:board": "tsx scripts/repo/update-board.ts",
     "release:dry-run": "tsx scripts/repo/publish-releases.ts --dry-run",
-    "release:draft": "tsx scripts/repo/publish-releases.ts --draft"
+    "release:draft": "tsx scripts/repo/publish-releases.ts --draft",
+    "repo:merge-ready": "tsx scripts/repo/merge-ready.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
