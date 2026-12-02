@@ -1,0 +1,35 @@
+name: Release
+
+# Publishes a tag + GitHub release for every docs/releases/vX.Y.Z.md that has no release yet.
+# A release is cut by merging a "release" PR that adds the notes file (see CONTRIBUTING.md → Releases).
+on:
+  push:
+    branches: [main]
+    paths: ["docs/releases/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Unit tests of the release tooling
+        run: pnpm vitest run --project unit scripts/repo
+      - name: Publish missing releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm tsx scripts/repo/publish-releases.ts
