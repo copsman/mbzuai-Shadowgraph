@@ -131,6 +131,21 @@ describe("who wrote this", () => {
   });
 });
 
+describe("author candidates under the cap", () => {
+  it("keeps the most relevant files when the cap is reached, not the lowest ids (regression)", async () => {
+    await withCollection(async (tx, id) => {
+      // f1–f4 share only the software; f5 (highest id) shares the organization and a title word
+      const target = { title: "Telescope plan", company: "NASA", software: "Microsoft Word 10" };
+      expect(
+        (await authorCandidates(tx, { ...target, software: "adobe photoshop 7" })).length,
+      ).toBe(1);
+      const files = await authorCandidates(tx, target, 1);
+      expect(files.map((f) => f.file_id)).toEqual([id.f5]);
+      expect((await authorCandidates(tx, target)).length).toBe(5);
+    });
+  });
+});
+
 describe("footprint and tampering", () => {
   it("lists a person's files, collaborators by editing and by work session, and flags", async () => {
     await withCollection(async (tx, id) => {

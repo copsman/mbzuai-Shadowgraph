@@ -134,19 +134,24 @@ export async function authorCandidates(
   const words = titleWords(t.title).map(like);
   const day = t.created_at ? new Date(t.created_at) : null;
   const dayOk = day && !Number.isNaN(day.getTime());
+  const sameOrg = t.company
+    ? sql`lower(f.company) = ${t.company.trim().toLowerCase()}`
+    : sql`false`;
+  const sameSw = sw ? sql`f.software = ${sw}` : sql`false`;
+  const titleHit = words.length ? sql`f.title ilike any(${words})` : sql`false`;
+  const sameDay = dayOk
+    ? sql`f.created_at between ${new Date(day!.getTime() - 86_400_000)} and ${new Date(day!.getTime() + 86_400_000)}`
+    : sql`false`;
   const rows = await sql<(Omit<AuthoredFile, "created_at"> & { created_at: Date | null })[]>`
     select f.id::int as file_id, f.title, f.company, f.software, f.created_at,
            p.identity_id::int as identity_id, coalesce(i.display_name, p.display_name) as name, p.is_generic as generic
     from files f
     join edges e on e.src_type = 'file' and e.src_id = f.id and e.rule = 'authored_by'
     join persons p on p.id = e.dst_id left join identities i on i.id = p.identity_id
-    where p.identity_id is not null and f.id <> ${t.id ?? -1} and (
-      ${t.company ? sql`lower(f.company) = ${t.company.trim().toLowerCase()}` : sql`false`}
-      or ${sw ? sql`f.software = ${sw}` : sql`false`}
-      or ${words.length ? sql`f.title ilike any(${words})` : sql`false`}
-      or ${dayOk ? sql`f.created_at between ${new Date(day!.getTime() - 86_400_000)} and ${new Date(day!.getTime() + 86_400_000)}` : sql`false`}
-    )
-    order by f.id limit ${limit}`;
+    where p.identity_id is not null and f.id <> ${t.id ?? -1} and (${sameOrg} or ${sameSw} or ${titleHit} or ${sameDay})
+    -- most relevant first, so the cap drops the weakest candidates (it used to drop by file id: #27 dev analysis)
+    order by (${sameOrg})::int * 4 + (${sameDay})::int * 2 + (${titleHit})::int * 2 + (${sameSw})::int desc, f.id
+    limit ${limit}`;
   return rows.map((r) => ({ ...r, created_at: iso(r.created_at) }));
 }
 
