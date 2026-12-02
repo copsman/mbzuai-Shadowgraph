@@ -23,9 +23,14 @@ export interface Lead<T> {
   evidence: EvidenceItem[];
 }
 
-/** Collects evidence per key and ranks keys by combined score (ties: more evidence, then key). */
+/**
+ * Collects evidence per key and ranks keys by combined score. Ties: more evidence, then `tie(item)` (for people:
+ * the name, because identity ids change when the graph is rebuilt), then the key.
+ */
 export class EvidenceBoard<T> {
   private map = new Map<string, { item: T; evidence: EvidenceItem[] }>();
+
+  constructor(private readonly tie: (item: T) => string = () => "") {}
 
   add(key: string, item: T, e: EvidenceItem) {
     const cur = this.map.get(key) ?? { item, evidence: [] };
@@ -43,11 +48,17 @@ export class EvidenceBoard<T> {
         key,
         item: v.item,
         score: noisyOr(v.evidence.map((e) => e.weight)),
-        evidence: [...v.evidence].sort((a, b) => b.weight - a.weight),
+        evidence: [...v.evidence].sort(
+          (a, b) =>
+            b.weight - a.weight || a.kind.localeCompare(b.kind) || a.text.localeCompare(b.text),
+        ),
       }))
       .sort(
         (a, b) =>
-          b.score - a.score || b.evidence.length - a.evidence.length || a.key.localeCompare(b.key),
+          b.score - a.score ||
+          b.evidence.length - a.evidence.length ||
+          this.tie(a.item).localeCompare(this.tie(b.item)) ||
+          a.key.localeCompare(b.key),
       )
       .slice(0, limit)
       .map(({ key: _key, ...rest }) => rest);

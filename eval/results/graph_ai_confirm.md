@@ -6,7 +6,7 @@ In the app, an ungrounded text is replaced by the template.
 | Text | Model outputs | Grounded | Rate [95% CI] |
 |---|---|---|---|
 | Graph explanations (30 views, seed 20261207) | 30 | 27 | 90.0% [74.4%, 96.5%] |
-| Case summaries (25 level-A leak traces, seed 20261204) | 25 | 23 | 92.0% [75.0%, 97.8%] |
+| Case summaries (25 level-A leak traces, seed 20261204) | 25 | 24 | 96.0% [80.5%, 99.3%] |
 
 Group names proposed by the model and accepted by `groupNameGrounded`: 15/15
 (100.0%); the others fall back to template names.
@@ -16,5 +16,4 @@ Group names proposed by the model and accepted by `groupNameGrounded`: 15/15
 - file 1836: unsupported `16,22`
 - file 5440: unsupported `2`
 - file 7686: unsupported `2`
-- file 3109: unsupported `same organization ‘USGS’`, `same software ‘microsoft word 9’`, `author of ‘Visual Identity Paragraph Style Template (Draft)’ (source score 0.90)`
-- file 18485: unsupported `author of ‘Lead in Pharmaceutical Products Background and Introduction’`
+- file 14549: unsupported `same software ‘adobe indesign cs3’`

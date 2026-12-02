@@ -93,7 +93,7 @@ export function rankAuthors(
   files: AuthoredFile[],
   limit = 10,
 ): Lead<{ identity_id: number; name: string }>[] {
-  const board = new EvidenceBoard<{ identity_id: number; name: string }>();
+  const board = new EvidenceBoard<{ identity_id: number; name: string }>((p) => p.name);
   for (const f of files) {
     if (f.generic || (t.id !== undefined && f.file_id === t.id)) continue;
     // per person, each kind of evidence counts once per file but up to 3 files add up
@@ -118,6 +118,6 @@ export function frequencyBaseline(t: TargetFile, files: AuthoredFile[], limit = 
     counts.set(f.identity_id, c);
   }
   return [...counts.values()]
-    .sort((a, b) => b.n - a.n || a.identity_id - b.identity_id)
+    .sort((a, b) => b.n - a.n || a.name.localeCompare(b.name) || a.identity_id - b.identity_id)
     .slice(0, limit);
 }

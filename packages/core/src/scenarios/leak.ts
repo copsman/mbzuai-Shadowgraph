@@ -186,10 +186,15 @@ export function traceLeak(
       });
     else {
       cur.files.add(p.file_id);
-      if (src.score > cur.best.score) cur.best = src;
+      // equal scores: the lower file id, so the result never depends on the order rows arrive in
+      if (
+        src.score > cur.best.score ||
+        (src.score === cur.best.score && src.item.id < cur.best.item.id)
+      )
+        cur.best = src;
     }
   }
-  const suspects = new EvidenceBoard<{ identity_id: number; name: string }>();
+  const suspects = new EvidenceBoard<{ identity_id: number; name: string }>((p) => p.name);
   for (const r of roles.values()) {
     const what = r.role === "author" ? "author" : "last editor";
     const n = r.files.size;

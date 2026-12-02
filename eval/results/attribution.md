@@ -6,7 +6,7 @@
 | System | Correct | Rate [95% CI] |
 |---|---|---|
 | Evidence scorer, top-1 | 40/100 | 40.0% [30.9%, 49.8%] |
-| Evidence scorer, top-5 | 54/100 | 54.0% [44.3%, 63.4%] |
+| Evidence scorer, top-5 | 53/100 | 53.0% [43.3%, 62.5%] |
 | Frequency baseline, top-1 | 15/100 | 15.0% [9.3%, 23.3%] |
 | Frequency baseline, top-5 | 32/100 | 32.0% [23.7%, 41.7%] |
 
