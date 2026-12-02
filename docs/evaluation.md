@@ -139,6 +139,40 @@ changed and were recorded once. Attribution top-5 moved from 54% to 53%: one aut
 - **Tool limitation, not an app defect.** The persona tool's `links` command listed only links inside `main`, so
   the sidebar (Help, People, Link analysis) was invisible to it. It is fixed before the next round.
 
+### Simulated users, round 4 (fresh agent personas, after the fixes)
+- **Setup.**
+  - Three new personas: an auditor, a help-desk technician and a legal assistant.
+  - Same tasks, answers and Latin-square orders as round 3, on a build with the round-3 fixes (#60–#62).
+  - **One difference in the instructions:** the prompt added "where the app offers a tool made for the task, try
+    to use it". All three round-3 personas had gone to the wizards without it.
+
+| Task | Round 3: used the feature | Round 4: used the feature | Round 4: the answer came from the feature | Median time, round 3 → 4 |
+|---|---|---|---|---|
+| W1 who wrote this | 0/3 | **3/3** | 3/3 | 123 s → **18 s** |
+| L1 leak trace | 0/3 | 3/3 pressed "Trace the leak" | **1/3** | 124 s → 80 s |
+| P1 link path | 0/3 (page not reached) | 0/3 (page reached 3/3) | 0/3 | 13 s → 133 s |
+| Q1 Ask | 3/3 | 3/3 | 3/3 | 14 s → 10 s |
+
+- **Answers.** All 12 were correct again.
+- **Leak trace.** One persona traced from a description ("Describe it"). Two picked the *original* file as "what
+  leaked"; the trace correctly leaves that file out, so it found nothing.
+- **New findings, fixed in the same PR with regression tests:**
+  - The leak timeline showed "undefined": `leakTimeline` dropped the file name, a bug since v1.2's scenarios.
+  - Step 1 now says to choose the leaked document itself. An empty result after choosing a collection file points
+    to "Describe it".
+  - "Choose another" left the old results on screen.
+  - The Ask box had only a placeholder.
+  - The file search needed the exact phrase; every word now matches in any order.
+  - The date field did not say UTC.
+  - Author evidence repeated "same software" without saying which file.
+- **Persona-tool artifacts, fixed after the round:**
+  - `read` showed only `main`, so the command palette and the workspace's search popover were invisible.
+  - `click` took the first text match, so an intro sentence containing "describe it" swallowed the tab click.
+
+  The tool now prints open dialogs and popovers and clicks the control with that exact name first.
+- **Still open** (issues): starting a path by typing two names in link analysis; pre-filled clue fields; "% of
+  words" wording, which counts only significant words; generic accounts in author rankings.
+
 ### Accessibility
 Every page, in light and dark mode, must have 0 serious or critical axe violations. The end-to-end suite enforces
 this on every pull request. The report gives the number of pages scanned.

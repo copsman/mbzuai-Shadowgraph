@@ -96,7 +96,14 @@ export function AuthorFinder({ initial = null }: { initial?: Picked | null }) {
                 {picked.kind === "collection" ? "From the collection" : "Dropped file"}
               </Badge>
               <span className="font-medium break-all">{label}</span>
-              <Button variant="ghost" size="sm" onClick={() => setPicked(null)}>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setPicked(null);
+                  setRes(null);
+                }}
+              >
                 <ArrowLeft className="size-4" aria-hidden /> Choose another
               </Button>
             </div>

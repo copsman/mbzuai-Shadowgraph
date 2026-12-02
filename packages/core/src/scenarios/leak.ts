@@ -241,6 +241,7 @@ export function leakTimeline(sources: Lead<CandidateFile>[], max = 20) {
     .map((s) => ({
       at: s.item.created_at!,
       file_id: s.item.id,
+      file_name: s.item.file_name,
       label: label(s.item),
       score: s.score,
     }))

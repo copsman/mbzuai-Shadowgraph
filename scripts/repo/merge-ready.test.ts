@@ -42,6 +42,39 @@ describe("mergeReadiness", () => {
   });
 });
 
+describe("superseded runs", () => {
+  const conventions = (conclusion: string | null, status = "completed") => ({
+    name: "conventions",
+    status,
+    conclusion,
+  });
+  it("ignores a cancelled run when another run of the same check on the same commit was not cancelled (PR #64)", () => {
+    const test = { name: "test", status: "completed", conclusion: "success" };
+    expect(
+      mergeReadiness([test, conventions("cancelled"), conventions("success")], [vercel("success")]),
+    ).toEqual({
+      ready: true,
+      problems: [],
+    });
+  });
+  it("still blocks a cancelled check with no other run, and any real failure", () => {
+    const test = { name: "test", status: "completed", conclusion: "success" };
+    expect(mergeReadiness([test, conventions("cancelled")], [vercel("success")]).problems).toEqual([
+      'check "conventions" cancelled',
+    ]);
+    expect(
+      mergeReadiness([test, conventions("cancelled"), conventions("failure")], [vercel("success")])
+        .problems,
+    ).toEqual(['check "conventions" failure']);
+    expect(
+      mergeReadiness(
+        [test, conventions("cancelled"), conventions(null, "in_progress")],
+        [vercel("success")],
+      ).problems,
+    ).toEqual(['check "conventions" is in_progress']);
+  });
+});
+
 describe("readPrSignals", () => {
   // what `gh api … --jq '[expr]'` prints: JSON arrays (a bare `.head.sha` would print an unquoted string)
   const fakeGh = (args: string[]) => {

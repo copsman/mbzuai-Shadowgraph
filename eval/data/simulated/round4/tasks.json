@@ -1,0 +1,61 @@
+{
+  "round": "round4",
+  "label": "SIMULATED users (agent personas) on the v1.2 features, not human data",
+  "written": "same tasks and answers as round 3, copied after all three round-4 personas had finished",
+  "personas": {
+    "S16": "procurement auditor, reads on-screen instructions",
+    "S17": "IT help-desk technician, fast, keyboard and search",
+    "S18": "legal assistant, cautious, non-technical, prefers guided tools"
+  },
+  "tasks": [
+    {
+      "id": "L1",
+      "feature": "leak trace",
+      "feature_path": "/investigations/leak",
+      "prompt": "A leaked copy (no author) titled 'Exploration Spiral Acquisition Strategy final', organization ESMD, Microsoft PowerPoint, created 2003-03-13 ~20:36 UTC: find the original file and the person who most likely wrote it.",
+      "gold": [
+        [
+          "000727"
+        ],
+        [
+          "hecker"
+        ]
+      ]
+    },
+    {
+      "id": "W1",
+      "feature": "who wrote this",
+      "feature_path": "/investigations/author",
+      "prompt": "Who most likely wrote 003355.ppt?",
+      "gold": [
+        [
+          "mcfadden"
+        ]
+      ]
+    },
+    {
+      "id": "P1",
+      "feature": "link analysis",
+      "feature_path": "/graph",
+      "prompt": "How are Andrew Steele and David Beaty connected? Name the file that links them.",
+      "gold": [
+        [
+          "000677",
+          "astrobiology field laboratory"
+        ]
+      ]
+    },
+    {
+      "id": "Q1",
+      "feature": "ask",
+      "feature_path": "/ask",
+      "prompt": "How many PDF files were created in 2004?",
+      "gold": [
+        [
+          "493"
+        ]
+      ]
+    }
+  ],
+  "conditions": "Build with the round-3 fixes (#60 visible labels, #61 Describe it, #62 file-page actions). Difference from round 3: the persona prompt added 'Where the app offers a tool made for the task, try to use it.' Persona tool unchanged during the round (its dialog/popup and click fixes were made after it)."
+}

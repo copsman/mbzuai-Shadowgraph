@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Table,
   TableBody,
@@ -96,6 +97,8 @@ export function AskPanel({ initialQuestion = "" }: { initialQuestion?: string })
     <div className="flex flex-col gap-4">
       <Card className="py-4">
         <CardContent className="space-y-3 px-4">
+          {/* a visible label, not only a placeholder (simulated users, round 4) */}
+          <Label htmlFor="ask-question">Your question in plain English</Label>
           <form
             className="flex flex-col gap-2 sm:flex-row"
             onSubmit={(e) => {
@@ -104,10 +107,10 @@ export function AskPanel({ initialQuestion = "" }: { initialQuestion?: string })
             }}
           >
             <Input
+              id="ask-question"
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="e.g. Which files did people named Peterson write?"
-              aria-label="question"
               maxLength={500}
               className="h-10"
             />

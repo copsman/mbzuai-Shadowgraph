@@ -26,11 +26,18 @@ async function page() {
 }
 async function show(p) {
   await p.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+  // dialogs and popovers render outside <main>; round 4 personas could not see the command palette or the
+  // workspace's search popover, so open ones are printed too
+  const overlay = await p
+    .locator('[role="dialog"]:visible, [data-radix-popper-content-wrapper]:visible')
+    .allInnerTexts()
+    .catch(() => []);
   const text = (
-    await p
+    (await p
       .locator("main")
       .innerText()
-      .catch(() => p.locator("body").innerText())
+      .catch(() => p.locator("body").innerText())) +
+    (overlay.length ? `\n\n[open dialog or popup]\n${overlay.join("\n---\n")}` : "")
   ).replace(/\n{3,}/g, "\n\n");
   console.log(
     `URL: ${p.url().replace(BASE, "")}\n${text.slice(0, 3500)}${text.length > 3500 ? "\n…(truncated)" : ""}`,
@@ -58,9 +65,19 @@ async function show(p) {
   const { b, p } = await page();
   try {
     if (cmd === "open") await p.goto(BASE + (args[0] || "/"));
-    else if (cmd === "click")
-      await p.getByText(args.join(" "), { exact: false }).first().click({ timeout: 8000 });
-    else if (cmd === "fill")
+    else if (cmd === "click") {
+      // a control whose name is exactly the text wins over the first text match (round 4: an intro sentence
+      // containing "describe it" swallowed clicks meant for the "Describe it" tab)
+      const name = args.join(" ");
+      const control = p
+        .getByRole("button", { name, exact: true })
+        .or(p.getByRole("tab", { name, exact: true }))
+        .or(p.getByRole("link", { name, exact: true }))
+        .or(p.getByRole("option", { name, exact: true }))
+        .or(p.getByRole("menuitem", { name, exact: true }));
+      if (await control.count()) await control.first().click({ timeout: 8000 });
+      else await p.getByText(name, { exact: false }).first().click({ timeout: 8000 });
+    } else if (cmd === "fill")
       await p.getByLabel(args[0], { exact: false }).first().fill(args.slice(1).join(" "));
     else if (cmd === "press") await p.keyboard.press(args[0] || "Enter");
     else if (cmd === "links") {

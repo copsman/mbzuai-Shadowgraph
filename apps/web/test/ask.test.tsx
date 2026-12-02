@@ -38,7 +38,7 @@ describe("AskPanel", () => {
     const fetchMock = reply(answered);
     const user = userEvent.setup();
     render(<AskPanel />);
-    await user.type(screen.getByLabelText("question"), "how many files?");
+    await user.type(screen.getByLabelText("Your question in plain English"), "how many files?");
     await user.click(screen.getByRole("button", { name: "Ask" }));
     expect(await screen.findByText("There are 2 files.")).toBeInTheDocument();
     expect(screen.getByTestId("sql")).toHaveTextContent("select file_id from v_files");
@@ -60,7 +60,7 @@ describe("AskPanel", () => {
     });
     const user = userEvent.setup();
     render(<AskPanel />);
-    await user.type(screen.getByLabelText("question"), "drop table files");
+    await user.type(screen.getByLabelText("Your question in plain English"), "drop table files");
     await user.click(screen.getByRole("button", { name: "Ask" }));
     expect(await screen.findByTestId("ask-blocked")).toHaveTextContent(/SQL validator/);
   });
@@ -69,7 +69,7 @@ describe("AskPanel", () => {
     const fetchMock = reply(answered);
     render(<AskPanel initialQuestion="how many files?" />);
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
-    expect(screen.getByLabelText("question")).toHaveValue("how many files?");
+    expect(screen.getByLabelText("Your question in plain English")).toHaveValue("how many files?");
   });
 
   it("shows server errors and disables Ask for very short input", async () => {
@@ -77,7 +77,7 @@ describe("AskPanel", () => {
     const user = userEvent.setup();
     render(<AskPanel />);
     expect(screen.getByRole("button", { name: "Ask" })).toBeDisabled();
-    await user.type(screen.getByLabelText("question"), "why?");
+    await user.type(screen.getByLabelText("Your question in plain English"), "why?");
     await user.click(screen.getByRole("button", { name: "Ask" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("rate limited");
   });

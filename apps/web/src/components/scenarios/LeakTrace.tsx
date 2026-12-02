@@ -104,8 +104,9 @@ export function LeakTrace({ initial = null }: { initial?: Picked | null }) {
             1. What leaked?
           </CardTitle>
           <CardDescription>
-            Find the document in the collection, drop the copy you have, or describe it if you only
-            know its details. A dropped file is read in your browser and never uploaded.
+            Choose the leaked document itself: find it in the collection (it is then left out of the
+            results), drop the copy you have, or type in its details if you have no file. A dropped
+            file is read in your browser and never uploaded.
           </CardDescription>
         </CardHeader>
         <CardContent className="px-5">
@@ -124,14 +125,21 @@ export function LeakTrace({ initial = null }: { initial?: Picked | null }) {
                   SHA-256 {picked.meta.sha256.slice(0, 16)}…
                 </span>
               ) : null}
-              <Button variant="ghost" size="sm" onClick={() => setPicked(null)}>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setPicked(null);
+                  setRes(null); // old results must not stay under a new input
+                }}
+              >
                 <ArrowLeft className="size-4" aria-hidden /> Choose another
               </Button>
             </div>
           ) : (
             <FilePicker
               onPick={pick}
-              describe="No file at hand? Describe the leaked copy instead: in the next step you type the title, author, organization, software or creation time you know."
+              describe="No file at hand? In the next step you type the title, author, organization, software or creation time you know."
             />
           )}
         </CardContent>
@@ -212,13 +220,18 @@ export function LeakTrace({ initial = null }: { initial?: Picked | null }) {
                   Where it likely came from
                 </CardTitle>
                 <CardDescription className="text-xs">
-                  {res.candidates} files compared; the strongest matches first.
+                  {res.candidates} files compared; {res.sources.length} had enough evidence to list,
+                  strongest first.
                 </CardDescription>
               </CardHeader>
               <CardContent className="px-4">
                 <LeadList
                   testId="leak-sources"
-                  empty="No file in the collection resembles it closely. Try adding a title or author you know."
+                  empty={
+                    picked?.kind === "collection"
+                      ? "No other file resembles it closely. If the file you chose is the original rather than the leaked copy, choose another and use “Describe it” instead."
+                      : "No file in the collection resembles it closely. Try adding a title or author you know."
+                  }
                   leads={res.sources.map((s) => ({
                     key: `f${s.item.id}`,
                     label: s.item.title || s.item.file_name,

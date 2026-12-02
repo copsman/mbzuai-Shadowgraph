@@ -53,6 +53,15 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
   - The leak wizard can now trace a copy described by its metadata alone ("Describe it", #61).
   - File pages offer "Trace as a leak" and "Who wrote this?", which open the wizard with the file already chosen.
   - Counts read "1 file" and "1 person" (#62).
+- Found by fresh simulated users (round 4):
+  - the leak timeline showed "undefined" instead of the file name;
+  - "Choose another" kept the old results;
+  - the Ask question box had no visible label;
+  - the wizard file search needed the exact phrase (every word now matches);
+  - the date field now says UTC;
+  - author evidence names its file;
+  - the leak wizard says the chosen file is excluded and points to "Describe it".
+- `pnpm repo:merge-ready` blocked on a cancelled check run that a newer run of the same check had replaced.
 
 ## [1.1.0] — 2026-12-02
 ### Added

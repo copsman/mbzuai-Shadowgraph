@@ -18,7 +18,7 @@ const FIELDS: [keyof EditableMeta, string, string][] = [
   ["last_modified_by", "Last edited by", "e.g. jdoe"],
   ["company", "Organization", "e.g. EPA"],
   ["software", "Software", "e.g. Microsoft Word 10"],
-  ["created_at", "Created (date and time)", "e.g. 2004-03-01 10:00"],
+  ["created_at", "Created (date and time, UTC)", "e.g. 2004-03-01 10:00"],
 ];
 
 /** The metadata used for the search: read from the file, and correctable by the operator. */

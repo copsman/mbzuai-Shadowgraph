@@ -76,7 +76,7 @@ test("Ask shows the SQL and the records (US-8)", async ({ page }) => {
   await login(page);
   await page.goto("/ask");
   await page
-    .getByRole("textbox", { name: "question" })
+    .getByLabel("Your question in plain English")
     .fill("How many PowerPoint files have more than 50 slides?");
   await page.getByRole("button", { name: "Ask", exact: true }).click();
   await expect(page.getByTestId("ask-result")).toBeVisible({ timeout: 45_000 });

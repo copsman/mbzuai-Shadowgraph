@@ -420,10 +420,18 @@ export async function quickSearch(sql: Sql, q: string, limit = 6): Promise<Quick
   if (text.length < 2) return { files: [], people: [] };
   const like = likePattern(text);
   const n = Math.min(Math.max(limit, 1), 20);
+  // every word must occur, in any order: "Exploration Spiral Acquisition" finds "Exploration Spiral I Acquisition
+  // Strategy" (simulated users, round 4); the whole phrase and a title prefix rank first
+  const words = text
+    .split(/\s+/)
+    .filter((w) => w.length >= 2)
+    .slice(0, 8)
+    .map(likePattern);
   const files = await sql<QuickResult["files"]>`
     select id::int, file_name, title, file_type from files
-    where extract_ok and (title ilike ${like} or file_name ilike ${like})
-    order by (title ilike ${likePattern(text).slice(1)}) desc, id limit ${n}`;
+    where extract_ok and (title ilike ${like} or file_name ilike ${like}
+      ${words.length > 1 ? sql`or title ilike all(${words})` : sql``})
+    order by (title ilike ${like}) desc, (title ilike ${likePattern(text).slice(1)}) desc, id limit ${n}`;
   const people = await sql<QuickResult["people"]>`
     select i.id::int, i.display_name, i.file_count from identities i
     where i.display_name ilike ${like}

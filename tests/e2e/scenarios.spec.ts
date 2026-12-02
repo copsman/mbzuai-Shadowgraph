@@ -151,6 +151,7 @@ test("trace a leak described by its metadata alone (regression #61)", async ({ p
   await page.getByRole("button", { name: "Trace the leak" }).click();
   await expect(page.getByTestId("leak-sources")).toContainText("000727.ppt", { timeout: 30_000 });
   await expect(page.getByTestId("leak-results")).toContainText("Mike Hecker");
+  await expect(page.getByTestId("leak-results")).not.toContainText("undefined"); // timeline regression
 });
 
 test("a file page starts an investigation with the file already chosen (regression #62)", async ({

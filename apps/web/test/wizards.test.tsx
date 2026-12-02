@@ -96,6 +96,34 @@ describe("LeakTrace", () => {
   });
 });
 
+describe("LeakTrace results", () => {
+  beforeEach(() => vi.restoreAllMocks());
+  const empty = {
+    input: {},
+    candidates: 26,
+    sources: [],
+    suspects: [],
+    timeline: [],
+    summary: { summary: "Nothing found.", source: "template" },
+    graph: [],
+  };
+
+  it("explains an empty trace from a collection file and clears results on 'Choose another' (round 4)", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(json(empty));
+    const user = userEvent.setup();
+    render(
+      <LeakTrace initial={{ kind: "collection", file_id: 713, label: "Exploration Spiral" }} />,
+    );
+    await user.click(screen.getByRole("button", { name: "Trace the leak" }));
+    expect(await screen.findByText(/If the file you chose is the original/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/26 files compared; 0 had enough evidence to list/),
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Choose another/ }));
+    expect(screen.queryByText(/files compared/)).toBeNull();
+  });
+});
+
 describe("AuthorFinder", () => {
   it("opens with a file already chosen when started from a file page (#62)", () => {
     render(

@@ -1,0 +1,49 @@
+{"t":"2026-12-02T04:43:39.354Z","tool":"browser","cmd":"open","args":["/"],"ok":true}
+{"t": "2026-12-02T04:43:44.553065+00:00", "tool": "mark", "event": "start", "task": "L1", "answer": null}
+{"t":"2026-12-02T04:43:44.818Z","tool":"browser","cmd":"click","args":["Trace a leaked document"],"ok":true}
+{"t":"2026-12-02T04:43:47.293Z","tool":"browser","cmd":"click","args":["Describe it"],"ok":true}
+{"t":"2026-12-02T04:43:50.101Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-12-02T04:43:54.408Z","tool":"browser","cmd":"click","args":["Describe it"],"ok":true}
+{"t":"2026-12-02T04:43:55.101Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-12-02T04:43:59.466Z","tool":"browser","cmd":"click","args":["Drop a file"],"ok":true}
+{"t":"2026-12-02T04:44:00.088Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-12-02T04:44:03.570Z","tool":"browser","cmd":"press","args":["ArrowRight"],"ok":true}
+{"t":"2026-12-02T04:44:04.350Z","tool":"browser","cmd":"read","args":[],"ok":true}
+{"t":"2026-12-02T04:44:06.962Z","tool":"browser","cmd":"click","args":["Describe the leaked copy"],"ok":true}
+{"t":"2026-12-02T04:44:11.090Z","tool":"browser","cmd":"links","args":[],"ok":true}
+{"t":"2026-12-02T04:44:13.614Z","tool":"browser","cmd":"press","args":["Tab"],"ok":true}
+{"t":"2026-12-02T04:44:14.360Z","tool":"browser","cmd":"press","args":["Enter"],"ok":true}
+{"t":"2026-12-02T04:44:18.681Z","tool":"browser","cmd":"fill","args":["Title","Exploration Spiral Acquisition Strategy final"],"ok":true}
+{"t":"2026-12-02T04:44:19.364Z","tool":"browser","cmd":"fill","args":["Organization","ESMD"],"ok":true}
+{"t":"2026-12-02T04:44:20.099Z","tool":"browser","cmd":"fill","args":["Software","Microsoft PowerPoint"],"ok":true}
+{"t":"2026-12-02T04:44:24.619Z","tool":"browser","cmd":"fill","args":["Created (date and time)","2003-03-13T20:36"],"ok":true}
+{"t":"2026-12-02T04:44:27.304Z","tool":"browser","cmd":"click","args":["Trace the leak"],"ok":true}
+{"t": "2026-12-02T04:44:33.907431+00:00", "tool": "mark", "event": "end", "task": "L1", "answer": "Original file: 000727.ppt (Exploration Spiral I Acquisition Strategy); most likely author: Mike Hecker"}
+{"t": "2026-12-02T04:44:36.014297+00:00", "tool": "mark", "event": "start", "task": "W1", "answer": null}
+{"t":"2026-12-02T04:44:36.297Z","tool":"browser","cmd":"open","args":["/investigations"],"ok":true}
+{"t":"2026-12-02T04:44:39.088Z","tool":"browser","cmd":"click","args":["Who wrote this?"],"ok":true}
+{"t":"2026-12-02T04:44:41.559Z","tool":"browser","cmd":"fill","args":["Search the collection by title or file name","003355.ppt"],"ok":true}
+{"t":"2026-12-02T04:44:44.722Z","tool":"browser","cmd":"click","args":["Taylor-Couette Instabilities with a Crystal-Melt Interface"],"ok":true}
+{"t":"2026-12-02T04:44:47.937Z","tool":"browser","cmd":"click","args":["Find likely authors"],"ok":true}
+{"t": "2026-12-02T04:44:53.594783+00:00", "tool": "mark", "event": "end", "task": "W1", "answer": "Jeff McFadden"}
+{"t": "2026-12-02T04:44:56.202638+00:00", "tool": "mark", "event": "start", "task": "P1", "answer": null}
+{"t":"2026-12-02T04:44:56.489Z","tool":"browser","cmd":"open","args":["/graph"],"ok":true}
+{"t":"2026-12-02T04:44:59.105Z","tool":"browser","cmd":"click","args":["Path"],"ok":true}
+{"t":"2026-12-02T04:45:02.843Z","tool":"browser","cmd":"click","args":["Details"],"ok":true}
+{"t":"2026-12-02T04:45:03.464Z","tool":"browser","cmd":"press","args":["ArrowRight"],"ok":true}
+{"t":"2026-12-02T04:45:36.174Z","tool":"browser","cmd":"fill","args":["Start with a file or person","Andrew Steele"],"ok":false,"error":"locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Start with a file or person').first()\u001b[22m\n"}
+{"t":"2026-12-02T04:46:08.141Z","tool":"browser","cmd":"fill","args":["Find a file or person","Andrew Steele"],"ok":false,"error":"locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Find a file or person').first()\u001b[22m\n"}
+{"t":"2026-12-02T04:46:10.731Z","tool":"browser","cmd":"click","args":["Start with a file or person"],"ok":true}
+{"t":"2026-12-02T04:46:13.472Z","tool":"browser","cmd":"click","args":["Find a file or person"],"ok":true}
+{"t":"2026-12-02T04:46:48.733Z","tool":"browser","cmd":"fill","args":["Search","Andrew Steele"],"ok":false,"error":"locator.fill: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Search').first()\u001b[22m\n\u001b[2m    - locator resolved to <input name=\"q\" type=\"search\" data-slot=\"input\" aria-label=\"Search"}
+{"t":"2026-12-02T04:46:51.136Z","tool":"browser","cmd":"open","args":["/people"],"ok":true}
+{"t":"2026-12-02T04:46:54.061Z","tool":"browser","cmd":"fill","args":["Name or spelling","Andrew Steele"],"ok":true}
+{"t":"2026-12-02T04:46:54.850Z","tool":"browser","cmd":"click","args":["Find people"],"ok":true}
+{"t":"2026-12-02T04:46:57.655Z","tool":"browser","cmd":"click","args":["Andrew Steele"],"ok":true}
+{"t":"2026-12-02T04:47:01.512Z","tool":"browser","cmd":"click","args":["ASTROBIOLOGY FIELD LABORATORY SCIENCE STEERING GROUP FINAL REPORT"],"ok":true}
+{"t":"2026-12-02T04:47:06.172Z","tool":"browser","cmd":"click","args":["Open in link analysis"],"ok":true}
+{"t": "2026-12-02T04:47:09.255307+00:00", "tool": "mark", "event": "end", "task": "P1", "answer": "000677.doc (ASTROBIOLOGY FIELD LABORATORY SCIENCE STEERING GROUP FINAL REPORT): Andrew Steele is author, David Beaty is last modified by"}
+{"t": "2026-12-02T04:47:11.554617+00:00", "tool": "mark", "event": "start", "task": "Q1", "answer": null}
+{"t":"2026-12-02T04:47:11.886Z","tool":"browser","cmd":"open","args":["/ask"],"ok":true}
+{"t":"2026-12-02T04:47:15.066Z","tool":"browser","cmd":"click","args":["How many PDF files were created in 2004?"],"ok":true}
+{"t": "2026-12-02T04:47:20.815196+00:00", "tool": "mark", "event": "end", "task": "Q1", "answer": "493"}

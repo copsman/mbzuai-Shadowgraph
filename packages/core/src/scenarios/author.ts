@@ -66,14 +66,14 @@ export function authorEvidence(t: TargetFile, f: AuthoredFile) {
     ev.push({
       kind: "same_organization",
       weight: AUTHOR_WEIGHTS.same_organization,
-      text: `same organization “${f.company}”`,
+      text: `same organization “${f.company}” in “${label}”`,
       ref,
     });
   else if (sameSw)
     ev.push({
       kind: "same_software",
       weight: AUTHOR_WEIGHTS.same_software,
-      text: `same software “${f.software}”`,
+      text: `same software “${f.software}” in “${label}”`,
       ref,
     });
   const sim = titleSimilarity(t.title, f.title);
