@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { FilePicker, type Picked } from "./FilePicker";
 import { LeadList } from "./LeadList";
 import { MetaFields, emptyMeta, toIsoDate, type EditableMeta } from "./MetaFields";
+import { useFileClues } from "./useFileClues";
 import { SaveCaseButton } from "./SaveCaseButton";
 import { SummaryCard } from "./SummaryCard";
 
@@ -25,9 +26,13 @@ interface AuthorResponse {
   graph: string[];
 }
 
+// the author search compares these clues; the file's author and editor are what it looks for, so they are not asked
+const AUTHOR_CLUES: (keyof EditableMeta)[] = ["title", "company", "software", "created_at"];
+
 /** Who wrote this document? (US-21) */
 export function AuthorFinder({ initial = null }: { initial?: Picked | null }) {
   const [picked, setPicked] = useState<Picked | null>(initial);
+  const own = useFileClues(picked);
   const [meta, setMeta] = useState<EditableMeta>(emptyMeta);
   const [res, setRes] = useState<AuthorResponse | null>(null);
   const [busy, setBusy] = useState(false);
@@ -124,7 +129,7 @@ export function AuthorFinder({ initial = null }: { initial?: Picked | null }) {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4 px-5">
-            <MetaFields value={meta} onChange={setMeta} />
+            <MetaFields value={meta} onChange={setMeta} own={own} fields={AUTHOR_CLUES} />
             <Button onClick={run} disabled={busy}>
               {busy ? (
                 <Loader2 className="size-4 animate-spin" aria-hidden />

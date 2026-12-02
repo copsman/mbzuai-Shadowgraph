@@ -4,6 +4,12 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
 ### Added
+- **Clue fields show the file's own values (#66, first part).** In "Trace a leaked document" and "Who wrote
+  this?", each clue field for a collection file says what is in the file ("In the file: …", or "Not recorded in
+  the file"), so an operator can see what an empty field stands for. The values come from the same lookup the
+  trace uses (`GET /api/scenarios/clues`), and what is sent is unchanged. "Who wrote this?" no longer shows the
+  Author and Last edited by fields, which it never used. The rest of #66 changes benchmark inputs and is planned
+  after the submission.
 - **Find a path by typing two names (#65).** The Path tab in link analysis has labelled **From** and **To**
   fields that search files and people, so "how are A and B connected?" no longer needs both items in the graph
   first. An empty workspace offers "Or find how two items are connected". The add-item search now has a visible

@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { FilePicker, type Picked } from "./FilePicker";
 import { LeadList } from "./LeadList";
 import { MetaFields, emptyMeta, toIsoDate, type EditableMeta } from "./MetaFields";
+import { useFileClues } from "./useFileClues";
 import { SaveCaseButton } from "./SaveCaseButton";
 import { SummaryCard } from "./SummaryCard";
 import { Timeline } from "./Timeline";
@@ -41,6 +42,7 @@ interface LeakResponse {
 /** Leaked-document trace (US-20): 1. what leaked → 2. check the metadata → 3. sources, suspects, timeline, summary. */
 export function LeakTrace({ initial = null }: { initial?: Picked | null }) {
   const [picked, setPicked] = useState<Picked | null>(initial);
+  const own = useFileClues(picked);
   const [meta, setMeta] = useState<EditableMeta>(emptyMeta);
   const [res, setRes] = useState<LeakResponse | null>(null);
   const [busy, setBusy] = useState(false);
@@ -160,7 +162,7 @@ export function LeakTrace({ initial = null }: { initial?: Picked | null }) {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4 px-5">
-            <MetaFields value={meta} onChange={setMeta} />
+            <MetaFields value={meta} onChange={setMeta} own={own} />
             <Button onClick={trace} disabled={busy || nothingKnown}>
               {busy ? (
                 <Loader2 className="size-4 animate-spin" aria-hidden />

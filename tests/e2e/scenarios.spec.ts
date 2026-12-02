@@ -172,12 +172,26 @@ test("a file page starts an investigation with the file already chosen (regressi
   await expect(page.getByRole("button", { name: "Trace the leak" })).toBeEnabled();
 });
 
+test("clue fields show the chosen file's own values (#66)", async ({ page }) => {
+  await login(page);
+  await page.goto("/investigations/leak?file=2441");
+  const title = page.getByLabel("Title");
+  await expect(title).toHaveAccessibleDescription("In the file: A Tale of Ticks and Taq");
+  await expect(title).toHaveValue("");
+  await expect(page.getByText("In the file: map11")).toBeVisible();
+  await page.goto("/investigations/author?file=2441");
+  await expect(page.getByLabel("Organization")).toHaveAccessibleDescription(/In the file: nysdoh/i);
+  await expect(page.getByLabel("Author", { exact: true })).toHaveCount(0);
+});
+
 test("investigation pages have no serious accessibility violations", async ({ page }) => {
   await login(page);
   for (const url of [
     "/investigations",
     "/investigations/leak",
+    "/investigations/leak?file=2441",
     "/investigations/author",
+    "/investigations/author?file=2441",
     "/investigations/footprint",
     "/investigations/tampering",
   ]) {

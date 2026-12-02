@@ -5,6 +5,15 @@ import { FilePicker } from "@/components/scenarios/FilePicker";
 import { LeakTrace } from "@/components/scenarios/LeakTrace";
 import { AuthorFinder } from "@/components/scenarios/AuthorFinder";
 
+const clues = {
+  title: "Exploration Spiral I Acquisition Strategy",
+  author: "Mike Hecker",
+  last_modified_by: "",
+  company: "ESMD",
+  software: "microsoft powerpoint",
+  created_at: "2004-05-12 14:03",
+};
+
 // Regressions for simulated-user round 3 (#60, #61, #62): all three personas could not find the wizards' file
 // search box (no visible label), and the leak wizard could not trace a copy described by its metadata alone.
 
@@ -109,7 +118,10 @@ describe("LeakTrace results", () => {
   };
 
   it("explains an empty trace from a collection file and clears results on 'Choose another' (round 4)", async () => {
-    vi.spyOn(globalThis, "fetch").mockResolvedValue(json(empty));
+    // a fresh Response per call: the wizard also asks for the file's own clue values (#66)
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (url) =>
+      String(url).startsWith("/api/scenarios/clues") ? json(clues) : json(empty),
+    );
     const user = userEvent.setup();
     render(
       <LeakTrace initial={{ kind: "collection", file_id: 713, label: "Exploration Spiral" }} />,
@@ -131,5 +143,66 @@ describe("AuthorFinder", () => {
     );
     expect(screen.getByText("Taylor-Couette")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Find likely authors" })).toBeEnabled();
+  });
+});
+
+describe("clue fields show the file's own values (#66)", () => {
+  beforeEach(() => vi.restoreAllMocks());
+  const initial = { kind: "collection" as const, file_id: 713, label: "Exploration Spiral" };
+
+  it("tells the operator what an empty field stands for, and sends only what they typed", async () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(async (url) =>
+      String(url).startsWith("/api/scenarios/clues")
+        ? json(clues)
+        : json({
+            input: {},
+            candidates: 0,
+            sources: [],
+            suspects: [],
+            timeline: [],
+            summary: { summary: "x", source: "template" },
+            graph: [],
+          }),
+    );
+    const user = userEvent.setup();
+    render(<LeakTrace initial={initial} />);
+    expect(fetchMock).toHaveBeenCalledWith("/api/scenarios/clues?file=713", expect.anything());
+    const title = screen.getByLabelText("Title");
+    await waitFor(() =>
+      expect(title).toHaveAccessibleDescription(
+        "In the file: Exploration Spiral I Acquisition Strategy",
+      ),
+    );
+    expect(title).toHaveAttribute("placeholder", "Same as the file");
+    expect(screen.getByLabelText("Last edited by")).toHaveAccessibleDescription(
+      "Not recorded in the file.",
+    );
+    expect(title).toHaveValue("");
+    await user.type(screen.getByLabelText("Organization"), "NASA");
+    await user.click(screen.getByRole("button", { name: "Trace the leak" }));
+    const [, init] = fetchMock.mock.calls.find(([u]) => String(u) === "/api/scenarios/leak")!;
+    // empty fields stay empty, so the server uses the file's own values exactly as before
+    expect(JSON.parse(String(init!.body))).toEqual({ file_id: 713, input: { company: "NASA" } });
+  });
+
+  it("asks the author search only for the clues it compares", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () => json(clues));
+    render(
+      <AuthorFinder initial={{ kind: "collection", file_id: 3301, label: "Taylor-Couette" }} />,
+    );
+    await waitFor(() =>
+      expect(screen.getByLabelText("Organization")).toHaveAccessibleDescription(
+        "In the file: ESMD",
+      ),
+    );
+    expect(screen.queryByLabelText("Author")).toBeNull();
+    expect(screen.queryByLabelText("Last edited by")).toBeNull();
+  });
+
+  it("shows no file values for a copy described by hand", async () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch");
+    render(<LeakTrace initial={{ kind: "described" }} />);
+    expect(screen.getByLabelText("Title")).not.toHaveAccessibleDescription(/In the file/);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });
