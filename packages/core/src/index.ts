@@ -16,3 +16,4 @@ export * from "./study";
 export * from "./graph/paths";
 export * from "./identityFeedback";
 export * from "./leads";
+export * from "./scenarios";

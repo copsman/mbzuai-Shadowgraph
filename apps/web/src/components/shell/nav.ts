@@ -1,4 +1,5 @@
 import {
+  Briefcase,
   FlaskConical,
   LayoutDashboard,
   LifeBuoy,
@@ -34,6 +35,23 @@ export const NAV: NavGroup[] = [
         icon: LayoutDashboard,
         description: "The collection at a glance and where to start",
         keywords: ["dashboard", "home", "stats"],
+      },
+      {
+        href: "/investigations",
+        label: "Investigations",
+        icon: Briefcase,
+        description:
+          "Ready playbooks: leaked document, who wrote this, person footprint, tampering",
+        keywords: [
+          "leak",
+          "case",
+          "scenario",
+          "playbook",
+          "trace",
+          "author",
+          "tampering",
+          "footprint",
+        ],
       },
       {
         href: "/search",
@@ -106,16 +124,26 @@ const SECTION: Record<string, { label: string; href: string }> = {
   files: { label: "Search files", href: "/search" },
   people: { label: "People", href: "/people" },
   graph: { label: "Link analysis", href: "/graph" },
+  investigations: { label: "Investigations", href: "/investigations" },
+  cases: { label: "Investigations", href: "/investigations" },
   hubs: { label: "Search files", href: "/search" },
   ask: { label: "Ask a question", href: "/ask" },
   study: { label: "User study", href: "/study" },
   help: { label: "Help", href: "/help" },
 };
 const DETAIL: Record<string, string> = {
+  cases: "Case",
   files: "File",
   people: "Person",
   software: "Software",
   device: "Device",
+};
+
+const SCENARIO_LABEL: Record<string, string> = {
+  leak: "Leaked document",
+  author: "Who wrote this?",
+  footprint: "Person footprint",
+  tampering: "Tampering check",
 };
 
 export interface Crumb {
@@ -132,6 +160,8 @@ export function breadcrumbs(pathname: string): Crumb[] {
   if (section) out.push({ label: section.label, href: section.href });
   if (parts[0] === "hubs" && parts[1]) out.push({ label: DETAIL[parts[1]] ?? "Hub" });
   else if (parts[0] === "people" && parts[1] === "review") out.push({ label: "Review merges" });
+  else if (parts[0] === "investigations" && parts[1])
+    out.push({ label: SCENARIO_LABEL[parts[1]] ?? "Playbook" });
   else if (parts.length > 1 && DETAIL[parts[0]!]) out.push({ label: DETAIL[parts[0]!]! });
   const last = out[out.length - 1]!;
   return [...out.slice(0, -1), { label: last.label }];

@@ -1,0 +1,144 @@
+import path from "node:path";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import { login } from "./helpers";
+
+// Investigation playbooks (US-20 – US-24) against the committed collection. File 002441.ppt belongs to a five-file
+// work session, so tracing it must surface its session siblings as likely sources.
+
+async function axeSerious(page: Page) {
+  const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+  return r.violations
+    .filter((v) => v.impact === "serious" || v.impact === "critical")
+    .map((v) => v.id);
+}
+
+test("overview and the investigations hub offer the four playbooks", async ({ page }) => {
+  await login(page);
+  await expect(page.getByTestId("scenario-cards").getByRole("link")).toHaveCount(4);
+  await page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "Investigations" })
+    .click();
+  await expect(page.getByRole("heading", { level: 1, name: "Investigations" })).toBeVisible();
+  for (const t of [
+    "Trace a leaked document",
+    "Who wrote this?",
+    "Person footprint",
+    "Tampering and backdating check",
+  ])
+    await expect(page.getByRole("link", { name: new RegExp(t.replace("?", "\\?")) })).toBeVisible();
+});
+
+test("trace a leak from a file in the collection, save the case and print the report", async ({
+  page,
+}) => {
+  await login(page);
+  await page.goto("/investigations/leak");
+  await page.getByRole("combobox", { name: "Find the file in the collection" }).fill("002441");
+  await page.getByRole("option", { name: /002441\.ppt/ }).click();
+  await page.getByRole("button", { name: "Trace the leak" }).click();
+  const results = page.getByTestId("leak-results");
+  await expect(results).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("leak-sources")).toContainText("same software");
+  await expect(page.getByTestId("leak-sources")).toContainText(/created \d+ min apart/);
+  // Template (no model access, as in CI) or grounded AI text: either way it names the top source and is marked as
+  // leads to verify.
+  const summary = page.getByTestId("case-summary");
+  await expect(summary).toContainText("Spotlight Case");
+  await expect(summary).toContainText("leads to verify, not conclusions");
+  await expect(results.getByRole("link", { name: "Open in link analysis" })).toHaveAttribute(
+    "href",
+    /\/graph\?nodes=/,
+  );
+
+  await results.getByRole("button", { name: "Save case" }).click();
+  const dialog = page.getByRole("dialog", { name: "Save this investigation" });
+  await dialog.getByLabel("Notes (optional)").fill("e2e: check the session files first");
+  await dialog.getByRole("button", { name: "Save case" }).click();
+  await dialog.getByRole("link", { name: "Printable report" }).click();
+  await expect(page).toHaveURL(/\/cases\/\d+\/report$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Leak trace");
+  await expect(page.getByText("e2e: check the session files first")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Print or save as PDF" })).toBeVisible();
+  expect(await axeSerious(page)).toEqual([]);
+});
+
+test("trace a leak from a dropped file: read in the browser, never uploaded", async ({ page }) => {
+  await login(page);
+  await page.goto("/investigations/leak");
+  const uploads: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST" && (r.postData() ?? "").length > 20_000) uploads.push(r.url());
+  });
+  await page.getByRole("tab", { name: "Drop a file" }).click();
+  await page.getByTestId("drop-input").setInputFiles(path.resolve("fixtures/files/report_a.pdf"));
+  await expect(page.getByLabel("Title")).toHaveValue("Annual Water Quality Report");
+  await expect(page.getByLabel("Author")).toHaveValue("Smith, John");
+  await expect(
+    page.getByText(/Read from the file: content hash, PDF document information/),
+  ).toBeVisible();
+  const request = page.waitForRequest("**/api/scenarios/leak");
+  await page.getByRole("button", { name: "Trace the leak" }).click();
+  const body = (await request).postDataJSON();
+  expect(body.input).toMatchObject({
+    title: "Annual Water Quality Report",
+    file_name: "report_a.pdf",
+  });
+  expect(body.input.sha256).toMatch(/^[0-9a-f]{64}$/);
+  await expect(page.getByTestId("case-summary")).toBeVisible({ timeout: 30_000 });
+  expect(uploads).toEqual([]);
+});
+
+test("who wrote this ranks people with evidence", async ({ page }) => {
+  await login(page);
+  await page.goto("/investigations/author");
+  await page.getByRole("combobox", { name: "Find the file in the collection" }).fill("002441");
+  await page.getByRole("option", { name: /002441\.ppt/ }).click();
+  await page.getByRole("button", { name: "Find likely authors" }).click();
+  await expect(page.getByTestId("author-results")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("case-summary")).toBeVisible();
+});
+
+test("person footprint shows activity, collaborators and files", async ({ page }) => {
+  await login(page);
+  await page.goto("/investigations/footprint");
+  await page.getByRole("combobox", { name: "Find a person" }).fill("Nash");
+  await page.getByRole("option", { name: /Patricia A\. Nash/ }).click();
+  await expect(page).toHaveURL(/identity=\d+/);
+  await expect(page.getByTestId("footprint-kpis")).toContainText("Files");
+  await expect(page.getByRole("heading", { name: "Collaborators" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open in link analysis" })).toHaveAttribute(
+    "href",
+    /\/graph\?node=identity:\d+/,
+  );
+  expect(await axeSerious(page)).toEqual([]);
+});
+
+test("tampering check lists files whose metadata contradicts itself", async ({ page }) => {
+  await login(page);
+  await page.goto("/investigations/tampering");
+  const leads = page.getByTestId("tampering-leads");
+  await expect(leads).toContainText(/before its software existed|modified before it was created/);
+  await expect(page.getByRole("list", { name: "Findings by kind" })).toContainText(
+    "Older than its software",
+  );
+  await page.getByLabel(/Limit to an organization/).fill("zzz-no-such-organization");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.getByText("Nothing suspicious found.")).toBeVisible();
+});
+
+test("investigation pages have no serious accessibility violations", async ({ page }) => {
+  await login(page);
+  for (const url of [
+    "/investigations",
+    "/investigations/leak",
+    "/investigations/author",
+    "/investigations/footprint",
+    "/investigations/tampering",
+  ]) {
+    await page.goto(url);
+    await page.waitForLoadState("networkidle");
+    expect(await axeSerious(page), url).toEqual([]);
+  }
+});

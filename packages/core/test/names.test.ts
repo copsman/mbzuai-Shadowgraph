@@ -26,6 +26,18 @@ describe("normalizeName", () => {
     expect(normalizeName("_")).toBeNull();
     expect(normalizeName(undefined)).toBeNull();
   });
+  it.each([
+    ["0@0 !", "0"],
+    ["Mr jsmith@localhost", "jsmith"],
+  ])(
+    "treats %j like the bare address it becomes after cleaning (regression: fast-check seed 2016337007)",
+    (v, norm) => {
+      const a = normalizeName(v)!;
+      expect(a.norm).toBe(norm);
+      expect(normalizeName(a.norm)?.norm).toBe(a.norm);
+      expect(a.raw).toBe(v);
+    },
+  );
   it("is idempotent on its normalized form (property)", () => {
     fc.assert(
       fc.property(fc.string({ maxLength: 40 }), (s) => {

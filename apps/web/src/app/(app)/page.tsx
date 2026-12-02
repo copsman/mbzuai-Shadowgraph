@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { collectionStats, overviewStats } from "@sg/db";
 import { BarChartCard } from "@/components/charts/BarChartCard";
+import { SCENARIOS } from "@/components/scenarios/catalog";
 import { PageHeader } from "@/components/PageHeader";
 import { StatCard } from "@/components/StatCard";
 import { Button } from "@/components/ui/button";
@@ -123,9 +124,32 @@ export default async function OverviewPage() {
         }
       />
 
+      <section aria-labelledby="investigate" className="mb-8">
+        <h2 id="investigate" className="mb-3 text-sm font-semibold">
+          Start an investigation
+        </h2>
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" data-testid="scenario-cards">
+          {SCENARIOS.map((s) => (
+            <Link
+              key={s.slug}
+              href={`/investigations/${s.slug}`}
+              className="group flex flex-col gap-2 rounded-xl border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-accent/40"
+            >
+              <span className="flex items-center gap-2 font-medium">
+                <span className="flex size-8 items-center justify-center rounded-lg bg-accent text-accent-foreground">
+                  <s.icon className="size-4" aria-hidden />
+                </span>
+                {s.title}
+              </span>
+              <span className="text-sm text-muted-foreground">{s.question}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <section aria-labelledby="start" className="mb-8">
         <h2 id="start" className="mb-3 text-sm font-semibold">
-          Where to start
+          Or explore
         </h2>
         <div className="grid gap-3 md:grid-cols-3">
           {START.map((c) => (

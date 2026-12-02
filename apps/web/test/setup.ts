@@ -14,10 +14,13 @@ class ResizeObserverStub {
   disconnect() {}
 }
 globalThis.ResizeObserver ??= ResizeObserverStub as unknown as typeof ResizeObserver;
-if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};
-if (!Element.prototype.hasPointerCapture) Element.prototype.hasPointerCapture = () => false;
-if (!Element.prototype.releasePointerCapture) Element.prototype.releasePointerCapture = () => {};
-if (!window.matchMedia)
+// some test files run in the Node environment (no DOM): only patch what exists
+if (typeof Element !== "undefined") {
+  if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};
+  if (!Element.prototype.hasPointerCapture) Element.prototype.hasPointerCapture = () => false;
+  if (!Element.prototype.releasePointerCapture) Element.prototype.releasePointerCapture = () => {};
+}
+if (typeof window !== "undefined" && !window.matchMedia)
   window.matchMedia = (query: string) =>
     ({
       matches: false,

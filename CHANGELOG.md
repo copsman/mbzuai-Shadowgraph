@@ -3,6 +3,27 @@
 All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
+### Added
+- **Investigation scenarios (US-20 – US-24), `/investigations`:** four guided playbooks, each ending with ranked
+  leads and their evidence, a timeline, a grounded AI summary (template fallback) and "Open in link analysis".
+  - **Trace a leaked document:** start from a file in the collection or **drop a file**. The file is read in the
+    browser only (SHA-256, PDF information, Office properties, photo EXIF) and never uploaded. Shadowgraph finds
+    likely sources (exact copy, similar title, same organization, software, work session, time) and the people
+    behind them. Scores use noisy-OR, so added evidence never lowers a score. Copies of one document count once
+    per person.
+  - **Who wrote this document?** ranks people whose other files resemble it, against a frequency baseline.
+  - **Person footprint:** monthly activity, collaborators (co-editing and shared work sessions), files and flags.
+  - **Tampering and backdating check:** files whose metadata contradicts itself (date order, software mismatch,
+    many revisions in little time).
+  - **Cases:** save any result with notes (migration 005, `cases` with RLS), reopen it under `/cases/[id]`, and
+    print a report (`/cases/[id]/report`).
+  - The Overview gets "Start an investigation" cards; the sidebar gets **Investigations**.
+### Fixed
+- Inactive tabs and empty picker lists failed axe contrast and ARIA checks (found by the new scenario e2e tests).
+- `normalizeName` was not idempotent for values that become a bare address only after cleaning (`"0@0 !"`).
+  A random property test could therefore fail any build, including Vercel's. None of the 6,843 real names are
+  affected, so the graph and evaluations are unchanged. A regression test was added.
+- The Ask end-to-end test matched two elements by label; it runs only with an OpenAI key, so CI had skipped it.
 
 ## [1.1.0] — 2026-12-02
 ### Added
