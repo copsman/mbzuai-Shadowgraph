@@ -1,5 +1,13 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createSql, listIdentities, migrate, overviewStats, quickSearch, type Sql } from "../src";
+import {
+  createSql,
+  listIdentities,
+  migrate,
+  overviewStats,
+  quickSearch,
+  searchFiles,
+  type Sql,
+} from "../src";
 
 // Read-side queries used by the redesigned UI (overview, ⌘K palette, people directory).
 // Each test runs inside a transaction that is rolled back, so it neither needs nor disturbs other data.
@@ -124,6 +132,55 @@ describe("listIdentities (people directory)", () => {
         (await listIdentities(tx, { includeGeneric: true, limit: 1, offset: 1 })).items[0]!
           .display_name,
       ).toBe("John Smith");
+    });
+  });
+});
+
+describe("searchFiles: creation-year range and implausible dates (#63)", () => {
+  // adds two files dated after the collection (2015), one of them flagged, next to the 2004 and 1601 fixtures
+  const withLateFiles = (fn: (tx: Sql) => Promise<void>) =>
+    withRows(async (tx) => {
+      const [late] = await tx<{ id: number }[]>`
+        insert into files (source_path, file_name, sha256, title, extract_ok, created_at, file_type) values
+          ('t/5.jpg', 'late.jpg', ${"e".repeat(64)}, 'Late photo', true, '2015-06-01T12:00:00Z', 'JPEG'),
+          ('t/6.jpg', 'late2.jpg', ${"f".repeat(64)}, 'Late photo two', true, '2015-01-01T00:00:00Z', 'JPEG')
+        returning id::int`;
+      await tx`insert into flags (file_id, rule, detail) values (${late!.id}, 'date_after_collection', '{}')`;
+      await fn(tx);
+    });
+
+  it("keeps the year bounds inclusive and counts only the range", async () => {
+    await withLateFiles(async (tx) => {
+      const r = await searchFiles(tx, { createdFrom: 2004, createdTo: 2004 });
+      expect(r.total).toBe(2);
+      expect(r.items.map((f) => f.file_name).sort()).toEqual([
+        "budget_100%.doc",
+        "water_report.pdf",
+      ]);
+      // 1 January 00:00 UTC belongs to its own year; 31 December of the year before does not
+      const y2015 = await searchFiles(tx, { createdFrom: 2015, createdTo: 2015 });
+      expect(y2015.items.map((f) => f.file_name).sort()).toEqual(["late.jpg", "late2.jpg"]);
+      expect((await searchFiles(tx, { createdTo: 2014 })).total).toBe(3);
+      expect((await searchFiles(tx, { createdFrom: 2005 })).total).toBe(2);
+      expect(
+        (await searchFiles(tx, { q: "water", createdFrom: 2004, createdTo: 2004 })).total,
+      ).toBe(1);
+    });
+  });
+
+  it("marks files flagged as dated after the collection and lists them after the others", async () => {
+    await withLateFiles(async (tx) => {
+      const { items } = await searchFiles(tx, {});
+      const flagged = items.filter((f) => f.date_flag).map((f) => f.file_name);
+      expect(flagged).toEqual(["late.jpg"]);
+      // newest first, except that the flagged 2015 file comes after every unflagged file
+      expect(items.map((f) => f.file_name)).toEqual([
+        "late2.jpg",
+        "budget_100%.doc",
+        "water_report.pdf",
+        "memo.doc",
+        "late.jpg",
+      ]);
     });
   });
 });

@@ -4,6 +4,10 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
 ### Added
+- **Search by creation year (#63).** `/search` has "Created from (year)" and "Created to (year)" fields
+  (inclusive, UTC), so a count from Ask can be checked by hand. Files flagged "Date after collection" show the
+  flag in the list and come after the other files, instead of topping the newest-first list. Found by simulated
+  users (round 3, not human data).
 - **Final report generator (#28).** `pnpm report` builds the course report as a Word document in the brief's exact
   format, from the committed results only. The wording follows provenance: provisional labels until the author's
   verification is imported, the user study "pending" until real results exist, and the grader login only in the

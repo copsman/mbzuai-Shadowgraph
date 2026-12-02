@@ -36,6 +36,27 @@ test("search, open a file and inspect a link's evidence (US-3, US-5)", async ({ 
   await expect(page.getByText(/\d+ nodes, \d+ links/)).toBeVisible();
 });
 
+test("search by creation year; implausible dates are flagged and listed last (#63)", async ({
+  page,
+}) => {
+  await login(page);
+  await page.goto("/search");
+  await page.getByLabel("Created from (year)").fill("2004");
+  await page.getByLabel("Created to (year)").fill("2004");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  await expect(page).toHaveURL(/from=2004&to=2004/);
+  await expect(page.getByText(/files? created in 2004/)).toBeVisible();
+  const dates = await page.getByRole("row").locator("td:nth-child(6)").allTextContents();
+  expect(dates.length).toBeGreaterThan(0);
+  for (const d of dates) expect(d).toContain("2004");
+
+  // files dated after the collection carry the flag and come after every unflagged file
+  await page.goto("/search?from=2015&to=2015");
+  const badge = page.getByRole("main").getByText("Date after collection", { exact: true });
+  await expect(badge.first()).toBeVisible();
+  await expect(page.getByText(/These files are listed after the others/)).toBeVisible();
+});
+
 test("a file page lists its whole work session (found by simulated users)", async ({ page }) => {
   await login(page);
   await page.goto("/search?q=002441");

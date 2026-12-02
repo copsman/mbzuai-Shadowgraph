@@ -12,7 +12,8 @@ const TASKS: { q: string; a: React.ReactNode }[] = [
       <>
         Use <Link href="/search">Search files</Link> or press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> +{" "}
         <kbd>K</kbd> anywhere and type part of a title or file name. Filters narrow by category,
-        file type or whether an author is recorded.
+        file type, creation year or whether an author is recorded. Files whose date is later than
+        the collection itself are marked “Date after collection” and listed last.
       </>
     ),
   },

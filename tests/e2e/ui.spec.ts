@@ -139,6 +139,7 @@ for (const scheme of ["light", "dark"] as const) {
     for (const url of [
       "/",
       "/search?q=water",
+      "/search?from=2015&to=2015",
       "/files/2441",
       "/people",
       "/people/1",
