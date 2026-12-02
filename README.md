@@ -189,18 +189,19 @@ pnpm eval:gate                                # regression gate used in CI
 
 | Benchmark | Result | Criterion | |
 |---|---|---|---|
-| Attribution: evidence scorer, top 5 | 54% [44%, 63%] | ≥ 50% | met |
+| Attribution: evidence scorer, top 5 | 53% [43%, 62%] | ≥ 50% | met |
 | Attribution: scorer vs baseline, top 1 | 40% vs 15%, McNemar p < 0.0001 | beats the baseline | met |
 | Leak trace A / B: source in top 5 | 100% / 100% | ≥ 90% / ≥ 70% | met |
 | Leak trace A: author in top 3 | 100% (34/34) | ≥ 70% | met |
 | Leak trace C, reported only | 82% (title-only baseline 86%, p = 0.63) | — | — |
 | Grounding of graph explanations: first run → fixed checker → fresh sample | 93.3% → 100% → **90.0%** | ≥ 95% | **not met** |
-| Grounding of case summaries: first run → fixed checker → fresh sample | 10% → 96% → **92.0%** | ≥ 95% | **not met** |
+| Grounding of case summaries: first run → fixed checker (test sample) → fresh sample | 10% → **94.0%** → 96.0% | ≥ 95% | **not met** (test sample) |
 | Accessibility (axe): serious or critical violations | 0 on 17 pages, light and dark | 0 | met |
 
 The first grounding run exposed two checker defects (version strings, one-decimal percentages), which are fixed
-with tests. The fresh sample shows the remaining failures: derived counts and changed quotation marks, with no
-invented names or facts. Details: [`docs/evaluation.md`](docs/evaluation.md#v12-results).
+with tests. The remaining failures are derived counts and changed quotation marks, with no invented names or facts.
+CI's keyless replay also exposed results that depended on database row order and identity ids. That is fixed,
+and every number above is the reproducible value. Details: [`docs/evaluation.md`](docs/evaluation.md#v12-results).
 
 Method details, label provenance and limitations: [`docs/evaluation.md`](docs/evaluation.md). Requirement → test →
 metric mapping: [`docs/traceability.md`](docs/traceability.md).

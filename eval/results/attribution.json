@@ -14,11 +14,11 @@
         "hi": 0.4979992153815976
       },
       "top5": {
-        "k": 54,
+        "k": 53,
         "n": 100,
-        "p": 0.54,
-        "lo": 0.44264685393523856,
-        "hi": 0.6343935614666815
+        "p": 0.53,
+        "lo": 0.4328868313724773,
+        "hi": 0.6248934801789626
       }
     },
     "baseline": {
@@ -138,7 +138,7 @@
       "file_name": "001891.ppt",
       "candidates": 600,
       "code_rank": 1,
-      "baseline_rank": 1
+      "baseline_rank": 4
     },
     {
       "file_id": 1979,
@@ -179,7 +179,7 @@
       "file_id": 2986,
       "file_name": "003038.pdf",
       "candidates": 133,
-      "code_rank": 9,
+      "code_rank": null,
       "baseline_rank": null
     },
     {
@@ -215,7 +215,7 @@
       "file_name": "003700.pdf",
       "candidates": 188,
       "code_rank": 1,
-      "baseline_rank": 3
+      "baseline_rank": 1
     },
     {
       "file_id": 4098,
@@ -236,7 +236,7 @@
       "file_name": "004580.doc",
       "candidates": 429,
       "code_rank": 1,
-      "baseline_rank": null
+      "baseline_rank": 8
     },
     {
       "file_id": 4530,
@@ -278,7 +278,7 @@
       "file_name": "005515.pdf",
       "candidates": 21,
       "code_rank": 1,
-      "baseline_rank": 5
+      "baseline_rank": 6
     },
     {
       "file_id": 5461,
@@ -292,7 +292,7 @@
       "file_name": "007147.doc",
       "candidates": 284,
       "code_rank": 1,
-      "baseline_rank": 7
+      "baseline_rank": 5
     },
     {
       "file_id": 7095,
@@ -312,14 +312,14 @@
       "file_id": 7631,
       "file_name": "007741.xls",
       "candidates": 600,
-      "code_rank": 10,
+      "code_rank": 9,
       "baseline_rank": null
     },
     {
       "file_id": 7879,
       "file_name": "007989.pdf",
       "candidates": 267,
-      "code_rank": 10,
+      "code_rank": 9,
       "baseline_rank": null
     },
     {
@@ -327,7 +327,7 @@
       "file_name": "007996.doc",
       "candidates": 505,
       "code_rank": 2,
-      "baseline_rank": 9
+      "baseline_rank": 10
     },
     {
       "file_id": 7955,
@@ -340,8 +340,8 @@
       "file_id": 8224,
       "file_name": "008336.doc",
       "candidates": 432,
-      "code_rank": 7,
-      "baseline_rank": 7
+      "code_rank": null,
+      "baseline_rank": null
     },
     {
       "file_id": 8716,
@@ -362,7 +362,7 @@
       "file_name": "009270.xls",
       "candidates": 600,
       "code_rank": 2,
-      "baseline_rank": 3
+      "baseline_rank": 5
     },
     {
       "file_id": 9302,
@@ -396,7 +396,7 @@
       "file_id": 9735,
       "file_name": "009858.ppt",
       "candidates": 600,
-      "code_rank": 2,
+      "code_rank": 6,
       "baseline_rank": null
     },
     {
@@ -439,7 +439,7 @@
       "file_name": "010745.xls",
       "candidates": 600,
       "code_rank": 1,
-      "baseline_rank": 4
+      "baseline_rank": 5
     },
     {
       "file_id": 10621,
@@ -453,7 +453,7 @@
       "file_name": "011111.pdf",
       "candidates": 179,
       "code_rank": 1,
-      "baseline_rank": 6
+      "baseline_rank": 4
     },
     {
       "file_id": 11671,
@@ -571,22 +571,22 @@
       "file_id": 14077,
       "file_name": "014267.pdf",
       "candidates": 140,
-      "code_rank": 4,
+      "code_rank": 5,
       "baseline_rank": null
     },
     {
       "file_id": 14368,
       "file_name": "014561.pdf",
       "candidates": 600,
-      "code_rank": 9,
+      "code_rank": 10,
       "baseline_rank": null
     },
     {
       "file_id": 14414,
       "file_name": "014607.pdf",
       "candidates": 17,
-      "code_rank": 3,
-      "baseline_rank": 3
+      "code_rank": 4,
+      "baseline_rank": 4
     },
     {
       "file_id": 14941,
@@ -628,7 +628,7 @@
       "file_name": "016894.xls",
       "candidates": 600,
       "code_rank": 1,
-      "baseline_rank": 3
+      "baseline_rank": 2
     },
     {
       "file_id": 16811,
@@ -642,7 +642,7 @@
       "file_name": "017123.doc",
       "candidates": 324,
       "code_rank": 1,
-      "baseline_rank": 5
+      "baseline_rank": null
     },
     {
       "file_id": 17141,
@@ -704,8 +704,8 @@
       "file_id": 18608,
       "file_name": "018854.pdf",
       "candidates": 18,
-      "code_rank": 6,
-      "baseline_rank": 6
+      "code_rank": null,
+      "baseline_rank": null
     },
     {
       "file_id": 18793,

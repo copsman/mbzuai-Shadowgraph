@@ -333,11 +333,11 @@
       "level": "A"
     },
     "grounded": {
-      "k": 23,
+      "k": 24,
       "n": 25,
-      "p": 0.92,
-      "lo": 0.7503348787704218,
-      "hi": 0.977780066308908
+      "p": 0.96,
+      "lo": 0.8045552759497747,
+      "hi": 0.9929039496133008
     },
     "rows": [
       {
@@ -351,12 +351,8 @@
         "file_id": 3109,
         "leads": 5,
         "model_used": true,
-        "grounded": false,
-        "unsupported": [
-          "same organization ‘USGS’",
-          "same software ‘microsoft word 9’",
-          "author of ‘Visual Identity Paragraph Style Template (Draft)’ (source score 0.90)"
-        ]
+        "grounded": true,
+        "unsupported": []
       },
       {
         "file_id": 3642,
@@ -453,8 +449,10 @@
         "file_id": 14549,
         "leads": 5,
         "model_used": true,
-        "grounded": true,
-        "unsupported": []
+        "grounded": false,
+        "unsupported": [
+          "same software ‘adobe indesign cs3’"
+        ]
       },
       {
         "file_id": 14641,
@@ -509,10 +507,8 @@
         "file_id": 18485,
         "leads": 5,
         "model_used": true,
-        "grounded": false,
-        "unsupported": [
-          "author of ‘Lead in Pharmaceutical Products Background and Introduction’"
-        ]
+        "grounded": true,
+        "unsupported": []
       },
       {
         "file_id": 19581,

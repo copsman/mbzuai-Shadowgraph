@@ -89,6 +89,24 @@ any of these benchmarks ran. Samples are drawn with fixed seeds by `eval/scripts
 - **Criterion.** ≥ 95% for each kind of text.
 - **Recording.** Model responses are recorded once and replayed in CI, like every other evaluation.
 
+### Reproducibility
+CI replays every evaluation without keys on a graph rebuilt from the committed data. Its first run of this PR
+failed with a cache miss in the case summaries: CI had built different summary inputs than the local database.
+Rebuilding a fresh database exactly as CI does reproduced the miss and found two causes:
+- `leakCandidates` used `LIMIT` without `ORDER BY` in four queries, so which rows were kept depended on the
+  physical row order.
+- Equal scores were broken by the key `identity:<id>`. Identity ids change when the graph is rebuilt, and the
+  comparison was lexicographic.
+
+The fix:
+- every candidate query is ordered;
+- ties between people are broken by name, and between equally strong sources by file id;
+- evidence ties are broken by kind and text;
+- a property test checks that shuffling the candidate and people rows never changes a trace.
+
+The local and the CI-identical databases now give byte-identical results. 14 of the 75 case-summary inputs
+changed and were recorded once. Attribution top-5 moved from 54% to 53%: one author sat on a tie at rank 5/6.
+
 ### Simulated users, round 3 (agent personas: not human data)
 - **Setup.**
   - Three agent personas: a records officer, a junior analyst and a senior investigator.
@@ -133,7 +151,8 @@ benchmarks ran. The order of work is visible in the git history:
 2. a fix found on dev (`9dda008`);
 3. the test runs, once (`9c0ef0a`);
 4. the checker fixes (`2c7dd61`);
-5. the confirmation (`fb6045b`).
+5. the confirmation (`fb6045b`);
+6. a reproducibility fix found by CI's replay (see "Reproducibility" below).
 
 ### Attribution (US-21)
 - **Development sample (n = 50).**
@@ -146,7 +165,7 @@ benchmarks ran. The order of work is visible in the git history:
 
   | System | Top 1 | Top 5 |
   |---|---|---|
-  | Evidence scorer (`rankAuthors`) | 40% [30.9, 49.8] | 54% [44.3, 63.4] |
+  | Evidence scorer (`rankAuthors`) | 40% [30.9, 49.8] | 53% [43.3, 62.5] |
   | Frequency baseline | 15% [9.3, 23.3] | 32% [23.7, 41.7] |
 
   - Paired top-1: 25 files are right only with the scorer and 0 only with the baseline (exact McNemar
@@ -154,7 +173,7 @@ benchmarks ran. The order of work is visible in the git history:
   - 1% of the files had no candidate.
   - **Both criteria are met.**
 - **Reading the result.** About half the time the true author is among the five suggestions, and the scorer
-  clearly beats "the most prolific author in the same organization and software". For 46% of files the author is
+  clearly beats "the most prolific author in the same organization and software". For 47% of files the author is
   not in the top 5, because metadata alone (organization, software, time, title) often cannot single a person
   out. This is why the page presents leads, not answers.
 
@@ -175,8 +194,8 @@ benchmarks ran. The order of work is visible in the git history:
 | Run | Graph explanations | Case summaries |
 |---|---|---|
 | 1. First run, test sample, checker v1 | 28/30 = 93.3% | 5/50 = 10.0% |
-| 2. Same recorded outputs, checker v2 | 30/30 = 100% | 48/50 = 96.0% |
-| 3. Fresh confirmation sample, checker v2 | **27/30 = 90.0%** [74.4, 96.5] | **23/25 = 92.0%** [75.0, 97.8] |
+| 2. Test sample, checker v2 (reproducible inputs) | 30/30 = 100% | **47/50 = 94.0%** [83.8, 97.9] |
+| 3. Fresh confirmation sample, checker v2 | **27/30 = 90.0%** [74.4, 96.5] | 24/25 = 96.0% [80.5, 99.3] |
 
 - **Run 1** exposed two defects in the grounding check, not in the model:
   - The "00" of an exactly quoted version string, e.g. "DC260 (V01.00)", counted as an unsupported number.
@@ -185,12 +204,17 @@ benchmarks ran. The order of work is visible in the git history:
 
   In production, the second defect replaced about 90% of AI case summaries with the template. Both are fixed,
   with regression tests (`2c7dd61`).
-- **Run 2:** the corrected check on the same outputs is optimistic, because the fix was made after seeing those
-  outputs.
-- **Run 3, the honest estimate:** a fresh sample that no grounding benchmark had used, with the checker unchanged
-  after it. **Both stay below the 95% criterion: not met.**
-  - The 5 failures: 2 derived but correct counts ("those 2 items" = 1 file + 1 software item), 2 changed quotation
-    marks inside quoted evidence, and 1 checker false positive ("p.16,22" in a quoted title).
+- **Run 2:** the corrected check on the test sample. It is optimistic for the graph explanations, because the fix
+  was made after seeing those outputs.
+- **Run 3:** a fresh sample that no grounding benchmark had used, with the checker unchanged after it.
+- **Result:**
+  - **Graph explanations: not met** (90.0% on the fresh sample).
+  - **Case summaries: not met on the pre-registered test sample** (94.0%). The fresh sample gives 96.0%;
+    pooled, it is 71/75 = 94.7%.
+- **The remaining failures:**
+  - Graph explanations: 2 derived but correct counts ("those 2 items" = 1 file + 1 software item) and 1 checker
+    false positive ("p.16,22" in a quoted title).
+  - Case summaries: 3 changed quotation marks inside quoted evidence, and 1 re-escaped file path.
   - None invents a name or a fact.
   - In the app, ungrounded text always falls back to the template, so users see only grounded text or the
     template.

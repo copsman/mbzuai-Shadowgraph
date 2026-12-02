@@ -106,9 +106,9 @@ Grader credentials are given in the final report (§4), not in the repository.
 | Summary grounding / explanation grounding | 96.6% / 96.7% (100% / 100% with the v1.2 checker fix) | ≥ 95% | ✅ |
 | Neighbourhood p95 | 5 ms | < 500 ms | ✅ |
 | Line coverage core + ai | 92.8% | ≥ 80% | ✅ |
-| **v1.2, post-hoc:** attribution top 5 / beats baseline on top 1 | 54% / 40% vs 15% (p < 0.0001) | ≥ 50% / yes | ✅ / ✅ |
+| **v1.2, post-hoc:** attribution top 5 / beats baseline on top 1 | 53% / 40% vs 15% (p < 0.0001) | ≥ 50% / yes | ✅ / ✅ |
 | Leak trace (synthetic), source in top 5 at A / B / C | 100% / 100% / 82% | ≥ 90% / ≥ 70% / — | ✅ / ✅ |
-| Grounding of graph explanations / case summaries, fresh sample | 90.0% / 92.0% | ≥ 95% | ❌ / ❌ (first run exposed 2 checker defects, fixed) |
+| Grounding: graph explanations (fresh sample) / case summaries (test sample) | 90.0% / 94.0% | ≥ 95% | ❌ / ❌ (first run exposed 2 checker defects, fixed) |
 | Accessibility: serious or critical axe violations | 0 on 17 pages, light and dark | 0 | ✅ |
 
 **Labels are provisional.**

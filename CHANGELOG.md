@@ -19,11 +19,11 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
     print a report (`/cases/[id]/report`).
   - The Overview gets "Start an investigation" cards; the sidebar gets **Investigations**.
 - **v1.2 feature benchmarks** (post-hoc criteria committed before the runs; `docs/evaluation.md`):
-  - attribution (`eval-attribution`): top 5 54%, and it beats the frequency baseline on top 1 (40% vs 15%);
+  - attribution (`eval-attribution`): top 5 53%, and it beats the frequency baseline on top 1 (40% vs 15%);
   - synthetic leak trace (`eval-leak`): source in the top 5 at 100% / 100% / 82% across the three difficulty
     levels;
-  - grounding of the new AI text (`eval-graph-ai`, with a `--confirm` fresh sample): 90.0% and 92.0%, which
-    misses the 95% target;
+  - grounding of the new AI text (`eval-graph-ai`, with a `--confirm` fresh sample): graph explanations 90.0%,
+    case summaries 94.0% on the test sample, so both miss the 95% target;
   - simulated-user round 3 on the new features (labelled simulated);
   - axe scans now also cover `/graph`, `/people/review` and the investigation pages in dark mode.
 ### Fixed
@@ -42,6 +42,11 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
   - scores written as one-decimal percentages (88.5%).
 
   In production, about 90% of AI case summaries were replaced by the template. Found by the grounding benchmark.
+- Leak and author results could differ between databases. Found by CI's keyless replay:
+  - `leakCandidates` used `LIMIT` without `ORDER BY`;
+  - ties were broken by identity ids, which change when the graph is rebuilt.
+
+  Queries are now ordered, and ties are broken by name and file id. A property test shuffles the input rows.
 
 ## [1.1.0] — 2026-12-02
 ### Added

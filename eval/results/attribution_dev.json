@@ -30,11 +30,11 @@
         "hi": 0.3303737210448524
       },
       "top5": {
-        "k": 14,
+        "k": 15,
         "n": 50,
-        "p": 0.28,
-        "lo": 0.17474014357680362,
-        "hi": 0.4166538714598967
+        "p": 0.3,
+        "lo": 0.1910338908960936,
+        "hi": 0.4375061227736339
       }
     },
     "no_candidates": {
@@ -117,14 +117,14 @@
       "file_name": "004560.doc",
       "candidates": 429,
       "code_rank": 1,
-      "baseline_rank": null
+      "baseline_rank": 8
     },
     {
       "file_id": 4917,
       "file_name": "004990.pdf",
       "candidates": 258,
       "code_rank": null,
-      "baseline_rank": 5
+      "baseline_rank": 4
     },
     {
       "file_id": 5458,
@@ -138,7 +138,7 @@
       "file_name": "006450.ppt",
       "candidates": 600,
       "code_rank": 1,
-      "baseline_rank": 9
+      "baseline_rank": null
     },
     {
       "file_id": 6435,
@@ -208,14 +208,14 @@
       "file_name": "010273.xls",
       "candidates": 600,
       "code_rank": 2,
-      "baseline_rank": 3
+      "baseline_rank": 5
     },
     {
       "file_id": 10316,
       "file_name": "010450.pdf",
       "candidates": 19,
-      "code_rank": 3,
-      "baseline_rank": 3
+      "code_rank": 5,
+      "baseline_rank": 5
     },
     {
       "file_id": 10540,
@@ -292,7 +292,7 @@
       "file_name": "013994.pdf",
       "candidates": 256,
       "code_rank": 1,
-      "baseline_rank": 7
+      "baseline_rank": 3
     },
     {
       "file_id": 13924,

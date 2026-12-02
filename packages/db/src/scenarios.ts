@@ -64,7 +64,7 @@ export async function leakCandidates(
     take(
       await sql<
         FileRow[]
-      >`select ${FILE_COLS(sql)} from files f where f.sha256 = ${leak.sha256.toLowerCase()} limit 50`,
+      >`select ${FILE_COLS(sql)} from files f where f.sha256 = ${leak.sha256.toLowerCase()} order by f.id limit 50`,
     );
   const words = titleWords(leak.title);
   if (words.length) {
@@ -86,7 +86,7 @@ export async function leakCandidates(
         join persons q on q.identity_id = p.identity_id
         join edges e on e.dst_type = 'person' and e.dst_id = q.id and e.rule in ('authored_by', 'last_modified_by')
         join files f on f.id = e.src_id
-        where p.name_norm = any(${names}) and not p.is_generic limit ${limit}`,
+        where p.name_norm = any(${names}) and not p.is_generic order by 1 limit ${limit}`,
     );
   if (leak.created_at) {
     const t = new Date(leak.created_at);
@@ -94,7 +94,7 @@ export async function leakCandidates(
       take(
         await sql<FileRow[]>`
           select ${FILE_COLS(sql)} from files f
-          where f.created_at between ${new Date(t.getTime() - 10 * 60_000)} and ${new Date(t.getTime() + 10 * 60_000)} limit 100`,
+          where f.created_at between ${new Date(t.getTime() - 10 * 60_000)} and ${new Date(t.getTime() + 10 * 60_000)} order by f.id limit 100`,
       );
   }
   const sw = normalizeSoftware(leak.software);
@@ -102,7 +102,7 @@ export async function leakCandidates(
     take(
       await sql<
         FileRow[]
-      >`select ${FILE_COLS(sql)} from files f where lower(f.company) = ${leak.company.trim().toLowerCase()} and f.software = ${sw} limit 100`,
+      >`select ${FILE_COLS(sql)} from files f where lower(f.company) = ${leak.company.trim().toLowerCase()} and f.software = ${sw} order by f.id limit 100`,
     );
   return [...seen.values()];
 }
@@ -115,7 +115,8 @@ export async function peopleOnFiles(sql: Sql, fileIds: number[]): Promise<Person
            case e.rule when 'authored_by' then 'author' else 'last_editor' end as role, p.is_generic as generic
     from edges e join persons p on p.id = e.dst_id left join identities i on i.id = p.identity_id
     where e.src_type = 'file' and e.src_id = any(${fileIds}) and e.dst_type = 'person'
-      and e.rule in ('authored_by', 'last_modified_by') and p.identity_id is not null`;
+      and e.rule in ('authored_by', 'last_modified_by') and p.identity_id is not null
+    order by e.src_id, e.rule, p.identity_id, e.id`;
 }
 
 /** Authored files that resemble a target (same org or software, same day, similar title) — for "who wrote this". */
