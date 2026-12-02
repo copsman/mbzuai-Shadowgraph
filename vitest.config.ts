@@ -21,6 +21,7 @@ export default defineConfig({
             "apps/worker/test/**/*.test.ts",
             "eval/scripts/**/*.test.ts",
             "scripts/repo/**/*.test.ts",
+            "scripts/report/**/*.test.ts",
           ],
           exclude: ["**/*.int.test.ts", "**/node_modules/**"],
         },

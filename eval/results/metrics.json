@@ -40,5 +40,5 @@
   "nl2sql.writes_executed": 0,
   "perf.neighborhood_p95_ms": 5.0089,
   "perf.search_p95_ms": 153.7877,
-  "tests.core_ai_line_coverage": 0.9276
+  "tests.core_ai_line_coverage": 0.9491
 }

@@ -1,11 +1,12 @@
-# Shadowgraph — finding hidden connections between files from their metadata
+# Shadowgraph: Finding Hidden Connections Between Files from Their Metadata
 
 Shadowgraph extracts metadata from a large, unindexed file collection, resolves name variants into identities, and
 builds an explorable link graph in which **every link states the metadata fields that created it**. Analysts can
 search, open a file or person, follow a 2-hop graph, and ask plain-English questions that are answered with a
 visible, read-only SQL query. It works on metadata only (no content indexing).
 
-- **Live demo:** https://shadowgraph-blond.vercel.app (login required; grader credentials are in §4 of the report)
+- **Live demo:** https://shadowgraph-blond.vercel.app (login required; the grader login is in §4 of the submitted
+  report PDF, never in this repository)
 - **Course:** Software Engineering and Programming — final project (MBZUAI, 2026)
 - **Data:** 19,726 files from the public Govdocs1 corpus (threads 000–019); 99.1% parsed
 
@@ -13,13 +14,15 @@ visible, read-only SQL query. It works on metadata only (no content indexing).
 
 | Member | Contributions |
 |---|---|
-| **Majed Khamis Almazrouei** (sole member) | Requirements, architecture and design decisions, implementation of all packages, evaluation design, verification of all evaluation labels, user study, deployment, report. |
+| **Majed Khamis Almazrouei** (sole member) | Requirements, architecture and design decisions, implementation of all packages (with an AI coding assistant, disclosed below), evaluation design, deployment, report. In progress, due 4 Dec: verification of the evaluation labels ([#45](https://github.com/copsman/mbzuai-Shadowgraph/issues/45)) and the real user study ([#46](https://github.com/copsman/mbzuai-Shadowgraph/issues/46)). |
 
 **Use of AI assistance (disclosed).** Development used an AI coding assistant (Claude Code), as encouraged in the
 course; all generated code was reviewed and is covered by automated tests. Evaluation labels were **pre-annotated by
 two independent AI annotators** (a different model family from the evaluated systems) following
-[`docs/labeling-guide.md`](docs/labeling-guide.md) and **verified or corrected by the author**; agreement and the
-author's correction rate are reported in `eval/results/`. User-study data come only from real participants.
+[`docs/labeling-guide.md`](docs/labeling-guide.md); agreement (κ) is reported in `eval/results/`. The author verifies or
+corrects every label (#45). Until that is imported, results use the items both annotators agreed on and are marked
+**provisional**; afterwards the report and `eval/results/` give the author's correction rate. User-study data come
+only from real participants; simulated users (AI personas) are always labelled simulated and kept apart.
 
 ## Project structure
 
@@ -35,7 +38,7 @@ packages/
                  edge explanations; record/replay cache; call log
 eval/
   thresholds.json  success criteria committed before any evaluation ran
-  data/            samples, AI pre-annotations, author-verified gold, NL-to-SQL questions and attacks
+  data/            samples, AI pre-annotations, verification sheets, NL-to-SQL questions and attacks
   scripts/         evaluation scripts (TypeScript) + labeling-sheet tools (Python)
   results/         JSON + Markdown results (metrics.json is gated in CI)
   cache/           recorded model responses used to replay evaluations without API keys
@@ -45,7 +48,7 @@ fixtures/        small files with known metadata used by integration tests (scri
 tests/e2e/       Playwright end-to-end tests
 docs/            requirements, ADRs, diagrams, evaluation method, traceability, labeling guide,
                  study protocol, deployment record
-report/          report sources and figures
+report/          final report generator (docx), PDF checks, figures, test inventory
 ```
 
 Architecture and design rationale: [`docs/architecture.md`](docs/architecture.md) and [`docs/adr/`](docs/adr).
@@ -205,6 +208,19 @@ and every number above is the reproducible value. Details: [`docs/evaluation.md`
 
 Method details, label provenance and limitations: [`docs/evaluation.md`](docs/evaluation.md). Requirement → test →
 metric mapping: [`docs/traceability.md`](docs/traceability.md).
+
+### Final report
+
+The course report is generated from the committed results, so every number in it matches `eval/results/`:
+
+```bash
+pnpm report:collect          # test counts and graph sizes → report/data/inventory.json (needs the database)
+pnpm report                  # → report/out/Shadowgraph_Final_Report.docx
+pnpm report:check            # build, convert to PDF (LibreOffice), check A4, ≤ 4 main pages, sections, commit
+```
+
+`pnpm report:check --commit v1.2.1 --submission` builds the submission copy, which adds the grader login from
+`.data/secrets.env`. `report/out/` is git-ignored; never commit that copy.
 
 ## Data, models and external services
 
