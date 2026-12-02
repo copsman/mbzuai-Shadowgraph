@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Building2, Camera, Cpu, FileText, Flag, Network, Users } from "lucide-react";
 import { collaborators, monthlyActivity } from "@sg/core";
-import { templateCaseSummary } from "@sg/ai";
+import { templateCaseSummary } from "@sg/ai/scenarios/summary";
 import { footprint } from "@sg/db";
 import { BarChartCard } from "@/components/charts/BarChartCard";
 import { PageHeader } from "@/components/PageHeader";

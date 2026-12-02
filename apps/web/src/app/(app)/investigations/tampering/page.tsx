@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { tamperingLeads } from "@sg/core";
-import { templateCaseSummary } from "@sg/ai";
+import { templateCaseSummary } from "@sg/ai/scenarios/summary";
 import { tamperingFiles } from "@sg/db";
 import { PageHeader } from "@/components/PageHeader";
 import { LeadList } from "@/components/scenarios/LeadList";

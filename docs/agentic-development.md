@@ -56,6 +56,9 @@ agents as part of software engineering, so this note records:
 | Evaluation replay differed between machines | CI `git diff` on `metrics.json` | C.UTF-8 collation and canonical ordering (#38) |
 | A simulated round ran against a stale server build | inconsistent logs | round re-run; pitfall documented in the handover |
 | Jev v1 missed the pre-registered identity target (did not beat the rule baseline) | pre-registered gate | reported as a miss; v2 developed **only** on a separate dev sample and reported as post-hoc |
+| The agent merged two PRs whose Vercel deployment had failed; CI was green | the user, looking at Vercel | `pnpm repo:merge-ready` checks commit statuses as well as check runs; merging requires READY (#55) |
+| A page logged a missing-WASM error in production only; local builds have every file | the post-merge check of Vercel runtime errors (added after the incident above) | lazy parser import plus a regression test (#58); the deploy skill now explains how Vercel bundles each route |
+| A random property test (`normalizeName` idempotency) failed one build in many | the property test itself, on a new random seed | fixed with a regression test for the shrunk counterexample; flaky-looking failures are investigated, not re-run |
 | Agent tokens could not create tags or releases | GitHub API refusal | releases moved into a repository workflow, which is better practice anyway |
 
 ## Lessons
