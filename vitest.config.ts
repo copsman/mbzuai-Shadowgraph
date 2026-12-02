@@ -4,8 +4,13 @@ import { defineConfig } from "vitest/config";
 
 // Three projects: fast unit tests (no I/O), web component tests (React + jsdom), and integration tests that need
 // a real Postgres (DATABASE_URL) and ExifTool. `pnpm test` runs unit + web; CI also runs integration.
+// Tests always run in test mode. Vercel builds with NODE_ENV=production and the build runs the tests first;
+// with "production" React loads its production bundle, which has no `act`, and every component test fails.
+process.env.NODE_ENV = "test";
+
 export default defineConfig({
   test: {
+    env: { NODE_ENV: "test" },
     fileParallelism: false,
     projects: [
       {

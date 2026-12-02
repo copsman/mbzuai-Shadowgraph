@@ -97,8 +97,12 @@ at branches, PRs, the board or the release notes can tell agent work from human 
 - **PR body** follows `.github/pull_request_template.md`: summary, `Closes #n`, the tests you added, the
   evaluation impact, and author disclosure.
 - **Merging:**
-  - Wait for **CI / test** and **Conventions / conventions** to pass. Fix failures; never skip or disable a test
-    to get green.
+  - Run `pnpm repo:merge-ready <pr>` and merge only when it prints **READY**. It checks the GitHub check runs
+    (**CI / test**, **Conventions / conventions**) **and** the commit statuses, where the **Vercel deployment**
+    reports.
+  - A green CI with a failed Vercel deployment is not ready. Two PRs were once merged that way, and production
+    kept the old build.
+  - Fix failures; never skip or disable a test to get green.
   - Merge with a merge commit.
   - Keep the branch.
 - **Releases:**
