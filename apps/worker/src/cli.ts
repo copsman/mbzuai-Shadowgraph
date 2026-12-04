@@ -6,7 +6,16 @@
 import { existsSync } from "node:fs";
 import { Command } from "commander";
 import path from "node:path";
-import { closeSql, finishRun, getSql, logger, migrate, startRun } from "@sg/db";
+import type { JsonObject } from "@sg/core";
+import {
+  closeSql,
+  finishRun,
+  getSql,
+  logger,
+  migrate,
+  setReadonlyPassword,
+  startRun,
+} from "@sg/db";
 import { extractThreads } from "./commands/extract";
 import { loadRecords, readRecords } from "./commands/load";
 import { buildGraph } from "./commands/link";
@@ -29,9 +38,9 @@ function threadRange(spec: string): string[] {
 }
 
 /** Wraps a stage: opens a pipeline_runs row, logs, closes it with counts or the error. */
-async function stage<T extends Record<string, unknown>>(
+async function stage<T extends JsonObject>(
   name: string,
-  params: Record<string, unknown>,
+  params: JsonObject,
   fn: () => Promise<T>,
   record = true,
 ) {
@@ -43,10 +52,8 @@ async function stage<T extends Record<string, unknown>>(
   try {
     const counts = await fn();
     if (record) await finishRun(sql, runId, "ok", { ...counts, seconds: (Date.now() - t0) / 1000 });
-    log.info(
-      { ...(counts as Record<string, unknown>), seconds: (Date.now() - t0) / 1000 },
-      "stage finished",
-    );
+    const finished: JsonObject = { ...counts, seconds: (Date.now() - t0) / 1000 };
+    log.info(finished, "stage finished");
     return counts;
   } catch (err) {
     log.error({ err }, "stage failed");
@@ -73,7 +80,7 @@ program
   .action(async () => {
     const pw = process.env.SG_READONLY_PASSWORD;
     if (!pw || pw.length < 8) throw new Error("set SG_READONLY_PASSWORD (>= 8 characters) in .env");
-    await getSql().unsafe(`alter role sg_readonly password '${pw.replace(/'/g, "''")}'`);
+    await setReadonlyPassword(getSql(), pw);
     logger.info("sg_readonly password set");
   });
 

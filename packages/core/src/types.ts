@@ -35,11 +35,22 @@ export type Category = (typeof CATEGORIES)[number];
 
 export type NodeType = "file" | "person" | "software" | "device" | "identity";
 
-export interface EvidenceField {
+/** A value that is stored as JSON (a jsonb column). `undefined` object values are left out, as JSON.stringify does. */
+export type JsonValue =
+  | string
+  | number
+  | boolean
+  | null
+  | readonly JsonValue[]
+  | { readonly [key: string]: JsonValue | undefined };
+export type JsonObject = { readonly [key: string]: JsonValue | undefined };
+
+// A type alias (not an interface) so that evidence is a JsonValue.
+export type EvidenceField = {
   file_id?: number;
   field: string;
   value: string;
-}
+};
 
 export interface EdgeDraft {
   src_type: NodeType;
@@ -48,7 +59,7 @@ export interface EdgeDraft {
   dst_key: string;
   rule: LinkRule;
   generic: boolean;
-  evidence: { fields: EvidenceField[]; detail?: Record<string, unknown> };
+  evidence: { fields: EvidenceField[]; detail?: JsonObject };
   score?: number;
 }
 

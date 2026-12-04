@@ -1,4 +1,4 @@
-import type { Category } from "@sg/core";
+import type { Category, JsonObject } from "@sg/core";
 
 // NameContext and CategoryInput are type aliases, not interfaces, so they are plain JSON objects to TypeScript
 // and can be sent to Jev as part of a state (JevState) without a cast.
@@ -21,7 +21,7 @@ export interface SamePersonResult {
   /** Probability that both values name the same person. */
   p_same: number;
   source: string;
-  detail: Record<string, unknown>;
+  detail: JsonObject;
 }
 
 export type CategoryInput = {
@@ -39,7 +39,7 @@ export interface CategoryResult {
   confidence: number;
   probabilities: Partial<Record<Category, number>>;
   source: string;
-  detail: Record<string, unknown>;
+  detail: JsonObject;
 }
 
 /** Common interface for Jev, GPT and the rule baselines, so all are evaluated on identical inputs (ADR-005). */

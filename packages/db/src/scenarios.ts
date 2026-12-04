@@ -9,6 +9,7 @@ import {
   type PersonLink,
   type TamperFile,
 } from "@sg/core";
+import type { JsonObject } from "@sg/core";
 import type { Sql } from "./client";
 
 /**
@@ -268,10 +269,16 @@ export interface CaseRow {
   created_at: Date;
 }
 
-export async function createCase(sql: Sql, c: Omit<CaseRow, "id" | "created_at">): Promise<number> {
+/** A case to save: its inputs and a snapshot of its results are stored as JSON. */
+export type NewCase = Omit<CaseRow, "id" | "created_at" | "inputs" | "results"> & {
+  inputs: JsonObject;
+  results: JsonObject;
+};
+
+export async function createCase(sql: Sql, c: NewCase): Promise<number> {
   const [row] = await sql<{ id: number }[]>`
     insert into cases (scenario, title, inputs, results, summary, notes, created_by)
-    values (${c.scenario}, ${c.title}, ${sql.json(c.inputs as never)}, ${sql.json(c.results as never)}, ${c.summary}, ${c.notes}, ${c.created_by})
+    values (${c.scenario}, ${c.title}, ${sql.json(c.inputs)}, ${sql.json(c.results)}, ${c.summary}, ${c.notes}, ${c.created_by})
     returning id::int`;
   return row!.id;
 }

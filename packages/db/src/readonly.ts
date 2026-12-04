@@ -20,6 +20,14 @@ export function readonlyExecutor(
     })) as unknown as Record<string, unknown>[];
 }
 
+/**
+ * Sets the password of the read-only role (owner connection). ALTER ROLE takes no bind parameters, so the
+ * password is written as an escaped string literal.
+ */
+export async function setReadonlyPassword(sql: Sql, password: string): Promise<void> {
+  await sql.unsafe(`alter role sg_readonly password '${password.replace(/'/g, "''")}'`);
+}
+
 export async function closeReadonly(): Promise<void> {
   await Promise.all([...pools.values()].map((p) => p.end({ timeout: 5 })));
   pools.clear();

@@ -1,5 +1,5 @@
 import type { Sql } from "@sg/db";
-import { logger } from "@sg/db";
+import { logModelCall, logger } from "@sg/db";
 import { costUsd } from "./config";
 
 export interface CallRecord {
@@ -27,7 +27,7 @@ export class CallLog {
     logger.debug({ llm: rec }, "model call");
     if (this.sql) {
       try {
-        await this.sql`insert into llm_calls ${this.sql({
+        await logModelCall(this.sql, {
           provider: r.provider,
           model: r.model,
           task: r.task,
@@ -38,7 +38,7 @@ export class CallLog {
           output_tokens: r.output_tokens ?? null,
           cost_usd: cost,
           error: r.error ?? null,
-        } as never)}`;
+        });
       } catch (err) {
         logger.warn({ err }, "could not persist llm call log");
       }
