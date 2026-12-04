@@ -4,6 +4,10 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
 ### Added
+- **Ask is tested end to end in CI.** The two Ask e2e tests no longer skip without keys: the keyless run replays the
+  model calls recorded for their questions (`tests/e2e/cache`). The web server honours `AI_WEB_CACHE_DIR` (local
+  only; always live on Vercel) and the Ask route accepts a replay cache in place of keys (`webAiOptions`,
+  `askSetup`; `ai-options.test.ts`, `api-ask.test.ts`).
 - **Identity v2 on a fresh sample (post-hoc).** v2 was designed after v1's errors on the original test sample, so
   it is now also scored once on 100 new name pairs (seed 20261204), disjoint from the test and development samples.
   The sample and criteria were committed before any label or prediction existed. Two blind AI annotators labelled
