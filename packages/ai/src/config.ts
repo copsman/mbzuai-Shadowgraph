@@ -6,7 +6,6 @@ const schema = z.object({
   OPENAI_API_KEY: z.string().optional(),
   OPENAI_MODEL: z.string().default("gpt-5.4-mini-2026-03-17"),
   AI_CACHE_MODE: z.enum(["live", "replay", "auto"]).default("auto"),
-  AI_CACHE_DIR: z.string().optional(),
 });
 export type AiConfig = z.infer<typeof schema>;
 

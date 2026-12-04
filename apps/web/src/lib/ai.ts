@@ -21,6 +21,5 @@ function loadCfg() {
     OPENAI_API_KEY: process.env.OPENAI_API_KEY,
     OPENAI_MODEL: process.env.OPENAI_MODEL ?? "gpt-5.4-mini-2026-03-17",
     AI_CACHE_MODE: "live" as const,
-    AI_CACHE_DIR: undefined,
   };
 }
