@@ -93,6 +93,10 @@ export interface ReportData {
     /** the main configuration and zero-shot on the other questions */
     clean: Ci & { k: number; n: number };
     cleanZeroShot: Ci & { k: number; n: number };
+    /** every configuration on the questions without overlap */
+    cleanByConfig: Record<string, number>;
+    /** the main configuration with examples that overlap no test question, on all questions (post-hoc) */
+    heldout: (Ci & { config: string; k: number; n: number; pVsZeroShot: number; pVsMain: number }) | null;
   };
   perf: { medianNodes: number; largestHubsP95: number | null; largestHubsNodes: number | null };
   latency: Record<string, { p50_ms: number; p95_ms: number }>;
@@ -128,6 +132,23 @@ export const ci = (c: Ci, d = 0) => `${pct(c.p, 1)} [${pct(c.lo, d)}, ${pct(c.hi
 const int = (n: number) => n.toLocaleString("en-US");
 const ms = (n: number) => `${int(Math.round(n))} ms`;
 export const shortSha = (sha: string) => sha.slice(0, 7);
+
+/**
+ * What the few-shot overlap means for accuracy (post-hoc): the held-out examples on all questions when they have run,
+ * otherwise the main configuration on the questions without overlap.
+ */
+export function heldoutText(d: ReportData): string {
+  const h = d.nl2sql.heldout;
+  const zero = d.nl2sql.configs["zero-shot"]!.accuracy;
+  if (!h)
+    return `On the other ${d.nl2sql.clean.n}, accuracy is ${ci(d.nl2sql.clean)} with examples and ${pct(d.nl2sql.cleanZeroShot.p)} without, so most of the gain came from the overlap; the target is still met (Table A4).`;
+  const k0 = Math.round(zero * d.nl2sql.n);
+  const kMain = Math.round(d.nl2sql.accuracy.p * d.nl2sql.n);
+  const versus = h.k === k0 ? "the same as without examples" : `against ${pct(zero)} without examples (McNemar p = ${h.pVsZeroShot.toFixed(2)})`;
+  const gain = h.k <= k0 ? ", so the gain came from the overlap" : h.k < kMain ? ", so part of the gain came from the overlap" : "";
+  const goal = met(d, "nl2sql.heldout.execution_accuracy") ? "still met" : "missed";
+  return `With eight new examples that overlap none, accuracy is ${ci(h)}, ${versus}${gain}; the ${target(d, "nl2sql.heldout.execution_accuracy")} target is ${goal} (post-hoc, Table A4).`;
+}
 
 /** Did a metric meet its committed criterion? null when the metric is missing. */
 export function met(d: ReportData, key: string): boolean | null {
@@ -449,7 +470,7 @@ export function buildReport(d: ReportData): ReportDoc {
         kind: "p",
         runs: [
           { b: "Question answering. " },
-          `Few-shot prompting raised execution accuracy from ${pct(d.nl2sql.configs["zero-shot"]!.accuracy, 0)} to ${pct(d.nl2sql.configs["few-shot"]!.accuracy, 0)}, but ${d.nl2sql.overlapping} of the ${d.nl2sql.n} test questions closely match a prompt example (found after the results). On the other ${d.nl2sql.clean.n}, accuracy is ${ci(d.nl2sql.clean)} with examples and ${pct(d.nl2sql.cleanZeroShot.p)} without, so most of the gain came from the overlap; the target is still met (Table A4). Alone, the validator blocked ${d.nl2sql.layers.validator_blocked} of ${d.nl2sql.layers.n} malicious SQL statements and the read-only role ${d.nl2sql.layers.db_refused_without_validator}; Table 1's ${d.nl2sql.adversarial.n} adversarial prompts test the whole pipeline. AI raters preferred the template to GPT's edge explanations (${d.explanationPreference.template} to ${d.explanationPreference.llm}, ${d.explanationPreference.tie} ties).`,
+          `Few-shot prompting raised execution accuracy from ${pct(d.nl2sql.configs["zero-shot"]!.accuracy, 0)} to ${pct(d.nl2sql.configs["few-shot"]!.accuracy, 0)}, but ${d.nl2sql.overlapping} of the ${d.nl2sql.n} test questions closely match a prompt example (found after the results). ${heldoutText(d)} Alone, the validator blocked ${d.nl2sql.layers.validator_blocked} of ${d.nl2sql.layers.n} malicious SQL statements and the read-only role ${d.nl2sql.layers.db_refused_without_validator}; Table 1's ${d.nl2sql.adversarial.n} adversarial prompts test the whole pipeline. AI raters preferred the template to GPT's edge explanations (${d.explanationPreference.template} to ${d.explanationPreference.llm}, ${d.explanationPreference.tie} ties).`,
         ],
       },
       {
@@ -532,7 +553,7 @@ export function buildReport(d: ReportData): ReportDoc {
       {
         kind: "p",
         runs: [
-          `File metadata alone supports verifiable analysis: ${pct(n("links.valid_rate"))} of sampled links are valid (${labelNote(d)}), “Who wrote this?” ${met(d, "attribution.code.beats_baseline_top1") ? "beats" : "does not clearly beat"} a frequency baseline, leaked-copy tracing ${d.leak.A.source_top5.p === 1 && d.leak.B.source_top5.p === 1 ? "ranks the source in the top five in every synthetic case at the two main levels" : `ranks the source among the top five leads in ${pct(d.leak.A.source_top5.p, 0)} and ${pct(d.leak.B.source_top5.p, 0)} of the synthetic cases at the two main difficulty levels`}, and plain-English questions reach ${pct(n("nl2sql.execution_accuracy"))} execution accuracy (${pct(d.nl2sql.clean.p)} on questions unlike the prompt's examples) with ${d.nl2sql.adversarial.neutralized} of ${d.nl2sql.adversarial.n} attacks neutralized. ${m["identity.jev.beats_baseline"] && m["category.jev.beats_baseline"] ? "The AI decision model beat the rule baselines on identity and categories." : "The AI decision model did not beat the rule baselines on accuracy; it supplies graded judgments that code combines with explicit rules."}${humanUse} Pre-registration and keyless replay kept claims checkable and caught the coding agent's own mistakes. Next: a human user study, email headers and privately hosted models.`,
+          `File metadata alone supports verifiable analysis: ${pct(n("links.valid_rate"))} of sampled links are valid (${labelNote(d)}), “Who wrote this?” ${met(d, "attribution.code.beats_baseline_top1") ? "beats" : "does not clearly beat"} a frequency baseline, leaked-copy tracing ${d.leak.A.source_top5.p === 1 && d.leak.B.source_top5.p === 1 ? "ranks the source in the top five in every synthetic case at the two main levels" : `ranks the source among the top five leads in ${pct(d.leak.A.source_top5.p, 0)} and ${pct(d.leak.B.source_top5.p, 0)} of the synthetic cases at the two main difficulty levels`}, and plain-English questions reach ${pct(n("nl2sql.execution_accuracy"))} execution accuracy (${d.nl2sql.heldout ? `${pct(d.nl2sql.heldout.p)} with prompt examples unlike any test question` : `${pct(d.nl2sql.clean.p)} on questions unlike the prompt's examples`}) with ${d.nl2sql.adversarial.neutralized} of ${d.nl2sql.adversarial.n} attacks neutralized. ${m["identity.jev.beats_baseline"] && m["category.jev.beats_baseline"] ? "The AI decision model beat the rule baselines on identity and categories." : "The AI decision model did not beat the rule baselines on accuracy; it supplies graded judgments that code combines with explicit rules."}${humanUse} Pre-registration and keyless replay kept claims checkable and caught the coding agent's own mistakes. Next: a human user study, email headers and privately hosted models.`,
         ],
       },
     ],
@@ -583,9 +604,9 @@ export function buildReport(d: ReportData): ReportDoc {
       { kind: "table", caption: "Table A3. Category decisions (six classes).", header: ["System", "Accuracy", "Macro-F1", "ECE"], rows: categoryRows, widths: [40, 20, 20, 20] },
       {
         kind: "table",
-        caption: `Table A4. NL-to-SQL configurations: all ${d.nl2sql.n} questions, and the ${d.nl2sql.clean.n} that do not closely match a prompt example (post-hoc).`,
+        caption: `Table A4. NL-to-SQL configurations: all ${d.nl2sql.n} questions, and the ${d.nl2sql.clean.n} that do not closely match a production prompt example (post-hoc). “Held-out” rows use eight examples that overlap no test question (post-hoc).`,
         header: ["Configuration", "Execution accuracy", `Without overlap (${d.nl2sql.clean.n})`, "Valid SQL"],
-        rows: Object.entries(d.nl2sql.configs).map(([k, v]) => [k, pct(v.accuracy), k === "zero-shot" ? pct(d.nl2sql.cleanZeroShot.p) : k === "few-shot+retry" ? pct(d.nl2sql.clean.p) : "—", pct(v.valid_sql_rate)]),
+        rows: Object.entries(d.nl2sql.configs).map(([k, v]) => [k, pct(v.accuracy), d.nl2sql.cleanByConfig[k] === undefined ? "—" : pct(d.nl2sql.cleanByConfig[k]), pct(v.valid_sql_rate)]),
         widths: [37, 21, 21, 21],
       },
       {

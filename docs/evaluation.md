@@ -310,6 +310,36 @@ each one with the example it matches, and a broader list of 5 more questions tha
   without it.
 - Metrics: `nl2sql.clean.execution_accuracy`, `nl2sql.clean.zero_shot_accuracy`.
 
+### NL-to-SQL with held-out examples (post-hoc)
+Setting the overlapping questions aside shrinks the test set to 22. To test all 30 without the overlap, the prompt
+gets a second set of eight examples, `FEW_SHOT_HELDOUT`, used only by the evaluation (the app keeps `FEW_SHOT`).
+Protocol, committed before any held-out result:
+- **Examples:** written after the test questions and kept away from them on purpose. They teach the same skills
+  (counts, analyst columns, name variants through `identity_id`, the flag and link views, `ILIKE`, years) on columns
+  and question shapes that no test question uses. Every example SQL passes the validator and runs on the read-only
+  role.
+- **Overlap check** (`eval/scripts/overlap.ts`): an example and a test question overlap when their questions share
+  at least half of their content words, or when their SQL has the same shape (views, key columns, aggregation and
+  grouping, with literal values ignored). The rule is deliberately broad. On the production examples it flags all 8
+  questions on the manual list and 6 more, and on the held-out examples it flags none. `overlap.test.ts` fails if
+  either stops being true.
+- **Criteria** (`eval/thresholds.json`, marked post-hoc): the feedback's two NL-to-SQL targets, execution accuracy
+  ≥ 70% and valid SQL ≥ 95%, for the main configuration (few-shot + one repair retry) with the held-out examples,
+  on all 30 questions. The configuration without the retry is also reported.
+- **Run once:** the model calls are recorded in `eval/cache`, so CI replays the result (`eval-nl2sql.ts`).
+
+**Result** (`eval/results/nl2sql_overlap.md`, Table A4 in the report). With the held-out examples, few-shot + retry
+answers **22 of 30 (73.3%, Wilson 95% CI 55.6%–85.8%)**, and 96.7% of its SQL is valid. Both post-hoc criteria are met,
+the accuracy one by a small margin. The retry repaired nothing, so the configuration without it scores the same.
+- This equals zero-shot (22/30): each answers 2 questions the other misses (exact McNemar p = 1.00).
+- With the production examples, the same configuration answers 26 of 30 (p = 0.13). Of the 4 extra questions, the
+  overlap rule flags E01, H03 and H08 for the production examples, and H10 is on the manual broader list.
+- **Reading:** once no example resembles a test question, the examples add no measurable accuracy over the schema
+  card and rules alone. The reported 86.7% overstates how well the prompt generalises; about 73% is the better
+  estimate. The pre-registered metric (`nl2sql.execution_accuracy`) is unchanged, and the app keeps the production
+  examples, which help users who ask questions like them.
+- Metrics: `nl2sql.heldout.execution_accuracy`, `nl2sql.heldout.valid_sql_rate`.
+
 ### Link validity weighted by rule (`eval-links.ts`)
 The link sample is stratified by rule (at least 8 links per rule) and leaves out generic links, so small rules such
 as `duplicate_of` (0.1% of non-generic edges) are over-represented. The pre-registered estimate is unweighted

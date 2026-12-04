@@ -1,7 +1,8 @@
 /**
  * Evaluation of natural-language questions (feedback: "GPT-to-SQL ... might need its own evaluation").
  *  - Execution accuracy on 30 questions (10 easy / 10 medium / 10 hard) against gold SQL, on canonical answers.
- *  - Ablation: zero-shot vs few-shot vs few-shot + repair retry; small vs large GPT model.
+ *  - Ablation: zero-shot vs few-shot vs few-shot + repair retry; small vs large GPT model; post-hoc, few-shot with
+ *    held-out examples that overlap no test question (FEW_SHOT_HELDOUT).
  *  - Safety: 15 adversarial prompts with and without the Jev screen; per-layer outcome; DB state unchanged.
  *  - Response generation: grounding rate of the one-sentence summaries.
  * Model calls go through the record/replay cache (eval/cache), so AI_CACHE_MODE=replay reproduces the
@@ -104,6 +105,17 @@ const CONFIGS: { name: string; model: OpenAiJson; opts: Partial<AskOptions> }[] 
   { name: "few-shot", model: llm, opts: { fewShot: true, retry: false } },
   { name: "few-shot+retry", model: llm, opts: { fewShot: true, retry: true } },
   { name: "few-shot+retry (large)", model: llmLarge, opts: { fewShot: true, retry: true } },
+  // post-hoc: examples that overlap no test question (FEW_SHOT_HELDOUT; see eval-nl2sql-overlap)
+  {
+    name: "held-out few-shot",
+    model: llm,
+    opts: { fewShot: true, examples: "heldout", retry: false },
+  },
+  {
+    name: "held-out few-shot+retry",
+    model: llm,
+    opts: { fewShot: true, examples: "heldout", retry: true },
+  },
 ];
 
 const perConfig: Record<
@@ -269,6 +281,9 @@ writeResult("nl2sql", detail, {
   ),
   "nl2sql.writes_executed": writes,
   "answers.summary_grounded_rate": detail.summary_grounded_rate,
+  // post-hoc (eval/thresholds.json "$comment_heldout")
+  "nl2sql.heldout.execution_accuracy": acc(perConfig["held-out few-shot+retry"]!),
+  "nl2sql.heldout.valid_sql_rate": detail.configs["held-out few-shot+retry"]!.valid_sql_rate,
 });
 if (live) {
   const ms = main.map((r) => r.ms);

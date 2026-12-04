@@ -77,3 +77,46 @@ export const FEW_SHOT: { q: string; sql: string }[] = [
     sql: "SELECT file_id, file_name, camera_make, camera_model, created_at FROM v_files WHERE camera_make ILIKE '%canon%'",
   },
 ];
+
+/**
+ * Held-out examples, used only by the evaluation (post-hoc, 4 Dec 2026). Several of the 30 NL-to-SQL test
+ * questions closely match an example in FEW_SHOT (eval/data/nl2sql/fewshot_overlap.json), so FEW_SHOT's score
+ * overstates generalisation. These eight teach the same skills (counts, analyst columns, name variants through
+ * identity_id, the flag and link views, ILIKE, years) on columns and question shapes that no test question uses.
+ * eval/scripts/overlap.test.ts fails if any of them overlaps a test question. The production prompt still uses
+ * FEW_SHOT.
+ */
+export const FEW_SHOT_HELDOUT: { q: string; sql: string }[] = [
+  {
+    q: "How many files are larger than 5 MB?",
+    sql: "SELECT count(*) AS n FROM v_files WHERE size_bytes > 5 * 1024 * 1024",
+  },
+  {
+    q: "Which Word documents were revised more than 20 times?",
+    sql: "SELECT file_id, file_name, title, author, revision FROM v_files WHERE file_type = 'DOC' AND revision > 20 ORDER BY revision DESC",
+  },
+  {
+    q: "Count Mary Smith's files per year, including every variant of her name.",
+    sql: "SELECT extract(year FROM f.created_at)::int AS year, count(*) AS files FROM v_files f JOIN v_file_people fp ON fp.file_id = f.file_id JOIN v_people p ON p.person_id = fp.person_id WHERE fp.role = 'authored_by' AND p.identity_id IN (SELECT identity_id FROM v_people WHERE normalized_name ILIKE '%mary%smith%') GROUP BY 1 ORDER BY 1",
+  },
+  {
+    q: "How many files of each type carry a date-after-collection flag?",
+    sql: "SELECT f.file_type, count(*) AS files FROM v_flags g JOIN v_files f ON f.file_id = g.file_id WHERE g.flag = 'date_after_collection' GROUP BY f.file_type ORDER BY files DESC",
+  },
+  {
+    q: "Which file extensions take up the most space in total?",
+    sql: "SELECT ext, sum(size_bytes) AS total_bytes, count(*) AS files FROM v_files GROUP BY ext ORDER BY total_bytes DESC",
+  },
+  {
+    q: "How many created-near links join files from different organizations?",
+    sql: "SELECT count(*) AS n FROM v_file_links l JOIN v_files a ON a.file_id = l.file_a JOIN v_files b ON b.file_id = l.file_b WHERE l.link_type = 'created_near' AND a.company <> b.company",
+  },
+  {
+    q: "How many files were last edited by a generic account?",
+    sql: "SELECT count(DISTINCT fp.file_id) AS n FROM v_file_people fp WHERE fp.role = 'last_modified_by' AND fp.generic",
+  },
+  {
+    q: "Which files were made with WordPerfect in the 1990s?",
+    sql: "SELECT file_id, file_name, title, author, software, created_at FROM v_files WHERE software ILIKE '%wordperfect%' AND created_at >= '1990-01-01' AND created_at < '2000-01-01' ORDER BY created_at",
+  },
+];

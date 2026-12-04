@@ -205,7 +205,7 @@ python3 eval/scripts/agreement.py             # inter-annotator agreement (Cohen
 | `eval-identity-dev` | development sample used to build identity v2 (v2 was then scored once on the v1 test sample) |
 | `eval-nl2sql` | 30 questions (execution accuracy, by difficulty, prompt/model ablation), 15 adversarial prompts with and without the screen, 24 malicious SQL statements per layer, summary grounding |
 | `eval-identity-confirm` *(post-hoc)* | identity v2, v1 and the rule baseline once on a fresh sample of 100 name pairs (labels: two blind AI annotators) |
-| `eval-nl2sql-overlap` *(post-hoc)* | the NL-to-SQL result without the 8 test questions that closely match a prompt example |
+| `eval-nl2sql-overlap` *(post-hoc)* | the NL-to-SQL result without the 8 test questions that closely match a prompt example, and with held-out examples that overlap no test question (all 30) |
 | `eval-explanations` | 30 edges: automatic grounding and blind ratings of LLM vs template sentences |
 | `eval-perf`, `eval-ablation` | neighbourhood latency (random sample and the 30 largest hubs), search latency; hub vs all-pairs edges; generic-filter share |
 | `eval-latency` | live latency and cost per model call (needs keys; not replayable by design) |
