@@ -165,6 +165,7 @@ Grader credentials are given in the final report (§4), not in the repository.
 | e2e "Timed out waiting … from config.webServer" | The sandbox's local PostgreSQL stopped (worker restart) | `pg_isready -h /tmp -p 54329`; restart the cluster, then re-run |
 | Replay results differ between machines | text collation and unordered rows | C.UTF-8 database locale everywhere; canonical row sort before summaries |
 | `CacheMissError` in CI | prompt, model or input changed | re-record with `AI_CACHE_MODE=auto` and keys; commit the cache |
+| e2e Ask test fails in CI with a 502 (replay miss) | the NL-to-SQL or screen prompt, a model or the question changed | with both keys: `pkill -f next-server; rm -r tests/e2e/cache; NODE_USE_ENV_PROXY=1 AI_CACHE_MODE=auto AI_WEB_CACHE_DIR=$PWD/tests/e2e/cache pnpm e2e -g "US-8\|US-9"`; commit `tests/e2e/cache` |
 | Live model calls hang in the sandbox | Node `fetch` ignores the proxy | `NODE_USE_ENV_PROXY=1` |
 | UI change not visible after rebuild | old `next-server` still running | `pkill -f next-server` before `next start` |
 | Local Postgres gone after a container restart | sandbox restarts kill background processes | restart the cluster (`pg_ctl -D <dir> start`); check with `pg_isready -p 54329` |

@@ -4,6 +4,10 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
 ### Added
+- **Ask is tested end to end in CI.** The two Ask e2e tests no longer skip without keys: the keyless run replays the
+  model calls recorded for their questions (`tests/e2e/cache`). The web server honours `AI_WEB_CACHE_DIR` (local
+  only; always live on Vercel) and the Ask route accepts a replay cache in place of keys (`webAiOptions`,
+  `askSetup`; `ai-options.test.ts`, `api-ask.test.ts`).
 - **Post-hoc rigor checks of the pre-registered results** (second blind review). None changes a pre-registered metric
   or threshold; each adds a separately named, replayed metric.
   - `eval-nl2sql-overlap`: 8 of the 30 NL-to-SQL test questions closely match a few-shot example (listed with the

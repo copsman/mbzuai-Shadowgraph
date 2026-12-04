@@ -1,15 +1,20 @@
 import "server-only";
 import { createModels } from "@sg/ai";
 import { getSql } from "@sg/db";
+import { webAiOptions } from "./aiOptions";
 
 let models: ReturnType<typeof createModels> | undefined;
 
-/** Model clients for the web server. Responses are logged to llm_calls; no disk cache on serverless. */
+/**
+ * Model clients for the web server. Responses are logged to llm_calls. Hosted there is no disk cache; a local run
+ * can replay recorded calls (webAiOptions), which is how the keyless end-to-end tests exercise Ask.
+ */
 export function ai() {
+  const { cacheDir, mode } = webAiOptions();
   models ??= createModels({
-    cacheDir: null,
+    cacheDir,
     sql: getSql(),
-    config: { ...loadCfg(), AI_CACHE_MODE: "live" },
+    config: { ...loadCfg(), AI_CACHE_MODE: mode },
   });
   return models;
 }
