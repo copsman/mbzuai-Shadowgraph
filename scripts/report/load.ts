@@ -16,11 +16,13 @@ export function loadReportData(
   const maybe = <T>(rel: string): T | null => (existsSync(path.join(root, rel)) ? read<T>(rel) : null);
   const decisions = read<{
     label_source: { name_pairs: LabelSource; files: LabelSource };
-    identity: { n: number; models: Record<string, { accuracy: number; f1: number; ece_p_same: number }>; mcnemar: Record<string, { p_value: number }> };
+    identity: { n: number; gold_same: number; models: Record<string, { accuracy: number; f1: number; ece_p_same: number }>; mcnemar: Record<string, { p_value: number }> };
     category: { n: number; models: Record<string, { accuracy: number; macro_f1: number; ece: number }> };
   }>("eval/results/decisions.json");
   const links = read<{ label_source: LabelSource; n: number; overall: Ci }>("eval/results/links.json");
-  const expl = read<{ label_source: LabelSource }>("eval/results/explanations.json");
+  const expl = read<{ label_source: LabelSource; preference: { llm: number; template: number; tie: number } }>(
+    "eval/results/explanations.json",
+  );
   const agree = read<Record<"name_pairs" | "files" | "links", { cohen_kappa: number }>>("eval/results/annotation_agreement.json");
   const nl = read<{
     n_questions: number;
@@ -81,6 +83,8 @@ export function loadReportData(
     identity: { jev: toIdentity("jev"), "jev-v2": toIdentity("jev-v2"), gpt: toIdentity("gpt"), "gpt-large": toIdentity("gpt-large"), baseline: toIdentity("baseline") },
     identityMcnemar: { jev_vs_baseline: decisions.identity.mcnemar.jev_vs_baseline!.p_value, jev_v2_vs_baseline: decisions.identity.mcnemar.jev_v2_vs_baseline!.p_value },
     samples: { identity: decisions.identity.n, category: decisions.category.n },
+    identitySame: decisions.identity.gold_same,
+    explanationPreference: expl.preference,
     category: { jev: toCategory("jev"), gpt: toCategory("gpt"), "gpt-large": toCategory("gpt-large"), baseline: toCategory("baseline") },
     nl2sql: {
       n: nl.n_questions,
