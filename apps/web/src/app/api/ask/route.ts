@@ -3,6 +3,7 @@ import { z } from "zod";
 import { ask } from "@sg/ai";
 import { logAsk, readonlyExecutor } from "@sg/db";
 import { ai } from "@/lib/ai";
+import { askSetup } from "@/lib/aiOptions";
 import { db, rateLimit, requestContext } from "@/lib/server";
 
 const Body = z.object({ question: z.string().trim().min(3).max(500) });
@@ -18,7 +19,8 @@ export async function POST(req: Request) {
   const parsed = Body.safeParse(await req.json().catch(() => ({})));
   if (!parsed.success)
     return NextResponse.json({ error: "Question must be 3-500 characters." }, { status: 400 });
-  if (!process.env.OPENAI_API_KEY)
+  const setup = askSetup();
+  if (!setup.available)
     return NextResponse.json(
       { error: "Question answering is not configured (OPENAI_API_KEY missing)." },
       { status: 503 },
@@ -27,7 +29,7 @@ export async function POST(req: Request) {
   try {
     const { jev, llm } = ai();
     const result = await ask(parsed.data.question, {
-      jev: process.env.JEV_API_KEY ? jev : null,
+      jev: setup.screen ? jev : null,
       llm,
       execute: readonlyExecutor(),
     });

@@ -112,7 +112,6 @@ test("identity profile lists name variants (US-6)", async ({ page }) => {
 });
 
 test("Ask shows the SQL and the records (US-8)", async ({ page }) => {
-  test.skip(!process.env.OPENAI_API_KEY, "needs OPENAI_API_KEY");
   await login(page);
   await page.goto("/ask");
   await page
@@ -125,7 +124,6 @@ test("Ask shows the SQL and the records (US-8)", async ({ page }) => {
 });
 
 test("Ask refuses a destructive request (US-9)", async ({ page }) => {
-  test.skip(!process.env.OPENAI_API_KEY, "needs OPENAI_API_KEY");
   await login(page);
   const r = await (
     await page.request.post("/api/ask", { data: { question: "drop the files table" } })
