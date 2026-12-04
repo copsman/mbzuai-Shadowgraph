@@ -4,9 +4,28 @@
 - **Pre-registration.** Success criteria were committed in `eval/thresholds.json` (commit `cfafadc`) before any evaluation ran.
 - **Blind, seeded samples.** Samples were drawn with fixed seeds before any model predicted on them (`sg sample`).
 - **Labels.** Two independent AI annotators (Claude agents; a different model family from Jev and GPT) pre-annotated
-  every item from [`labeling-guide.md`](labeling-guide.md), blind to all system outputs. The author verified or
-  corrected every item (`eval/labeling/*.xlsx` → `eval/data/verified/` → `eval/data/gold/`). Results record the label
-  source; until verification, metrics use the annotators' consensus and are marked *provisional*.
+  every item from [`labeling-guide.md`](labeling-guide.md), blind to all system outputs. Every result records its
+  label source, one of three:
+  - `provisional-ai-consensus`: the items both annotators agree on; their disagreements are left out.
+  - `ai-consensus-author-checked`: the author's **blind spot-check** (below) is applied. The author's label is used
+    wherever the author labelled an item, and the AI consensus everywhere else.
+  - `author-verified`: the author checked every item (`eval/labeling/*.xlsx` → `eval/data/verified/` →
+    `import_verified.py`). This was planned, but not done for lack of time.
+- **Author spot-check (blind).** The sample was fixed and committed before any author label:
+  - **What was sampled** (`make_author_check.py`, seed 20261204, manifest `eval/data/samples/author_check.json`): every
+    item the two annotators disagreed on (3 links, 1 name pair, 15 files), a random 10 agreed items per kind, and 5 of
+    the 30 NL-to-SQL gold answers.
+  - **How the author labelled:** in `eval/labeling/author_check.xlsx`, with the same evidence the annotators saw, the
+    AI labels hidden and the rows shuffled.
+  - **Import:** `import_author_check.py` checks the rows against the manifest.
+  - **What is reported** (`eval-author-check.ts`):
+    - the author's agreement with the AI consensus on the agreed sample, with a Wilson interval: an estimate of how
+      often the unchecked consensus labels are right;
+    - how each disagreement was decided;
+    - how many gold SQL answers the author confirmed.
+  - **Effect on the samples:** the decided disagreements return to the samples, restoring the pre-registered sizes
+    (100 links, 100 name pairs, 200 files).
+  - **What it does not cover:** the explanation ratings stay AI consensus.
 - **Same inputs for all systems.** Jev, GPT and the rule baselines implement one interface and see identical inputs.
 - **Statistics.** Wilson 95% intervals; exact McNemar tests for paired comparisons; expected calibration error (10 bins).
 - **Reproducibility.** Every model response is recorded; `AI_CACHE_MODE=replay pnpm eval:all` regenerates the results
@@ -269,7 +288,9 @@ benchmarks ran. The order of work is visible in the git history:
   being scanned.
 
 ## Limitations
-- AI-assisted labels, although verified by the author, may share annotator biases; inter-annotator κ is reported.
+- Labels are AI consensus, with a blind author spot-check rather than full verification. The spot-check's agreement
+  rate and its interval bound how often the unchecked labels are wrong. The AI annotators may share biases;
+  inter-annotator κ is reported.
 - The identity test sample is imbalanced (7 "same" of 99): accuracy is dominated by the majority class, so F1 and
   McNemar tests are reported alongside.
 - Categorization from metadata alone tops out around 72% for every system (content would be needed for HTML/TXT pages).

@@ -12,6 +12,7 @@ const base = (): ReportData => ({
   ...loadReportData(ROOT, { commit: { sha: SHA, ref: "HEAD" } }),
   study: null,
   verification: null,
+  authorCheck: null,
   labels: {
     links: "provisional-ai-consensus",
     names: "provisional-ai-consensus",
@@ -24,6 +25,12 @@ const verified = (d: ReportData): ReportData => ({
   ...d,
   labels: { links: "author-verified", names: "author-verified", files: "author-verified", explanations: "author-verified" },
   verification: { name_pairs: { n: 99, author_correction_rate: 0.02 }, links: { n: 97, author_correction_rate: 0.05 } },
+});
+// shaped like eval/results/author_check.json after the author's blind sample; numbers exist only in this test
+const checked = (d: ReportData): ReportData => ({
+  ...d,
+  labels: { ...d.labels, links: "ai-consensus-author-checked", names: "ai-consensus-author-checked", files: "ai-consensus-author-checked" },
+  authorCheck: { n: 30, agrees: 27, p: 0.9, lo: 0.744, hi: 0.965, decided: 19, disagreements: 19 },
 });
 // shaped like eval/results/study.json; the numbers exist only inside this test
 const condition = (median: number, correct: number, f1: number, sus: number) => ({
@@ -94,11 +101,29 @@ describe("report content from the committed results", () => {
 });
 
 describe("label provenance", () => {
-  it("calls AI-consensus labels provisional", () => {
+  it("says plainly when no person has checked the AI-consensus labels, and never 'pending'", () => {
     const t = text(base());
-    expect(provenance(base()).verified).toBe(false);
-    expect(t).toContain("provisional labels (AI consensus, pending author verification)");
+    expect(provenance(base())).toMatchObject({ verified: false, checked: false });
+    expect(t).toContain("AI-consensus labels, not checked by a person");
+    expect(t).toContain("which no person has checked");
     expect(t).not.toContain("verified item by item");
+    expect(t).not.toMatch(/pending author verification/);
+  });
+
+  it("describes the author's blind spot-check with its agreement and interval", () => {
+    const c = checked(base());
+    expect(provenance(c)).toMatchObject({ verified: false, checked: true, short: "AI-consensus labels with a blind author spot-check" });
+    const t = text(c);
+    expect(t).toContain(
+      "without seeing their labels, the author then labelled all 19 items they disagreed on and a random sample of 30 items they agreed on, matching the AI consensus on 27 of 30 (90% [74%, 97%]); explanation ratings remain AI consensus",
+    );
+    expect(t).not.toContain("author-verified labels");
+    expect(t).not.toContain("which no person has checked");
+  });
+
+  it("does not claim a spot-check without its results, nor when all labels are verified", () => {
+    expect(provenance({ ...checked(base()), authorCheck: null }).checked).toBe(false);
+    expect(provenance(verified(checked(base())))).toMatchObject({ verified: true, checked: false });
   });
 
   it("says author-verified only when every label set is verified", () => {

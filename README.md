@@ -19,10 +19,12 @@ visible, read-only SQL query. It works on metadata only (no content indexing).
 **Use of AI assistance (disclosed).** Development used an AI coding assistant (Claude Code), as encouraged in the
 course; all generated code was reviewed and is covered by automated tests. Evaluation labels were **pre-annotated by
 two independent AI annotators** (a different model family from the evaluated systems) following
-[`docs/labeling-guide.md`](docs/labeling-guide.md); agreement (κ) is reported in `eval/results/`. The author verifies or
-corrects every label (#45). Until that is imported, results use the items both annotators agreed on and are marked
-**provisional**; afterwards the report and `eval/results/` give the author's correction rate. User-study data come
-only from real participants; simulated users (AI personas) are always labelled simulated and kept apart.
+[`docs/labeling-guide.md`](docs/labeling-guide.md); agreement (κ) is reported in `eval/results/`. The author did not
+verify every label. Instead, the author re-labelled a fixed random sample **blind** (without seeing the AI labels):
+every item the annotators disagreed on, plus a random sample of agreed items (`eval/labeling/author_check.xlsx`,
+#45). `eval/results/author_check.md` reports how often the author matched the AI consensus; that rate estimates the
+accuracy of the unchecked labels. User-study data come only from real participants; simulated users (AI personas)
+are always labelled simulated and kept apart.
 
 ## Project structure
 

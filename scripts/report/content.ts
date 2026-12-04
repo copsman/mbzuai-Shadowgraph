@@ -31,7 +31,7 @@ export interface ReportDoc {
   appendices: Section[];
 }
 
-export type LabelSource = "author-verified" | "provisional-ai-consensus";
+export type LabelSource = "author-verified" | "ai-consensus-author-checked" | "provisional-ai-consensus";
 export interface Ci {
   p: number;
   lo: number;
@@ -52,6 +52,8 @@ export interface ReportData {
   kappa: { names: number; files: number; links: number };
   /** author_correction_rate per kind, once the author verified the labels (import_verified.py) */
   verification: Record<string, { n: number; author_correction_rate: number }> | null;
+  /** the author's blind spot-check of the AI consensus (eval/results/author_check.json), once imported */
+  authorCheck: { n: number; agrees: number; p: number; lo: number; hi: number; decided: number; disagreements: number } | null;
   links: { n: number; overall: Ci };
   identity: Record<"jev" | "jev-v2" | "gpt" | "gpt-large" | "baseline", { accuracy: number; f1: number; ece: number }>;
   identityMcnemar: { jev_vs_baseline: number; jev_v2_vs_baseline: number };
@@ -115,10 +117,15 @@ const target = (d: ReportData, key: string) => {
 /** How the labels behind a number were made, in words the report uses everywhere. */
 export function provenance(d: ReportData): {
   verified: boolean;
+  checked: boolean;
   phrase: string;
   short: string;
 } {
   const all = [d.labels.links, d.labels.names, d.labels.files, d.labels.explanations];
+  const checked =
+    !all.every((s) => s === "author-verified") &&
+    [d.labels.links, d.labels.names, d.labels.files].some((s) => s === "ai-consensus-author-checked") &&
+    d.authorCheck !== null;
   const verified = all.every((s) => s === "author-verified");
   const k = `κ = ${d.kappa.names.toFixed(2)} for name pairs, ${d.kappa.files.toFixed(2)} for categories and ${d.kappa.links.toFixed(2)} for links`;
   if (verified) {
@@ -129,14 +136,25 @@ export function provenance(d: ReportData): {
       : null;
     return {
       verified,
+      checked: false,
       phrase: `pre-annotated by two independent AI annotators (${k}) and then verified item by item by the author${rates ? `, who changed ${rates} of the labels the annotators agreed on` : ""}`,
       short: "author-verified labels",
     };
   }
+  if (checked) {
+    const c = d.authorCheck!;
+    return {
+      verified,
+      checked,
+      phrase: `pre-annotated by two independent AI annotators (${k}); without seeing their labels, the author then labelled all ${c.decided} items they disagreed on and a random sample of ${c.n} items they agreed on, matching the AI consensus on ${c.agrees} of ${c.n} (${pct(c.p, 0)} [${pct(c.lo, 0)}, ${pct(c.hi, 0)}]); explanation ratings remain AI consensus`,
+      short: "AI-consensus labels with a blind author spot-check",
+    };
+  }
   return {
     verified,
-    phrase: `pre-annotated by two independent AI annotators (${k}); until the author's verification (issue #45) is imported, results use the items both annotators agreed on and are provisional`,
-    short: "provisional labels (AI consensus, pending author verification)",
+    checked,
+    phrase: `pre-annotated by two independent AI annotators (${k}); results use the items both annotators agreed on, which no person has checked`,
+    short: "AI-consensus labels, not checked by a person",
   };
 }
 

@@ -49,6 +49,21 @@ export function loadReportData(
   const inv = read<{ tests: ReportData["tests"]; data: ReportData["data"] }>("report/data/inventory.json");
   const study = maybe<ReportData["study"]>("eval/results/study.json");
   const verification = maybe<ReportData["verification"]>("eval/results/annotation_verification.json");
+  const check = maybe<{
+    overall: { n: number; author_agrees: number; p: number; lo: number; hi: number };
+    byKind: Record<string, { disagreements: { n: number; decided: number } }>;
+  }>("eval/results/author_check.json");
+  const authorCheck: ReportData["authorCheck"] = check
+    ? {
+        n: check.overall.n,
+        agrees: check.overall.author_agrees,
+        p: check.overall.p,
+        lo: check.overall.lo,
+        hi: check.overall.hi,
+        decided: Object.values(check.byKind).reduce((s, k) => s + k.disagreements.decided, 0),
+        disagreements: Object.values(check.byKind).reduce((s, k) => s + k.disagreements.n, 0),
+      }
+    : null;
 
   const id = decisions.identity.models;
   const cat = decisions.category.models;
@@ -61,6 +76,7 @@ export function loadReportData(
     labels: { links: links.label_source, names: decisions.label_source.name_pairs, files: decisions.label_source.files, explanations: expl.label_source },
     kappa: { names: agree.name_pairs.cohen_kappa, files: agree.files.cohen_kappa, links: agree.links.cohen_kappa },
     verification,
+    authorCheck,
     links: { n: links.n, overall: links.overall },
     identity: { jev: toIdentity("jev"), "jev-v2": toIdentity("jev-v2"), gpt: toIdentity("gpt"), "gpt-large": toIdentity("gpt-large"), baseline: toIdentity("baseline") },
     identityMcnemar: { jev_vs_baseline: decisions.identity.mcnemar.jev_vs_baseline!.p_value, jev_v2_vs_baseline: decisions.identity.mcnemar.jev_v2_vs_baseline!.p_value },

@@ -7,6 +7,7 @@ import { execFileSync } from "node:child_process";
 
 const steps = [
   "eval-extraction",
+  "eval-author-check",
   "eval-links",
   "eval-decisions",
   "eval-identity-dev",
