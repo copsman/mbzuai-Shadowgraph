@@ -328,6 +328,18 @@ Protocol, committed before any held-out result:
   on all 30 questions. The configuration without the retry is also reported.
 - **Run once:** the model calls are recorded in `eval/cache`, so CI replays the result (`eval-nl2sql.ts`).
 
+**Result** (`eval/results/nl2sql_overlap.md`, Table A4 in the report). With the held-out examples, few-shot + retry
+answers **22 of 30 (73.3%, Wilson 95% CI 55.6%–85.8%)**, and 96.7% of its SQL is valid. Both post-hoc criteria are met,
+the accuracy one by a small margin. The retry repaired nothing, so the configuration without it scores the same.
+- This equals zero-shot (22/30): each answers 2 questions the other misses (exact McNemar p = 1.00).
+- With the production examples, the same configuration answers 26 of 30 (p = 0.13). Of the 4 extra questions, the
+  overlap rule flags E01, H03 and H08 for the production examples, and H10 is on the manual broader list.
+- **Reading:** once no example resembles a test question, the examples add no measurable accuracy over the schema
+  card and rules alone. The reported 86.7% overstates how well the prompt generalises; about 73% is the better
+  estimate. The pre-registered metric (`nl2sql.execution_accuracy`) is unchanged, and the app keeps the production
+  examples, which help users who ask questions like them.
+- Metrics: `nl2sql.heldout.execution_accuracy`, `nl2sql.heldout.valid_sql_rate`.
+
 ### Link validity weighted by rule (`eval-links.ts`)
 The link sample is stratified by rule (at least 8 links per rule) and leaves out generic links, so small rules such
 as `duplicate_of` (0.1% of non-generic edges) are over-represented. The pre-registered estimate is unweighted
