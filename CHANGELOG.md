@@ -62,6 +62,9 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
   v1.2, and new screenshots (Overview, link-analysis workspace, leak trace, file page).
 
 ### Fixed
+- **Appendix C screenshots print at about 10 pt** (second blind review: they were 3–5 pt). They are now 600 px
+  windows printed at the full text width, each clipped to what its caption describes, and captured by a committed
+  script (`report/capture-screens.ts`). A test computes the printed text size from each image.
 - **Docs describe what was actually done.** The README and `docs/evaluation.md` said, in the present tense, that the
   author had re-labelled a blind sample and that a user study was planned at 3–5 people. At this commit no person
   has checked any label and no real study has run; both now say so (status lines, limitations), and the team row
