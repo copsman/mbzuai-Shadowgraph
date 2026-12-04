@@ -5,7 +5,7 @@ import { mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises"
 import path from "node:path";
 import { promisify } from "node:util";
 import { ExifTool } from "exiftool-vendored";
-import type { FileRecord } from "@sg/core";
+import { mapPool, type FileRecord } from "@sg/core";
 import { logger } from "@sg/db";
 import { mapTags } from "../mapTags";
 
@@ -19,20 +19,6 @@ export function sha256File(p: string): Promise<string> {
       .on("end", () => resolve(h.digest("hex")))
       .on("error", reject);
   });
-}
-
-async function mapPool<T, R>(items: T[], limit: number, fn: (t: T) => Promise<R>): Promise<R[]> {
-  const out = new Array<R>(items.length);
-  let next = 0;
-  await Promise.all(
-    Array.from({ length: Math.min(limit, items.length) }, async () => {
-      while (next < items.length) {
-        const i = next++;
-        out[i] = await fn(items[i]!);
-      }
-    }),
-  );
-  return out;
 }
 
 /** Extracts every file in `dir` (one Govdocs1 thread) into FileRecords. */
