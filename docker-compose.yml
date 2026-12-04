@@ -14,6 +14,9 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
-    volumes: ["sgdb:/var/lib/postgresql/data"]
+    volumes:
+      - sgdb:/var/lib/postgresql/data
+      # creates shadowgraph_test for the integration tests (first start of an empty volume only)
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
 volumes:
   sgdb:

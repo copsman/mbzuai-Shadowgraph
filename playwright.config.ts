@@ -1,4 +1,8 @@
+import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
+
+// the same local settings as the CLI and the evaluation scripts (git-ignored .env; variables already set win)
+if (existsSync(".env")) process.loadEnvFile(".env");
 
 // End-to-end tests against the production build (`next start`) with login enabled and the local database.
 // Ask tests call the real models (skipped when OPENAI_API_KEY is absent).
@@ -28,9 +32,10 @@ export default defineConfig({
       DATABASE_URL:
         process.env.DATABASE_URL ??
         "postgres://shadowgraph:shadowgraph@localhost:54329/shadowgraph",
+      // same default as .env.example (`pnpm sg db:readonly-password` sets the role's password from .env)
       DATABASE_URL_READONLY:
         process.env.DATABASE_URL_READONLY ??
-        "postgres://sg_readonly:sg-readonly-local@localhost:54329/shadowgraph",
+        `postgres://sg_readonly:${encodeURIComponent(process.env.SG_READONLY_PASSWORD ?? "change-me")}@localhost:54329/shadowgraph`,
     },
   },
 });

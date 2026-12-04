@@ -42,6 +42,27 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
   v1.2, and new screenshots (Overview, link-analysis workspace, leak trace, file page).
 
 ### Fixed
+- **Docs describe what was actually done.** The README and `docs/evaluation.md` said, in the present tense, that the
+  author had re-labelled a blind sample and that a user study was planned at 3–5 people. At this commit no person
+  has checked any label and no real study has run; both now say so (status lines, limitations), and the team row
+  names the two open items (#45, #46). Accessibility count corrected to 18 pages (the year-filter search page was
+  missing from the list). Found by a blind AI grading pass.
+- **Integration tests no longer change the shared `sg_readonly` password.** `readonly.int.test.ts` set the
+  cluster-wide role's password to a test value, after which `pnpm eval:nl2sql` failed with a misleading
+  `CacheMissError`. It now logs in with the password the environment expects and restores the previous password
+  afterwards. Playwright's default read-only URL now matches `.env.example`, and the Playwright config reads `.env`
+  like the CLI does.
+- **`pnpm test:integration` works out of the box.** Compose creates `shadowgraph_test` on first start
+  (`docker/initdb/`); the README gives the command for an existing volume, the `--wait` flag, the commands for a
+  PostgreSQL without Docker, `playwright install`, the κ script and `eval:simulated`, which keys the local app
+  needs (Ask only), and the real cause of a `CacheMissError` in `eval:nl2sql`.
+- **The hosted security setup is in code.** Migration `006_app_role.sql` creates the web server's role `sg_app`
+  (not the owner, no `BYPASSRLS`), one policy per table, no `TRUNCATE`, and read-only access to the migration
+  record. It reproduces what was set up by hand on Supabase. `rls.int.test.ts` fails if a table lacks RLS or its
+  policy. The comment in migration 003 no longer says the hosted server connects as the owner, and
+  `docs/deployment.md` gives the current migrations and identity count and says rate limits are per instance.
+- `scripts/fetch-govdocs.sh` pointed to a `data/manifest.json` that does not exist; it now names
+  `data/govdocs1-SHA256SUMS`.
 - **Report and documentation accuracy (blind-grader findings).**
   - **Identity results:** the report states the class balance (7 of 99 test pairs are "same", so always answering
     "different" also scores 92.9%) and gives F1 (0.67 for v2 against 0.56 for the rule baseline). It no longer

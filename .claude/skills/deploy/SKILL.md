@@ -10,7 +10,7 @@ runs the unit tests before `next build` (`apps/web/vercel.json`).
 
 **Supabase:**
 - project `shadowgraph`, eu-central-1;
-- app role `sg_app`, which has an RLS policy on every table;
+- app role `sg_app` (migration 006), which is not the owner, has no `BYPASSRLS` and has one RLS policy per table;
 - model-SQL role `sg_readonly`, which has SELECT on the five views only, is read-only and has a 3 s timeout.
 
 ## Migrations
@@ -22,6 +22,7 @@ runs the unit tests before `next build` (`apps/web/vercel.json`).
    - `create policy sg_app_all … to sg_app using (true) with check (true);`
    - grants to `sg_app`;
    - nothing for `anon`/`authenticated`.
+   - `packages/db/test/rls.int.test.ts` fails if a table lacks RLS or its one `sg_app` policy.
 3. Test locally (`pnpm db:migrate`, `pnpm test:integration`), then apply to Supabase with the Supabase MCP
    `apply_migration`, or `psql` with the session pooler as the owner. Check that `schema_migrations` lists it.
 4. Run the Supabase security and performance advisors (`get_advisors`) and fix any new findings.
