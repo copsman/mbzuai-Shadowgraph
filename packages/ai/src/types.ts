@@ -1,11 +1,13 @@
 import type { Category } from "@sg/core";
 
-export interface NameContext {
+// NameContext and CategoryInput are type aliases, not interfaces, so they are plain JSON objects to TypeScript
+// and can be sent to Jev as part of a state (JevState) without a cast.
+export type NameContext = {
   /** Raw metadata value, e.g. "Smith, John" or "jsmith". */
   value: string;
   /** Up to three short descriptions of files where the value appears (title, organization, software, year). */
   seen_in: string[];
-}
+};
 
 export interface SamePersonInput {
   a: NameContext;
@@ -22,14 +24,14 @@ export interface SamePersonResult {
   detail: Record<string, unknown>;
 }
 
-export interface CategoryInput {
+export type CategoryInput = {
   file_type: string | null;
   title: string | null;
   subject: string | null;
   software: string | null;
   page_count: number | null;
   organization: string | null;
-}
+};
 
 export interface CategoryResult {
   category: Category;

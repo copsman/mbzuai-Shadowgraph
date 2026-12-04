@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { mapPool, rankLeads, type LeadCandidate } from "@sg/core";
+import type { JevContent } from "@sg/ai";
 import { subgraph } from "@sg/db";
 import { ai } from "@/lib/ai";
 import { db, rateLimit, requestContext } from "@/lib/server";
@@ -29,7 +30,7 @@ export async function POST(req: Request) {
   const g = await subgraph(db(), parsed.data.nodes);
   const byId = new Map(g.nodes.map((n) => [n.id, n]));
   const people = g.nodes.filter((n) => n.type === "person" && !n.generic);
-  const candidates: (LeadCandidate & { facts: Record<string, unknown> })[] = people.map((p) => {
+  const candidates: (LeadCandidate & { facts: JevContent })[] = people.map((p) => {
     const mine = g.edges.filter((e) => e.target === p.id && ROLE[e.rule]);
     const files = mine.map((e) => byId.get(e.source)!).filter(Boolean);
     const evidence = mine.map((e) => `${ROLE[e.rule]} of "${byId.get(e.source)?.label}"`);
@@ -40,13 +41,17 @@ export async function POST(req: Request) {
       evidence,
       facts: {
         name: p.label,
-        files: files.slice(0, 8).map((f) => ({
-          title: f.label,
-          type: f.kind,
-          organization: f.org,
-          created: f.created_at?.slice(0, 10),
-        })),
-        roles: [...new Set(mine.map((e) => ROLE[e.rule]))],
+        files: files.slice(0, 8).map((f) => {
+          const fact: Record<string, JevContent> = {
+            title: f.label,
+            type: f.kind ?? null,
+            organization: f.org ?? null,
+          };
+          // left out when unknown, never sent as null
+          if (f.created_at) fact.created = f.created_at.slice(0, 10);
+          return fact;
+        }),
+        roles: [...new Set(mine.flatMap((e) => ROLE[e.rule] ?? []))],
       },
     };
   });

@@ -1,12 +1,18 @@
+import { z } from "zod";
 import type { JevModel } from "../jev/adapter";
 import type { OpenAiJson } from "../openai/client";
 import { stableStringify } from "../cache";
+import { nullOnMalformed } from "../output";
 import { groundingCheck } from "./grounding";
 import { FEW_SHOT, SCHEMA_CARD, SQL_RULES } from "./schemaCard";
 import { validateSql } from "./validator";
 
 export const NL2SQL_PROMPT_VERSION = "nl2sql-v1";
 export const SUMMARY_PROMPT_VERSION = "summary-v3";
+
+/** The model's answers, validated with zod (the JSON schemas the API enforces are SQL_SCHEMA and the summary's). */
+export const SqlOutput = z.object({ sql: z.string(), rationale: z.string(), refuse: z.boolean() });
+export const SummaryOutput = z.object({ summary: z.string() });
 
 export type Row = Record<string, unknown>;
 /** Executes validated SQL on the read-only role (injected: real DB in the app, test double in tests). */
@@ -113,7 +119,7 @@ export async function ask(
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     res.attempts = attempt;
     const gen = await t("generate", () =>
-      deps.llm.complete<{ sql: string; rationale: string; refuse: boolean }>({
+      deps.llm.complete({
         task: "nl2sql",
         promptVersion: `${NL2SQL_PROMPT_VERSION}${opts.fewShot ? "-fs" : "-zs"}`,
         system: systemPrompt(opts.fewShot),
@@ -122,6 +128,7 @@ export async function ask(
           : `Question: ${question}`,
         schemaName: "nl2sql",
         schema: SQL_SCHEMA,
+        output: SqlOutput,
       }),
     );
     const out = gen.value;
@@ -169,30 +176,37 @@ export async function ask(
       : [...res.rows].sort((x, y) => (stableStringify(x) < stableStringify(y) ? -1 : 1));
     const sample = ordered.slice(0, 30);
     const sum = await t("summarize", () =>
-      deps.llm.complete<{ summary: string }>({
-        task: "summary",
-        promptVersion: SUMMARY_PROMPT_VERSION,
-        system:
-          "Write ONE sentence (max 35 words) that answers the question using ONLY the question and the returned rows. " +
-          "Do not add facts, names, numbers or dates that are not in them. `row_count` is the TOTAL number of rows; `rows` shows at most the first 30, so state totals using row_count. " +
-          "Name at most three example records. If row_count is 0, say that no matching records were found.",
-        user: JSON.stringify({ question, row_count: res.row_count, rows: sample }),
-        schemaName: "summary",
-        schema: {
-          type: "object",
-          additionalProperties: false,
-          required: ["summary"],
-          properties: { summary: { type: "string" } },
-        },
-      }),
+      nullOnMalformed(
+        deps.llm.complete({
+          task: "summary",
+          promptVersion: SUMMARY_PROMPT_VERSION,
+          system:
+            "Write ONE sentence (max 35 words) that answers the question using ONLY the question and the returned rows. " +
+            "Do not add facts, names, numbers or dates that are not in them. `row_count` is the TOTAL number of rows; `rows` shows at most the first 30, so state totals using row_count. " +
+            "Name at most three example records. If row_count is 0, say that no matching records were found.",
+          user: JSON.stringify({ question, row_count: res.row_count, rows: sample }),
+          schemaName: "summary",
+          schema: {
+            type: "object",
+            additionalProperties: false,
+            required: ["summary"],
+            properties: { summary: { type: "string" } },
+          },
+          output: SummaryOutput,
+        }),
+      ),
     );
-    const check = groundingCheck(sum.value.summary, [res.rows, question], [String(res.row_count)]);
+    // a malformed answer is treated like an ungrounded one
+    const check = sum
+      ? groundingCheck(sum.value.summary, [res.rows, question], [String(res.row_count)])
+      : { grounded: false, unsupported: [] };
     res.summary_grounded = check.grounded;
     res.summary_unsupported = check.unsupported;
     // Runtime guard: an ungrounded sentence is never shown; a deterministic one replaces it.
-    res.summary = check.grounded
-      ? sum.value.summary
-      : `Found ${res.row_count} matching record${res.row_count === 1 ? "" : "s"}.`;
+    res.summary =
+      sum && check.grounded
+        ? sum.value.summary
+        : `Found ${res.row_count} matching record${res.row_count === 1 ? "" : "s"}.`;
   }
   return res;
 }

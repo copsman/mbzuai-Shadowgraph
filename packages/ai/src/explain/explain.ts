@@ -1,7 +1,12 @@
+import { z } from "zod";
 import type { OpenAiJson } from "../openai/client";
 import { groundingCheck } from "../nl2sql/grounding";
+import { nullOnMalformed } from "../output";
 
 export const EXPLAIN_PROMPT_VERSION = "explain-v2";
+
+/** The model's answer, validated with zod (the JSON schema the API enforces is in explainEdge). */
+export const ExplanationOutput = z.object({ sentence: z.string() });
 
 export interface EdgeForExplanation {
   rule: string;
@@ -50,7 +55,7 @@ export function templateExplanation(e: EdgeForExplanation): string {
 
 /**
  * One-sentence natural-language explanation of an edge, generated ONLY from its evidence (US-3).
- * Falls back to the template when the sentence is not grounded in the evidence.
+ * Falls back to the template when the sentence is not grounded in the evidence or the answer is malformed.
  */
 export async function explainEdge(
   e: EdgeForExplanation,
@@ -58,30 +63,36 @@ export async function explainEdge(
 ): Promise<{ text: string; source: string; grounded: boolean; llm_text: string | null }> {
   const template = templateExplanation(e);
   if (!llm) return { text: template, source: "template", grounded: true, llm_text: null };
-  const { value } = await llm.complete<{ sentence: string }>({
-    task: "explain",
-    promptVersion: EXPLAIN_PROMPT_VERSION,
-    system:
-      "Explain to an analyst, in ONE plain sentence (max 30 words), why two items in a document-metadata graph are connected. " +
-      "Use only the evidence given; quote metadata values exactly; do not speculate about intent. Say what the shared metadata is and what it suggests.",
-    // Only what the analyst sees: no internal ids.
-    user: JSON.stringify({
-      rule: e.rule,
-      evidence: {
-        fields: e.evidence.fields.map(({ field, value }) => ({ field, value })),
-        detail: e.evidence.detail,
+  const answer = await nullOnMalformed(
+    llm.complete({
+      task: "explain",
+      promptVersion: EXPLAIN_PROMPT_VERSION,
+      system:
+        "Explain to an analyst, in ONE plain sentence (max 30 words), why two items in a document-metadata graph are connected. " +
+        "Use only the evidence given; quote metadata values exactly; do not speculate about intent. Say what the shared metadata is and what it suggests.",
+      // Only what the analyst sees: no internal ids.
+      user: JSON.stringify({
+        rule: e.rule,
+        evidence: {
+          fields: e.evidence.fields.map(({ field, value }) => ({ field, value })),
+          detail: e.evidence.detail,
+        },
+        source: e.source_label,
+        target: e.target_label,
+      }),
+      schemaName: "explanation",
+      schema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["sentence"],
+        properties: { sentence: { type: "string" } },
       },
-      source: e.source_label,
-      target: e.target_label,
+      output: ExplanationOutput,
     }),
-    schemaName: "explanation",
-    schema: {
-      type: "object",
-      additionalProperties: false,
-      required: ["sentence"],
-      properties: { sentence: { type: "string" } },
-    },
-  });
+  );
+  if (!answer)
+    return { text: template, source: "template-fallback", grounded: false, llm_text: null };
+  const { value } = answer;
   const check = groundingCheck(value.sentence, [
     e.evidence,
     e.source_label,
