@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ask } from "../src/nl2sql/pipeline";
+import { ask, nl2sqlPromptVersion, systemPrompt } from "../src/nl2sql/pipeline";
+import { FEW_SHOT, FEW_SHOT_HELDOUT } from "../src/nl2sql/schemaCard";
 import { explainEdge } from "../src/explain/explain";
 
 /** Test doubles: a scripted LLM, a scripted Jev screen and an in-memory executor. */
@@ -111,6 +112,46 @@ describe("ask pipeline layers", () => {
     });
     expect(r.summary_grounded).toBe(false);
     expect(r.summary).toBe("Found 1 matching record.");
+  });
+});
+
+describe("few-shot example sets", () => {
+  it("keeps the prompt tags the default examples were recorded with", () => {
+    expect(nl2sqlPromptVersion({ fewShot: true, examples: "default" })).toBe("nl2sql-v1-fs");
+    expect(nl2sqlPromptVersion({ fewShot: false, examples: "default" })).toBe("nl2sql-v1-zs");
+    expect(nl2sqlPromptVersion({ fewShot: false, examples: "heldout" })).toBe("nl2sql-v1-zs");
+    expect(nl2sqlPromptVersion({ fewShot: true, examples: "heldout" })).toBe("nl2sql-v1-fsh");
+  });
+  it("shows only the chosen examples", () => {
+    const has = (p: string, set: { q: string }[]) => set.every((e) => p.includes(e.q));
+    const none = (p: string, set: { q: string }[]) => set.every((e) => !p.includes(e.q));
+    const def = systemPrompt({ fewShot: true, examples: "default" });
+    const held = systemPrompt({ fewShot: true, examples: "heldout" });
+    const zero = systemPrompt({ fewShot: false, examples: "heldout" });
+    expect(has(def, FEW_SHOT) && none(def, FEW_SHOT_HELDOUT)).toBe(true);
+    expect(has(held, FEW_SHOT_HELDOUT) && none(held, FEW_SHOT)).toBe(true);
+    expect(none(zero, FEW_SHOT) && none(zero, FEW_SHOT_HELDOUT)).toBe(true);
+    expect(FEW_SHOT_HELDOUT).toHaveLength(FEW_SHOT.length);
+  });
+  it("ask uses the held-out examples only when asked, and production keeps the default", async () => {
+    const seen: { promptVersion: string; system: string }[] = [];
+    const llm = {
+      model: "fake-gpt",
+      async complete<T>(args: { task: string; promptVersion: string; system: string }) {
+        seen.push(args);
+        return {
+          value: { sql: "SELECT 1 AS n", rationale: "", refuse: false } as T,
+          hit: false,
+          latencyMs: 1,
+        };
+      },
+    };
+    const deps = { jev: null, llm: llm as never, execute: async () => [{ n: 1 }] };
+    await ask("q", deps, { examples: "heldout", summarize: false });
+    await ask("q", deps, { summarize: false });
+    expect(seen.map((s) => s.promptVersion)).toEqual(["nl2sql-v1-fsh", "nl2sql-v1-fs"]);
+    expect(seen[0]!.system).toContain(FEW_SHOT_HELDOUT[0]!.q);
+    expect(seen[1]!.system).toContain(FEW_SHOT[0]!.q);
   });
 });
 

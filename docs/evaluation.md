@@ -310,6 +310,24 @@ each one with the example it matches, and a broader list of 5 more questions tha
   without it.
 - Metrics: `nl2sql.clean.execution_accuracy`, `nl2sql.clean.zero_shot_accuracy`.
 
+### NL-to-SQL with held-out examples (post-hoc)
+Setting the overlapping questions aside shrinks the test set to 22. To test all 30 without the overlap, the prompt
+gets a second set of eight examples, `FEW_SHOT_HELDOUT`, used only by the evaluation (the app keeps `FEW_SHOT`).
+Protocol, committed before any held-out result:
+- **Examples:** written after the test questions and kept away from them on purpose. They teach the same skills
+  (counts, analyst columns, name variants through `identity_id`, the flag and link views, `ILIKE`, years) on columns
+  and question shapes that no test question uses. Every example SQL passes the validator and runs on the read-only
+  role.
+- **Overlap check** (`eval/scripts/overlap.ts`): an example and a test question overlap when their questions share
+  at least half of their content words, or when their SQL has the same shape (views, key columns, aggregation and
+  grouping, with literal values ignored). The rule is deliberately broad. On the production examples it flags all 8
+  questions on the manual list and 6 more, and on the held-out examples it flags none. `overlap.test.ts` fails if
+  either stops being true.
+- **Criteria** (`eval/thresholds.json`, marked post-hoc): the feedback's two NL-to-SQL targets, execution accuracy
+  ≥ 70% and valid SQL ≥ 95%, for the main configuration (few-shot + one repair retry) with the held-out examples,
+  on all 30 questions. The configuration without the retry is also reported.
+- **Run once:** the model calls are recorded in `eval/cache`, so CI replays the result (`eval-nl2sql.ts`).
+
 ### Link validity weighted by rule (`eval-links.ts`)
 The link sample is stratified by rule (at least 8 links per rule) and leaves out generic links, so small rules such
 as `duplicate_of` (0.1% of non-generic edges) are over-represented. The pre-registered estimate is unweighted
