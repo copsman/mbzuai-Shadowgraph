@@ -657,9 +657,17 @@ export function buildReport(d: ReportData): ReportDoc {
   const appC: Section = {
     title: "Appendix C. Screenshots",
     blocks: [
-      { kind: "figure", path: "docs/screenshots/overview.png", widthCm: 15, caption: "Figure C1. Overview: the collection in numbers, charts with table views, and the investigation entry points." },
-      { kind: "figure", path: "docs/screenshots/graph.png", widthCm: 15, caption: "Figure C2. Link-analysis workspace: filters, the WebGL graph coloured by group, and the details of the selected file." },
-      { kind: "figure", path: "docs/screenshots/leak-trace.png", widthCm: 15, caption: "Figure C3. Tracing a leaked copy described by its metadata: grounded summary, ranked sources and people with their evidence, timeline." },
+      {
+        kind: "p",
+        runs: [
+          "Figures C1–C3 show the Overview, the link-analysis workspace and a leak trace. Each is a 600-pixel-wide window printed at the full text width, so its text prints at about 10 pt (",
+          { code: "report/capture-screens.ts" },
+          ").",
+        ],
+      },
+      { kind: "figure", path: "docs/screenshots/report-overview.png", widthCm: 16, caption: "Figure C1. Overview: the collection in numbers and files by year; every chart can switch to a table." },
+      { kind: "figure", path: "docs/screenshots/report-graph.png", widthCm: 16, caption: "Figure C2. Link-analysis workspace around one file: its author, its software and the other files made with it." },
+      { kind: "figure", path: "docs/screenshots/report-leak-trace.png", widthCm: 16, caption: "Figure C3. Tracing a leaked copy described by its metadata: checked AI summary, then sources and people with evidence." },
     ],
   };
   const appD: Section = {
