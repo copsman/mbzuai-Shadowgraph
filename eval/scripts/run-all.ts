@@ -12,6 +12,7 @@ const steps = [
   "eval-decisions",
   "eval-identity-dev",
   "eval-nl2sql",
+  "eval-nl2sql-overlap",
   "eval-explanations",
   "eval-ablation",
   "eval-attribution",

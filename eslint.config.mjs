@@ -15,6 +15,8 @@ export default tseslint.config(
       "report/build/**",
       "playwright-report/**",
       ".claude/skills/**",
+      // git worktrees that coding agents create for parallel work (each is checked in its own checkout)
+      ".claude/worktrees/**",
       ".agents/**",
     ],
   },

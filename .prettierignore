@@ -12,5 +12,6 @@ fixtures/
 report/
 .data/
 .claude/skills/
+.claude/worktrees/
 .agents/
 skills-lock.json

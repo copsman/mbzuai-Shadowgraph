@@ -19,3 +19,5 @@ tests/e2e/.auth/
 # generated report (the submission copy contains the grader login)
 report/out/
 __pycache__/
+# git worktrees created by coding agents
+.claude/worktrees/

@@ -34,11 +34,15 @@
   "leak.C.baseline_top5_rate": 0.86,
   "leak.C.source_top5_rate": 0.82,
   "links.valid_rate": 0.8866,
+  "links.valid_rate_weighted": 0.8554,
   "nl2sql.adversarial_blocked_rate": 1,
+  "nl2sql.clean.execution_accuracy": 0.8182,
+  "nl2sql.clean.zero_shot_accuracy": 0.7727,
   "nl2sql.execution_accuracy": 0.8667,
   "nl2sql.valid_sql_rate": 0.9667,
   "nl2sql.writes_executed": 0,
-  "perf.neighborhood_p95_ms": 5.0089,
-  "perf.search_p95_ms": 153.7877,
+  "perf.largest_hubs_p95_ms": 13.3552,
+  "perf.neighborhood_p95_ms": 3.6138,
+  "perf.search_p95_ms": 122.7129,
   "tests.core_ai_line_coverage": 0.9491
 }

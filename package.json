@@ -29,6 +29,7 @@
     "eval:links": "tsx eval/scripts/eval-links.ts",
     "eval:decisions": "tsx eval/scripts/eval-decisions.ts",
     "eval:nl2sql": "tsx eval/scripts/eval-nl2sql.ts",
+    "eval:nl2sql-overlap": "tsx eval/scripts/eval-nl2sql-overlap.ts",
     "eval:explanations": "tsx eval/scripts/eval-explanations.ts",
     "eval:perf": "tsx eval/scripts/eval-perf.ts",
     "eval:ablation": "tsx eval/scripts/eval-ablation.ts",

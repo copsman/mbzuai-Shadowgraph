@@ -1,7 +1,9 @@
 -- Defense in depth for hosted (Supabase) deployments.
--- 1) Enable RLS on every table with NO policies: the public REST roles (anon/authenticated)
---    cannot read or write any row. The web server connects as the table owner over the
---    connection pooler, and table owners are not subject to RLS.
+-- 1) Enable RLS on every table with NO policies for the public REST roles (anon/authenticated),
+--    so they cannot read or write any row. On the hosted database the web server connects as
+--    sg_app, which is not the owner, is subject to RLS and has one policy per table (migration 006).
+--    The worker, and the web server in a local setup, connect as the table owner, which RLS does
+--    not restrict.
 -- 2) The query views keep the default (owner-rights) behaviour so sg_readonly can read them
 --    without any table privileges; their SELECT grant is revoked from the REST roles.
 do $$

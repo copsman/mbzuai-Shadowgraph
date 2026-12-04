@@ -1,5 +1,12 @@
-/** Link quality (proposal: 100 sampled links judged, >=80% valid), overall and by rule, with Wilson CIs. */
-import { wilson } from "@sg/core";
+/**
+ * Link quality (proposal: 100 sampled links judged, >=80% valid), overall and by rule, with Wilson CIs.
+ *
+ * The sample is stratified by rule (at least 8 links per rule) and drawn from the links shown by default, i.e.
+ * without generic values (`sg sample`). Its unweighted rate over-represents the three small rules, so a weighted
+ * estimate is reported as well (post-hoc): each rule's rate weighted by its share of the non-generic edges.
+ */
+import { stratifiedProportion, wilson } from "@sg/core";
+import { closeSql, getSql } from "@sg/db";
 import { loadGold } from "./gold";
 import { pct, readJson, writeMarkdown, writeResult } from "./lib";
 
@@ -15,6 +22,21 @@ const byRule = Object.fromEntries(
   }),
 );
 const overall = wilson(valid.length, judged.length);
+
+// population the sample was drawn from: non-generic edges per rule
+const sql = getSql();
+const population = Object.fromEntries(
+  (
+    await sql<{ rule: string; n: number }[]>`
+      select rule, count(*)::int as n from edges where not generic group by rule order by rule`
+  ).map((r) => [r.rule, r.n]),
+);
+await closeSql();
+const popTotal = Object.values(population).reduce((a, x) => a + x, 0);
+const weighted = stratifiedProportion(
+  Object.entries(byRule).map(([r, v]) => ({ weight: population[r] ?? 0, n: v.n, k: v.valid })),
+);
+
 writeResult(
   "links",
   {
@@ -24,15 +46,25 @@ writeResult(
     valid: valid.length,
     overall,
     by_rule: byRule,
+    weighted: {
+      method:
+        "post-hoc: per-rule rates weighted by each rule's share of the non-generic edges; 95% interval: Wilson at the Kish effective sample size",
+      population,
+      population_total: popTotal,
+      ...weighted,
+    },
   },
-  { "links.valid_rate": overall.p },
+  { "links.valid_rate": overall.p, "links.valid_rate_weighted": weighted.p },
 );
 writeMarkdown(
   "links",
-  `# Link quality (labels: ${gold.source})\n\n${valid.length}/${judged.length} valid = ${pct(overall.p)} (95% CI ${pct(overall.lo)}–${pct(overall.hi)}).\n\n| Rule | n | Valid |\n|---|---|---|\n${Object.entries(
+  `# Link quality (labels: ${gold.source})\n\n${valid.length}/${judged.length} valid = ${pct(overall.p)} (95% CI ${pct(overall.lo)}–${pct(overall.hi)}), unweighted.\n\nThe sample is stratified by rule (at least 8 links each) and excludes generic links (hidden by default). Weighted by each rule's share of the ${popTotal.toLocaleString("en-US")} non-generic edges (post-hoc): ${pct(weighted.p)} (95% CI ${pct(weighted.lo)}–${pct(weighted.hi)}, effective n ${weighted.nEff.toFixed(0)}).\n\n| Rule | Edges (non-generic) | Share | n | Valid |\n|---|---|---|---|---|\n${Object.entries(
     byRule,
   )
-    .map(([r, v]) => `| ${r} | ${v.n} | ${pct(v.p)} |`)
+    .map(
+      ([r, v]) =>
+        `| ${r} | ${(population[r] ?? 0).toLocaleString("en-US")} | ${pct((population[r] ?? 0) / popTotal)} | ${v.n} | ${pct(v.p)} |`,
+    )
     .join("\n")}\n`,
 );
-console.log(overall);
+console.log({ overall, weighted });

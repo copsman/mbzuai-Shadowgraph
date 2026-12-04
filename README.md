@@ -14,17 +14,18 @@ visible, read-only SQL query. It works on metadata only (no content indexing).
 
 | Member | Contributions |
 |---|---|
-| **Majed Khamis Almazrouei** (sole member) | Requirements, architecture and design decisions, implementation of all packages (with an AI coding assistant, disclosed below), evaluation design, deployment, report. In progress, due 4 Dec: verification of the evaluation labels ([#45](https://github.com/copsman/mbzuai-Shadowgraph/issues/45)) and the real user study ([#46](https://github.com/copsman/mbzuai-Shadowgraph/issues/46)). |
+| **Majed Khamis Almazrouei** (sole member) | Requirements, architecture and design decisions, implementation of all packages (with an AI coding assistant, disclosed below), evaluation design, deployment, report. Not done at this commit: the blind check of the evaluation labels ([#45](https://github.com/copsman/mbzuai-Shadowgraph/issues/45)) and the real user study ([#46](https://github.com/copsman/mbzuai-Shadowgraph/issues/46)). |
 
 **Use of AI assistance (disclosed).** Development used an AI coding assistant (Claude Code), as encouraged in the
 course; all generated code was reviewed and is covered by automated tests. Evaluation labels were **pre-annotated by
 two independent AI annotators** (a different model family from the evaluated systems) following
-[`docs/labeling-guide.md`](docs/labeling-guide.md); agreement (κ) is reported in `eval/results/`. The author did not
-verify every label. Instead, the author re-labelled a fixed random sample **blind** (without seeing the AI labels):
-every item the annotators disagreed on, plus a random sample of agreed items (`eval/labeling/author_check.xlsx`,
-#45). `eval/results/author_check.md` reports how often the author matched the AI consensus; that rate estimates the
-accuracy of the unchecked labels. User-study data come only from real participants; simulated users (AI personas)
-are always labelled simulated and kept apart.
+[`docs/labeling-guide.md`](docs/labeling-guide.md); agreement (κ) is reported in `eval/results/`. **At this commit
+no person has checked the labels:** every result uses the AI consensus, and items the annotators disagreed on are
+left out. A blind spot-check for the author is prepared but not yet done (#45): every disagreement plus a random
+sample of agreed items, with the AI labels hidden (`eval/labeling/author_check.xlsx`). Once it is imported,
+`eval/results/author_check.md` reports how often the author matched the consensus. **No real user study has run yet**
+(#46); usefulness was assessed only with simulated users (AI personas), which are always labelled simulated and
+never merged with real data.
 
 ## Project structure
 
@@ -66,7 +67,7 @@ PRs, releases, board) · [`AGENTS.md`](AGENTS.md) (instructions for AI coding ag
 |---|---|
 | OS (tested) | Ubuntu 24.04 LTS, x86_64 (also works on macOS with Docker) |
 | Node.js | 22.x (tested 22.23); `corepack enable` provides pnpm 10.28 |
-| PostgreSQL | 16 via Docker Compose (`docker-compose.yml`), or any local PostgreSQL ≥ 15 created with `--locale=C.UTF-8` (needed for byte-identical replay of the evaluation; Compose sets it) |
+| PostgreSQL | 16 via Docker Compose (`docker-compose.yml`), or any local PostgreSQL ≥ 15 created with `--locale=C.UTF-8` (needed for byte-identical replay of the evaluation; Compose sets it; without Docker see below) |
 | Perl + unzip | only for re-extracting raw files (ExifTool is bundled with `exiftool-vendored` and needs Perl) |
 | Python | 3.13 with `openpyxl`, only for the labeling-sheet scripts |
 | Hardware | 2 CPU cores, 4 GB RAM, 1 GB disk (+6 GB to re-download Govdocs1); no GPU |
@@ -78,9 +79,22 @@ PRs, releases, board) · [`AGENTS.md`](AGENTS.md) (instructions for AI coding ag
 git clone https://github.com/copsman/mbzuai-Shadowgraph.git && cd mbzuai-Shadowgraph
 corepack enable && pnpm install --frozen-lockfile
 cp .env.example .env            # defaults work for the local database; API keys are optional
-docker compose up -d            # PostgreSQL 16 on localhost:54329
+docker compose up -d --wait     # PostgreSQL 16 on localhost:54329, databases shadowgraph and shadowgraph_test
 pnpm db:migrate
 ```
+
+`shadowgraph_test` (used by `pnpm test:integration`) is created on the first start of an empty volume. With an
+older volume, create it once: `docker compose exec db createdb -U shadowgraph shadowgraph_test`.
+
+**Without Docker** (PostgreSQL 16 installed locally; run as a database superuser, e.g. `sudo -u postgres`):
+
+```bash
+initdb --locale=C.UTF-8 --encoding=UTF8 -D ~/sg-pg && pg_ctl -D ~/sg-pg -o "-p 54329" -l ~/sg-pg/log start
+createuser -p 54329 --superuser shadowgraph && psql -p 54329 -c "alter role shadowgraph password 'shadowgraph'" postgres
+createdb -p 54329 -O shadowgraph shadowgraph && createdb -p 54329 -O shadowgraph shadowgraph_test
+```
+
+The cluster must use `C.UTF-8` (other collations change `ORDER BY` results and break byte-identical replay).
 
 ## Configuration
 
@@ -92,7 +106,7 @@ All settings are environment variables (template: [`.env.example`](.env.example)
 | `DATABASE_URL_READONLY`, `SG_READONLY_PASSWORD` | role `sg_readonly` used only for model-generated SQL; set its password with `pnpm sg db:readonly-password` |
 | `AI_CACHE_MODE` | `replay` (no API calls; cache only), `auto` (cache, else call and record), `live` |
 | `JEV_API_KEY`, `JEV_MODEL` | TypeSafe Jev (`jev-1.14.0`) — optional |
-| `OPENAI_API_KEY`, `OPENAI_MODEL` | OpenAI (`gpt-5.4-mini-2026-03-17`) — optional; needed for live Ask in the web app |
+| `OPENAI_API_KEY`, `OPENAI_MODEL` | OpenAI (`gpt-5.4-mini-2026-03-17`) — optional; not needed to reproduce any result. The local web app calls the models live (no replay), so **Ask needs this key** (`JEV_API_KEY` adds its question screen). Without keys, every other page works: explanations and summaries use their templates, and lead ranking uses the evidence score only |
 | `AUTH_MODE`, `AUTH_SECRET`, `AUTH_USERS` | `password` enables login (`user:pass,user2:pass2`); `none` for local use |
 | `LOG_LEVEL` | pino log level (`info` default) |
 
@@ -159,9 +173,13 @@ hash, counts, errors) and logs structured JSON.
 pnpm lint && pnpm format && pnpm typecheck
 pnpm test                 # unit + property-based tests (Vitest, fast-check)
 pnpm coverage             # with the ≥80% line-coverage gate on packages/core and packages/ai
-pnpm test:integration     # real PostgreSQL + ExifTool on fixtures; read-only role security tests
-pnpm e2e                  # Playwright against the production build (needs the graph from step 1)
+pnpm test:integration     # real PostgreSQL (database shadowgraph_test) + ExifTool on fixtures; RLS and read-only role tests
+pnpm exec playwright install chromium   # once, for the end-to-end tests
+pnpm build && pnpm e2e    # Playwright + axe against the production build (needs the graph from step 1)
 ```
+
+The integration tests leave the `sg_readonly` password as they found it. Without keys, the two e2e tests of the
+live Ask screen are skipped.
 
 GitHub Actions runs lint, format, typecheck, coverage, integration tests, a dependency audit, rebuilds the full
 graph from committed data, **replays every evaluation without API keys** and fails on any regression
@@ -173,17 +191,20 @@ graph from committed data, **replays every evaluation without API keys** and fai
 AI_CACHE_MODE=replay pnpm eval:all            # reproduces eval/results/* from eval/cache (no keys)
 pnpm eval:targets                             # attainment of the pre-registered thresholds → eval/results/targets.md
 pnpm eval:gate                                # regression gate used in CI
+pnpm eval:simulated                           # simulated-user (AI persona) rounds → eval/results/simulated_users*.md
+python3 eval/scripts/agreement.py             # inter-annotator agreement (Cohen's κ) → eval/results/annotation_agreement.json
 ```
 
 | Script | What it measures |
 |---|---|
 | `eval-extraction` | parse rate and failures by file type; throughput |
-| `eval-links` | share of 100 sampled links judged valid, by rule (Wilson CI) |
+| `eval-links` | share of 100 sampled links judged valid, by rule (Wilson CI); post hoc also weighted by each rule's share of edges |
 | `eval-decisions` | identity (100 pairs) and categories (200 files): Jev v1/v2 vs GPT-mini vs GPT-5.5 vs rule baselines; accuracy, F1, macro-F1, McNemar, ECE |
-| `eval-identity-dev` | development sample used to build identity v2 (keeps the test sample untouched) |
+| `eval-identity-dev` | development sample used to build identity v2 (v2 was then scored once on the v1 test sample) |
 | `eval-nl2sql` | 30 questions (execution accuracy, by difficulty, prompt/model ablation), 15 adversarial prompts with and without the screen, 24 malicious SQL statements per layer, summary grounding |
+| `eval-nl2sql-overlap` *(post-hoc)* | the NL-to-SQL result without the 8 test questions that closely match a prompt example |
 | `eval-explanations` | 30 edges: automatic grounding and blind ratings of LLM vs template sentences |
-| `eval-perf`, `eval-ablation` | neighbourhood/search latency; hub vs all-pairs edges; generic-filter share |
+| `eval-perf`, `eval-ablation` | neighbourhood latency (random sample and the 30 largest hubs), search latency; hub vs all-pairs edges; generic-filter share |
 | `eval-latency` | live latency and cost per model call (needs keys; not replayable by design) |
 | `eval-study` | real user-study sessions (time, correctness, SUS) |
 | `eval-attribution` *(v1.2, post-hoc)* | "Who wrote this?" with the author hidden: evidence scorer vs frequency baseline, top-1/top-5 (100 test files, 50 dev) |
@@ -245,7 +266,12 @@ to verify, not conclusions. A deployment on sensitive data would need privately 
 
 - *Sandboxed environments with an HTTPS proxy:* Node's built-in `fetch` ignores `HTTPS_PROXY`; run live model calls
   with `NODE_USE_ENV_PROXY=1` (Node ≥ 22.21).
-- *`CacheMissError` in replay mode:* a prompt, model or input changed; run once with `AI_CACHE_MODE=auto` and keys.
+- *`CacheMissError` in `pnpm eval:nl2sql` (or `eval:all`):* almost always the `sg_readonly` password does not match
+  `DATABASE_URL_READONLY` (for example after creating a new database), so the generated SQL fails and the retry
+  prompt changes. Run `pnpm sg db:readonly-password` and try again. Otherwise a prompt, model or input really
+  changed; re-record once with `AI_CACHE_MODE=auto` and keys.
+- *`database "shadowgraph_test" does not exist`:* see Installation (`docker compose exec db createdb -U shadowgraph
+  shadowgraph_test`).
 - *Port 54329 busy:* change the port in `docker-compose.yml` and `DATABASE_URL`.
 
 ## License
