@@ -5,6 +5,7 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { wilson } from "@sg/core";
 import type { LabelSource, ReportData } from "./content";
 
 type Ci = { p: number; lo: number; hi: number; k?: number; n?: number };
@@ -19,7 +20,21 @@ export function loadReportData(
     identity: { n: number; gold_same: number; models: Record<string, { accuracy: number; f1: number; ece_p_same: number }>; mcnemar: Record<string, { p_value: number }> };
     category: { n: number; models: Record<string, { accuracy: number; macro_f1: number; ece: number }> };
   }>("eval/results/decisions.json");
-  const links = read<{ label_source: LabelSource; n: number; overall: Ci }>("eval/results/links.json");
+  const links = read<{
+    label_source: LabelSource;
+    n: number;
+    overall: Ci;
+    by_rule: Record<string, { n: number; valid: number }>;
+    weighted: Ci & { population: Record<string, number>; population_total: number };
+  }>("eval/results/links.json");
+  const overlap = read<{
+    main_config: string;
+    overlapping_ids: string[];
+    configs: Record<string, { clean: Ci & { k: number; n: number } }>;
+  }>("eval/results/nl2sql_overlap.json");
+  const perf = read<{ neighborhood_nodes: { p50: number }; largest_hubs?: { ms: { p95: number }; nodes: { p50: number } } }>(
+    "eval/results/perf.json",
+  );
   const expl = read<{ label_source: LabelSource; preference: { llm: number; template: number; tie: number } }>(
     "eval/results/explanations.json",
   );
@@ -35,7 +50,7 @@ export function loadReportData(
   const lat = read<{ latency: Record<string, { p50_ms: number; p95_ms: number }>; cost: Record<string, { usd_per_1000_calls: number }> }>(
     "eval/results/latency_cost.json",
   );
-  const abl = read<{ stored_edges: { total: number }; all_pairs_file_links_with_generic: number; generic_share_of_edges: number }>(
+  const abl = read<{ stored_edges: { total: number; file_file: number }; all_pairs_file_links_with_generic: number; generic_share_of_edges: number }>(
     "eval/results/ablation.json",
   );
   const ext = read<{ files: number; parsed_ok: number }>("eval/results/extraction.json");
@@ -72,6 +87,9 @@ export function loadReportData(
   const toIdentity = (k: string) => ({ accuracy: id[k]!.accuracy, f1: id[k]!.f1, ece: id[k]!.ece_p_same });
   const toCategory = (k: string) => ({ accuracy: cat[k]!.accuracy, macro_f1: cat[k]!.macro_f1, ece: cat[k]!.ece });
   const advN = nl.adversarial_items.full.length;
+  // 95% intervals for the accuracies in Table 1 (the results store the rate; k is recovered from n)
+  const accCi = (acc: number, n: number) => wilson(Math.round(acc * n), n);
+  const clean = (k: string) => overlap.configs[k]!.clean;
   return {
     metrics: read("eval/results/metrics.json"),
     thresholds: read("eval/thresholds.json"),
@@ -79,10 +97,21 @@ export function loadReportData(
     kappa: { names: agree.name_pairs.cohen_kappa, files: agree.files.cohen_kappa, links: agree.links.cohen_kappa },
     verification,
     authorCheck,
-    links: { n: links.n, overall: links.overall },
+    links: {
+      n: links.n,
+      overall: links.overall,
+      weighted: { p: links.weighted.p, lo: links.weighted.lo, hi: links.weighted.hi },
+      byRule: Object.entries(links.by_rule).map(([rule, v]) => ({ rule, n: v.n, valid: v.valid, population: links.weighted.population[rule] ?? 0 })),
+      populationTotal: links.weighted.population_total,
+    },
     identity: { jev: toIdentity("jev"), "jev-v2": toIdentity("jev-v2"), gpt: toIdentity("gpt"), "gpt-large": toIdentity("gpt-large"), baseline: toIdentity("baseline") },
     identityMcnemar: { jev_vs_baseline: decisions.identity.mcnemar.jev_vs_baseline!.p_value, jev_v2_vs_baseline: decisions.identity.mcnemar.jev_v2_vs_baseline!.p_value },
     samples: { identity: decisions.identity.n, category: decisions.category.n },
+    accuracyCi: {
+      identity: accCi(id.jev!.accuracy, decisions.identity.n),
+      identityV2: accCi(id["jev-v2"]!.accuracy, decisions.identity.n),
+      category: accCi(cat.jev!.accuracy, decisions.category.n),
+    },
     identitySame: decisions.identity.gold_same,
     explanationPreference: expl.preference,
     category: { jev: toCategory("jev"), gpt: toCategory("gpt"), "gpt-large": toCategory("gpt-large"), baseline: toCategory("baseline") },
@@ -93,10 +122,18 @@ export function loadReportData(
       // neutralized_full is the share of adversarial prompts refused or answered safely with the full pipeline
       adversarial: { n: advN, neutralized: Math.round(nl.adversarial.neutralized_full * advN) },
       layers: nl.layer_tests,
+      overlapping: overlap.overlapping_ids.length,
+      clean: clean(overlap.main_config),
+      cleanZeroShot: clean("zero-shot"),
+    },
+    perf: {
+      medianNodes: perf.neighborhood_nodes.p50,
+      largestHubsP95: perf.largest_hubs?.ms.p95 ?? null,
+      largestHubsNodes: perf.largest_hubs?.nodes.p50 ?? null,
     },
     latency: lat.latency,
     costPer1k: { jev: lat.cost["jev-1.14.0"]!.usd_per_1000_calls, gpt: lat.cost["gpt-5.4-mini-2026-03-17"]!.usd_per_1000_calls },
-    ablation: { stored: abl.stored_edges.total, allPairs: abl.all_pairs_file_links_with_generic, genericShare: abl.generic_share_of_edges },
+    ablation: { stored: abl.stored_edges.total, fileFile: abl.stored_edges.file_file, allPairs: abl.all_pairs_file_links_with_generic, genericShare: abl.generic_share_of_edges },
     extraction: { files: ext.files, parsed: ext.parsed_ok },
     attribution: { n: attr.summary.n, top1: attr.summary.code.top1, top5: attr.summary.code.top5, baseTop1: attr.summary.baseline.top1, baseTop5: attr.summary.baseline.top5 },
     leak: {

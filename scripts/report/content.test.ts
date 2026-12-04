@@ -1,7 +1,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { abstractResults, allText, buildReport, met, provenance, type Inline, type ReportData, type ReportDoc } from "./content";
+import { abstractResults, allText, buildReport, ci, met, provenance, type Inline, type ReportData, type ReportDoc } from "./content";
 import { loadReportData } from "./load";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -144,7 +144,7 @@ describe("user study", () => {
   it("says plainly when no real participant took part, never 'pending'", () => {
     const t = text(base());
     expect(t).toContain(
-      "Usefulness. No real participants could be recruited before the deadline, so the planned study (3–5 people, Shadowgraph against a spreadsheet of the same metadata) was replaced by AI personas (below). This is weaker evidence, and no human result is claimed.",
+      "Usefulness. No real participants could be recruited before the deadline, so AI personas replaced the planned study (3–5 people, Shadowgraph against a spreadsheet of the same metadata); this is weaker evidence.",
     );
     expect(t).toContain("usefulness was assessed with AI personas only");
     expect(t).toContain("Usefulness was assessed with AI personas only, as no real participants were available.");
@@ -234,7 +234,7 @@ describe("abstract results sentence", () => {
     expect(accOnly).toContain("Category accuracy missed its target.");
     expect(accOnly).not.toContain("did not beat");
     const both = abstractResults(decisions(base(), { idAcc: 0.9, idBeats: false, catAcc: 0.5, catBeats: false }));
-    expect(both).toContain("Identity and category decisions did not beat simple rule baselines, and category accuracy missed its target.");
+    expect(both).toContain("Identity and category decisions did not beat the rule baselines, and category accuracy missed its target.");
   });
 });
 
@@ -260,11 +260,11 @@ describe("evaluation framing (blind-grader findings)", () => {
 
   it("does not claim each test sample was used once, and says how the identity sample was reused", () => {
     expect(t()).not.toContain("each test sample was used once");
-    expect(t()).toContain("the identity test sample was scored twice, for v1 and for v2, which was designed after v1's errors there");
+    expect(t()).toContain("the identity test sample was scored for v1 and again for v2, which was designed after v1's errors there");
   });
 
   it("reports the post-hoc checker fix and the template preference", () => {
-    expect(t()).toContain("fixing them post hoc also raised the Table 1 summary and explanation rates to 100%");
+    expect(t()).toContain("fixing them also raised the Table 1 summary and explanation rates to 100%");
     expect(t()).toContain("AI raters preferred the template to GPT's edge explanations (24 to 0, 4 ties)");
   });
 
@@ -276,12 +276,95 @@ describe("evaluation framing (blind-grader findings)", () => {
 
   it("describes the graph libraries accurately", () => {
     expect(t()).not.toContain("Sigma.js replaced Cytoscape.js");
-    expect(t()).toContain("Cytoscape.js still draws the small graph on each page");
+    expect(t()).toContain("Cytoscape.js still draws the small page graphs");
   });
 
   it("points to the README and lists every setup step", () => {
-    expect(t()).toContain("full commands, configuration and data access are in the README");
+    expect(t()).toContain("Full commands and configuration are in the README");
     expect(t()).toContain("cp .env.example .env && corepack enable && pnpm install --frozen-lockfile");
-    expect(t()).toContain("docker compose up -d && pnpm db:migrate && pnpm sg db:readonly-password");
+    expect(t()).toContain("docker compose up -d --wait && pnpm db:migrate");
+    expect(t()).toContain("pnpm sg db:readonly-password");
+    // no command line may be wider than the text column at 10 pt monospace (about 75 characters)
+    const code = buildReport(base()).sections.flatMap((s) => s.blocks).flatMap((b) => (b.kind === "code" ? b.lines : []));
+    expect(code.length).toBeGreaterThan(0);
+    for (const line of code) expect(line.length).toBeLessThanOrEqual(75);
+    expect(t()).toContain("Only the Ask screen of a local app needs an OpenAI key");
+  });
+});
+
+describe("rigor fixes (second blind-grader round)", () => {
+  const doc = () => buildReport(base());
+  const t = () => allText(doc());
+  const tables = (d: ReportDoc) => [...d.sections, ...d.appendices].flatMap((s) => s.blocks).filter((b) => b.kind === "table");
+  const table = (d: ReportDoc, prefix: string) => {
+    const found = tables(d).find((b) => b.kind === "table" && b.caption.startsWith(prefix));
+    if (found?.kind !== "table") throw new Error(`no ${prefix}`);
+    return found;
+  };
+
+  it("discloses the few-shot overlap with numbers from the committed overlap file", () => {
+    const d = base();
+    expect(d.nl2sql.overlapping).toBe(8);
+    expect(d.nl2sql.clean.n).toBe(d.nl2sql.n - d.nl2sql.overlapping);
+    expect(t()).toContain(`${d.nl2sql.overlapping} of the ${d.nl2sql.n} test questions closely match a prompt example (found after the results)`);
+    expect(t()).toContain(`On the other ${d.nl2sql.clean.n}, accuracy is ${ci(d.nl2sql.clean)} with examples`);
+    expect(t()).toContain("so most of the gain came from the overlap");
+    expect(table(doc(), "Table A4").header).toContain(`Without overlap (${d.nl2sql.clean.n})`);
+  });
+
+  it("reports the weighted link estimate next to the stratified one", () => {
+    const d = base();
+    expect(d.links.byRule.reduce((s, r) => s + r.population, 0)).toBe(d.links.populationTotal);
+    expect(t()).toContain(`weighted by each rule's share of edges, ${ci(d.links.weighted)} are valid`);
+    const a6 = table(doc(), "Table A6");
+    expect(a6.rows).toHaveLength(d.links.byRule.length + 1);
+    expect(a6.rows.at(-1)).toEqual(["Unweighted / weighted", "", String(d.links.n), `${ci(d.links.overall)} / ${ci(d.links.weighted)}`]);
+  });
+
+  it("gives intervals for the identity and category accuracies in Table 1", () => {
+    const d = base();
+    const rows = table(doc(), "Table 1").rows.map((r) => r.join(" | "));
+    expect(rows.some((r) => r.includes(ci(d.accuracyCi.identity)))).toBe(true);
+    expect(rows.some((r) => r.includes(ci(d.accuracyCi.category)))).toBe(true);
+    expect(d.accuracyCi.identity.lo).toBeLessThan(d.identity.jev.accuracy);
+    expect(d.accuracyCi.identity.hi).toBeGreaterThan(d.identity.jev.accuracy);
+  });
+
+  it("states that the round-4 prompt changed, so the usability gain is not attributed to the fix alone", () => {
+    expect(t()).toContain("round 4's prompt also asked them to try a tool made for the task, so the gain is not the fix's alone");
+    expect(t()).toContain("“where the app offers a tool made for the task, try to use it”");
+  });
+
+  it("uses one name per feature in the simulated-user table", () => {
+    const names = new Set(table(doc(), "Table D2").rows.map((r) => r[1]));
+    expect([...names].sort()).toEqual(["Ask", "Path in link analysis", "Trace a leaked document", "Who wrote this?"]);
+  });
+
+  it("lists every change from the proposal with a reason in Appendix F", () => {
+    const f1 = table(doc(), "Table F1");
+    expect(f1.header).toEqual(["Proposal", "Delivered", "Reason"]);
+    expect(f1.rows.length).toBeGreaterThanOrEqual(12);
+    for (const r of f1.rows) expect(r.every((c) => c.trim().length > 0)).toBe(true);
+    expect(f1.rows.map((r) => r[0])).toEqual(expect.arrayContaining(["Supabase Auth", "User study with 3–5 people", "Hand-labelled evaluation sets"]));
+    expect(t()).toContain("(reasons in Table F1)");
+  });
+
+  it("justifies Jev as the default and names the alternative", () => {
+    expect(t()).toContain("Jev stays the default although it did not beat the rule baselines on accuracy");
+    expect(t()).toContain("a rules-first hybrid is the main alternative");
+  });
+
+  it("does not claim a benefit to people without a study", () => {
+    expect(t()).toContain("Whether it helps people more than a spreadsheet is not shown: no human study ran, and AI personas did better with the spreadsheet.");
+    expect(text(withStudy(base()))).not.toContain("no human study ran");
+  });
+
+  it("numbers tables in the order they are cited and cites every main table and figure in the text", () => {
+    const captions = tables(doc()).map((b) => (b.kind === "table" ? b.caption.split(".")[0]! : ""));
+    expect(captions).toEqual(["Table 1", "Table 2", "Table A1", "Table A2", "Table A3", "Table A4", "Table A5", "Table A6", "Table A7", "Table B1", "Table D1", "Table D2", "Table F1"]);
+    const body = doc().sections.flatMap((s) => s.blocks).flatMap((b) => (b.kind === "p" ? b.runs : b.kind === "bullets" ? b.items.flat() : []));
+    const prose = body.map((r) => (typeof r === "string" ? r : "b" in r ? r.b : "i" in r ? r.i : "code" in r ? r.code : r.link)).join(" ");
+    for (const ref of ["Figure 1", "Table 1", "Table 2", "Table A1", "Table B1", "Appendix E"]) expect(prose).toContain(ref);
+    expect(doc().sections.flatMap((s) => s.blocks).some((b) => b.kind === "p" && b.runs.some((r) => typeof r !== "string" && "b" in r && r.b.startsWith("Development process")))).toBe(false);
   });
 });

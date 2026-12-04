@@ -101,19 +101,13 @@ function pngSize(file: string): { w: number; h: number } {
 }
 
 /**
- * One content block. A paragraph right after a table gets 6 pt before it instead of an empty spacer paragraph:
- * the brief forbids extra blank lines, and text touching the table's border reads as a layout error.
+ * One content block. Captions go below tables and figures, so every body paragraph keeps the brief's 0 pt before
+ * and 6 pt after: the caption's own spacing separates a table from the text that follows, without blank lines.
  */
-function block(b: Block, afterTable = false): (Paragraph | Table)[] {
+function block(b: Block): (Paragraph | Table)[] {
   switch (b.kind) {
     case "p":
-      return [
-        new Paragraph({
-          ...body,
-          spacing: { ...body.spacing, before: afterTable ? 120 : 0 },
-          children: runs(b.runs),
-        }),
-      ];
+      return [new Paragraph({ ...body, children: runs(b.runs) })];
     case "h2":
       return [heading(b.text, 2)];
     case "bullets":
@@ -159,16 +153,18 @@ function block(b: Block, afterTable = false): (Paragraph | Table)[] {
           width: { size: cols[i]!, type: WidthType.DXA },
           borders: { top: border, bottom: border, left: border, right: border },
           shading: head ? { type: ShadingType.CLEAR, fill: "E7E9EE", color: "auto" } : undefined,
-          margins: { top: 30, bottom: 30, left: 80, right: 80 },
+          // Word's default cell padding: none above or below, a little at the sides
+          margins: { top: 0, bottom: 0, left: 80, right: 80 },
           children: [
             new Paragraph({
+              // keepNext holds the table together with its caption below
+              keepNext: true,
               spacing: { before: 0, after: 0, line: 240, lineRule: LineRuleType.AUTO },
               children: [new TextRun({ text, font: FONT, size: PT(10), bold: head })],
             }),
           ],
         });
       return [
-        caption(b.caption),
         new Table({
           width: { size: TEXT_WIDTH, type: WidthType.DXA },
           columnWidths: cols,
@@ -177,6 +173,7 @@ function block(b: Block, afterTable = false): (Paragraph | Table)[] {
             ...b.rows.map((r) => new TableRow({ cantSplit: true, children: r.map((c, i) => cell(c, i, false)) })),
           ],
         }),
+        caption(b.caption),
       ];
     }
   }
@@ -197,7 +194,7 @@ function render(doc: ReportDoc): Document {
     heading("Abstract", 1),
     ...doc.abstract.map((p) => new Paragraph({ ...body, children: runs(p) })),
   ];
-  const blocks = (bs: Block[]) => bs.flatMap((b, i) => block(b, bs[i - 1]?.kind === "table"));
+  const blocks = (bs: Block[]) => bs.flatMap((b) => block(b));
   for (const s of doc.sections) children.push(heading(s.title, 1), ...blocks(s.blocks));
   // the appendices start on a new page; a break on the heading itself never leaves an empty page behind
   doc.appendices.forEach((s, i) => children.push(heading(s.title, 1, i === 0), ...blocks(s.blocks)));
