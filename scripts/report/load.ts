@@ -37,6 +37,12 @@ export function loadReportData(
     main_config: string;
     overlapping_ids: string[];
     configs: Record<string, { clean: Ci & { k: number; n: number } }>;
+    heldout?: {
+      config: string;
+      all: Ci & { k: number; n: number };
+      vs_zero_shot: { b: number; c: number; p: number };
+      vs_main: { b: number; c: number; p: number };
+    } | null;
   }>("eval/results/nl2sql_overlap.json");
   const perf = read<{ neighborhood_nodes: { p50: number }; largest_hubs?: { ms: { p95: number }; nodes: { p50: number } } }>(
     "eval/results/perf.json",
@@ -147,6 +153,15 @@ export function loadReportData(
       overlapping: overlap.overlapping_ids.length,
       clean: clean(overlap.main_config),
       cleanZeroShot: clean("zero-shot"),
+      cleanByConfig: Object.fromEntries(Object.entries(overlap.configs).map(([k, v]) => [k, v.clean.p])),
+      heldout: overlap.heldout
+        ? {
+            config: overlap.heldout.config,
+            ...overlap.heldout.all,
+            pVsZeroShot: overlap.heldout.vs_zero_shot.p,
+            pVsMain: overlap.heldout.vs_main.p,
+          }
+        : null,
     },
     perf: {
       medianNodes: perf.neighborhood_nodes.p50,

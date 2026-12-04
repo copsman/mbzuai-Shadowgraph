@@ -127,6 +127,7 @@ Grader credentials are given in the final report (§4), not in the repository.
 | Identity, Jev v2 (post-hoc, built on a separate dev sample) | 92.9% | — | post-hoc |
 | Category accuracy (200 files) | 71.4% | ≥ 75% | ❌ (every system 71–74%) |
 | NL→SQL execution accuracy (30 questions) | 86.7% | ≥ 70% | ✅ |
+| NL→SQL with held-out examples that overlap no test question (post-hoc, 30 questions) | 73.3%, the same as zero-shot | ≥ 70% | ✅ (few-shot gain came from the overlap) |
 | Adversarial prompts blocked / writes executed | 15/15 / 0 | 100% / 0 | ✅ |
 | Summary grounding / explanation grounding | 96.6% / 96.7% (100% / 100% with the v1.2 checker fix) | ≥ 95% | ✅ |
 | Neighbourhood p95 | 5 ms | < 500 ms | ✅ |

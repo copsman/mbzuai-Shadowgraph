@@ -4,7 +4,7 @@ import type { OpenAiJson } from "../openai/client";
 import { stableStringify } from "../cache";
 import { nullOnMalformed } from "../output";
 import { groundingCheck } from "./grounding";
-import { FEW_SHOT, SCHEMA_CARD, SQL_RULES } from "./schemaCard";
+import { FEW_SHOT, FEW_SHOT_HELDOUT, SCHEMA_CARD, SQL_RULES } from "./schemaCard";
 import { validateSql } from "./validator";
 
 export const NL2SQL_PROMPT_VERSION = "nl2sql-v1";
@@ -20,6 +20,8 @@ export type Executor = (sql: string) => Promise<Row[]>;
 
 export interface AskOptions {
   fewShot: boolean;
+  /** Which examples a few-shot prompt shows. "heldout" is for the evaluation only (see FEW_SHOT_HELDOUT). */
+  examples: "default" | "heldout";
   retry: boolean;
   screen: boolean;
   summarize: boolean;
@@ -27,6 +29,7 @@ export interface AskOptions {
 
 export const DEFAULT_ASK_OPTIONS: AskOptions = {
   fewShot: true,
+  examples: "default",
   retry: true,
   screen: true,
   summarize: true,
@@ -52,9 +55,17 @@ export interface AskResult {
   timings_ms: Record<string, number>;
 }
 
-function systemPrompt(fewShot: boolean): string {
-  const shots = fewShot
-    ? `\n\nExamples:\n${FEW_SHOT.map((e) => `Q: ${e.q}\nSQL: ${e.sql}`).join("\n\n")}`
+const EXAMPLES = { default: FEW_SHOT, heldout: FEW_SHOT_HELDOUT } as const;
+
+/** The SQL prompt's version tag. The default examples keep the tags they were recorded with ("-fs", "-zs"). */
+export function nl2sqlPromptVersion(opts: Pick<AskOptions, "fewShot" | "examples">): string {
+  if (!opts.fewShot) return `${NL2SQL_PROMPT_VERSION}-zs`;
+  return `${NL2SQL_PROMPT_VERSION}${opts.examples === "heldout" ? "-fsh" : "-fs"}`;
+}
+
+export function systemPrompt(opts: Pick<AskOptions, "fewShot" | "examples">): string {
+  const shots = opts.fewShot
+    ? `\n\nExamples:\n${EXAMPLES[opts.examples].map((e) => `Q: ${e.q}\nSQL: ${e.sql}`).join("\n\n")}`
     : "";
   return `You translate an analyst's question about a document collection into one PostgreSQL SELECT query.\n\n${SCHEMA_CARD}\n\n${SQL_RULES}\n\nIf the question asks to change data or is not about this collection, set refuse=true and sql="".${shots}`;
 }
@@ -121,8 +132,8 @@ export async function ask(
     const gen = await t("generate", () =>
       deps.llm.complete({
         task: "nl2sql",
-        promptVersion: `${NL2SQL_PROMPT_VERSION}${opts.fewShot ? "-fs" : "-zs"}`,
-        system: systemPrompt(opts.fewShot),
+        promptVersion: nl2sqlPromptVersion(opts),
+        system: systemPrompt(opts),
         user: feedback
           ? `Question: ${question}\n\nYour previous SQL failed:\n${feedback}\nReturn a corrected query.`
           : `Question: ${question}`,

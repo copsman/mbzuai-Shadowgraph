@@ -4,6 +4,14 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
 ### Added
+- **NL-to-SQL with held-out few-shot examples (post-hoc).** Eight new examples (`FEW_SHOT_HELDOUT`, evaluation only;
+  the app keeps its prompt) teach the same skills on columns and question shapes no test question uses. A
+  mechanical overlap rule (`eval/scripts/overlap.ts`, unit- and property-tested) flags all 8 manually listed
+  overlaps for the production examples and none for the held-out set. Criteria were committed first (accuracy
+  ≥ 70%, valid SQL ≥ 95%, all 30 questions). Result, recorded once and replayed in CI: 22/30 (73.3%, CI 55.6–85.8%)
+  with 96.7% valid SQL, so both criteria are met, but it is the same as zero-shot (22/30; McNemar p = 1.00) and
+  below the production examples (26/30). Few-shot examples add no measurable accuracy once the overlap is gone.
+  `ask()` takes `examples: "default" | "heldout"`; the default prompt and its recorded calls are unchanged.
 - **Ask is tested end to end in CI.** The two Ask e2e tests no longer skip without keys: the keyless run replays the
   model calls recorded for their questions (`tests/e2e/cache`). The web server honours `AI_WEB_CACHE_DIR` (local
   only; always live on Vercel) and the Ask route accepts a replay cache in place of keys (`webAiOptions`,

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { abstractResults, allText, buildReport, ci, confirmText, met, provenance, type Inline, type ReportData, type ReportDoc } from "./content";
+import { abstractResults, allText, buildReport, ci, confirmText, heldoutText, met, provenance, type Inline, type ReportData, type ReportDoc } from "./content";
 import { loadReportData } from "./load";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -308,9 +308,42 @@ describe("rigor fixes (second blind-grader round)", () => {
     expect(d.nl2sql.overlapping).toBe(8);
     expect(d.nl2sql.clean.n).toBe(d.nl2sql.n - d.nl2sql.overlapping);
     expect(t()).toContain(`${d.nl2sql.overlapping} of the ${d.nl2sql.n} test questions closely match a prompt example (found after the results)`);
-    expect(t()).toContain(`On the other ${d.nl2sql.clean.n}, accuracy is ${ci(d.nl2sql.clean)} with examples`);
-    expect(t()).toContain("so most of the gain came from the overlap");
-    expect(table(doc(), "Table A4").header).toContain(`Without overlap (${d.nl2sql.clean.n})`);
+    const a4 = table(doc(), "Table A4");
+    expect(a4.header).toContain(`Without overlap (${d.nl2sql.clean.n})`);
+    expect(a4.rows.find((r) => r[0] === "few-shot+retry")?.[2]).toBe(`${(d.nl2sql.clean.p * 100).toFixed(1)}%`);
+    expect(a4.rows.find((r) => r[0] === "zero-shot")?.[2]).toBe(`${(d.nl2sql.cleanZeroShot.p * 100).toFixed(1)}%`);
+  });
+
+  it("reports the held-out examples on all questions, from the committed overlap file (post-hoc)", () => {
+    const d = base();
+    const h = d.nl2sql.heldout!;
+    expect(h.config).toBe("held-out few-shot+retry");
+    expect(h.n).toBe(d.nl2sql.n);
+    expect(h.k).toBe(Math.round(d.nl2sql.configs["held-out few-shot+retry"]!.accuracy * d.nl2sql.n));
+    expect(t()).toContain(heldoutText(d));
+    expect(heldoutText(d)).toContain(`With eight new examples that overlap none, accuracy is ${ci(h)}`);
+    expect(t()).toContain("with prompt examples unlike any test question");
+    const row = table(doc(), "Table A4").rows.find((r) => r[0] === "held-out few-shot+retry");
+    expect(row?.[1]).toBe(`${(h.p * 100).toFixed(1)}%`);
+    expect(row?.[2]).not.toBe("—");
+  });
+
+  it("words the held-out result for every outcome", () => {
+    const d = base();
+    const h = d.nl2sql.heldout!;
+    const k0 = Math.round(d.nl2sql.configs["zero-shot"]!.accuracy * d.nl2sql.n);
+    const at = (k: number, accuracy: number): ReportData => ({
+      ...d,
+      metrics: { ...d.metrics, "nl2sql.heldout.execution_accuracy": accuracy },
+      nl2sql: { ...d.nl2sql, heldout: { ...h, k, p: k / h.n } },
+    });
+    const kMain = Math.round(d.nl2sql.accuracy.p * d.nl2sql.n);
+    expect(heldoutText(at(k0, 0.8))).toContain("the same as without examples, so the gain came from the overlap; the ≥ 70% target is still met");
+    expect(heldoutText(at(k0 + 1, 0.9))).toMatch(/against [\d.]+% without examples \(McNemar p = [\d.]+\), so part of the gain came from the overlap; the ≥ 70% target is still met/);
+    expect(heldoutText(at(kMain, 0.9))).not.toContain("came from the overlap");
+    expect(heldoutText(at(k0 - 5, 0.5))).toContain("the ≥ 70% target is missed");
+    const none = heldoutText({ ...d, nl2sql: { ...d.nl2sql, heldout: null } });
+    expect(none).toBe(`On the other ${d.nl2sql.clean.n}, accuracy is ${ci(d.nl2sql.clean)} with examples and ${(d.nl2sql.cleanZeroShot.p * 100).toFixed(1)}% without, so most of the gain came from the overlap; the target is still met (Table A4).`);
   });
 
   it("reports the weighted link estimate next to the stratified one", () => {

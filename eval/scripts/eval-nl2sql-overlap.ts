@@ -3,10 +3,14 @@
  * Reads eval/results/nl2sql.json (written by eval-nl2sql from replayed calls) and the overlap list
  * eval/data/nl2sql/fewshot_overlap.json; makes no model call. Reports every configuration on the overlapping and the
  * clean questions, plus a broader sensitivity list, so the few-shot gain can be read on questions it was not shown.
+ * It also reports the held-out examples (FEW_SHOT_HELDOUT) on all 30 questions, with paired exact McNemar tests, and
+ * which test questions the mechanical overlap rule (overlap.ts) flags for each example set.
  */
-import { wilson } from "@sg/core";
-import { subsetCorrect } from "./benchLib";
+import { FEW_SHOT, FEW_SHOT_HELDOUT } from "@sg/ai";
+import { mcnemarExact, wilson } from "@sg/core";
+import { discordant, subsetCorrect } from "./benchLib";
 import { pct, readJson, writeMarkdown, writeResult } from "./lib";
+import { findOverlaps, type TestQuestion } from "./overlap";
 
 type Q = { id: string; correct: boolean };
 const res = readJson<{ main_config: string; per_question: Record<string, Q[]> }>(
@@ -34,6 +38,31 @@ const configs = Object.fromEntries(
 );
 const main = configs[res.main_config]!;
 const zero = configs["zero-shot"]!;
+
+const questions = readJson<TestQuestion[]>("eval/data/nl2sql/questions.json");
+const flagged = (examples: readonly { q: string; sql: string }[]) =>
+  [...new Set(findOverlaps(examples, questions).map((h) => h.id))].sort();
+const correct = (name: string) => {
+  const byId = new Map(res.per_question[name]!.map((q) => [q.id, q.correct]));
+  return questions.map((q) => byId.get(q.id) === true);
+};
+/** b: questions only `a` answers; c: only `b` answers; exact two-sided McNemar p. */
+const paired = (a: string, b: string) => {
+  const d = discordant(correct(a), correct(b));
+  return { b: d.b, c: d.c, p: mcnemarExact(d.b, d.c) };
+};
+const HELD = "held-out few-shot+retry";
+const held = configs[HELD];
+const heldout = held
+  ? {
+      config: HELD,
+      all: { ...held.all, ...wilson(held.all.k, held.all.n) },
+      clean: held.clean,
+      vs_zero_shot: paired(HELD, "zero-shot"),
+      vs_main: paired(HELD, res.main_config),
+      flagged_by_rule: { production: flagged(FEW_SHOT), heldout: flagged(FEW_SHOT_HELDOUT) },
+    }
+  : null;
 writeResult(
   "nl2sql_overlap",
   {
@@ -43,6 +72,7 @@ writeResult(
     overlapping_ids: [...overlap],
     broader_ids: [...broad].filter((id) => !overlap.has(id)),
     configs,
+    heldout,
   },
   {
     "nl2sql.clean.execution_accuracy": main.clean.p,
@@ -57,6 +87,10 @@ writeMarkdown(
     configs,
   )
     .map(([k, v]) => row(k, v))
-    .join("\n")}\n`,
+    .join("\n")}\n${
+    heldout
+      ? `\n## Held-out examples\n\nWith eight examples that overlap no test question (\`FEW_SHOT_HELDOUT\`), ${HELD} answers ${heldout.all.k} of ${heldout.all.n} (${pct(heldout.all.p)}, 95% CI ${pct(heldout.all.lo)}–${pct(heldout.all.hi)}). Against zero-shot it answers ${heldout.vs_zero_shot.b} questions zero-shot misses and misses ${heldout.vs_zero_shot.c} that zero-shot answers (exact McNemar p = ${heldout.vs_zero_shot.p.toFixed(2)}); against ${res.main_config} with the production examples, ${heldout.vs_main.b} and ${heldout.vs_main.c} (p = ${heldout.vs_main.p.toFixed(2)}).\n\nThe mechanical overlap rule (\`eval/scripts/overlap.ts\`) flags ${heldout.flagged_by_rule.production.length} test questions for the production examples (${heldout.flagged_by_rule.production.join(", ")}) and ${heldout.flagged_by_rule.heldout.length} for the held-out examples.\n`
+      : ""
+  }`,
 );
-console.log({ main: main.clean, zero: zero.clean });
+console.log({ main: main.clean, zero: zero.clean, heldout: heldout?.all });
