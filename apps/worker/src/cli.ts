@@ -13,7 +13,8 @@ import { buildGraph } from "./commands/link";
 import { profileRecords } from "./commands/profile";
 import { drawSamples } from "./commands/sample";
 import { categorizeFiles, resolveIdentities } from "./commands/decide";
-import { createModels, type ModelName } from "@sg/ai";
+import { CATEGORY_MODELS, IDENTITY_MODELS, createModels } from "@sg/ai";
+import { modelOption } from "./options";
 
 // Load the repository's .env (Node >= 21.7); real environment variables take precedence.
 if (existsSync(".env")) process.loadEnvFile(".env");
@@ -143,25 +144,21 @@ program
 program
   .command("identities")
   .description("resolve name variants into identities (blocking + decision model + union-find)")
-  .option("--model <name>", "jev-v2 | jev | gpt | baseline", "jev-v2")
+  .addOption(modelOption(IDENTITY_MODELS))
   .option("--cache <dir>", "model response cache directory", "data/cache")
-  .action(async (o) => {
+  .action(async (o: { model: (typeof IDENTITY_MODELS)[number]; cache: string }) => {
     const { models } = createModels({ cacheDir: o.cache, sql: getSql() });
-    await stage("identities", o, async () =>
-      resolveIdentities(getSql(), models[o.model as ModelName]),
-    );
+    await stage("identities", o, async () => resolveIdentities(getSql(), models[o.model]));
   });
 
 program
   .command("categorize")
   .description("assign each file a broad category from its metadata")
-  .option("--model <name>", "jev | gpt | baseline", "jev")
+  .addOption(modelOption(CATEGORY_MODELS))
   .option("--cache <dir>", "model response cache directory", "data/cache")
-  .action(async (o) => {
+  .action(async (o: { model: (typeof CATEGORY_MODELS)[number]; cache: string }) => {
     const { models } = createModels({ cacheDir: o.cache, sql: getSql() });
-    await stage("categorize", o, async () =>
-      categorizeFiles(getSql(), models[o.model as ModelName]),
-    );
+    await stage("categorize", o, async () => categorizeFiles(getSql(), models[o.model]));
   });
 
 program.hook("postAction", async () => {
