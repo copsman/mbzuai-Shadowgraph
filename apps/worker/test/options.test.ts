@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
 import { Command, InvalidArgumentError } from "commander";
@@ -70,4 +71,18 @@ describe("sg CLI", () => {
     },
     20_000,
   );
+});
+
+describe("sg --version", () => {
+  it("prints the repository version", async () => {
+    const { stdout } = await run(
+      process.execPath,
+      ["--import", "tsx", "apps/worker/src/cli.ts", "--version"],
+      { cwd: ROOT },
+    );
+    const root = JSON.parse(readFileSync(path.join(ROOT, "package.json"), "utf8")) as {
+      version: string;
+    };
+    expect(stdout.trim()).toBe(root.version);
+  });
 });

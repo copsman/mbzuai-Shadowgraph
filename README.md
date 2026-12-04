@@ -243,7 +243,7 @@ pnpm report                  # → report/out/Shadowgraph_Final_Report.docx
 pnpm report:check            # build, convert to PDF (LibreOffice), check A4, ≤ 4 main pages, sections, commit
 ```
 
-`pnpm report:check --commit v1.2.1 --submission` builds the submission copy, which adds the grader login from
+`pnpm report:check --commit v1.3.0 --submission` builds the submission copy, which adds the grader login from
 `.data/secrets.env`. `report/out/` is git-ignored; never commit that copy.
 
 ## Data, models and external services

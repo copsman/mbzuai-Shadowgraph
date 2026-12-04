@@ -3,7 +3,7 @@
  * `sg` — Shadowgraph batch worker. Runs outside the web server (serverless functions time out on
  * long jobs). Every stage is recorded in pipeline_runs with the git SHA and a config hash.
  */
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { Command } from "commander";
 import path from "node:path";
 import type { JsonObject } from "@sg/core";
@@ -28,7 +28,11 @@ import { modelOption } from "./options";
 // Load the repository's .env (Node >= 21.7); real environment variables take precedence.
 if (existsSync(".env")) process.loadEnvFile(".env");
 
-const program = new Command().name("sg").description("Shadowgraph batch worker").version("1.0.0");
+// one version for the whole repository: the worker reports its package version, which the release sets
+const { version } = JSON.parse(
+  readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+) as { version: string };
+const program = new Command().name("sg").description("Shadowgraph batch worker").version(version);
 
 function threadRange(spec: string): string[] {
   const [a, b] = spec.split("-").map((x) => Number.parseInt(x, 10));

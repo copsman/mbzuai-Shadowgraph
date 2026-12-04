@@ -4,7 +4,7 @@
 # LibreOffice uses Liberation Serif, which has the same metrics as Times New Roman, so page breaks match Word.
 #
 #   pnpm report:check                                # the committed version (no credentials)
-#   pnpm report:check --commit v1.2.1 --submission   # the submission copy (never commit it)
+#   pnpm report:check --commit v1.3.0 --submission   # the submission copy (never commit it)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

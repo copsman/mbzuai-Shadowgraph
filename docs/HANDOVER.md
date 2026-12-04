@@ -4,46 +4,52 @@ Read this, then [`AGENTS.md`](../AGENTS.md). Together they are everything you ne
 without the chat history of earlier sessions. Keep this file current: update it in the PR that changes
 something listed here.
 
-_Last updated: 2 Dec 2026, at release v1.2.0 (deadline: final submission 5 Dec 2026)._
+_Last updated: 5 Dec 2026, at release v1.3.0, the submission version (deadline: final submission 5 Dec 2026)._
 
 ## 1. State in one minute
 
-- **v1.2.0** is released and deployed at https://shadowgraph-blond.vercel.app (login required). It adds
-  investigation playbooks (leak trace, who wrote this, footprint, tampering), saved cases with reports, and
-  post-hoc benchmarks. Earlier releases:
+- **v1.3.0** is released and deployed at https://shadowgraph-blond.vercel.app (login required). It is the version
+  the final report describes. Since v1.2.0:
+  - usability fixes found by simulated users: a path from two typed names (#65), search by creation year (#63),
+    metadata names as links and jargon explained (#62), clue fields that show the file's own values (#66, first
+    part);
+  - the course report generated from the committed results (#28);
+  - the answers to two blind grading passes: truthful docs, post-hoc rigor checks, identity v2 on a fresh sample,
+    zod at model output, transactional rebuilds, Ask tested end to end in CI, legible figures.
+
+  Earlier releases:
+  - v1.2.0: investigation playbooks, saved cases and post-hoc benchmarks;
   - v1.1.0: modern UI, link-analysis workspace with AI, agent tooling;
   - v1.0.0: the MVP.
 - **Hosting:**
   - Vercel project `shadowgraph`, region fra1, deploys `main`.
-  - Supabase project ref `vjthzcxnaobgonciolss`, eu-central-1; migrations 001–005 applied.
+  - Supabase project ref `vjthzcxnaobgonciolss`, eu-central-1; migrations 001–006 applied.
 - **Data:** 19,726 Govdocs1 files (threads 000–019), 99.1% parsed, 19,569 edges, 6,440 identities (identity v2).
+- **Version:** one version for the whole repository (`scripts/repo/versions.test.ts`). The CLI reads it from
+  `package.json`, and the report names the release tag `v<version>` once it exists.
 - **CI** (GitHub Actions) does everything with no API keys, using replay:
   - lint, format, typecheck, unit + coverage, integration;
   - rebuilds the full graph;
   - replays every evaluation and gates regressions;
-  - builds the web app, then runs e2e with axe.
+  - builds the web app, then runs e2e with axe. The Ask tests replay `tests/e2e/cache`.
 - **After every merge:**
   - check the merge commit's Vercel status;
   - smoke-test production;
   - read `get_runtime_errors` (skill `deploy`).
 
   #58 was found this way.
-- **Since v1.2.0 (2 Dec, on `main`, released with v1.2.1):**
-  - typing two names finds a path (#65);
-  - search by creation year, with implausible dates flagged and listed last (#63);
-  - metadata names and search titles are links, and jargon is explained (#62);
-  - clue fields show the file's own values (#66, first part);
-  - `repo:merge-ready` now also blocks on merge conflicts (#74).
-  - Each change was verified in production. **Code freeze: end of 3 Dec**; after that, only the 4 Dec evaluation
-    import and the release.
+- **Evidence status, stated the same way in the README, docs and report:**
+  - every evaluation label is AI consensus from two independent AI annotators; no person has checked them yet
+    (#45, the blind sheet `eval/labeling/author_check.xlsx` is ready);
+  - usefulness was assessed with AI personas only, labelled simulated; no human study ran (#46).
 - **Final report:** generated from the committed results (`pnpm report`, `pnpm report:check`; see §6.1). The main
-  body fits in 4 pages with about 5 lines to spare for the user-study results.
+  body fits in 4 pages.
 - **Next:**
-  - 4 Dec: import the author's verified labels and real study results (#45, #46), re-run the evaluations and
-    regenerate the report (§6.1);
-  - release v1.2.1 and build the submission copy (#28); the author exports the PDF (#48).
-  - Open agent-side issue: the rest of #66 (it changes benchmark inputs) is in milestone "M5 Next (after
-    submission)". Plan and status: the 📋 Roadmap & Kanban issue (label `board`).
+  - the author exports the submission copy to PDF in Word (#48);
+  - if the author's label sheet or real study sessions arrive, import them (§6.1), re-run the evaluations, cut a
+    patch release and rebuild the report;
+  - the rest of #66 (it changes benchmark inputs) is in milestone "M5 Next (after submission)". Plan and status:
+    the 📋 Roadmap & Kanban issue (label `board`).
 
 ## 2. Architecture in one page
 
@@ -129,11 +135,13 @@ Grader credentials are given in the final report (§4), not in the repository.
 | Grounding: graph explanations (fresh sample) / case summaries (test sample) | 90.0% / 94.0% | ≥ 95% | ❌ / ❌ (first run exposed 2 checker defects, fixed) |
 | Accessibility: serious or critical axe violations | 0 on 18 pages in the main sweep (plus the Path tab and the `?file=` wizard pages), light and dark | 0 | ✅ |
 
-**Labels are provisional.**
-- They are the consensus of two AI annotators: κ = 0.97 for name pairs, 0.90 for categories, 0.86 for links.
-- `eval/data/verified/` is empty until the author verifies them (#45). The scripts then switch to the gold
-  labels automatically (`import_verified.py`).
-- **User study:** 0 real sessions so far (#46).
+**Labels are AI consensus.**
+- They are the consensus of two independent AI annotators: κ = 0.97 for name pairs, 0.90 for categories, 0.86 for
+  links, 1.0 for the fresh identity sample (disclosed: same model family).
+- No person has checked them yet (#45). The author's blind spot-check sheet is `eval/labeling/author_check.xlsx`;
+  once it is filled, `import_author_check.py` brings it in and the gold labels become
+  `ai-consensus-author-checked`.
+- **User study:** 0 real sessions (#46). The report says usefulness was assessed with AI personas only.
 - **Simulated-user rounds** (agent personas, labelled simulated) are in `eval/results/simulated_users.md`.
 
 ### 6.1 The final report
@@ -141,18 +149,22 @@ Grader credentials are given in the final report (§4), not in the repository.
 - `scripts/report/content.ts` holds the text and takes every number from `eval/results/*.json`,
   `eval/thresholds.json` and `report/data/inventory.json`; `scripts/report/load.ts` reads them. Nothing is typed by
   hand.
-- Wording follows provenance: "provisional" labels until every label set is author-verified, the study "pending"
-  until `eval/results/study.json` has participants, and simulated users always "not human data".
+- Wording follows provenance: AI-consensus labels until the author's spot-check is imported; the study in three
+  states (no participants: AI personas only, weaker evidence; 1–2: indicative; 3 or more: as planned), never
+  "pending"; simulated users always "not human data".
 - `report/build-report.ts` renders the brief's exact format with `docx`. `report/check.sh` converts to PDF with
   LibreOffice (Liberation Serif has Times New Roman's metrics) and fails if the page is not A4, if more than 4 pages
   come before Appendix A, if a section is missing or out of order, if the repository URL or the exact commit is
   missing, or if a secret value appears. It prints the room left on page 4.
-- **4 Dec, after the author's uploads:**
-  1. `python3 eval/scripts/import_verified.py`, then `AI_CACHE_MODE=replay pnpm eval:all --skip-perf` and
-     `pnpm eval:study`;
-  2. `pnpm report:collect` (test counts) and `pnpm report:check`. If page 4 overflows, cut words in `content.ts`,
-     never the type size, margins or spacing.
-- **Submission:** after release v1.2.1, `pnpm report:check --commit v1.2.1 --submission` writes
+- **If the author's data arrives after v1.3.0:**
+  1. labels: `python3 eval/scripts/import_author_check.py path/to/author_check.xlsx`;
+  2. study: export `study_events` and `sus_responses` (codes P1…, never P90 or above) from Supabase to
+     `eval/data/study/{events,sus}.json`, then `pnpm eval:study`;
+  3. `AI_CACHE_MODE=replay pnpm eval:all --skip-perf && pnpm eval:gate`, explaining every metric change;
+  4. `pnpm report:collect` (test counts) and `pnpm report:check`. If page 4 overflows, cut words in `content.ts`,
+     never the type size, margins or spacing;
+  5. a patch release (v1.3.1), then the submission copy below with its tag.
+- **Submission:** after release v1.3.0, `pnpm report:check --commit v1.3.0 --submission` writes
   `report/out/Shadowgraph_Final_Report_submission.docx` with the grader login. `report/out/` is git-ignored; never
   commit or share that file outside the submission. The author opens it in Word and exports the PDF (#48).
 

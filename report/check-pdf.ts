@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { releaseTag } from "../scripts/report/load";
 import { checkReportPdf, freeSpaceBelow } from "../scripts/report/pdf-checks";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -28,7 +29,8 @@ const tagged = (t: string) => {
   }
 };
 // the same default as build-report.ts
-const ref = arg("--commit") ?? (tagged("v1.2.1") ? "v1.2.1" : "HEAD");
+const TAG = releaseTag(ROOT);
+const ref = arg("--commit") ?? (tagged(TAG) ? TAG : "HEAD");
 const sha = run("git", ["rev-parse", `${ref}^{commit}`]).trim();
 
 // secret values must never reach the document, except the grader login in the submission copy

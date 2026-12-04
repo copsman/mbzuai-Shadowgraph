@@ -5,7 +5,9 @@
  * page numbers bottom right). Content and numbers come from scripts/report/content.ts and eval/results.
  *
  *   pnpm report                                  → report/out/Shadowgraph_Final_Report.docx (no credentials)
- *   pnpm report --commit v1.2.1 --submission     → adds the grader login from .data/secrets.env (never commit it)
+ *   pnpm report --commit v1.3.0 --submission     → adds the grader login from .data/secrets.env (never commit it)
+ *
+ * Without --commit the report names the current version's release tag when it exists, otherwise HEAD.
  */
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -32,7 +34,7 @@ import {
   type IParagraphOptions,
 } from "docx";
 import { buildReport, type Block, type Inline, type ReportData, type ReportDoc } from "../scripts/report/content";
-import { loadReportData } from "../scripts/report/load";
+import { loadReportData, releaseTag } from "../scripts/report/load";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const git = (...args: string[]) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8" }).trim();
@@ -52,7 +54,8 @@ const tagExists = (t: string) => {
     return false;
   }
 };
-const ref = arg("--commit") ?? (tagExists("v1.2.1") ? "v1.2.1" : "HEAD");
+const TAG = releaseTag(ROOT);
+const ref = arg("--commit") ?? (tagExists(TAG) ? TAG : "HEAD");
 const sha = git("rev-parse", `${ref}^{commit}`);
 const out = arg("--out") ?? path.join(ROOT, `report/out/Shadowgraph_Final_Report${submission ? "_submission" : ""}.docx`);
 
