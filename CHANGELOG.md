@@ -3,6 +3,8 @@
 All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
+
+## [1.3.0] — 2026-12-05
 ### Added
 - **NL-to-SQL with held-out few-shot examples (post-hoc).** Eight new examples (`FEW_SHOT_HELDOUT`, evaluation only;
   the app keeps its prompt) teach the same skills on columns and question shapes no test question uses. A
