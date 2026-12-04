@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Building2, CalendarRange, Cpu, FileText, Fingerprint } from "lucide-react";
-import { identityProfile } from "@sg/db";
+import { identityOfPerson, identityProfile } from "@sg/db";
 import Graph from "@/components/Graph";
 import { OpenInGraph } from "@/components/OpenInGraph";
 import { PageHeader } from "@/components/PageHeader";
@@ -27,11 +27,9 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
   const raw = (await params).id;
   let identityId = Number(raw);
   if (raw.startsWith("person-")) {
-    const [p] = await db()<
-      { identity_id: number | null }[]
-    >`select identity_id::int from persons where id = ${Number(raw.slice(7)) || 0}`;
-    if (!p?.identity_id) notFound();
-    identityId = p.identity_id;
+    const resolved = await identityOfPerson(db(), Number(raw.slice(7)) || 0);
+    if (!resolved) notFound();
+    identityId = resolved;
   }
   if (!Number.isInteger(identityId)) notFound();
   const d = await identityProfile(db(), identityId);

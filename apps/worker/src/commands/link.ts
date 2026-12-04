@@ -11,19 +11,15 @@ import {
   type LinkFile,
   type LinkOptions,
 } from "@sg/core";
-import type { Sql } from "@sg/db";
-
-interface FileRow {
-  id: string;
-  sha256: string;
-  created_at: Date | null;
-  modified_at: Date | null;
-  author: string | null;
-  last_modified_by: string | null;
-  software: string | null;
-  camera_make: string | null;
-  camera_model: string | null;
-}
+import {
+  linkInputFiles,
+  writeGraph,
+  type DeviceHub,
+  type FlagRow,
+  type PersonHub,
+  type SoftwareHub,
+  type Sql,
+} from "@sg/db";
 
 function tally<K>(m: Map<K, Map<string, number>>, key: K, raw: string) {
   const inner = m.get(key) ?? new Map<string, number>();
@@ -35,16 +31,11 @@ const mostCommon = (m: Map<string, number>) =>
 
 /**
  * Builds hub nodes, edges and consistency flags from the loaded files (ADR-001..003).
- * Rebuilds from scratch on every run (idempotent).
+ * Rebuilds from scratch on every run (idempotent); the new graph replaces the old one in one transaction.
  */
 export async function buildGraph(sql: Sql, opts: LinkOptions = DEFAULT_LINK_OPTIONS) {
-  const files = await sql<FileRow[]>`
-    select id, sha256, created_at, modified_at, author, last_modified_by, software, camera_make, camera_model
-    from files where extract_ok order by id`;
+  const files = await linkInputFiles(sql);
   const total = files.length;
-  await sql`truncate edges, flags, identity_decisions restart identity`;
-  await sql`update persons set identity_id = null`;
-  await sql`truncate persons, identities, software, devices restart identity cascade`;
 
   // ---- hub nodes -------------------------------------------------------------------------
   const personRaw = new Map<string, Map<string, number>>();
@@ -75,7 +66,7 @@ export async function buildGraph(sql: Sql, opts: LinkOptions = DEFAULT_LINK_OPTI
       deviceFiles.set(key, d);
     }
   }
-  const personRows = [...personRaw.entries()].map(([norm, raws]) => {
+  const personRows: PersonHub[] = [...personRaw.entries()].map(([norm, raws]) => {
     const fc = personFiles.get(norm)!.size;
     const g = isGenericPerson(norm, fc, total, personOrg.get(norm) ?? false);
     return {
@@ -87,39 +78,19 @@ export async function buildGraph(sql: Sql, opts: LinkOptions = DEFAULT_LINK_OPTI
       file_count: fc,
     };
   });
-  const personId = new Map<string, number>();
-  const personGeneric = new Map<string, boolean>();
-  for (let i = 0; i < personRows.length; i += 1000) {
-    const rows = await sql<{ id: string; name_norm: string; is_generic: boolean }[]>`
-      insert into persons ${sql(personRows.slice(i, i + 1000) as never[])} returning id, name_norm, is_generic`;
-    for (const r of rows) {
-      personId.set(r.name_norm, Number(r.id));
-      personGeneric.set(r.name_norm, r.is_generic);
-    }
-  }
-  const softwareRows = [...softwareFiles.entries()].map(([name, n]) => ({
+  const personGeneric = new Map(personRows.map((p) => [p.name_norm, p.is_generic]));
+  const softwareRows: SoftwareHub[] = [...softwareFiles.entries()].map(([name, n]) => ({
     name_norm: name,
     display_name: name,
     is_generic: isGenericSoftware(n, total),
     file_count: n,
   }));
-  const softwareId = new Map<string, number>();
-  const softwareGeneric = new Map<string, boolean>();
-  for (let i = 0; i < softwareRows.length; i += 1000) {
-    const rows = await sql<{ id: string; name_norm: string; is_generic: boolean }[]>`
-      insert into software ${sql(softwareRows.slice(i, i + 1000) as never[])} returning id, name_norm, is_generic`;
-    for (const r of rows) {
-      softwareId.set(r.name_norm, Number(r.id));
-      softwareGeneric.set(r.name_norm, r.is_generic);
-    }
-  }
-  const deviceId = new Map<string, number>();
-  if (deviceFiles.size) {
-    const rows = await sql<{ id: string; make: string; model: string }[]>`
-      insert into devices ${sql([...deviceFiles.values()].map((d) => ({ make: d.make, model: d.model, file_count: d.n })) as never[])}
-      returning id, make, model`;
-    for (const r of rows) deviceId.set(`${r.make}|${r.model}`, Number(r.id));
-  }
+  const softwareGeneric = new Map(softwareRows.map((s) => [s.name_norm, s.is_generic]));
+  const deviceRows: DeviceHub[] = [...deviceFiles.values()].map((d) => ({
+    make: d.make,
+    model: d.model,
+    file_count: d.n,
+  }));
 
   // ---- edges ---------------------------------------------------------------------------
   const linkFiles: LinkFile[] = files.map((f) => {
@@ -148,29 +119,9 @@ export async function buildGraph(sql: Sql, opts: LinkOptions = DEFAULT_LINK_OPTI
     ...duplicateEdges(linkFiles),
     ...temporalEdges(linkFiles, opts),
   ];
-  const idOf = (type: string, key: string): number => {
-    if (type === "file") return Number(key);
-    const m = type === "person" ? personId : type === "software" ? softwareId : deviceId;
-    const id = m.get(key);
-    if (id === undefined) throw new Error(`unknown ${type} node ${key}`);
-    return id;
-  };
-  const edgeRows = drafts.map((d) => ({
-    src_type: d.src_type,
-    src_id: idOf(d.src_type, d.src_key),
-    dst_type: d.dst_type,
-    dst_id: idOf(d.dst_type, d.dst_key),
-    rule: d.rule,
-    generic: d.generic,
-    evidence: sql.json(d.evidence as never),
-    score: d.score ?? null,
-  }));
-  for (let i = 0; i < edgeRows.length; i += 2000) {
-    await sql`insert into edges ${sql(edgeRows.slice(i, i + 2000) as never[])} on conflict do nothing`;
-  }
 
   // ---- consistency flags -----------------------------------------------------------------
-  const flagRows = files.flatMap((f) =>
+  const flagRows: FlagRow[] = files.flatMap((f) =>
     checkFile({
       created_at: f.created_at?.toISOString() ?? null,
       modified_at: f.modified_at?.toISOString() ?? null,
@@ -178,12 +129,18 @@ export async function buildGraph(sql: Sql, opts: LinkOptions = DEFAULT_LINK_OPTI
     }).map((fl) => ({
       file_id: Number(f.id),
       rule: fl.rule,
-      detail: sql.json(fl.detail as never),
+      detail: fl.detail,
       source: "rules",
     })),
   );
-  for (let i = 0; i < flagRows.length; i += 2000)
-    await sql`insert into flags ${sql(flagRows.slice(i, i + 2000) as never[])}`;
+
+  await writeGraph(sql, {
+    persons: personRows,
+    software: softwareRows,
+    devices: deviceRows,
+    edges: drafts,
+    flags: flagRows,
+  });
 
   const byRule: Record<string, number> = {};
   for (const d of drafts) byRule[d.rule] = (byRule[d.rule] ?? 0) + 1;

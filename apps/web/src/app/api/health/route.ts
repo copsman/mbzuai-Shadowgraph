@@ -1,18 +1,17 @@
 import { NextResponse } from "next/server";
+import { healthCounts } from "@sg/db";
 import { db } from "@/lib/server";
 
 /** Liveness/readiness: database reachable and which optional services are configured. */
 export async function GET() {
   const t0 = Date.now();
   try {
-    const [r] = await db()<
-      { files: number; migrations: number }[]
-    >`select (select count(*) from files)::int as files, (select count(*) from schema_migrations)::int as migrations`;
+    const r = await healthCounts(db());
     return NextResponse.json({
       status: "ok",
       db_ms: Date.now() - t0,
-      files: r!.files,
-      migrations: r!.migrations,
+      files: r.files,
+      migrations: r.migrations,
       services: {
         jev: !!process.env.JEV_API_KEY,
         openai: !!process.env.OPENAI_API_KEY,

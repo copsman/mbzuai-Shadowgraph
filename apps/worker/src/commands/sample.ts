@@ -3,69 +3,18 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
+import { jaroWinkler, stratifiedSample } from "@sg/core";
 import {
-  candidatePairs,
-  jaroWinkler,
-  normalizeName,
-  stratifiedSample,
-  type NormalizedName,
-} from "@sg/core";
-import type { Sql } from "@sg/db";
+  blockedPairs,
+  hubRow,
+  personContexts,
+  sampleEdges,
+  sampleFileMeta,
+  sampleFiles,
+  type Sql,
+} from "@sg/db";
 
 const run = promisify(execFile);
-
-export interface PersonContext {
-  id: number;
-  value: string;
-  seen_in: string[];
-}
-
-/** Short context strings for a person: title / organization / software / year of up to 3 files. */
-export async function personContexts(sql: Sql, ids: number[]): Promise<Map<number, string[]>> {
-  const rows = await sql<
-    {
-      person_id: string;
-      title: string | null;
-      company: string | null;
-      software: string | null;
-      year: number | null;
-    }[]
-  >`
-    select person_id, title, company, software, year from (
-      select e.dst_id as person_id, f.title, f.company, f.software, extract(year from f.created_at)::int as year,
-             row_number() over (partition by e.dst_id order by f.id) as rn
-      from edges e join files f on f.id = e.src_id
-      where e.dst_type = 'person' and e.dst_id = any(${ids})
-    ) t where rn <= 3`;
-  const out = new Map<number, string[]>();
-  for (const r of rows) {
-    const parts = [
-      r.title && `title "${r.title.slice(0, 80)}"`,
-      r.company && `organization ${r.company}`,
-      r.software && `software ${r.software}`,
-      r.year && `year ${r.year}`,
-    ].filter(Boolean);
-    const list = out.get(Number(r.person_id)) ?? [];
-    list.push(parts.join(", ") || "no other metadata");
-    out.set(Number(r.person_id), list);
-  }
-  return out;
-}
-
-/** All candidate pairs produced by blocking over non-generic person values. */
-export async function blockedPairs(sql: Sql) {
-  const persons = await sql<
-    { id: string; display_name: string }[]
-  >`select id, display_name from persons where not is_generic order by id`;
-  const items = persons
-    .map((p) => ({ id: Number(p.id), value: p.display_name, name: normalizeName(p.display_name) }))
-    .filter((p): p is { id: number; value: string; name: NormalizedName } => p.name !== null);
-  return candidatePairs(
-    items,
-    (x) => x.name,
-    (x) => x.id,
-  );
-}
 
 /** Text preview of the first part of a file's content, used ONLY by annotators (never by the models). */
 async function preview(
@@ -137,20 +86,7 @@ export async function drawSamples(sql: Sql, zipsDir: string, outDir: string, see
   }));
 
   // 2) 200 files stratified by file type, from successfully parsed files.
-  const files = await sql<
-    {
-      id: string;
-      source_path: string;
-      file_type: string | null;
-      title: string | null;
-      subject: string | null;
-      software: string | null;
-      page_count: number | null;
-      company: string | null;
-      author: string | null;
-    }[]
-  >`
-    select id, source_path, file_type, title, subject, software, page_count, company, author from files where extract_ok order by id`;
+  const files = await sampleFiles(sql);
   const pickedFiles = stratifiedSample(files, (f) => f.file_type ?? "?", 200, seed + 1, 2);
   const fileItems = [];
   for (const [i, f] of pickedFiles.entries()) {
@@ -172,40 +108,10 @@ export async function drawSamples(sql: Sql, zipsDir: string, outDir: string, see
   }
 
   // 3) 100 links stratified by rule, from the links shown by default (generic hidden).
-  const edges = await sql<
-    {
-      id: string;
-      rule: string;
-      src_id: string;
-      dst_type: string;
-      dst_id: string;
-      evidence: unknown;
-    }[]
-  >`
-    select id, rule, src_id, dst_type, dst_id, evidence from edges where not generic order by id`;
+  const edges = await sampleEdges(sql);
   const pickedEdges = stratifiedSample(edges, (e) => e.rule, 100, seed + 2, 8);
-  const fileMeta = async (id: number) => {
-    const [f] = await sql<
-      {
-        source_path: string;
-        file_type: string;
-        title: string | null;
-        author: string | null;
-        last_modified_by: string | null;
-        company: string | null;
-        software: string | null;
-        created_at: Date | null;
-      }[]
-    >`
-      select source_path, file_type, title, author, last_modified_by, company, software, created_at from files where id = ${id}`;
-    return f ? { ...f, created_at: f.created_at?.toISOString() ?? null } : null;
-  };
-  const nodeLabel = async (type: string, id: number) => {
-    if (type === "file") return fileMeta(id);
-    const table = type === "person" ? "persons" : type === "software" ? "software" : "devices";
-    const [r] = await sql.unsafe(`select * from ${table} where id = $1`, [id]);
-    return r ?? null;
-  };
+  const nodeLabel = (type: string, id: number) =>
+    type === "file" ? sampleFileMeta(sql, id) : hubRow(sql, type, id);
   const linkItems = [];
   for (const [i, e] of pickedEdges.entries()) {
     linkItems.push({
@@ -213,7 +119,7 @@ export async function drawSamples(sql: Sql, zipsDir: string, outDir: string, see
       edge_id: Number(e.id),
       rule: e.rule,
       evidence: e.evidence,
-      source_file: await fileMeta(Number(e.src_id)),
+      source_file: await sampleFileMeta(sql, Number(e.src_id)),
       target_type: e.dst_type,
       target: await nodeLabel(e.dst_type, Number(e.dst_id)),
     });

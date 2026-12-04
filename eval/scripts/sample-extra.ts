@@ -8,8 +8,7 @@
 import { writeFileSync } from "node:fs";
 import { createModels, explainEdge, templateExplanation } from "@sg/ai";
 import { jaroWinkler, mulberry32, stratifiedSample } from "@sg/core";
-import { closeSql, edgeDetail, getSql } from "@sg/db";
-import { blockedPairs, personContexts } from "../../apps/worker/src/commands/sample";
+import { blockedPairs, closeSql, edgeDetail, getSql, personContexts } from "@sg/db";
 import { readJson } from "./lib";
 
 const sql = getSql();

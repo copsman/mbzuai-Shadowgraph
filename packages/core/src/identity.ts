@@ -1,5 +1,5 @@
 import type { NormalizedName } from "./names";
-import { loginParts } from "./names";
+import { loginParts, normalizeName } from "./names";
 import { jaroWinkler } from "./similarity";
 
 /** Blocking keys: names are only compared when they share a key (ADR-004). */
@@ -64,6 +64,49 @@ export function candidatePairs<T>(
     }
   }
   return out;
+}
+
+/** A person value that blocking compares: its id, raw display name and parsed name. */
+export interface BlockedPerson {
+  id: number;
+  value: string;
+  name: NormalizedName;
+}
+
+/**
+ * Candidate pairs among person values (ADR-004), as `sg identities` and `sg sample` draw them. `persons` are the
+ * non-generic persons in id order; values that do not parse as a name are skipped.
+ */
+export function personCandidatePairs(
+  persons: readonly { id: number; display_name: string }[],
+): CandidatePair<BlockedPerson>[] {
+  const items = persons
+    .map((p) => ({ id: p.id, value: p.display_name, name: normalizeName(p.display_name) }))
+    .filter((p): p is BlockedPerson => p.name !== null);
+  return candidatePairs(
+    items,
+    (x) => x.name,
+    (x) => x.id,
+  );
+}
+
+/** One file where a person value appears, as context for an identity decision. */
+export interface PersonFileContext {
+  title: string | null;
+  company: string | null;
+  software: string | null;
+  year: number | null;
+}
+
+/** Short context string for a person value: title / organization / software / year of one file. */
+export function describeFileContext(f: PersonFileContext): string {
+  const parts = [
+    f.title && `title "${f.title.slice(0, 80)}"`,
+    f.company && `organization ${f.company}`,
+    f.software && `software ${f.software}`,
+    f.year && `year ${f.year}`,
+  ].filter(Boolean);
+  return parts.join(", ") || "no other metadata";
 }
 
 function groupBy<T>(xs: T[], f: (x: T) => string): Map<string, T[]> {
