@@ -4,6 +4,12 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
 ### Added
+- **Usefulness evidence in three honest states (#46).** The report no longer says the user study is "pending". With
+  no real participant it says the planned study was replaced by AI personas and that this is weaker evidence; with
+  1–2 participants it reports them as indicative and names the shortfall against the planned 3–5; with 3 or more
+  it reports the study as planned. "Changes from the proposal" says which state applies. The simulated paragraph and
+  Table D1 now give the spreadsheet side of rounds 1–2 as well: the personas were faster with the spreadsheet,
+  which an agent reads all at once. Tests cover every state.
 - **Blind author spot-check of the AI labels (#45).** `make_author_check.py` fixes a seeded sample: every item the
   two AI annotators disagreed on (19), a random 10 agreed items per kind and 5 NL-to-SQL gold answers. It writes
   `eval/labeling/author_check.xlsx`, which shows the same evidence the annotators saw but not their labels.

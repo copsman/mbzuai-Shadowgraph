@@ -136,26 +136,53 @@ describe("label provenance", () => {
 });
 
 describe("user study", () => {
-  it("is reported as pending until real results exist", () => {
+  const withParticipants = (n: number) => (d: ReportData): ReportData => ({
+    ...withStudy(d),
+    study: { ...withStudy(d).study!, participants: n },
+  });
+
+  it("says plainly when no real participant took part, never 'pending'", () => {
     const t = text(base());
-    expect(t).toMatch(/User study\. The study with 3–5 real participants .* is pending/);
-    expect(t).toContain("the user study is pending");
+    expect(t).toContain(
+      "Usefulness. No real participants could be recruited before the deadline, so the planned study (3–5 people, Shadowgraph against a spreadsheet of the same metadata) was replaced by AI personas (below). This is weaker evidence, and no human result is claimed.",
+    );
+    expect(t).toContain("usefulness was assessed with AI personas only");
+    expect(t).toContain("Usefulness was assessed with AI personas only, as no real participants were available.");
+    expect(t).not.toMatch(/pending/);
     expect(t).not.toMatch(/User study \(n = /);
   });
 
-  it("reports real results descriptively once they exist", () => {
+  it("reports a few real participants as indicative and names the shortfall", () => {
+    const one = text(withParticipants(1)(base()));
+    expect(one).toContain("User study (n = 1 real participant, indicative only; the proposal planned 3–5).");
+    expect(one).toContain("The user study had 1 participant instead of 3–5; AI personas complement it.");
+    expect(one).toContain("and a small user study (n = 1)");
+    const two = text(withParticipants(2)(base()));
+    expect(two).toContain("User study (n = 2 real participants, indicative only; the proposal planned 3–5).");
+  });
+
+  it("reports the planned study descriptively", () => {
     const t = text(withStudy(base()));
     expect(t).toContain("User study (n = 4 real participants, indicative only).");
     expect(t).toContain("the median task time was 95 s against 241 s with the spreadsheet");
     expect(t).toContain("descriptive results, not significance tests");
-    expect(t).toContain("and a small user study");
-    expect(t).not.toContain("is pending");
+    expect(t).toContain("and a small user study (n = 4)");
+    expect(t).not.toContain("planned 3–5");
+    expect(t).not.toMatch(/pending/);
   });
 
-  it("keeps simulated users labelled as not human data", () => {
+  it("keeps simulated users labelled as not human data and reports the spreadsheet comparison in full", () => {
     const doc = buildReport(withStudy(base()));
-    expect(allText(doc)).toContain("Simulated users (agent personas, not human data).");
+    const t = allText(doc);
+    expect(t).toContain("Simulated users (agent personas, not human data).");
     expect(doc.appendices.some((a) => a.title.includes("Simulated users (agent personas, not human data)"))).toBe(true);
+    // committed rounds 1–2: spreadsheet median 5 s against 8 and 10 s; round 1 fully correct 100% against 71%
+    expect(t).toContain("personas were faster with the spreadsheet (median 5 s against 8–10 s)");
+    expect(t).toContain("in round 1 more often fully correct (100% against 71%)");
+    expect(t).toContain("an agent reads a whole sheet at once, so this says little about people");
+    const d1 = doc.appendices.flatMap((a) => a.blocks).find((b) => b.kind === "table" && b.caption.startsWith("Table D1"));
+    expect(d1?.kind === "table" && d1.header).toEqual(["Round", "Personas", "Tasks per tool", "Fully correct (Shadowgraph / sheet)", "Median s (Shadowgraph / sheet)"]);
+    expect(d1?.kind === "table" && d1.rows[0]).toEqual(["Round 1", "8", "24", "71% / 100%", "8 / 5"]);
   });
 });
 
