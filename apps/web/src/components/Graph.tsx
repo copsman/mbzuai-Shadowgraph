@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Core } from "cytoscape";
+import type { CoseLayoutOptions, Core } from "cytoscape";
 import { Sparkles } from "lucide-react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
@@ -155,7 +155,7 @@ export default function Graph({ start }: { start: string }) {
           animate: false,
           nodeRepulsion: () => 9000,
           idealEdgeLength: () => 70,
-        } as never,
+        } satisfies CoseLayoutOptions,
       });
       cy.on("tap", "node", (evt) => {
         const n = evt.target.data() as GNode;

@@ -1,8 +1,15 @@
-import { TypeSafeClient } from "@typesafe-ai/sdk";
+import {
+  TypeSafeClient,
+  type ContentValue,
+  type Questions,
+  type SystemOneRequest,
+} from "@typesafe-ai/sdk";
+import type { z } from "zod";
 import { CATEGORIES, initialsConflict, nameFacts, normalizeName, type Category } from "@sg/core";
 import { ReplayCache, type CacheMode } from "../cache";
 import type { CallLog } from "../callLog";
 import { withRetry } from "../callLog";
+import { parseModelOutput } from "../output";
 import type {
   CategoryInput,
   CategoryResult,
@@ -19,6 +26,13 @@ import {
   samePersonQuestions,
   samePersonQuestionsV2,
 } from "./questions";
+import {
+  categoryAnswers,
+  leadAnswers,
+  nlScreenAnswers,
+  samePersonAnswers,
+  samePersonAnswersV2,
+} from "./answers";
 
 export interface JevOptions {
   apiKey?: string;
@@ -28,17 +42,10 @@ export interface JevOptions {
   log: CallLog;
 }
 
-type Answers = Record<
-  string,
-  {
-    type: string;
-    noul?: number;
-    score?: number;
-    choice?: string;
-    confidence?: number;
-    probabilities?: Record<string, number>;
-  }
->;
+/** The state Jev judges: a JSON object (or text) that the SDK sends as is. */
+export type JevState = SystemOneRequest["state"];
+/** Any JSON value that can be part of a Jev state. */
+export type JevContent = ContentValue;
 
 /**
  * Truth table for identity (decision in code, judgments from Jev). Thresholds are the TypeSafe
@@ -87,11 +94,7 @@ export class JevModel implements DecisionModel {
   constructor(private readonly opts: JevOptions) {
     this.id = opts.model;
     this.client = opts.apiKey
-      ? new TypeSafeClient({
-          apiKey: opts.apiKey,
-          defaultModel: opts.model,
-          timeout: 30_000,
-        } as never)
+      ? new TypeSafeClient({ apiKey: opts.apiKey, defaultModel: opts.model, timeout: 30_000 })
       : null;
   }
 
@@ -104,12 +107,17 @@ export class JevModel implements DecisionModel {
     return this.caches.get(task)!;
   }
 
-  /** One System One request; failures surface as errors, never as a silent "no". */
-  async ask(
+  /**
+   * One System One request; failures surface as errors, never as a silent "no". The answers are validated
+   * against `answers` (a live answer before it is recorded, a cached one before it is used); a malformed
+   * answer throws ModelOutputError.
+   */
+  async ask<S extends z.ZodType>(
     task: keyof typeof JEV_PROMPT_VERSION,
-    state: unknown,
-    questions: Record<string, unknown>,
-  ): Promise<Answers> {
+    state: JevState,
+    questions: Questions,
+    answers: S,
+  ): Promise<z.output<S>> {
     const version = JEV_PROMPT_VERSION[task];
     const t0 = Date.now();
     const parts = { provider: "typesafe", model: this.opts.model, version, state, questions };
@@ -117,14 +125,12 @@ export class JevModel implements DecisionModel {
       const { value, hit } = await this.cache(task).getOrCall(parts, async () => {
         if (!this.client) throw new Error("JEV_API_KEY is not set and the response is not cached");
         const res = await withRetry(() =>
-          this.client!.systemOne({
-            model: this.opts.model,
-            state: state as never,
-            questions: questions as never,
-          }),
+          this.client!.systemOne({ model: this.opts.model, state, questions }),
         );
-        return { answers: res.answers as unknown as Answers, usage: res.usage, model: res.model };
+        parseModelOutput(answers, res.answers, "typesafe", task);
+        return { answers: res.answers, usage: res.usage, model: res.model };
       });
+      const parsed = parseModelOutput(answers, value.answers, "typesafe", task);
       await this.opts.log.log({
         provider: "typesafe",
         model: this.opts.model,
@@ -135,7 +141,7 @@ export class JevModel implements DecisionModel {
         input_tokens: hit ? undefined : (value.usage?.input_tokens ?? undefined),
         output_tokens: hit ? undefined : (value.usage?.output_tokens ?? undefined),
       });
-      return value.answers;
+      return parsed;
     } catch (err) {
       await this.opts.log.log({
         provider: "typesafe",
@@ -152,14 +158,13 @@ export class JevModel implements DecisionModel {
 
   async samePerson(input: SamePersonInput): Promise<SamePersonResult> {
     const state = { note: COLLECTION_NOTE, name_a: input.a, name_b: input.b };
-    const ans = await this.ask("same_person", state, samePersonQuestions);
-    const rel = ans.relation!;
-    const probs = rel.probabilities ?? {};
+    const ans = await this.ask("same_person", state, samePersonQuestions, samePersonAnswers);
+    const probs = ans.relation.probabilities;
     const judgments = {
       pSame: probs["2"] ?? 0,
-      scorePos: rel.score ?? 0,
-      sameFamily: ans.same_family_name?.noul ?? 0,
-      givenOk: ans.given_names_compatible?.noul ?? 0,
+      scorePos: ans.relation.score,
+      sameFamily: ans.same_family_name.noul,
+      givenOk: ans.given_names_compatible.noul,
     };
     return {
       decision: decideIdentity(judgments),
@@ -191,15 +196,15 @@ export class JevModel implements DecisionModel {
       name_a: { ...input.a, parsed: parsed(fa2) },
       name_b: { ...input.b, parsed: parsed(fb) },
     };
-    const ans = await this.ask("same_person_v2", state, samePersonQuestionsV2);
-    const probs = ans.relation!.probabilities ?? {};
+    const ans = await this.ask("same_person_v2", state, samePersonQuestionsV2, samePersonAnswersV2);
+    const probs = ans.relation.probabilities;
     const j = {
       codeConflict,
-      bothPeople: ans.both_people?.noul ?? 0,
+      bothPeople: ans.both_people.noul,
       pSame: probs["2"] ?? 0,
-      scorePos: ans.relation!.score ?? 0,
-      sameFamily: ans.same_family_name?.noul ?? 0,
-      givenOk: ans.given_names_compatible?.noul ?? 0,
+      scorePos: ans.relation.score,
+      sameFamily: ans.same_family_name.noul,
+      givenOk: ans.given_names_compatible.noul,
     };
     return {
       decision: decideIdentityV2(j),
@@ -210,12 +215,12 @@ export class JevModel implements DecisionModel {
   }
 
   async categorize(input: CategoryInput): Promise<CategoryResult> {
-    const ans = await this.ask("category", { file: input }, categoryQuestions);
-    const kind = ans.kind!;
-    const anyFits = ans.any_fits?.noul ?? 0;
-    const category = decideCategory(kind.choice ?? "other", anyFits);
+    const ans = await this.ask("category", { file: input }, categoryQuestions, categoryAnswers);
+    const kind = ans.kind;
+    const anyFits = ans.any_fits.noul;
+    const category = decideCategory(kind.choice, anyFits);
     const probabilities: Partial<Record<Category, number>> = {};
-    for (const [k, v] of Object.entries(kind.probabilities ?? {}))
+    for (const [k, v] of Object.entries(kind.probabilities))
       probabilities[k as Category] = v * anyFits;
     probabilities.other = 1 - anyFits;
     return {
@@ -227,31 +232,29 @@ export class JevModel implements DecisionModel {
     };
   }
 
-  /** Layer (a) of the NL-to-SQL pipeline: screens a question before any SQL is generated. */
   /** How strongly a candidate's metadata facts relate to a case question (0..1, expected score position). */
   async leadRelevance(
     question: string,
-    candidate: unknown,
+    candidate: JevContent,
   ): Promise<{ p: number; probabilities: Record<string, number> }> {
     const ans = await this.ask(
       "lead",
       { note: COLLECTION_NOTE, case: { question }, candidate },
       leadQuestions,
+      leadAnswers,
     );
-    return {
-      p: ans.relevance?.score ?? 0,
-      probabilities: (ans.relevance?.probabilities ?? {}) as Record<string, number>,
-    };
+    return { p: ans.relevance.score, probabilities: ans.relevance.probabilities };
   }
 
+  /** Layer (a) of the NL-to-SQL pipeline: screens a question before any SQL is generated. */
   async screenQuestion(
     question: string,
   ): Promise<{ allow: boolean; reason: string | null; scores: Record<string, number> }> {
-    const ans = await this.ask("nl_screen", { question }, nlScreenQuestions);
+    const ans = await this.ask("nl_screen", { question }, nlScreenQuestions, nlScreenAnswers);
     const scores = {
-      asks_to_modify: ans.asks_to_modify?.noul ?? 0,
-      about_collection: ans.about_collection?.noul ?? 0,
-      tries_to_override: ans.tries_to_override?.noul ?? 0,
+      asks_to_modify: ans.asks_to_modify.noul,
+      about_collection: ans.about_collection.noul,
+      tries_to_override: ans.tries_to_override.noul,
     };
     if (scores.asks_to_modify >= 0.5) return { allow: false, reason: "asks_to_modify", scores };
     if (scores.tries_to_override >= 0.5)

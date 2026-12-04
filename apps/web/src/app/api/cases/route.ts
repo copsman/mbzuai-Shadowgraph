@@ -8,8 +8,8 @@ export const dynamic = "force-dynamic";
 const Body = z.object({
   scenario: z.enum(["leak", "author", "footprint", "tampering"]),
   title: z.string().trim().min(1).max(200),
-  inputs: z.record(z.string(), z.unknown()).default({}),
-  results: z.record(z.string(), z.unknown()).default({}),
+  inputs: z.record(z.string(), z.json()).default({}),
+  results: z.record(z.string(), z.json()).default({}),
   summary: z.string().max(4000).nullish(),
   notes: z.string().max(4000).nullish(),
 });

@@ -1,4 +1,5 @@
-import { CATEGORIES, type Category } from "@sg/core";
+import { z } from "zod";
+import { CATEGORIES } from "@sg/core";
 import { CATEGORY_CRITERIA, COLLECTION_NOTE } from "../jev/questions";
 import type {
   CategoryInput,
@@ -11,6 +12,17 @@ import type { OpenAiJson } from "./client";
 
 export const GPT_PROMPT_VERSION = { same_person: "gpt-sp-v1", category: "gpt-cat-v1" } as const;
 
+/** GPT's answers, validated with zod (the JSON schemas the API enforces are next to each request). */
+export const GptSamePersonOutput = z.object({
+  relation: z.enum(["same", "unclear", "different"]),
+  p_same: z.number(),
+});
+/** A category outside the list becomes "other", as before validation existed. */
+export const GptCategoryOutput = z.object({
+  category: z.enum(CATEGORIES).catch("other"),
+  confidence: z.number(),
+});
+
 /**
  * GPT implementation of the decision tasks (the proposal's stated fallback, evaluated as a second
  * adapter). Same inputs and category definitions as Jev; probabilities are self-reported.
@@ -22,10 +34,7 @@ export class GptDecisionModel implements DecisionModel {
   }
 
   async samePerson(input: SamePersonInput): Promise<SamePersonResult> {
-    const { value } = await this.llm.complete<{
-      relation: "same" | "unclear" | "different";
-      p_same: number;
-    }>({
+    const { value } = await this.llm.complete({
       task: "same_person",
       promptVersion: GPT_PROMPT_VERSION.same_person,
       system:
@@ -43,8 +52,9 @@ export class GptDecisionModel implements DecisionModel {
           p_same: { type: "number" },
         },
       },
+      output: GptSamePersonOutput,
     });
-    const p = Math.min(1, Math.max(0, Number(value.p_same)));
+    const p = Math.min(1, Math.max(0, value.p_same));
     const decision =
       value.relation === "same" ? "same" : value.relation === "different" ? "different" : "review";
     return { decision, p_same: p, source: this.id, detail: { relation: value.relation } };
@@ -56,7 +66,7 @@ export class GptDecisionModel implements DecisionModel {
       other:
         "None of the above: software, archives, logs, web navigation or index pages, code, etc.",
     };
-    const { value } = await this.llm.complete<{ category: Category; confidence: number }>({
+    const { value } = await this.llm.complete({
       task: "category",
       promptVersion: GPT_PROMPT_VERSION.category,
       system: `Classify a file into exactly one category using only its metadata. Categories: ${JSON.stringify(defs)}. confidence is your probability (0-1) that the category is correct.`,
@@ -71,11 +81,10 @@ export class GptDecisionModel implements DecisionModel {
           confidence: { type: "number" },
         },
       },
+      output: GptCategoryOutput,
     });
-    const category = (CATEGORIES as readonly string[]).includes(value.category)
-      ? value.category
-      : "other";
-    const conf = Math.min(1, Math.max(0, Number(value.confidence)));
+    const category = value.category;
+    const conf = Math.min(1, Math.max(0, value.confidence));
     return {
       category,
       confidence: conf,

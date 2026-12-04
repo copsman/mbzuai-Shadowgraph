@@ -1,11 +1,13 @@
+import { z } from "zod";
 import { groundingCheck } from "../nl2sql/grounding";
 import type { OpenAiJson } from "../openai/client";
+import { nullOnMalformed } from "../output";
 
-/**
- * Case summary for investigation scenarios (US-20 – US-23): GPT writes 2-4 sentences from the scenario's facts only;
- * the summary is shown only if groundingCheck finds every name and number in those facts, otherwise the template.
- */
+/** Version of the case-summary prompt; part of the replay cache key. */
 export const CASE_SUMMARY_PROMPT_VERSION = "case-summary-v1";
+
+/** The model's answer, validated with zod (the JSON schema the API enforces is in summarizeCase). */
+export const CaseSummaryOutput = z.object({ summary: z.string() });
 
 export interface CaseFacts {
   scenario: "leak" | "author" | "footprint" | "tampering";
@@ -55,6 +57,10 @@ export function templateCaseSummary(f: CaseFacts): string {
   }
 }
 
+/**
+ * Case summary for investigation scenarios (US-20 – US-23): GPT writes 2-4 sentences from the scenario's facts only;
+ * the summary is shown only if groundingCheck finds every name and number in those facts, otherwise the template.
+ */
 export async function summarizeCase(
   facts: CaseFacts,
   llm: OpenAiJson | null,
@@ -62,27 +68,32 @@ export async function summarizeCase(
   const template = templateCaseSummary(facts);
   if (!llm || facts.leads.length === 0)
     return { summary: template, source: "template", grounded: true, unsupported: [] };
-  const { value } = await llm.complete<{ summary: string }>({
-    task: "case-summary",
-    promptVersion: CASE_SUMMARY_PROMPT_VERSION,
-    system:
-      "You brief an investigator on the result of a document-metadata analysis. Using ONLY the facts JSON, write 2-4 plain " +
-      "sentences (max 80 words): the strongest leads and why (quote the evidence), and how confident the scores are. Quote " +
-      "names and titles exactly, use only numbers from the facts (scores may be written as percentages), and never claim " +
-      "guilt or intent: these are leads to verify.",
-    user: JSON.stringify({
-      ...facts,
-      leads: facts.leads.slice(0, 5),
-      related: facts.related?.slice(0, 5),
+  const answer = await nullOnMalformed(
+    llm.complete({
+      task: "case-summary",
+      promptVersion: CASE_SUMMARY_PROMPT_VERSION,
+      system:
+        "You brief an investigator on the result of a document-metadata analysis. Using ONLY the facts JSON, write 2-4 plain " +
+        "sentences (max 80 words): the strongest leads and why (quote the evidence), and how confident the scores are. Quote " +
+        "names and titles exactly, use only numbers from the facts (scores may be written as percentages), and never claim " +
+        "guilt or intent: these are leads to verify.",
+      user: JSON.stringify({
+        ...facts,
+        leads: facts.leads.slice(0, 5),
+        related: facts.related?.slice(0, 5),
+      }),
+      schemaName: "case_summary",
+      schema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["summary"],
+        properties: { summary: { type: "string" } },
+      },
+      output: CaseSummaryOutput,
     }),
-    schemaName: "case_summary",
-    schema: {
-      type: "object",
-      additionalProperties: false,
-      required: ["summary"],
-      properties: { summary: { type: "string" } },
-    },
-  });
+  );
+  if (!answer) return { summary: template, source: "template", grounded: false, unsupported: [] };
+  const { value } = answer;
   // scores may be quoted as percentages, whole or with one decimal (0.885 -> 89% or 88.5%)
   const percents = [...facts.leads, ...(facts.related ?? [])].flatMap((l) => [
     String(Math.round(l.score * 100)), // 89

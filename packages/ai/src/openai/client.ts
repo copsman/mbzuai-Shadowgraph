@@ -1,7 +1,9 @@
 import OpenAI from "openai";
+import type { z } from "zod";
 import { ReplayCache, type CacheMode } from "../cache";
 import type { CallLog } from "../callLog";
 import { withRetry } from "../callLog";
+import { parseModelJson, parseModelOutput } from "../output";
 
 export interface OpenAiOptions {
   apiKey?: string;
@@ -11,7 +13,11 @@ export interface OpenAiOptions {
   log: CallLog;
 }
 
-/** Thin JSON-output wrapper over Chat Completions with replay cache, retries and call logging. */
+/**
+ * Thin JSON-output wrapper over Chat Completions with replay cache, retries and call logging. `schema` (JSON
+ * schema) is what the API enforces and is part of the cache key; `output` (zod) validates the answer it returns:
+ * a live answer before it is recorded, a cached one before it is used. A malformed answer throws ModelOutputError.
+ */
 export class OpenAiJson {
   private client: OpenAI | null;
   private caches = new Map<string, ReplayCache>();
@@ -33,14 +39,15 @@ export class OpenAiJson {
     return this.caches.get(ns)!;
   }
 
-  async complete<T>(args: {
+  async complete<S extends z.ZodType>(args: {
     task: string;
     promptVersion: string;
     system: string;
     user: string;
     schemaName: string;
     schema: Record<string, unknown>;
-  }): Promise<{ value: T; hit: boolean; latencyMs: number }> {
+    output: S;
+  }): Promise<{ value: z.output<S>; hit: boolean; latencyMs: number }> {
     const t0 = Date.now();
     const parts = {
       provider: "openai",
@@ -66,15 +73,14 @@ export class OpenAiJson {
               json_schema: { name: args.schemaName, strict: true, schema: args.schema },
             },
             reasoning_effort: "low",
-          } as never),
+          }),
         );
-        const r = res as unknown as {
-          choices: { message: { content: string | null } }[];
-          usage?: { prompt_tokens?: number; completion_tokens?: number };
-        };
-        const content = r.choices[0]?.message.content ?? "{}";
-        return { json: JSON.parse(content) as T, usage: r.usage ?? {} };
+        const json = parseModelJson(res.choices[0]?.message.content ?? "{}", "openai", args.task);
+        parseModelOutput(args.output, json, "openai", args.task);
+        const usage: { prompt_tokens?: number; completion_tokens?: number } = res.usage ?? {};
+        return { json, usage };
       });
+      const parsed = parseModelOutput(args.output, value.json, "openai", args.task);
       const latencyMs = Date.now() - t0;
       await this.opts.log.log({
         provider: "openai",
@@ -86,7 +92,7 @@ export class OpenAiJson {
         input_tokens: hit ? undefined : value.usage.prompt_tokens,
         output_tokens: hit ? undefined : value.usage.completion_tokens,
       });
-      return { value: value.json, hit, latencyMs };
+      return { value: parsed, hit, latencyMs };
     } catch (err) {
       await this.opts.log.log({
         provider: "openai",

@@ -1,4 +1,5 @@
-import type { Sql } from "./client";
+import type { JsonObject } from "@sg/core";
+import type { Queryable, Sql } from "./client";
 
 /** Read-side queries shared by the web app and the evaluation scripts (one implementation, measured in eval:perf). */
 
@@ -367,12 +368,28 @@ export async function logSearch(
   entry: {
     user_ref: string | null;
     query: string;
-    filters: Record<string, unknown>;
+    filters: JsonObject;
     result_count: number;
     latency_ms: number;
   },
 ) {
-  await sql`insert into search_log (user_ref, query, filters, result_count, latency_ms) values (${entry.user_ref}, ${entry.query}, ${sql.json(entry.filters as never)}, ${entry.result_count}, ${entry.latency_ms})`;
+  await sql`insert into search_log (user_ref, query, filters, result_count, latency_ms) values (${entry.user_ref}, ${entry.query}, ${sql.json(entry.filters)}, ${entry.result_count}, ${entry.latency_ms})`;
+}
+
+/** The identity a person value belongs to, or null (unknown person, or not resolved yet). */
+export async function identityOfPerson(sql: Queryable, personId: number): Promise<number | null> {
+  const [p] = await sql<
+    { identity_id: number | null }[]
+  >`select identity_id::int from persons where id = ${personId}`;
+  return p?.identity_id ?? null;
+}
+
+/** Readiness check: number of files and of applied migrations. */
+export async function healthCounts(sql: Queryable): Promise<{ files: number; migrations: number }> {
+  const [r] = await sql<
+    { files: number; migrations: number }[]
+  >`select (select count(*) from files)::int as files, (select count(*) from schema_migrations)::int as migrations`;
+  return r!;
 }
 
 export async function logAsk(

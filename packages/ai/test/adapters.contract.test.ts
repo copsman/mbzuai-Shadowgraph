@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
 import { CATEGORIES } from "@sg/core";
 import { CacheMissError } from "../src/cache";
 import { CallLog } from "../src/callLog";
@@ -85,6 +86,7 @@ describe("OpenAI adapter (recorded responses)", () => {
         user: "u",
         schemaName: "x",
         schema: {},
+        output: z.object({}),
       }),
     ).rejects.toThrow(/OPENAI_API_KEY/);
   });

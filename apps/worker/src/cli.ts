@@ -6,14 +6,24 @@
 import { existsSync } from "node:fs";
 import { Command } from "commander";
 import path from "node:path";
-import { closeSql, finishRun, getSql, logger, migrate, startRun } from "@sg/db";
+import type { JsonObject } from "@sg/core";
+import {
+  closeSql,
+  finishRun,
+  getSql,
+  logger,
+  migrate,
+  setReadonlyPassword,
+  startRun,
+} from "@sg/db";
 import { extractThreads } from "./commands/extract";
 import { loadRecords, readRecords } from "./commands/load";
 import { buildGraph } from "./commands/link";
 import { profileRecords } from "./commands/profile";
 import { drawSamples } from "./commands/sample";
 import { categorizeFiles, resolveIdentities } from "./commands/decide";
-import { createModels, type ModelName } from "@sg/ai";
+import { CATEGORY_MODELS, IDENTITY_MODELS, createModels } from "@sg/ai";
+import { modelOption } from "./options";
 
 // Load the repository's .env (Node >= 21.7); real environment variables take precedence.
 if (existsSync(".env")) process.loadEnvFile(".env");
@@ -28,9 +38,9 @@ function threadRange(spec: string): string[] {
 }
 
 /** Wraps a stage: opens a pipeline_runs row, logs, closes it with counts or the error. */
-async function stage<T extends Record<string, unknown>>(
+async function stage<T extends JsonObject>(
   name: string,
-  params: Record<string, unknown>,
+  params: JsonObject,
   fn: () => Promise<T>,
   record = true,
 ) {
@@ -42,10 +52,8 @@ async function stage<T extends Record<string, unknown>>(
   try {
     const counts = await fn();
     if (record) await finishRun(sql, runId, "ok", { ...counts, seconds: (Date.now() - t0) / 1000 });
-    log.info(
-      { ...(counts as Record<string, unknown>), seconds: (Date.now() - t0) / 1000 },
-      "stage finished",
-    );
+    const finished: JsonObject = { ...counts, seconds: (Date.now() - t0) / 1000 };
+    log.info(finished, "stage finished");
     return counts;
   } catch (err) {
     log.error({ err }, "stage failed");
@@ -72,7 +80,7 @@ program
   .action(async () => {
     const pw = process.env.SG_READONLY_PASSWORD;
     if (!pw || pw.length < 8) throw new Error("set SG_READONLY_PASSWORD (>= 8 characters) in .env");
-    await getSql().unsafe(`alter role sg_readonly password '${pw.replace(/'/g, "''")}'`);
+    await setReadonlyPassword(getSql(), pw);
     logger.info("sg_readonly password set");
   });
 
@@ -143,25 +151,21 @@ program
 program
   .command("identities")
   .description("resolve name variants into identities (blocking + decision model + union-find)")
-  .option("--model <name>", "jev-v2 | jev | gpt | baseline", "jev-v2")
+  .addOption(modelOption(IDENTITY_MODELS))
   .option("--cache <dir>", "model response cache directory", "data/cache")
-  .action(async (o) => {
+  .action(async (o: { model: (typeof IDENTITY_MODELS)[number]; cache: string }) => {
     const { models } = createModels({ cacheDir: o.cache, sql: getSql() });
-    await stage("identities", o, async () =>
-      resolveIdentities(getSql(), models[o.model as ModelName]),
-    );
+    await stage("identities", o, async () => resolveIdentities(getSql(), models[o.model]));
   });
 
 program
   .command("categorize")
   .description("assign each file a broad category from its metadata")
-  .option("--model <name>", "jev | gpt | baseline", "jev")
+  .addOption(modelOption(CATEGORY_MODELS))
   .option("--cache <dir>", "model response cache directory", "data/cache")
-  .action(async (o) => {
+  .action(async (o: { model: (typeof CATEGORY_MODELS)[number]; cache: string }) => {
     const { models } = createModels({ cacheDir: o.cache, sql: getSql() });
-    await stage("categorize", o, async () =>
-      categorizeFiles(getSql(), models[o.model as ModelName]),
-    );
+    await stage("categorize", o, async () => categorizeFiles(getSql(), models[o.model]));
   });
 
 program.hook("postAction", async () => {

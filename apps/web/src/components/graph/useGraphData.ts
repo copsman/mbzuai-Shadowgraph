@@ -121,3 +121,6 @@ export function useGraphData() {
 
   return { nodes, edges, more, busy, error, setError, merge, expand, seed, clear, run };
 }
+
+/** The workspace data and its actions, as useGraphData returns them. */
+export type GraphData = ReturnType<typeof useGraphData>;

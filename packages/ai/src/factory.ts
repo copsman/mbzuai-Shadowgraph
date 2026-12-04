@@ -8,7 +8,24 @@ import { GptDecisionModel } from "./openai/adapter";
 import { OpenAiJson } from "./openai/client";
 import type { DecisionModel } from "./types";
 
-export type ModelName = "jev" | "jev-v2" | "gpt" | "gpt-large" | "baseline";
+export const MODEL_NAMES = ["jev", "jev-v2", "gpt", "gpt-large", "baseline"] as const;
+export type ModelName = (typeof MODEL_NAMES)[number];
+
+/** Models `sg identities --model` accepts (the default first). */
+export const IDENTITY_MODELS = [
+  "jev-v2",
+  "jev",
+  "gpt",
+  "gpt-large",
+  "baseline",
+] as const satisfies readonly ModelName[];
+/** Models `sg categorize --model` accepts (the default first; identity v2 has no category variant). */
+export const CATEGORY_MODELS = [
+  "jev",
+  "gpt",
+  "gpt-large",
+  "baseline",
+] as const satisfies readonly ModelName[];
 
 export interface ModelFactoryOptions {
   cacheDir: string | null;

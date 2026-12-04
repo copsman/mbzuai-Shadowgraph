@@ -2,6 +2,10 @@ import postgres from "postgres";
 import { loadDbConfig } from "./config";
 
 export type Sql = postgres.Sql;
+/** An open transaction (the argument of `sql.begin`). */
+export type Tx = postgres.TransactionSql;
+/** A connection pool or an open transaction: queries that take one run in either. */
+export type Queryable = Sql | Tx;
 
 let shared: Sql | undefined;
 

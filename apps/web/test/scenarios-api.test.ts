@@ -139,6 +139,26 @@ describe("POST /api/cases", () => {
       expect.objectContaining({ scenario: "leak", title: "Leak", created_by: "e2e", notes: null }),
     );
   });
+  it("stores nested inputs and results as JSON, unchanged", async () => {
+    db.createCase.mockResolvedValue(12);
+    const inputs = { fileId: 3, options: { window: 10, rules: ["authored_by"], note: null } };
+    const results = { sources: [{ id: 1, score: 0.5, evidence: [{ kind: "same_author" }] }] };
+    const res = await casesRoute.POST(post({ scenario: "author", title: "Who", inputs, results }));
+    expect(res.status).toBe(201);
+    expect(db.createCase).toHaveBeenCalledWith(
+      "sql",
+      expect.objectContaining({ inputs, results, summary: null }),
+    );
+  });
+  it("rejects inputs or results that are not JSON objects", async () => {
+    expect(
+      (await casesRoute.POST(post({ scenario: "leak", title: "x", inputs: [1] }))).status,
+    ).toBe(400);
+    expect(
+      (await casesRoute.POST(post({ scenario: "leak", title: "x", results: "x" }))).status,
+    ).toBe(400);
+    expect(db.createCase).not.toHaveBeenCalled();
+  });
   it("rejects unknown scenarios, empty titles, malformed and oversized bodies", async () => {
     expect((await casesRoute.POST(post({ scenario: "spy", title: "x" }))).status).toBe(400);
     expect((await casesRoute.POST(post({ scenario: "leak", title: "  " }))).status).toBe(400);

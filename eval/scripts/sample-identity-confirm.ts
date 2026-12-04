@@ -7,8 +7,7 @@
  */
 import { writeFileSync } from "node:fs";
 import { jaroWinkler, stratifiedSample } from "@sg/core";
-import { closeSql, getSql } from "@sg/db";
-import { blockedPairs, personContexts } from "../../apps/worker/src/commands/sample";
+import { blockedPairs, closeSql, getSql, personContexts } from "@sg/db";
 import { readJson } from "./lib";
 
 const SEED = 20261204;

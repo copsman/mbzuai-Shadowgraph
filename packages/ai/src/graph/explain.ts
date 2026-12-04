@@ -1,5 +1,7 @@
+import { z } from "zod";
 import type { OpenAiJson } from "../openai/client";
 import { groundingCheck } from "../nl2sql/grounding";
+import { nullOnMalformed } from "../output";
 
 /**
  * "Explain this graph" (US-17): code turns the visible subgraph into a small set of facts; GPT writes a short
@@ -7,6 +9,12 @@ import { groundingCheck } from "../nl2sql/grounding";
  * group name must use words from its own facts; otherwise the deterministic template text is shown.
  */
 export const GRAPH_EXPLAIN_PROMPT_VERSION = "graph-explain-v1";
+
+/** The model's answer, validated with zod (the JSON schema the API enforces is in explainGraph). */
+export const GraphExplanationOutput = z.object({
+  summary: z.string(),
+  groups: z.array(z.object({ id: z.number().int(), name: z.string() })),
+});
 
 export interface FactNode {
   id: string;
@@ -247,8 +255,8 @@ export async function explainGraph(
       groups: fallbackGroups,
       entities: entities(template),
     };
-  const { value } = await llm.complete<{ summary: string; groups: { id: number; name: string }[] }>(
-    {
+  const answer = await nullOnMalformed(
+    llm.complete({
       task: "graph-explain",
       promptVersion: GRAPH_EXPLAIN_PROMPT_VERSION,
       system:
@@ -276,8 +284,21 @@ export async function explainGraph(
           },
         },
       },
-    },
+      output: GraphExplanationOutput,
+    }),
   );
+  // a malformed answer is treated like an ungrounded one: the template is shown
+  if (!answer)
+    return {
+      summary: template,
+      source: "template",
+      grounded: false,
+      unsupported: [],
+      llm_summary: null,
+      groups: fallbackGroups,
+      entities: entities(template),
+    };
+  const { value } = answer;
   const check = groundingCheck(value.summary, [facts]);
   const groups = facts.groups.map((g) => {
     const named = value.groups.find((x) => x.id === g.id)?.name?.trim();

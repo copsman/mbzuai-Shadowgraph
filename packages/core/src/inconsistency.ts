@@ -1,3 +1,5 @@
+import type { JsonObject } from "./types";
+
 /** Rule-based metadata consistency checks (US-10). Dates and arithmetic stay in code. */
 export interface FlagInput {
   created_at: string | null;
@@ -7,7 +9,7 @@ export interface FlagInput {
 
 export interface Flag {
   rule: "modified_before_created" | "date_after_collection" | "created_before_software_release";
-  detail: Record<string, unknown>;
+  detail: JsonObject;
 }
 
 /** Govdocs1 was crawled in 2008-2009; later embedded dates cannot be genuine. */

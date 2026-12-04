@@ -7,3 +7,6 @@ export * from "./readonly";
 export * from "./queries";
 export * from "./graph";
 export * from "./scenarios";
+export * from "./pipeline";
+export * from "./samples";
+export * from "./study";
