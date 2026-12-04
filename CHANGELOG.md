@@ -73,6 +73,19 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 - **README:** the team row and the AI-assistance note now state that label verification (#45) and the real user
   study (#46) are in progress, instead of describing them as done.
 - **Coverage record:** `eval/results/coverage.json` refreshed to 94.9% (was 92.8% at v1.0).
+- **Code quality (no change in behaviour or results).** A full replay rebuild gives the same counts and table
+  fingerprints, and the evaluation metrics are unchanged.
+  - Model output is checked with zod: a Jev answer or a GPT reply of the wrong shape raises `ModelOutputError`
+    instead of being cast. Explanations, case summaries and the Ask summary fall back to their templates, as they
+    already did when a model was unavailable. Prompts, request bodies and cache keys are unchanged.
+  - `sg identities` and `sg categorize` reject an unknown `--model` before connecting, listing the choices.
+  - The worker's SQL and the SQL of `/api/study`, `/api/health` and the people page moved into typed functions
+    in `@sg/db`. `sg load`, `sg link` and `sg identities` now replace their tables in one transaction, so a
+    rebuild that fails part-way keeps the previous data.
+  - jsonb values are typed (`JsonValue`, `JsonObject`); the `as never` casts in non-test code are gone.
+  - The link-analysis workspace is split into hooks and components (same DOM, labels and roles).
+  - `sg extract` reuses `mapPool` from `@sg/core`. Unused `@supabase/ssr`, `@supabase/supabase-js` and
+    `AI_CACHE_DIR` were removed. Two misplaced doc comments were moved to their functions.
 
 ## [1.2.0] — 2026-12-02
 ### Added
