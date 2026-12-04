@@ -13,5 +13,10 @@
     "n": 100,
     "agreement": 0.97,
     "cohen_kappa": 0.8631
+  },
+  "name_pairs_confirm": {
+    "n": 100,
+    "agreement": 1.0,
+    "cohen_kappa": 1.0
   }
 }

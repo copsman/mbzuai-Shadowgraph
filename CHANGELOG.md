@@ -4,6 +4,13 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
 ### Added
+- **Identity v2 on a fresh sample (post-hoc).** v2 was designed after v1's errors on the original test sample, so
+  it is now also scored once on 100 new name pairs (seed 20261204), disjoint from the test and development samples.
+  The sample and criteria were committed before any label or prediction existed. Two blind AI annotators labelled
+  it and agreed on every pair (κ = 1.0; same model family, disclosed in `eval/data/annotations/README.md`). Result:
+  v2 93.0% (CI 86.3–96.6%) against 87.0% for the rule baseline and 79.0% for v1. F1 for "same" is 0.74 for v2
+  against 0.48 for the baseline; McNemar p against the baseline is 0.11. Both post-hoc criteria are met. Script
+  `eval-identity-confirm` with recorded Jev calls; `binaryScores` helper with unit and property tests.
 - **Post-hoc rigor checks of the pre-registered results** (second blind review). None changes a pre-registered metric
   or threshold; each adds a separately named, replayed metric.
   - `eval-nl2sql-overlap`: 8 of the 30 NL-to-SQL test questions closely match a few-shot example (listed with the

@@ -22,5 +22,8 @@
   "leak.B.source_top5_rate": { "min": 0.70, "source": "post-hoc v1.2", "post_hoc": true },
   "leak.A.author_top3_rate": { "min": 0.70, "source": "post-hoc v1.2", "post_hoc": true },
   "graph.summary_grounded_rate": { "min": 0.95, "source": "post-hoc v1.2", "post_hoc": true },
-  "cases.summary_grounded_rate": { "min": 0.95, "source": "post-hoc v1.2", "post_hoc": true }
+  "cases.summary_grounded_rate": { "min": 0.95, "source": "post-hoc v1.2", "post_hoc": true },
+  "$comment_confirm": "Post-hoc confirmation of identity v2 on a FRESH sample (eval/data/samples/name_pairs_confirm.json), because v2 was designed after v1's errors on the original test sample. The same two criteria as the proposal, applied to v2; committed with the sample, before any label or prediction existed (4 Dec 2026). Run once.",
+  "identity.confirm.jev_v2.accuracy": { "min": 0.75, "source": "post-hoc confirmation", "post_hoc": true },
+  "identity.confirm.jev_v2.beats_baseline": { "equals": true, "source": "post-hoc confirmation", "post_hoc": true }
 }

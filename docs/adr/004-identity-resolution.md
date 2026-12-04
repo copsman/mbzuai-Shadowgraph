@@ -18,4 +18,6 @@ the state, decides initial conflicts in code, and asks a companion Noul "are bot
 v2 was developed on a *new* development sample of 100 pairs, disjoint from the test sample (84% → 96% accuracy), and
 then scored once on the test sample (76.8% → 92.9%, McNemar p = 0.0009 against v1). v1's errors on that test sample
 motivated v2, so v2's test result is optimistic, and 92.9% equals always answering "different" (7 of 99 pairs are
-the same person). v1 remains reported as the pre-registered result.
+the same person). A fresh post-hoc sample of 100 pairs, drawn and labelled afterwards, gives v2 93.0% against 87.0%
+for the baseline (F1 0.74 against 0.48; McNemar p = 0.11; `docs/evaluation.md`). v1 remains reported as the
+pre-registered result.
