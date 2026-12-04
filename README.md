@@ -106,7 +106,8 @@ All settings are environment variables (template: [`.env.example`](.env.example)
 | `DATABASE_URL_READONLY`, `SG_READONLY_PASSWORD` | role `sg_readonly` used only for model-generated SQL; set its password with `pnpm sg db:readonly-password` |
 | `AI_CACHE_MODE` | `replay` (no API calls; cache only), `auto` (cache, else call and record), `live` |
 | `JEV_API_KEY`, `JEV_MODEL` | TypeSafe Jev (`jev-1.14.0`) — optional |
-| `OPENAI_API_KEY`, `OPENAI_MODEL` | OpenAI (`gpt-5.4-mini-2026-03-17`) — optional; not needed to reproduce any result. The local web app calls the models live (no replay), so **Ask needs this key** (`JEV_API_KEY` adds its question screen). Without keys, every other page works: explanations and summaries use their templates, and lead ranking uses the evidence score only |
+| `OPENAI_API_KEY`, `OPENAI_MODEL` | OpenAI (`gpt-5.4-mini-2026-03-17`) — optional; not needed to reproduce any result. The web app calls the models live, so **Ask needs this key** (`JEV_API_KEY` adds its question screen), unless `AI_WEB_CACHE_DIR` points it at recorded calls. Without keys, every other page works: explanations and summaries use their templates, and lead ranking uses the evidence score only |
+| `AI_WEB_CACHE_DIR` | local only (ignored on Vercel): the web server replays model calls from this cache in `AI_CACHE_MODE` (default `replay`). The keyless e2e run sets it to `tests/e2e/cache` |
 | `AUTH_MODE`, `AUTH_SECRET`, `AUTH_USERS` | `password` enables login (`user:pass,user2:pass2`); `none` for local use |
 | `LOG_LEVEL` | pino log level (`info` default) |
 
@@ -178,8 +179,9 @@ pnpm exec playwright install chromium   # once, for the end-to-end tests
 pnpm build && pnpm e2e    # Playwright + axe against the production build (needs the graph from step 1)
 ```
 
-The integration tests leave the `sg_readonly` password as they found it. Without keys, the two e2e tests of the
-live Ask screen are skipped.
+The integration tests leave the `sg_readonly` password as they found it. Without keys, the e2e run replays the model
+calls recorded for its Ask questions (`tests/e2e/cache`), so Ask is tested in CI too; with `OPENAI_API_KEY` those
+tests call the models live.
 
 GitHub Actions runs lint, format, typecheck, coverage, integration tests, a dependency audit, rebuilds the full
 graph from committed data, **replays every evaluation without API keys** and fails on any regression
