@@ -15,7 +15,8 @@ _Last updated: 5 Dec 2026, at release v1.3.0, the submission version (deadline: 
     part);
   - the course report generated from the committed results (#28);
   - the answers to two blind grading passes: truthful docs, post-hoc rigor checks, identity v2 on a fresh sample,
-    zod at model output, transactional rebuilds, Ask tested end to end in CI, legible figures.
+    NL-to-SQL with held-out prompt examples (#85), zod at model output, transactional rebuilds, Ask tested end to
+    end in CI, legible figures.
 
   Earlier releases:
   - v1.2.0: investigation playbooks, saved cases and post-hoc benchmarks;
