@@ -11,7 +11,10 @@
     wherever the author labelled an item, and the AI consensus everywhere else.
   - `author-verified`: the author checked every item (`eval/labeling/*.xlsx` → `eval/data/verified/` →
     `import_verified.py`). This was planned, but not done for lack of time.
-- **Author spot-check (blind).** The sample was fixed and committed before any author label:
+- **Status at this commit:** every result's label source is `provisional-ai-consensus`. The spot-check below is
+  prepared (sample fixed, sheet ready), but no person has filled it in yet, so **no person has checked any label**.
+  `eval/results/author_check.md` appears only once the sheet is imported.
+- **Author spot-check (blind; prepared, not yet done).** The sample was fixed and committed before any author label:
   - **What was sampled** (`make_author_check.py`, seed 20261204, manifest `eval/data/samples/author_check.json`): every
     item the two annotators disagreed on (3 links, 1 name pair, 15 files), a random 10 agreed items per kind, and 5 of
     the 30 NL-to-SQL gold answers.
@@ -278,9 +281,10 @@ benchmarks ran. The order of work is visible in the git history:
   target; both values are reported.
 
 ### Accessibility
-- **Pages scanned:** 17, in light and dark mode, with 0 serious or critical axe violations. They are:
+- **Pages scanned:** 18, in light and dark mode, with 0 serious or critical axe violations. They are:
   - the login page;
-  - Overview, Search, a file, People, a person, a software hub, Ask, Help, the study page;
+  - Overview, Search (text, and a year filter with flagged dates), a file, People, a person, a software hub, Ask,
+    Help, the study page;
   - the link-analysis workspace and the review queue;
   - the investigations hub and its four playbooks.
 - A saved case report and a footprint result are scanned as well.
@@ -288,13 +292,16 @@ benchmarks ran. The order of work is visible in the git history:
   being scanned.
 
 ## Limitations
-- Labels are AI consensus, with a blind author spot-check rather than full verification. The spot-check's agreement
-  rate and its interval bound how often the unchecked labels are wrong. The AI annotators may share biases;
-  inter-annotator κ is reported.
+- Labels are AI consensus, and at this commit no person has checked them. Items the two annotators disagreed on
+  (3 links, 1 name pair, 15 files) are left out, which removes some of the hardest cases. The AI annotators may
+  share biases; inter-annotator κ is reported. Once the blind spot-check is done, its agreement rate and interval
+  estimate how often the unchecked labels are wrong.
 - The identity test sample is imbalanced (7 "same" of 99): accuracy is dominated by the majority class, so F1 and
   McNemar tests are reported alongside.
 - Categorization from metadata alone tops out around 72% for every system (content would be needed for HTML/TXT pages).
-- The user study is small (3–5 people) and indicative only.
+- No real user study has run at this commit (the proposal planned 3–5 people). Usefulness was assessed only with
+  simulated users (AI personas), which is weaker evidence: in rounds 1–2 the personas did better with the
+  spreadsheet baseline than with the app.
 - v1.2 benchmarks:
   - The leaks are synthetic.
   - Attribution is measured only on authors with at least two files, since no metadata method can attribute a
