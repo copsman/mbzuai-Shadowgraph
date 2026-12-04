@@ -70,3 +70,8 @@ how they were produced).
 - `preference`: which sentence you would rather show an analyst (accurate first, then clear and concise); `tie` if equal.
 
 Output: an array of `{ "item_id", "A_correct", "B_correct", "preference", "note" }`.
+
+## 5. Confirmation name pairs (`eval/data/samples/name_pairs_confirm.json`)
+
+Same rules as section 1. This third sample (seed 20261204, disjoint from the test and development samples) is
+labelled only to score identity v2 once, after the fact, on pairs that played no part in its design.

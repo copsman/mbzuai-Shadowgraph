@@ -325,6 +325,21 @@ with the most edges, with generic values shown and 3 runs each, take p95 13 ms a
 `neighborhood()` shows at most 12 files per hub, which bounds the result size. Metric:
 `perf.largest_hubs_p95_ms`. Timings depend on the machine, so CI skips them.
 
+### Identity v2 on a fresh sample (post-hoc confirmation)
+v2 was designed after v1's errors on the original test sample, so its result there is optimistic. To measure it
+without that bias, a **fresh** sample was drawn after all other results existed. Protocol, committed before any
+label or prediction:
+- **Sample** (`eval/scripts/sample-identity-confirm.ts`, seed 20261204): 100 blocked name pairs, disjoint from the
+  test and development samples and stratified by Jaro-Winkler band like both
+  (`eval/data/samples/name_pairs_confirm.json`).
+- **Labels:** two independent AI annotators label every pair blind, following section 1 of the labeling guide.
+  Gold labels are the items both agree on (`provisional-ai-consensus`), and κ is reported.
+- **Criteria** (`eval/thresholds.json`, marked post-hoc): the proposal's two identity criteria applied to v2,
+  namely accuracy ≥ 75% and higher accuracy than the rule baseline. F1 for "same" and an exact McNemar test are
+  also reported, because "same" pairs are rare.
+- **Run once:** Jev v2, Jev v1 and the rule baseline score the sample once. The model calls are recorded in
+  `eval/cache`, so CI replays the result (`eval-identity-confirm.ts`).
+
 ## Limitations
 - Labels are AI consensus, and at this commit no person has checked them. Items the two annotators disagreed on
   (3 links, 1 name pair, 15 files) are left out, which removes some of the hardest cases. The AI annotators may
