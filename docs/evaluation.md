@@ -325,6 +325,36 @@ with the most edges, with generic values shown and 3 runs each, take p95 13 ms a
 `neighborhood()` shows at most 12 files per hub, which bounds the result size. Metric:
 `perf.largest_hubs_p95_ms`. Timings depend on the machine, so CI skips them.
 
+### Identity v2 on a fresh sample (post-hoc confirmation)
+v2 was designed after v1's errors on the original test sample, so its result there is optimistic. To measure it
+without that bias, a **fresh** sample was drawn after all other results existed. Protocol, committed before any
+label or prediction:
+- **Sample** (`eval/scripts/sample-identity-confirm.ts`, seed 20261204): 100 blocked name pairs, disjoint from the
+  test and development samples and stratified by Jaro-Winkler band like both
+  (`eval/data/samples/name_pairs_confirm.json`).
+- **Labels:** two independent AI annotators label every pair blind, following section 1 of the labeling guide.
+  Gold labels are the items both agree on (`provisional-ai-consensus`), and κ is reported.
+- **Criteria** (`eval/thresholds.json`, marked post-hoc): the proposal's two identity criteria applied to v2,
+  namely accuracy ≥ 75% and higher accuracy than the rule baseline. F1 for "same" and an exact McNemar test are
+  also reported, because "same" pairs are rare.
+- **Run once:** Jev v2, Jev v1 and the rule baseline score the sample once. The model calls are recorded in
+  `eval/cache`, so CI replays the result (`eval-identity-confirm.ts`).
+
+**Result** (`eval/results/identity_confirm.md`). The two annotators agreed on all 100 pairs (κ = 1.0). Both are
+instances of the same model family following the same guide, so this shows consistency, not independent proof.
+12 of the 100 pairs are the same person.
+
+| System | Accuracy (95% CI) | F1 for "same" |
+|---|---|---|
+| Jev v2 | 93.0% (86.3%–96.6%) | 0.74 |
+| Jev v1 | 79.0% (70.0%–85.8%) | 0.51 |
+| Rule baseline | 87.0% (79.0%–92.2%) | 0.48 |
+
+Both post-hoc criteria are met: v2's accuracy is at least 75% and above the baseline's. The margin over the baseline
+is not significant (exact McNemar p = 0.11; 8 pairs only v2 got right, 2 only the baseline got right). On F1 for
+"same", which the imbalance makes the more telling measure, v2 is clearly ahead (0.74 against 0.48). v2 is
+significantly better than v1 (p = 0.001). Always answering "different" would score 88.0%.
+
 ## Limitations
 - Labels are AI consensus, and at this commit no person has checked them. Items the two annotators disagreed on
   (3 links, 1 name pair, 15 files) are left out, which removes some of the hardest cases. The AI annotators may
@@ -332,8 +362,9 @@ with the most edges, with generic values shown and 3 runs each, take p95 13 ms a
   estimate how often the unchecked labels are wrong.
 - The identity test sample is imbalanced (7 "same" of 99): accuracy is dominated by the majority class, so F1 and
   McNemar tests are reported alongside.
-- Identity v2 was scored on the same test sample as v1, after v1's errors on it shaped v2, so v2's result is
-  optimistic.
+- Identity v2 was scored on the same test sample as v1, after v1's errors on it shaped v2, so v2's result there is
+  optimistic. A fresh post-hoc sample confirms it (93.0% against 87.0% for the baseline). That sample's labels are
+  AI consensus, and its margin over the baseline is not significant.
 - 8 of the 30 NL-to-SQL test questions closely match a prompt example; the clean subset (22) is reported separately.
 - Categorization from metadata alone tops out around 72% for every system (content would be needed for HTML/TXT pages).
 - No real user study has run at this commit (the proposal planned 3–5 people). Usefulness was assessed only with

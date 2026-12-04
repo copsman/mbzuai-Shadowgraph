@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import fc from "fast-check";
 import { mulberry32, titleWords, type CandidateFile } from "@sg/core";
 import {
+  binaryScores,
   subsetCorrect,
   ADDED_WORDS,
   correctAnswer,
@@ -148,5 +149,43 @@ describe("subsetCorrect", () => {
   it("treats an empty set as 'nothing inside, everything outside'", () => {
     expect(subsetCorrect(qs, new Set(), "out")).toEqual({ k: 3, n: 4, p: 0.75 });
     expect(subsetCorrect(qs, new Set(), "in")).toEqual({ k: 0, n: 0, p: 0 });
+  });
+});
+
+describe("binaryScores", () => {
+  it("computes accuracy, precision, recall and F1 for the positive class", () => {
+    const gold = [true, true, false, false, false];
+    const pred = [true, false, true, false, false];
+    expect(binaryScores(pred, gold)).toEqual({
+      n: 5,
+      correct: 3,
+      accuracy: 0.6,
+      precision: 0.5,
+      recall: 0.5,
+      f1: 0.5,
+    });
+  });
+
+  it("gives F1 0, not NaN, when nothing is predicted positive", () => {
+    const s = binaryScores([false, false, false], [true, false, false]);
+    expect(s.accuracy).toBeCloseTo(2 / 3);
+    expect(s.f1).toBe(0);
+  });
+
+  it("rejects predictions and labels of different length", () => {
+    expect(() => binaryScores([true], [true, false])).toThrow();
+  });
+
+  it("always answering 'different' scores the majority share and F1 0 (property)", () => {
+    fc.assert(
+      fc.property(fc.array(fc.boolean(), { minLength: 1, maxLength: 50 }), (gold) => {
+        const s = binaryScores(
+          gold.map(() => false),
+          gold,
+        );
+        expect(s.accuracy).toBeCloseTo(gold.filter((g) => !g).length / gold.length);
+        expect(s.f1).toBe(0);
+      }),
+    );
   });
 });

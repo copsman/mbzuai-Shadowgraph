@@ -15,7 +15,10 @@ def kappa(a, b):
 
 
 out = {}
-for kind in ["name_pairs", "files", "links"]:
+# name_pairs_confirm is the post-hoc fresh sample for identity v2 (docs/evaluation.md)
+for kind in ["name_pairs", "files", "links", "name_pairs_confirm"]:
+    if not (ROOT / f"eval/data/annotations/annotator_A/{kind}.json").exists():
+        continue
     a = [r["label"] for r in json.loads((ROOT / f"eval/data/annotations/annotator_A/{kind}.json").read_text())]
     b = [r["label"] for r in json.loads((ROOT / f"eval/data/annotations/annotator_B/{kind}.json").read_text())]
     out[kind] = {"n": len(a), "agreement": sum(x == y for x, y in zip(a, b)) / len(a), "cohen_kappa": round(kappa(a, b), 4)}

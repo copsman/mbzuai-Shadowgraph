@@ -84,7 +84,7 @@ The report's Table F1 lists the same changes.
 | Hand-labelled evaluation sets | two AI annotators; a blind author spot-check of a random sample and every disagreement is prepared | not enough time to label every item by hand; disclosed with κ wherever a label-based number appears |
 | 100 randomly sampled links | 100 links stratified by rule (at least 8 per rule), generic links left out; a weighted estimate is reported post hoc | small rules would otherwise get almost no links |
 | AI-detected inconsistency flags | deterministic rules (dates after collection, version mismatches) | exact comparisons need no model; cheaper and testable |
-| One identity design | v1 (pre-registered), then v2 after error analysis; v2 was developed on a separate development sample and scored on the same test sample as v1 | v1 did not beat the rule baseline; the test sample is therefore no longer untouched for v2 |
+| One identity design | v1 (pre-registered), then v2 after error analysis; v2 was developed on a separate development sample, scored on the same test sample as v1, and checked once on a fresh post-hoc sample (93.0% against 87.0% for the baseline) | v1 did not beat the rule baseline; the original test sample is no longer untouched for v2 |
 | NL-to-SQL with a short description | five safety layers and their own evaluation | the proposal feedback asked for more detail and an evaluation |
 | Explanation for each edge | on click, cached; template by default | AI raters preferred the template |
 | Standard file browser as study baseline | filterable metadata spreadsheet | a stronger, fairer baseline that exposes every field |
