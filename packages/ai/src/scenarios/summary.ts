@@ -1,10 +1,7 @@
 import { groundingCheck } from "../nl2sql/grounding";
 import type { OpenAiJson } from "../openai/client";
 
-/**
- * Case summary for investigation scenarios (US-20 – US-23): GPT writes 2-4 sentences from the scenario's facts only;
- * the summary is shown only if groundingCheck finds every name and number in those facts, otherwise the template.
- */
+/** Version of the case-summary prompt; part of the replay cache key. */
 export const CASE_SUMMARY_PROMPT_VERSION = "case-summary-v1";
 
 export interface CaseFacts {
@@ -55,6 +52,10 @@ export function templateCaseSummary(f: CaseFacts): string {
   }
 }
 
+/**
+ * Case summary for investigation scenarios (US-20 – US-23): GPT writes 2-4 sentences from the scenario's facts only;
+ * the summary is shown only if groundingCheck finds every name and number in those facts, otherwise the template.
+ */
 export async function summarizeCase(
   facts: CaseFacts,
   llm: OpenAiJson | null,

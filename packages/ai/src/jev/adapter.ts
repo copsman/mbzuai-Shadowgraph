@@ -227,7 +227,6 @@ export class JevModel implements DecisionModel {
     };
   }
 
-  /** Layer (a) of the NL-to-SQL pipeline: screens a question before any SQL is generated. */
   /** How strongly a candidate's metadata facts relate to a case question (0..1, expected score position). */
   async leadRelevance(
     question: string,
@@ -244,6 +243,7 @@ export class JevModel implements DecisionModel {
     };
   }
 
+  /** Layer (a) of the NL-to-SQL pipeline: screens a question before any SQL is generated. */
   async screenQuestion(
     question: string,
   ): Promise<{ allow: boolean; reason: string | null; scores: Record<string, number> }> {
