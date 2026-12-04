@@ -10,6 +10,34 @@ export function wilson(k: number, n: number, z = 1.96): { p: number; lo: number;
   return { p, lo: Math.max(0, centre - half), hi: Math.min(1, centre + half) };
 }
 
+/**
+ * A proportion estimated from a stratified sample, weighted by each stratum's share of the population (e.g. links
+ * sampled per rule, weighted by how many links each rule produced). The point estimate is Σ wₕ·pₕ with the weights
+ * normalised; the variance is Σ wₕ²·pₕ(1−pₕ)/nₕ. The 95% interval applies Wilson's formula at the Kish effective
+ * sample size p(1−p)/variance, which keeps it inside [0, 1]. When every stratum has variance 0, the effective size is
+ * the total sample size.
+ */
+export function stratifiedProportion(
+  strata: readonly { weight: number; n: number; k: number }[],
+  z = 1.96,
+): { p: number; lo: number; hi: number; nEff: number } {
+  const used = strata.filter((s) => s.n > 0 && s.weight > 0);
+  const total = used.reduce((a, s) => a + s.weight, 0);
+  if (!used.length || total === 0) return { p: 0, lo: 0, hi: 0, nEff: 0 };
+  let p = 0;
+  let variance = 0;
+  for (const s of used) {
+    const w = s.weight / total;
+    const ph = s.k / s.n;
+    p += w * ph;
+    variance += (w * w * ph * (1 - ph)) / s.n;
+  }
+  const nAll = used.reduce((a, s) => a + s.n, 0);
+  const nEff = variance > 0 ? (p * (1 - p)) / variance : nAll;
+  const ci = wilson(p * nEff, nEff, z);
+  return { p, lo: ci.lo, hi: ci.hi, nEff };
+}
+
 function logChoose(n: number, k: number): number {
   let s = 0;
   for (let i = 1; i <= k; i++) s += Math.log(n - k + i) - Math.log(i);

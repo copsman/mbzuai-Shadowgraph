@@ -1,42 +1,60 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
-/* Compact architecture figure for the 4-page report: few words, large type. The detailed version is architecture.html. */
-body{margin:0;font-family:"Liberation Sans",Arial,sans-serif;background:#fff;color:#1d232b}
-.wrap{width:760px;padding:10px}
-.row{display:grid;grid-template-columns:1fr 34px 1fr 34px 1.15fr;align-items:stretch}
-.lane{border:1.5px solid #8a93a0;border-radius:8px;padding:6px 8px 8px;background:#fafbfc}
-.lane h3{margin:0 0 4px;font-size:13px;letter-spacing:.3px;text-transform:uppercase;color:#4a5563}
-.box{border:1.5px solid #2457c5;border-radius:6px;padding:4px 7px;margin:5px 0;background:#eef3fd;font-size:13.5px;line-height:1.25}
-.db{border-color:#11806a;background:#e9f6f2}
-.ai{border-color:#6b46c1;background:#f2edfb}
-.sec{border-color:#a3242a;background:#fdeeee}
-.arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;color:#4a5563}
-.arrow small{font-size:10px;line-height:1.1;text-align:center;color:#4a5563}
-.ext{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+/* Figure 1 of the 4-page report. Drawn 600 px wide and placed at the full text width (16 cm), so 14 px text prints
+   at about 10 pt. Few words; the detailed table of components and interfaces is in Appendix A. */
+body{margin:0;background:#fff}
+.wrap{width:600px;padding:4px}
+svg{display:block;font-family:"Liberation Sans",Arial,sans-serif;font-size:14px;fill:#1d232b}
+.app{fill:#eef3fd;stroke:#2457c5;stroke-width:1.5}
+.pkg{fill:#fafbfc;stroke:#4a5563;stroke-width:1.5}
+.db{fill:#e9f6f2;stroke:#11806a;stroke-width:1.5}
+.ai{fill:#f2edfb;stroke:#6b46c1;stroke-width:1.5}
+.b{font-weight:bold}
+.ar{stroke:#4a5563;stroke-width:1.6;fill:none;marker-end:url(#h)}
+.lbl{font-size:13.5px;fill:#4a5563}
 </style></head><body><div class="wrap">
-<div class="row">
- <div class="lane"><h3>Batch worker (CLI)</h3>
-  <div class="box"><b>Extract</b>: ExifTool, SHA-256, embedded dates</div>
-  <div class="box"><b>Link</b>: hubs, evidence per edge, generic filter, flags</div>
-  <div class="box ai"><b>Decide</b>: identities (Jev + cannot-link clustering), categories</div>
- </div>
- <div class="arrow">➜<small>SQL<br>batch</small></div>
- <div class="lane"><h3>PostgreSQL (Supabase)</h3>
-  <div class="box db"><b>Graph</b>: files, people, identities, software, devices, edges + evidence</div>
-  <div class="box db"><b>Analyst data</b>: cases, merge verdicts, logs</div>
-  <div class="box sec"><b>Read-only views</b> + role <code>sg_readonly</code>; RLS everywhere</div>
- </div>
- <div class="arrow">⇄<small>param.<br>queries</small></div>
- <div class="lane"><h3>Web app (Next.js, Vercel)</h3>
-  <div class="box"><b>Explore</b>: search, file / person pages, evidence</div>
-  <div class="box"><b>Link analysis</b>: WebGL graph, paths, groups</div>
-  <div class="box"><b>Investigations</b>: leak trace, who wrote this, footprint, tampering; cases</div>
-  <div class="box sec"><b>Ask</b>: NL→SQL behind 5 safety layers</div>
-  <div class="box ai"><b>AI text</b>: grounded, else template</div>
- </div>
-</div>
-<div class="ext">
- <div class="box ai"><b>TypeSafe Jev</b>: typed judgments, for Decide and the Ask screen</div>
- <div class="box ai"><b>OpenAI GPT</b>: SQL and summaries, for Ask and AI text</div>
- <div class="box db"><b>Record/replay cache</b>: every model call passes through it; CI runs without keys</div>
-</div>
+<svg width="600" height="246" viewBox="0 0 600 246" role="img" aria-label="Architecture of Shadowgraph">
+ <defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a5563"/></marker></defs>
+
+ <!-- tier 1: the two applications -->
+ <rect class="app" x="1" y="1" width="286" height="58" rx="7"/>
+ <text x="12" y="21" class="b">Batch worker (apps/worker, CLI)</text>
+ <text x="12" y="38">extract → load → link →</text>
+ <text x="12" y="55">identities → categorize</text>
+ <rect class="app" x="311" y="1" width="288" height="58" rx="7"/>
+ <text x="322" y="21" class="b">Web app (apps/web, Next.js)</text>
+ <text x="322" y="38">pages, link analysis, investigations,</text>
+ <text x="322" y="55">Ask (questions to read-only SQL)</text>
+
+ <!-- both apps use the three packages -->
+ <path class="ar" d="M144,60 L144,84"/>
+ <path class="ar" d="M455,60 L455,84"/>
+ <text x="152" y="77" class="lbl">use</text>
+ <text x="463" y="77" class="lbl">use</text>
+
+ <!-- tier 2: shared packages, dependencies one way -->
+ <rect class="pkg" x="1" y="86" width="180" height="50" rx="7"/>
+ <text x="12" y="106" class="b">@sg/core</text>
+ <text x="12" y="126">pure logic, no I/O</text>
+ <rect class="pkg" x="210" y="86" width="180" height="50" rx="7"/>
+ <text x="221" y="106" class="b">@sg/db</text>
+ <text x="221" y="126">migrations, typed SQL</text>
+ <rect class="pkg" x="419" y="86" width="180" height="50" rx="7"/>
+ <text x="430" y="106" class="b">@sg/ai</text>
+ <text x="430" y="126">models, NL→SQL, checks</text>
+ <path class="ar" d="M182,111 L208,111"/>
+ <path class="ar" d="M391,111 L417,111"/>
+
+ <!-- tier 3: data and model services -->
+ <path class="ar" d="M300,137 L300,170"/>
+ <text x="292" y="158" class="lbl" text-anchor="end">parameterized SQL; Ask as sg_readonly</text>
+ <rect class="db" x="1" y="172" width="386" height="72" rx="7"/>
+ <text x="12" y="192" class="b">PostgreSQL 16 (Supabase)</text>
+ <text x="12" y="212">files, people, identities, hubs, edges + evidence</text>
+ <text x="12" y="232">5 read-only views; RLS; roles sg_app, sg_readonly</text>
+ <path class="ar" d="M509,137 L509,170"/>
+ <rect class="ai" x="419" y="172" width="180" height="72" rx="7"/>
+ <text x="430" y="192" class="b">Record/replay cache</text>
+ <text x="430" y="212">→ TypeSafe Jev</text>
+ <text x="430" y="232">→ OpenAI GPT</text>
+</svg>
 </div></body></html>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  stratifiedProportion,
   accuracy,
   cohenKappa,
   confusion,
@@ -83,5 +84,56 @@ describe("study tasks", () => {
       ]),
     ).toMatchObject({ precision: 1, recall: 0.5, correct: false });
     expect(scoreAnswer("none", ["x.pdf"]).f1).toBe(0);
+  });
+});
+
+describe("stratifiedProportion", () => {
+  it("equals the pooled proportion when weights match the sample sizes", () => {
+    const s = stratifiedProportion([
+      { weight: 30, n: 30, k: 27 },
+      { weight: 70, n: 70, k: 56 },
+    ]);
+    expect(s.p).toBeCloseTo(83 / 100, 10);
+  });
+
+  it("weights strata by their population share, not their sample size", () => {
+    // a small, perfect stratum over-sampled 50:50 must not lift the estimate above the big stratum's rate by much
+    const s = stratifiedProportion([
+      { weight: 99, n: 50, k: 40 },
+      { weight: 1, n: 50, k: 50 },
+    ]);
+    expect(s.p).toBeCloseTo(0.99 * 0.8 + 0.01 * 1, 10);
+    expect(s.lo).toBeLessThan(s.p);
+    expect(s.hi).toBeGreaterThan(s.p);
+    expect(s.nEff).toBeGreaterThan(40);
+  });
+
+  it("matches Wilson for one stratum and stays inside [0, 1]", () => {
+    const one = stratifiedProportion([{ weight: 5, n: 40, k: 30 }]);
+    const w = wilson(30, 40);
+    expect(one.p).toBeCloseTo(w.p, 10);
+    expect(one.lo).toBeCloseTo(w.lo, 6);
+    expect(one.hi).toBeCloseTo(w.hi, 6);
+    const perfect = stratifiedProportion([
+      { weight: 1, n: 8, k: 8 },
+      { weight: 3, n: 7, k: 7 },
+    ]);
+    expect(perfect).toMatchObject({ p: 1, hi: 1, nEff: 15 });
+    expect(perfect.lo).toBeGreaterThan(0.7);
+  });
+
+  it("ignores empty strata and returns zeros when nothing is left", () => {
+    expect(stratifiedProportion([{ weight: 0, n: 0, k: 0 }])).toEqual({
+      p: 0,
+      lo: 0,
+      hi: 0,
+      nEff: 0,
+    });
+    expect(
+      stratifiedProportion([
+        { weight: 2, n: 10, k: 5 },
+        { weight: 3, n: 0, k: 0 },
+      ]).p,
+    ).toBe(0.5);
   });
 });

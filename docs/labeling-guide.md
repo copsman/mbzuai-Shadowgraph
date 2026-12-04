@@ -56,7 +56,8 @@ One JSON file per sample, an array of `{ "item_id": "...", "label": "...", "note
 ## 4. Development name pairs (`eval/data/samples/name_pairs_dev.json`)
 
 Same rules as section 1. This second sample (new seed, disjoint from the first) is used only to develop and
-validate changes to identity resolution, so that the first sample remains an untouched test set.
+validate changes to identity resolution, so that no change is tuned on the test sample. (Identity v2 was still
+designed after v1's errors on the test sample; `docs/evaluation.md` reports its test result as optimistic.)
 
 ## 5. Edge explanations (`eval/data/samples/explanations_blind.json`) → per item: `A_correct`, `B_correct` (`yes`|`no`), `preference` (`A`|`B`|`tie`)
 

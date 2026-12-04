@@ -62,16 +62,32 @@ resolution with constrained clustering and v2 (004), one DecisionModel interface
 (006), grounded generation (007), record/replay cache (008), worker outside serverless (009), link-analysis
 workspace on Sigma.js (010).
 
+## Why Jev stays the default decision model
+
+Jev did not beat the rule baselines on accuracy (identity v1 and v2, categories; see `docs/evaluation.md`). It stays
+the default for three reasons: its probabilities send uncertain merges to the analyst review queue
+(`/people/review`) instead of forcing a yes or no; a new kind of judgment needs one typed question in
+`packages/ai/src/jev/questions.ts` rather than new hand-written rules; and it costs about $0.03 per 1,000 calls. The
+main alternative is a rules-first hybrid: apply the rule baseline and ask Jev only where the rules are unsure. Every
+system implements the same `DecisionModel` interface (ADR-005), so switching is `--model baseline` on the worker.
+
 ## Changes from the proposal
+
+The report's Table F1 lists the same changes.
 
 | Proposal | Delivered | Reason |
 |---|---|---|
-| Supabase Auth | signed-cookie login with demo accounts (`AUTH_USERS`) | graders and study participants need accounts without email verification; no extra dependency |
-| GPT as fallback only | GPT implemented as a second adapter and evaluated side by side | gives the comparison the evaluation needs |
-| One identity design | v1 (pre-registered) + v2 after error analysis, validated on a new held-out sample | v1 failed its target; v2 follows the TypeSafe guidance |
-| Standard file browser as study baseline | filterable metadata spreadsheet | a stronger, fairer baseline that exposes every field |
-| Explanation for each edge | lazy (on click) and cached; template default | the evaluation found raters preferred the concise template |
+| Email headers (optional extension) | not done; on the roadmap (#40) | out of time; marked "if time allows" in the proposal |
 | Cytoscape.js for the graph | Sigma.js (WebGL) for the link-analysis workspace; Cytoscape.js kept for the small graph on each page | the workspace shows hundreds of items; the page graphs are small (ADR-010) |
-| Hand-labelled evaluation sets | two AI annotators plus a blind author spot-check of a random sample and every disagreement | not enough time to label every item by hand; the spot-check measures how often the AI consensus is right |
-| Email headers (extension) | not done | out of time; marked "if time allows" in the proposal |
+| Supabase Auth | signed-cookie login with configured accounts (`AUTH_USERS`) | graders and study participants need accounts without email verification; no extra dependency |
+| GPT as a fallback | GPT as a second adapter, evaluated side by side | the evaluation needs the comparison; GPT also writes SQL and text |
+| Hand-labelled evaluation sets | two AI annotators; a blind author spot-check of a random sample and every disagreement is prepared | not enough time to label every item by hand; disclosed with κ wherever a label-based number appears |
+| 100 randomly sampled links | 100 links stratified by rule (at least 8 per rule), generic links left out; a weighted estimate is reported post hoc | small rules would otherwise get almost no links |
+| AI-detected inconsistency flags | deterministic rules (dates after collection, version mismatches) | exact comparisons need no model; cheaper and testable |
+| One identity design | v1 (pre-registered), then v2 after error analysis; v2 was developed on a separate development sample and scored on the same test sample as v1 | v1 did not beat the rule baseline; the test sample is therefore no longer untouched for v2 |
+| NL-to-SQL with a short description | five safety layers and their own evaluation | the proposal feedback asked for more detail and an evaluation |
+| Explanation for each edge | on click, cached; template by default | AI raters preferred the template |
+| Standard file browser as study baseline | filterable metadata spreadsheet | a stronger, fairer baseline that exposes every field |
+| User study with 3–5 people | AI personas only (labelled simulated), unless real sessions are added before submission | not enough participants before the deadline |
+| Search, graph and Ask | also link analysis, four investigations, saved cases and a merge review queue | requested during development for analyst workflows; benchmarked post hoc |
 | 20,000 files | 19,726 files (20 complete threads) | Govdocs1 threads hold ~985 files each |

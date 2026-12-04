@@ -34,7 +34,9 @@
 - **Reproducibility.** Every model response is recorded; `AI_CACHE_MODE=replay pnpm eval:all` regenerates the results
   without API keys and CI fails if the replayed metrics differ from the committed ones.
 - **Test/development separation.** After the first identity results, a *new* sample of 100 pairs (seed 20261129,
-  disjoint from the test sample) was drawn to develop identity v2; the test sample was used once for v2.
+  disjoint from the test sample) was drawn to develop identity v2. v2 was then scored once on the same test sample
+  as v1. That sample is not untouched for v2: v2 was designed after v1's errors on it, so v2's test result is
+  optimistic. A fresh test sample would remove this bias.
 
 ## Metrics
 | Area | Metric | Definition |
@@ -291,6 +293,38 @@ benchmarks ran. The order of work is visible in the git history:
 - `/graph` and `/people/review` were added to the scans in this release. They had been listed as scanned without
   being scanned.
 
+## Post-hoc analyses of the pre-registered results
+
+These analyses were added after the second blind review. They do not change any pre-registered metric or threshold;
+each one adds a separately named metric to `eval/results/metrics.json`, and CI replays it like every other result.
+
+### NL-to-SQL: questions that overlap the prompt examples (`eval-nl2sql-overlap.ts`)
+The few-shot SQL examples (`FEW_SHOT` in `packages/ai/src/nl2sql/schemaCard.ts`) were written before the 30 test questions (commit order in
+`eval/data/nl2sql/fewshot_overlap.json`). Even so, 8 test questions closely match an example: one is verbatim (E10),
+two are near-copies (M05, E04) and five share an example's exact pattern (E01, E09, M01, M06, H01). The file lists
+each one with the example it matches, and a broader list of 5 more questions that only resemble one.
+- On the 22 questions without overlap, the main configuration answers 18 (81.8%, Wilson 95% CI 61.5%–92.7%), against
+  17 for zero-shot (77.3%). With the broader list set aside, it answers 14 of 17 (82.4%).
+- Of the 4 extra questions few-shot prompting answers over zero-shot on the full set, 3 are overlapping ones. Most of
+  the reported few-shot gain therefore comes from the overlap. The pre-registered target (≥ 70%) is still met
+  without it.
+- Metrics: `nl2sql.clean.execution_accuracy`, `nl2sql.clean.zero_shot_accuracy`.
+
+### Link validity weighted by rule (`eval-links.ts`)
+The link sample is stratified by rule (at least 8 links per rule) and leaves out generic links, so small rules such
+as `duplicate_of` (0.1% of non-generic edges) are over-represented. The pre-registered estimate is unweighted
+(86/97 = 88.7%). Weighting each rule by its share of the 13,194 non-generic edges gives **85.5%** (95% CI
+76.1%–91.7%; Wilson interval at the Kish effective sample size, 79). The ≥ 80% target is met on the unweighted
+estimate, while the weighted interval includes 80%. `created_with` is the weakest rule (76.9% valid): shared
+software links files that have nothing else in common. Metric: `links.valid_rate_weighted`
+(`stratifiedProportion` in `packages/core/src/stats.ts`, unit-tested).
+
+### Latency of the largest neighbourhoods (`eval-perf.ts`)
+The random sample of 200 neighbourhoods has a median of 3 nodes, so its p95 says little about busy hubs. The 30 hubs
+with the most edges, with generic values shown and 3 runs each, take p95 13 ms at a median of 44 nodes (max 67).
+`neighborhood()` shows at most 12 files per hub, which bounds the result size. Metric:
+`perf.largest_hubs_p95_ms`. Timings depend on the machine, so CI skips them.
+
 ## Limitations
 - Labels are AI consensus, and at this commit no person has checked them. Items the two annotators disagreed on
   (3 links, 1 name pair, 15 files) are left out, which removes some of the hardest cases. The AI annotators may
@@ -298,6 +332,9 @@ benchmarks ran. The order of work is visible in the git history:
   estimate how often the unchecked labels are wrong.
 - The identity test sample is imbalanced (7 "same" of 99): accuracy is dominated by the majority class, so F1 and
   McNemar tests are reported alongside.
+- Identity v2 was scored on the same test sample as v1, after v1's errors on it shaped v2, so v2's result is
+  optimistic.
+- 8 of the 30 NL-to-SQL test questions closely match a prompt example; the clean subset (22) is reported separately.
 - Categorization from metadata alone tops out around 72% for every system (content would be needed for HTML/TXT pages).
 - No real user study has run at this commit (the proposal planned 3–5 people). Usefulness was assessed only with
   simulated users (AI personas), which is weaker evidence: in rounds 1–2 the personas did better with the

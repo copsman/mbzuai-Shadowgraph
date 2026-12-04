@@ -198,12 +198,13 @@ python3 eval/scripts/agreement.py             # inter-annotator agreement (Cohen
 | Script | What it measures |
 |---|---|
 | `eval-extraction` | parse rate and failures by file type; throughput |
-| `eval-links` | share of 100 sampled links judged valid, by rule (Wilson CI) |
+| `eval-links` | share of 100 sampled links judged valid, by rule (Wilson CI); post hoc also weighted by each rule's share of edges |
 | `eval-decisions` | identity (100 pairs) and categories (200 files): Jev v1/v2 vs GPT-mini vs GPT-5.5 vs rule baselines; accuracy, F1, macro-F1, McNemar, ECE |
-| `eval-identity-dev` | development sample used to build identity v2 (keeps the test sample untouched) |
+| `eval-identity-dev` | development sample used to build identity v2 (v2 was then scored once on the v1 test sample) |
 | `eval-nl2sql` | 30 questions (execution accuracy, by difficulty, prompt/model ablation), 15 adversarial prompts with and without the screen, 24 malicious SQL statements per layer, summary grounding |
+| `eval-nl2sql-overlap` *(post-hoc)* | the NL-to-SQL result without the 8 test questions that closely match a prompt example |
 | `eval-explanations` | 30 edges: automatic grounding and blind ratings of LLM vs template sentences |
-| `eval-perf`, `eval-ablation` | neighbourhood/search latency; hub vs all-pairs edges; generic-filter share |
+| `eval-perf`, `eval-ablation` | neighbourhood latency (random sample and the 30 largest hubs), search latency; hub vs all-pairs edges; generic-filter share |
 | `eval-latency` | live latency and cost per model call (needs keys; not replayable by design) |
 | `eval-study` | real user-study sessions (time, correctness, SUS) |
 | `eval-attribution` *(v1.2, post-hoc)* | "Who wrote this?" with the author hidden: evidence scorer vs frequency baseline, top-1/top-5 (100 test files, 50 dev) |

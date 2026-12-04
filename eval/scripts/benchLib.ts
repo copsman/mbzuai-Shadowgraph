@@ -96,3 +96,13 @@ export function discordant(a: readonly boolean[], b: readonly boolean[]) {
  */
 export const correctAnswer = (answer: string, gold: string[][]) =>
   gold.every((group) => group.some((g) => answer.toLowerCase().includes(g.toLowerCase())));
+
+/** Correct answers among the questions whose id is (or is not) in `ids`, for subset analyses such as test items
+ * that overlap the prompt's examples. */
+export function subsetCorrect(
+  items: readonly { id: string; correct: boolean }[],
+  ids: ReadonlySet<string>,
+  keep: "in" | "out",
+) {
+  return rate(items.filter((q) => ids.has(q.id) === (keep === "in")).map((q) => q.correct));
+}
