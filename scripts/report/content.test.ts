@@ -207,8 +207,8 @@ describe("deliverables", () => {
     expect(links(head).map((l) => l.url)).toContain("https://github.com/copsman/mbzuai-Shadowgraph");
     expect(allText(head)).toContain("Submitted version: commit ");
     expect(allText(head)).not.toContain("release HEAD");
-    const tagged = text({ ...base(), commit: { sha: SHA, ref: "v1.2.1" } });
-    expect(tagged).toContain("Submitted version: release v1.2.1, commit ");
+    const tagged = text({ ...base(), commit: { sha: SHA, ref: "v1.3.0" } });
+    expect(tagged).toContain("Submitted version: release v1.3.0, commit ");
   });
 });
 

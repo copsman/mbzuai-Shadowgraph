@@ -9,6 +9,12 @@ import { wilson } from "@sg/core";
 import type { LabelSource, ReportData } from "./content";
 
 type Ci = { p: number; lo: number; hi: number; k?: number; n?: number };
+/** The release tag of the current version (`v` + the root package.json version), e.g. v1.3.0. */
+export function releaseTag(root: string): string {
+  const { version } = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")) as { version: string };
+  return `v${version}`;
+}
+
 export function loadReportData(
   root: string,
   opts: { commit: ReportData["commit"]; grader?: ReportData["grader"] },
