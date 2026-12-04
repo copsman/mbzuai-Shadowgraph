@@ -43,6 +43,7 @@
     "eval:gate": "tsx eval/scripts/gate.ts",
     "eval:targets": "tsx eval/scripts/gate.ts --targets",
     "eval:identity-dev": "tsx eval/scripts/eval-identity-dev.ts",
+    "eval:identity-confirm": "tsx eval/scripts/eval-identity-confirm.ts",
     "eval:study": "tsx eval/scripts/eval-study.ts",
     "eval:coverage": "tsx eval/scripts/coverage.ts",
     "check": "pnpm lint && pnpm format && pnpm typecheck && pnpm test",
