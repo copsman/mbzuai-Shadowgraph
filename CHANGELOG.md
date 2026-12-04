@@ -4,6 +4,14 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
 ### Added
+- **Blind author spot-check of the AI labels (#45).** `make_author_check.py` fixes a seeded sample: every item the
+  two AI annotators disagreed on (19), a random 10 agreed items per kind and 5 NL-to-SQL gold answers. It writes
+  `eval/labeling/author_check.xlsx`, which shows the same evidence the annotators saw but not their labels.
+  `import_author_check.py` validates the filled sheet against the committed sample. Gold labels gain a third source,
+  `ai-consensus-author-checked`: the author's labels where checked, the AI consensus elsewhere, and the decided
+  disagreements back in. `eval-author-check` reports the author's agreement with the AI consensus (Wilson
+  interval). The report and docs describe the labels by their real provenance and no longer say "pending" or
+  "verified by the author".
 - **Clue fields show the file's own values (#66, first part).** In "Trace a leaked document" and "Who wrote
   this?", each clue field for a collection file says what is in the file ("In the file: …", or "Not recorded in
   the file"), so an operator can see what an empty field stands for. The values come from the same lookup the

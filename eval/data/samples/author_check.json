@@ -1,0 +1,79 @@
+{
+  "seed": 20261204,
+  "agreed_per_kind": 10,
+  "nl2sql": 5,
+  "name_pairs": {
+    "disagreements": [
+      "NP054"
+    ],
+    "agreed_sample": [
+      "NP002",
+      "NP011",
+      "NP013",
+      "NP023",
+      "NP027",
+      "NP046",
+      "NP064",
+      "NP069",
+      "NP095",
+      "NP100"
+    ]
+  },
+  "files": {
+    "disagreements": [
+      "FC015",
+      "FC025",
+      "FC044",
+      "FC052",
+      "FC061",
+      "FC092",
+      "FC117",
+      "FC134",
+      "FC137",
+      "FC139",
+      "FC160",
+      "FC175",
+      "FC182",
+      "FC184",
+      "FC197"
+    ],
+    "agreed_sample": [
+      "FC003",
+      "FC050",
+      "FC102",
+      "FC103",
+      "FC127",
+      "FC138",
+      "FC152",
+      "FC162",
+      "FC163",
+      "FC191"
+    ]
+  },
+  "links": {
+    "disagreements": [
+      "LK017",
+      "LK020",
+      "LK021"
+    ],
+    "agreed_sample": [
+      "LK007",
+      "LK024",
+      "LK033",
+      "LK034",
+      "LK039",
+      "LK061",
+      "LK065",
+      "LK066",
+      "LK082",
+      "LK086"
+    ]
+  },
+  "nl2sql_gold": [
+    "H02",
+    "H10",
+    "M01",
+    "M02",
+    "M09"
+  ]
+}
