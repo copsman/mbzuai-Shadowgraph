@@ -74,7 +74,14 @@ export interface ReportData {
   leak: Record<"A" | "B" | "C", { source_top5: Ci; baseline_top5: Ci; author_top3: Ci; mcnemar_p: number }> & { n: number };
   grounding: { graph: Ci & { k: number; n: number }; cases: Ci & { k: number; n: number }; graphConfirm: Ci & { k: number; n: number }; casesConfirm: Ci & { k: number; n: number } };
   study: { participants: number; shadowgraph: StudyCondition; spreadsheet: StudyCondition } | null;
-  simulatedEarly: Record<"round1" | "round2", { personas: number; shadowgraph: { tasks: number; fully_correct: number; median_seconds: number } }>;
+  simulatedEarly: Record<
+    "round1" | "round2",
+    {
+      personas: number;
+      shadowgraph: { tasks: number; fully_correct: number; median_seconds: number };
+      spreadsheet: { tasks: number; fully_correct: number; median_seconds: number };
+    }
+  >;
   simulatedV12: { round: string; task: string; feature: string; personas: number; correct: number; used_feature_action: number; median_seconds: number }[];
   tests: { unit: number; web: number; integration: number; e2e: number; a11yPages: number };
   coverage: number;
@@ -158,23 +165,37 @@ export function provenance(d: ReportData): {
   };
 }
 
+/** Real participants in the user study (0 when none took part). */
+const participants = (d: ReportData) => d.study?.participants ?? 0;
+
+/**
+ * The usefulness evidence, in the three states the data can be in: no real participant (the planned study was
+ * replaced by AI personas, said plainly), fewer than the 3–5 planned (indicative, shortfall named), or as planned.
+ * Simulated personas are reported separately and never mixed with these numbers.
+ */
 export function studyText(d: ReportData): Inline[] {
-  const s = d.study;
-  if (!s || s.participants === 0)
+  const n = participants(d);
+  if (n === 0)
     return [
-      { b: "User study. " },
-      "The study with 3–5 real participants (three tasks with Shadowgraph and with a spreadsheet of the same metadata; time, correctness, SUS) is ",
-      { b: "pending" },
-      "; the protocol, study mode and analysis script (",
-      { code: "pnpm eval:study" },
-      ") are ready, and no human result is reported before it runs.",
+      { b: "Usefulness. " },
+      "No real participants could be recruited before the deadline, so the planned study (3–5 people, Shadowgraph against a spreadsheet of the same metadata) was replaced by AI personas (below). This is weaker evidence, and no human result is claimed.",
     ];
-  const sg = s.shadowgraph;
-  const sp = s.spreadsheet;
+  const sg = d.study!.shadowgraph;
+  const sp = d.study!.spreadsheet;
   return [
-    { b: `User study (n = ${s.participants} real participants, indicative only). ` },
+    {
+      b: `User study (n = ${n} real participant${n === 1 ? "" : "s"}, indicative only${n < 3 ? "; the proposal planned 3–5" : ""}). `,
+    },
     `With Shadowgraph, the median task time was ${int(Math.round(sg.median_seconds))} s against ${int(Math.round(sp.median_seconds))} s with the spreadsheet; ${pct(sg.fully_correct, 0)} vs ${pct(sp.fully_correct, 0)} of answers were fully correct (mean F1 ${sg.mean_f1.toFixed(2)} vs ${sp.mean_f1.toFixed(2)}); mean SUS ${sg.mean_sus.toFixed(1)} vs ${sp.mean_sus.toFixed(1)}. With so few participants these are descriptive results, not significance tests.`,
   ];
+}
+
+/** The sentence for "Changes from the proposal" about the user study (empty when it ran as planned). */
+export function studyChange(d: ReportData): string {
+  const n = participants(d);
+  if (n === 0) return " Usefulness was assessed with AI personas only, as no real participants were available.";
+  if (n < 3) return ` The user study had ${n} participant${n === 1 ? "" : "s"} instead of 3–5; AI personas complement it.`;
+  return "";
 }
 
 /** The grader login appears only in the submission build (`--submission`); the committed report never holds it. */
@@ -239,12 +260,17 @@ export function buildReport(d: ReportData): ReportDoc {
   const sim4 = (task: string, round: string) => d.simulatedV12.find((r) => r.task === task && r.round === round);
   const w3 = sim4("W1", "round3");
   const w4 = sim4("W1", "round4");
+  const r1 = d.simulatedEarly.round1;
+  const r2 = d.simulatedEarly.round2;
+  const sec = (x: number) => Math.round(x);
+  const sheetS = [sec(r1.spreadsheet.median_seconds), sec(r2.spreadsheet.median_seconds)].sort((a, b) => a - b).filter((v, i, a) => a.indexOf(v) === i).join("–");
+  const sgS = [sec(r1.shadowgraph.median_seconds), sec(r2.shadowgraph.median_seconds)].sort((a, b) => a - b).filter((v, i, a) => a.indexOf(v) === i).join("–");
   const totalTests = d.tests.unit + d.tests.web + d.tests.integration + d.tests.e2e;
 
   const abstract: Inline[][] = [
     [
       "Analysts who receive large unindexed file collections must find out who produced the files and which belong together. Shadowgraph answers this from metadata alone. A batch worker extracts metadata from ",
-      `${int(d.extraction.files)} Govdocs1 files, links each file to the people, software and devices it names, stores the fields behind every link, and resolves name variants into identities with calibrated TypeSafe Jev judgments and constrained clustering. A web application offers search, a link-analysis workspace, four guided investigations (such as tracing a leaked document) and plain-English questions answered by read-only SQL behind five safety layers. Every model call is recorded and replayed, so CI reproduces all results without API keys. ${abstractResults(d)} Section 3 also reports post-hoc benchmarks of the new features${d.study && d.study.participants > 0 ? " and a small user study" : "; the user study is pending"}.`,
+      `${int(d.extraction.files)} Govdocs1 files, links each file to the people, software and devices it names, stores the fields behind every link, and resolves name variants into identities with calibrated TypeSafe Jev judgments and constrained clustering. A web application offers search, a link-analysis workspace, four guided investigations (such as tracing a leaked document) and plain-English questions answered by read-only SQL behind five safety layers. Every model call is recorded and replayed, so CI reproduces all results without API keys. ${abstractResults(d)} Section 3 also reports post-hoc benchmarks of the new features${participants(d) > 0 ? ` and a small user study (n = ${participants(d)})` : "; usefulness was assessed with AI personas only"}.`,
     ],
   ];
 
@@ -313,7 +339,7 @@ export function buildReport(d: ReportData): ReportDoc {
         kind: "p",
         runs: [
           { b: "Changes from the proposal. " },
-          "Email headers, the optional extension, moved to the roadmap (issue #40), so the title names files only. Sigma.js replaced Cytoscape.js for larger graphs. Consistency flags became deterministic rules, which are exact and testable. Identity v1 missed its target, so v2 was developed on a separate sample. Following the proposal feedback, NL-to-SQL gained its safety layers and its own evaluation. The operator interface, link-analysis workspace, investigations with saved cases and an identity review queue were added.",
+          "Email headers, the optional extension, moved to the roadmap (issue #40), so the title names files only. Sigma.js replaced Cytoscape.js for larger graphs. Consistency flags became deterministic rules, which are exact and testable. Identity v1 missed its target, so v2 was developed on a separate sample. Following the proposal feedback, NL-to-SQL gained its safety layers and its own evaluation. The operator interface, link-analysis workspace, investigations with saved cases and an identity review queue were added." + studyChange(d),
         ],
       },
       {
@@ -402,7 +428,7 @@ export function buildReport(d: ReportData): ReportDoc {
         kind: "p",
         runs: [
           { b: "Simulated users (agent personas, not human data). " },
-          `Four rounds of AI personas, reported apart from the study, found hidden work sessions and an unlabelled search box; after the fixes, fresh personas used the author wizard ${w4 ? `${w4.used_feature_action}/${w4.personas}` : "—"} times instead of ${w3 ? `${w3.used_feature_action}/${w3.personas}` : "—"} (median ${w3 ? int(w3.median_seconds) : "—"} s → ${w4 ? int(w4.median_seconds) : "—"} s).`,
+          `In the head-to-head tasks of rounds 1–2, personas were faster with the spreadsheet (median ${sheetS} s against ${sgS} s) and in round 1 more often fully correct (${pct(r1.spreadsheet.fully_correct, 0)} against ${pct(r1.shadowgraph.fully_correct, 0)}); an agent reads a whole sheet at once, so this says little about people. Later rounds found hidden work sessions and an unlabelled search box; after the fixes, fresh personas used the author wizard ${w4 ? `${w4.used_feature_action}/${w4.personas}` : "—"} times instead of ${w3 ? `${w3.used_feature_action}/${w3.personas}` : "—"} (median ${w3 ? int(w3.median_seconds) : "—"} s → ${w4 ? int(w4.median_seconds) : "—"} s).`,
         ],
       },
     ],
@@ -555,16 +581,19 @@ export function buildReport(d: ReportData): ReportDoc {
     blocks: [
       {
         kind: "table",
-        caption: "Table D1. Rounds 1–2: study tasks in the Shadowgraph condition.",
-        header: ["Round", "Personas", "Tasks", "Fully correct", "Median s"],
-        rows: (["round1", "round2"] as const).map((r) => [
-          r.replace("round", "Round "),
-          String(d.simulatedEarly[r].personas),
-          String(d.simulatedEarly[r].shadowgraph.tasks),
-          pct(d.simulatedEarly[r].shadowgraph.fully_correct, 0),
-          d.simulatedEarly[r].shadowgraph.median_seconds.toFixed(0),
-        ]),
-        widths: [20, 20, 20, 20, 20],
+        caption: "Table D1. Rounds 1–2: the study tasks with Shadowgraph and with the spreadsheet (agent personas).",
+        header: ["Round", "Personas", "Tasks per tool", "Fully correct (Shadowgraph / sheet)", "Median s (Shadowgraph / sheet)"],
+        rows: (["round1", "round2"] as const).map((r) => {
+          const x = d.simulatedEarly[r];
+          return [
+            r.replace("round", "Round "),
+            String(x.personas),
+            String(x.shadowgraph.tasks),
+            `${pct(x.shadowgraph.fully_correct, 0)} / ${pct(x.spreadsheet.fully_correct, 0)}`,
+            `${x.shadowgraph.median_seconds.toFixed(0)} / ${x.spreadsheet.median_seconds.toFixed(0)}`,
+          ];
+        }),
+        widths: [14, 14, 16, 28, 28],
       },
       {
         kind: "table",
