@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -393,5 +394,35 @@ describe("identity v2 on a fresh sample (post-hoc)", () => {
     expect(fresh.map((r) => r[0])).toEqual(["Jev v2, fresh sample (n = 100)", "Jev v1, fresh sample (n = 100)", "Rule baseline, fresh sample (n = 100)"]);
     for (const r of fresh) expect(r[3]).toBe("—");
     expect(a2.caption).toContain("and on the post-hoc fresh sample");
+  });
+});
+
+describe("figure legibility (second blind review)", () => {
+  const doc = () => buildReport(base());
+  // UI text is 14 CSS px; screenshots are taken at a device scale of 2.
+  const pngWidth = (rel: string) => readFileSync(path.join(ROOT, rel)).readUInt32BE(16);
+  const figures = () =>
+    doc()
+      .appendices.flatMap((s) => s.blocks)
+      .filter((b) => b.kind === "figure");
+
+  it("prints the screenshot text at about 10 pt", () => {
+    const shots = figures().filter((f) => f.kind === "figure" && f.path.startsWith("docs/screenshots/"));
+    expect(shots).toHaveLength(3);
+    for (const f of shots) {
+      if (f.kind !== "figure") continue;
+      const cssWidth = pngWidth(f.path) / 2;
+      const pt = (14 / cssWidth) * (f.widthCm / 2.54) * 72;
+      expect(pt, f.path).toBeGreaterThanOrEqual(10);
+    }
+  });
+
+  it("cites the appendix screenshots in the appendix text", () => {
+    const prose = doc()
+      .appendices.flatMap((s) => s.blocks)
+      .flatMap((b) => (b.kind === "p" ? b.runs : []))
+      .map((r) => (typeof r === "string" ? r : "code" in r ? r.code : ""))
+      .join(" ");
+    expect(prose).toContain("Figures C1–C3");
   });
 });

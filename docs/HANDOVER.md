@@ -156,6 +156,9 @@ Grader credentials are given in the final report (§4), not in the repository.
   LibreOffice (Liberation Serif has Times New Roman's metrics) and fails if the page is not A4, if more than 4 pages
   come before Appendix A, if a section is missing or out of order, if the repository URL or the exact commit is
   missing, or if a secret value appears. It prints the room left on page 4.
+- Appendix C's screenshots (`docs/screenshots/report-*.png`) come from `pnpm tsx report/capture-screens.ts` against
+  a local `next start -p 3200` with `AUTH_MODE=none`. It captures a 600 px window at 2x, which prints 16 cm wide
+  with 14 px text at about 10 pt; `content.test.ts` fails if a screenshot would print smaller.
 - **If the author's data arrives after v1.3.0:**
   1. labels: `python3 eval/scripts/import_author_check.py path/to/author_check.xlsx`;
   2. study: export `study_events` and `sus_responses` (codes P1…, never P90 or above) from Supabase to
