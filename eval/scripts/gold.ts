@@ -17,7 +17,9 @@ export interface Gold {
  *   3. provisional-ai-consensus: items both AI annotators agree on, disagreements excluded.
  * Every result records which source was used.
  */
-export function loadGold(kind: "name_pairs" | "name_pairs_dev" | "files" | "links"): Gold {
+export function loadGold(
+  kind: "name_pairs" | "name_pairs_dev" | "name_pairs_confirm" | "files" | "links",
+): Gold {
   if (existsSync(path.join(ROOT, `eval/data/gold/${kind}.json`))) {
     const rows = readJson<LabelRow[]>(`eval/data/gold/${kind}.json`);
     return {

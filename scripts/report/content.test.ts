@@ -1,7 +1,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { abstractResults, allText, buildReport, ci, met, provenance, type Inline, type ReportData, type ReportDoc } from "./content";
+import { abstractResults, allText, buildReport, ci, confirmText, met, provenance, type Inline, type ReportData, type ReportDoc } from "./content";
 import { loadReportData } from "./load";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -366,5 +366,32 @@ describe("rigor fixes (second blind-grader round)", () => {
     const prose = body.map((r) => (typeof r === "string" ? r : "b" in r ? r.b : "i" in r ? r.i : "code" in r ? r.code : r.link)).join(" ");
     for (const ref of ["Figure 1", "Table 1", "Table 2", "Table A1", "Table B1", "Appendix E"]) expect(prose).toContain(ref);
     expect(doc().sections.flatMap((s) => s.blocks).some((b) => b.kind === "p" && b.runs.some((r) => typeof r !== "string" && "b" in r && r.b.startsWith("Development process")))).toBe(false);
+  });
+});
+
+describe("identity v2 on a fresh sample (post-hoc)", () => {
+  it("reports the committed fresh-sample result next to the original test result", () => {
+    const d = base();
+    const c = d.identityConfirm!;
+    expect(c.n).toBe(100);
+    expect(c.v2.lo).toBeLessThan(c.v2.accuracy);
+    const t = text(d);
+    expect(t).toContain(`On a fresh post-hoc sample (n = ${c.n}), v2 reached ${ci({ p: c.v2.accuracy, lo: c.v2.lo, hi: c.v2.hi })}`);
+    expect(t).not.toContain("NaN");
+  });
+
+  it("says nothing about a fresh sample until it has run", () => {
+    const d = { ...base(), identityConfirm: null };
+    expect(confirmText(d)).toBe("");
+    expect(text(d)).not.toContain("fresh post-hoc sample");
+  });
+
+  it("adds the fresh-sample rows to Table A2 without an ECE it did not compute", () => {
+    const a2 = buildReport(base()).appendices.flatMap((a) => a.blocks).find((b) => b.kind === "table" && b.caption.startsWith("Table A2"));
+    if (a2?.kind !== "table") throw new Error("no Table A2");
+    const fresh = a2.rows.filter((r) => r[0]!.includes("fresh sample"));
+    expect(fresh.map((r) => r[0])).toEqual(["Jev v2, fresh sample (n = 100)", "Jev v1, fresh sample (n = 100)", "Rule baseline, fresh sample (n = 100)"]);
+    for (const r of fresh) expect(r[3]).toBe("—");
+    expect(a2.caption).toContain("and on the post-hoc fresh sample");
   });
 });

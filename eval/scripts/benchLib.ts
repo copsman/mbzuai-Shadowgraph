@@ -106,3 +106,28 @@ export function subsetCorrect(
 ) {
   return rate(items.filter((q) => ids.has(q.id) === (keep === "in")).map((q) => q.correct));
 }
+
+/** Accuracy, precision, recall and F1 of a yes/no prediction (positive = "same person"). */
+export function binaryScores(pred: readonly boolean[], gold: readonly boolean[]) {
+  if (pred.length !== gold.length) throw new Error("pred and gold differ in length");
+  let tp = 0;
+  let fp = 0;
+  let fn = 0;
+  let correct = 0;
+  pred.forEach((p, i) => {
+    if (p && gold[i]) tp++;
+    if (p && !gold[i]) fp++;
+    if (!p && gold[i]) fn++;
+    if (p === gold[i]) correct++;
+  });
+  const precision = tp + fp ? tp / (tp + fp) : 0;
+  const recall = tp + fn ? tp / (tp + fn) : 0;
+  return {
+    n: pred.length,
+    correct,
+    accuracy: pred.length ? correct / pred.length : 0,
+    precision,
+    recall,
+    f1: precision + recall ? (2 * precision * recall) / (precision + recall) : 0,
+  };
+}

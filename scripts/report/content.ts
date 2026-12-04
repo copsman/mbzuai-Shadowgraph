@@ -70,6 +70,15 @@ export interface ReportData {
   accuracyCi: { identity: Ci; identityV2: Ci; category: Ci };
   /** identity test pairs that are the same person (the rest are different people) */
   identitySame: number;
+  /** Post-hoc: identity v2, v1 and the rule baseline once on a fresh sample (null until it has run). */
+  identityConfirm: {
+    n: number;
+    same: number;
+    v2: { accuracy: number; lo: number; hi: number; f1: number };
+    v1: { accuracy: number; f1: number };
+    baseline: { accuracy: number; f1: number };
+    p: number;
+  } | null;
   /** AI raters' preference between GPT edge explanations and the template */
   explanationPreference: { llm: number; template: number; tie: number };
   category: Record<"jev" | "gpt" | "gpt-large" | "baseline", { accuracy: number; macro_f1: number; ece: number }>;
@@ -276,7 +285,14 @@ export function identityComparison(d: ReportData): string {
   const rel = v2.accuracy > base.accuracy ? (p2 < 0.05 ? "significantly above" : "level with") : v2.accuracy < base.accuracy ? "below" : "equal to";
   const n = d.samples.identity;
   const same = d.identitySame;
-  return `${v1Text} v2, developed on a separate sample, reached ${pct(v2.accuracy)} on the same test sample, ${rel} the baseline (p = ${p2.toFixed(2)}). Only ${same} of ${n} test pairs are the same person, so always answering “different” would also score ${pct((n - same) / n)}; on F1 for “same”, v2 reached ${v2.f1.toFixed(2)} against ${base.f1.toFixed(2)} for the baseline.`;
+  return `${v1Text} v2, developed on a separate sample, reached ${pct(v2.accuracy)} on the same test sample, ${rel} the baseline (p = ${p2.toFixed(2)}). Only ${same} of ${n} test pairs are the same person, so always answering “different” would also score ${pct((n - same) / n)}; on F1 for “same”, v2 reached ${v2.f1.toFixed(2)} against ${base.f1.toFixed(2)} for the baseline.${confirmText(d)}`;
+}
+
+/** The post-hoc fresh-sample check of identity v2 (empty until it has run). */
+export function confirmText(d: ReportData): string {
+  const c = d.identityConfirm;
+  if (!c) return "";
+  return ` On a fresh post-hoc sample (n = ${c.n}), v2 reached ${ci({ p: c.v2.accuracy, lo: c.v2.lo, hi: c.v2.hi })} against ${pct(c.baseline.accuracy)} (F1 ${c.v2.f1.toFixed(2)} vs ${c.baseline.f1.toFixed(2)}; p = ${c.p.toFixed(2)}).`;
 }
 
 /** One name per feature in the report (the persona logs use short codes). */
@@ -412,7 +428,7 @@ export function buildReport(d: ReportData): ReportDoc {
         kind: "p",
         runs: [
           { b: "Evaluation method. " },
-          `Table 1's criteria were committed before any evaluation, samples use fixed seeds, and labels were ${prov.phrase}. Execution accuracy counts a question as correct when the generated SQL returns the reference SQL's rows. Proportions carry Wilson 95% intervals, paired comparisons use exact McNemar tests, and tuning used development samples; the identity test sample was scored for v1 and again for v2, which was designed after v1's errors there.`,
+          `Table 1's criteria were committed before any evaluation, samples use fixed seeds, and labels were ${prov.phrase}. Execution accuracy counts a question as correct when its SQL returns the reference SQL's rows. Proportions carry Wilson 95% intervals, paired comparisons use exact McNemar tests, and tuning used development samples; the identity test sample was scored for v1 and again for v2, which was designed after v1's errors there.`,
         ],
       },
       {
@@ -523,12 +539,22 @@ export function buildReport(d: ReportData): ReportDoc {
   };
 
   // ---------- appendices ----------
-  const identityRows = (["jev", "jev-v2", "gpt", "gpt-large", "baseline"] as const).map((k) => [
-    { jev: "Jev v1", "jev-v2": "Jev v2", gpt: "GPT-5.4-mini", "gpt-large": "GPT-5.5", baseline: "Rule baseline" }[k],
-    pct(d.identity[k].accuracy),
-    d.identity[k].f1.toFixed(2),
-    d.identity[k].ece.toFixed(2),
-  ]);
+  const identityRows = [
+    ...(["jev", "jev-v2", "gpt", "gpt-large", "baseline"] as const).map((k) => [
+      { jev: "Jev v1", "jev-v2": "Jev v2", gpt: "GPT-5.4-mini", "gpt-large": "GPT-5.5", baseline: "Rule baseline" }[k],
+      pct(d.identity[k].accuracy),
+      d.identity[k].f1.toFixed(2),
+      d.identity[k].ece.toFixed(2),
+    ]),
+    // the post-hoc fresh sample, scored once (ECE is not computed there)
+    ...(d.identityConfirm
+      ? ([
+          ["Jev v2", d.identityConfirm.v2],
+          ["Jev v1", d.identityConfirm.v1],
+          ["Rule baseline", d.identityConfirm.baseline],
+        ] as const).map(([name, r]) => [`${name}, fresh sample (n = ${d.identityConfirm!.n})`, pct(r.accuracy), r.f1.toFixed(2), "—"])
+      : []),
+  ];
   const categoryRows = (["jev", "gpt", "gpt-large", "baseline"] as const).map((k) => [
     { jev: "Jev", gpt: "GPT-5.4-mini", "gpt-large": "GPT-5.5", baseline: "Rule baseline" }[k],
     pct(d.category[k].accuracy),
@@ -553,7 +579,7 @@ export function buildReport(d: ReportData): ReportDoc {
         ],
         widths: [17, 43, 40],
       },
-      { kind: "table", caption: `Table A2. Identity decisions on the test sample (${prov.short}). ECE: expected calibration error of the probability that two names are the same person.`, header: ["System", "Accuracy", "F1 (same)", "ECE"], rows: identityRows, widths: [40, 20, 20, 20] },
+      { kind: "table", caption: `Table A2. Identity decisions on the test sample${d.identityConfirm ? " and on the post-hoc fresh sample" : ""} (${prov.short}). ECE: expected calibration error of the probability that two names are the same person.`, header: ["System", "Accuracy", "F1 (same)", "ECE"], rows: identityRows, widths: [40, 20, 20, 20] },
       { kind: "table", caption: "Table A3. Category decisions (six classes).", header: ["System", "Accuracy", "Macro-F1", "ECE"], rows: categoryRows, widths: [40, 20, 20, 20] },
       {
         kind: "table",
@@ -705,7 +731,7 @@ export function buildReport(d: ReportData): ReportDoc {
           ["Hand-labelled evaluation sets", `two AI annotators${provenance(d).checked ? " plus a blind author spot-check" : "; a blind author spot-check is prepared"}`, "not enough time to label every item by hand; disclosed with κ"],
           ["100 randomly sampled links", "100 links stratified by rule (at least 8 each), generic links left out; weighted estimate added", "small rules would otherwise get almost no links"],
           ["AI-detected inconsistency flags", "deterministic rules (dates, versions)", "exact comparisons need no model; cheaper and testable"],
-          ["One identity design", "v1 (pre-registered), then v2 after error analysis", "v1 did not beat the rule baseline; v2 was built on a separate development sample"],
+          ["One identity design", "v1 (pre-registered), then v2 after error analysis", "v1 did not beat the rule baseline; v2 was built on a separate development sample and checked once on a fresh sample (post hoc)"],
           ["NL-to-SQL with a short description", "five safety layers and their own evaluation", "the proposal feedback asked for detail and an evaluation"],
           ["Explanation for each edge", "on click, cached; template by default", "AI raters preferred the template"],
           ["File-browser baseline for the study", "a filterable spreadsheet of the same metadata", "a stronger, fairer baseline"],

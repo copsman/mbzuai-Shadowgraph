@@ -64,6 +64,12 @@ export function loadReportData(
   const sim12 = read<{ byTask: ReportData["simulatedV12"] }>("eval/results/simulated_users_v12.json");
   const cov = read<{ lines: { pct: number } }>("eval/results/coverage.json");
   const inv = read<{ tests: ReportData["tests"]; data: ReportData["data"] }>("report/data/inventory.json");
+  const confirm = maybe<{
+    n: number;
+    gold_same: number;
+    models: Record<"jev-v2" | "jev" | "baseline", { accuracy: number; lo: number; hi: number; f1: number }>;
+    mcnemar: { jev_v2_vs_baseline: { p_value: number } };
+  }>("eval/results/identity_confirm.json");
   const study = maybe<ReportData["study"]>("eval/results/study.json");
   const verification = maybe<ReportData["verification"]>("eval/results/annotation_verification.json");
   const check = maybe<{
@@ -113,6 +119,16 @@ export function loadReportData(
       category: accCi(cat.jev!.accuracy, decisions.category.n),
     },
     identitySame: decisions.identity.gold_same,
+    identityConfirm: confirm
+      ? {
+          n: confirm.n,
+          same: confirm.gold_same,
+          v2: confirm.models["jev-v2"],
+          v1: confirm.models.jev,
+          baseline: confirm.models.baseline,
+          p: confirm.mcnemar.jev_v2_vs_baseline.p_value,
+        }
+      : null,
     explanationPreference: expl.preference,
     category: { jev: toCategory("jev"), gpt: toCategory("gpt"), "gpt-large": toCategory("gpt-large"), baseline: toCategory("baseline") },
     nl2sql: {
