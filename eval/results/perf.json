@@ -2,9 +2,9 @@
   "environment": "local PostgreSQL 16, 4 vCPU sandbox; times include query + result assembly",
   "neighborhood_ms": {
     "n": 200,
-    "p50": 2.109095000000025,
-    "p95": 5.008879449999925,
-    "max": 9.501330000000053
+    "p50": 1.5293340000000626,
+    "p95": 3.6137597499999723,
+    "max": 243.92115400000012
   },
   "neighborhood_nodes": {
     "n": 200,
@@ -12,10 +12,25 @@
     "p95": 14,
     "max": 34
   },
+  "largest_hubs": {
+    "method": "post-hoc: the 30 hubs with the most edges, generic values shown, 3 runs each",
+    "ms": {
+      "n": 90,
+      "p50": 6.395373999999947,
+      "p95": 13.355233550000035,
+      "max": 19.414958000000297
+    },
+    "nodes": {
+      "n": 90,
+      "p50": 44,
+      "p95": 65,
+      "max": 67
+    }
+  },
   "search_ms": {
     "n": 50,
-    "p50": 126.30659899999989,
-    "p95": 153.78771755000028,
-    "max": 160.57899499999985
+    "p50": 102.57753649999995,
+    "p95": 122.71287215000036,
+    "max": 131.41499000000022
   }
 }

@@ -31,6 +31,20 @@ for (const n of nodes) {
   graphMs.push(performance.now() - t0);
   sizes.push(g.nodes.length);
 }
+// Worst case (post-hoc): the 30 hubs with the most edges, generic values included (the analyst can show them).
+// The random sample above is dominated by small neighbourhoods (median 3 nodes).
+const heavy = await sql<{ type: string; id: number }[]>`
+  select dst_type as type, dst_id::int as id from edges
+  group by dst_type, dst_id order by count(*) desc, dst_type, dst_id limit 30`;
+const heavyMs: number[] = [];
+const heavySizes: number[] = [];
+for (let rep = 0; rep < 3; rep++)
+  for (const h of heavy) {
+    const t0 = performance.now();
+    const g = await neighborhood(sql, h, { includeGeneric: true });
+    heavyMs.push(performance.now() - t0);
+    heavySizes.push(g.nodes.length);
+  }
 const queries = [
   "census",
   "water quality",
@@ -60,15 +74,21 @@ const detail = {
   environment: "local PostgreSQL 16, 4 vCPU sandbox; times include query + result assembly",
   neighborhood_ms: r(graphMs),
   neighborhood_nodes: r(sizes),
+  largest_hubs: {
+    method: "post-hoc: the 30 hubs with the most edges, generic values shown, 3 runs each",
+    ms: r(heavyMs),
+    nodes: r(heavySizes),
+  },
   search_ms: r(searchMs),
 };
 writeResult("perf", detail, {
   "perf.neighborhood_p95_ms": detail.neighborhood_ms.p95,
   "perf.search_p95_ms": detail.search_ms.p95,
+  "perf.largest_hubs_p95_ms": detail.largest_hubs.ms.p95,
 });
 writeMarkdown(
   "perf",
-  `# Performance\n\nNeighbourhood (n=${graphMs.length}): p50 ${detail.neighborhood_ms.p50.toFixed(0)} ms, p95 ${detail.neighborhood_ms.p95.toFixed(0)} ms; median ${detail.neighborhood_nodes.p50} nodes.\nSearch (n=${searchMs.length}): p50 ${detail.search_ms.p50.toFixed(0)} ms, p95 ${detail.search_ms.p95.toFixed(0)} ms.\n`,
+  `# Performance\n\nNeighbourhood (n=${graphMs.length}): p50 ${detail.neighborhood_ms.p50.toFixed(0)} ms, p95 ${detail.neighborhood_ms.p95.toFixed(0)} ms; median ${detail.neighborhood_nodes.p50} nodes.\nLargest hubs (post-hoc, n=${heavyMs.length}): p50 ${detail.largest_hubs.ms.p50.toFixed(0)} ms, p95 ${detail.largest_hubs.ms.p95.toFixed(0)} ms; median ${detail.largest_hubs.nodes.p50} nodes, max ${detail.largest_hubs.nodes.max}.\nSearch (n=${searchMs.length}): p50 ${detail.search_ms.p50.toFixed(0)} ms, p95 ${detail.search_ms.p95.toFixed(0)} ms.\n`,
 );
 console.log(JSON.stringify(detail));
 await closeSql();

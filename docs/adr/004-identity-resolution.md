@@ -15,5 +15,7 @@
 **v2 (after error analysis of v1).** v1 merged logins with conflicting initials (davisb ~ wdavis). Following the
 skill ("state facts your code already knows"; "arithmetic … belongs in code"), v2 adds code-parsed name facts to
 the state, decides initial conflicts in code, and asks a companion Noul "are both values individual people?".
-v2 was developed on a *new* held-out sample of 100 pairs (84% → 96% accuracy) and evaluated once on the test sample
-(76.8% → 92.9%, McNemar p = 0.0009). v1 remains reported as the pre-registered result.
+v2 was developed on a *new* development sample of 100 pairs, disjoint from the test sample (84% → 96% accuracy), and
+then scored once on the test sample (76.8% → 92.9%, McNemar p = 0.0009 against v1). v1's errors on that test sample
+motivated v2, so v2's test result is optimistic, and 92.9% equals always answering "different" (7 of 99 pairs are
+the same person). v1 remains reported as the pre-registered result.

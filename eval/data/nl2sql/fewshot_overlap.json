@@ -1,0 +1,20 @@
+{
+  "$comment": "NL-to-SQL test questions that closely match a few-shot example in the SQL prompt (FEW_SHOT, packages/ai/src/nl2sql/schemaCard.ts; example numbers are 1-based). Found by a blind AI grading pass on 4 Dec 2026, after the results existed, and checked against the examples. The examples (a06c2c3, 29 Nov 00:14) were committed before the questions (4a7eaa1, 04:36) and before any result (84c4f34), so this is not tuning on test failures, but these questions do not test generalisation. 'broader' adds questions that share an example's view and filter shape, as a sensitivity check.",
+  "overlap": [
+    { "id": "E10", "example": 6, "kind": "verbatim" },
+    { "id": "M05", "example": 4, "kind": "near-copy" },
+    { "id": "E04", "example": 8, "kind": "near-copy (Canon to Nikon)" },
+    { "id": "E01", "example": 1, "kind": "same pattern (count by file type)" },
+    { "id": "E09", "example": 1, "kind": "same pattern (count by file type)" },
+    { "id": "M01", "example": 3, "kind": "same pattern (software for PDFs, most common first)" },
+    { "id": "M06", "example": 5, "kind": "same pattern (non-generic people by file count)" },
+    { "id": "H01", "example": 2, "kind": "same pattern (files of a person under any name variant)" }
+  ],
+  "broader": [
+    { "id": "E03", "example": 1, "kind": "count with one filter" },
+    { "id": "E05", "example": 1, "kind": "count by file type plus a page filter" },
+    { "id": "M10", "example": 3, "kind": "PDFs filtered by software" },
+    { "id": "H02", "example": 2, "kind": "name variants of an identity" },
+    { "id": "H10", "example": 2, "kind": "files of a person under any name variant" }
+  ]
+}

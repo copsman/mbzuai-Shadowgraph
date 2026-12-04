@@ -51,5 +51,21 @@
       "lo": 0.6397666856325173,
       "hi": 0.9650232506629428
     }
+  },
+  "weighted": {
+    "method": "post-hoc: per-rule rates weighted by each rule's share of the non-generic edges; 95% interval: Wilson at the Kish effective sample size",
+    "population": {
+      "authored_by": 5745,
+      "captured_with": 152,
+      "created_near": 333,
+      "created_with": 4741,
+      "duplicate_of": 19,
+      "last_modified_by": 2204
+    },
+    "population_total": 13194,
+    "p": 0.8553758774384628,
+    "lo": 0.7610446962161006,
+    "hi": 0.9165516225145691,
+    "nEff": 78.51062512201953
   }
 }

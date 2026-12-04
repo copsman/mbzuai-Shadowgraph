@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import fc from "fast-check";
 import { mulberry32, titleWords, type CandidateFile } from "@sg/core";
 import {
+  subsetCorrect,
   ADDED_WORDS,
   correctAnswer,
   discordant,
@@ -129,5 +130,23 @@ describe("simulated-user answer scoring", () => {
       ]),
     ).toBe(true);
     expect(correctAnswer("gave up", [["493"]])).toBe(false);
+  });
+});
+
+describe("subsetCorrect", () => {
+  const qs = [
+    { id: "E01", correct: true },
+    { id: "E02", correct: false },
+    { id: "M05", correct: true },
+    { id: "H01", correct: true },
+  ];
+  it("scores the questions inside and outside a set", () => {
+    const ids = new Set(["E01", "M05"]);
+    expect(subsetCorrect(qs, ids, "in")).toEqual({ k: 2, n: 2, p: 1 });
+    expect(subsetCorrect(qs, ids, "out")).toEqual({ k: 1, n: 2, p: 0.5 });
+  });
+  it("treats an empty set as 'nothing inside, everything outside'", () => {
+    expect(subsetCorrect(qs, new Set(), "out")).toEqual({ k: 3, n: 4, p: 0.75 });
+    expect(subsetCorrect(qs, new Set(), "in")).toEqual({ k: 0, n: 0, p: 0 });
   });
 });
