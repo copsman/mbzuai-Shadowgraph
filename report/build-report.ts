@@ -100,10 +100,20 @@ function pngSize(file: string): { w: number; h: number } {
   return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
 }
 
-function block(b: Block): (Paragraph | Table)[] {
+/**
+ * One content block. A paragraph right after a table gets 6 pt before it instead of an empty spacer paragraph:
+ * the brief forbids extra blank lines, and text touching the table's border reads as a layout error.
+ */
+function block(b: Block, afterTable = false): (Paragraph | Table)[] {
   switch (b.kind) {
     case "p":
-      return [new Paragraph({ ...body, children: runs(b.runs) })];
+      return [
+        new Paragraph({
+          ...body,
+          spacing: { ...body.spacing, before: afterTable ? 120 : 0 },
+          children: runs(b.runs),
+        }),
+      ];
     case "h2":
       return [heading(b.text, 2)];
     case "bullets":
@@ -167,7 +177,6 @@ function block(b: Block): (Paragraph | Table)[] {
             ...b.rows.map((r) => new TableRow({ cantSplit: true, children: r.map((c, i) => cell(c, i, false)) })),
           ],
         }),
-        new Paragraph({ spacing: { before: 0, after: 60, line: 240, lineRule: LineRuleType.AUTO }, children: [] }),
       ];
     }
   }
@@ -188,9 +197,10 @@ function render(doc: ReportDoc): Document {
     heading("Abstract", 1),
     ...doc.abstract.map((p) => new Paragraph({ ...body, children: runs(p) })),
   ];
-  for (const s of doc.sections) children.push(heading(s.title, 1), ...s.blocks.flatMap(block));
+  const blocks = (bs: Block[]) => bs.flatMap((b, i) => block(b, bs[i - 1]?.kind === "table"));
+  for (const s of doc.sections) children.push(heading(s.title, 1), ...blocks(s.blocks));
   // the appendices start on a new page; a break on the heading itself never leaves an empty page behind
-  doc.appendices.forEach((s, i) => children.push(heading(s.title, 1, i === 0), ...s.blocks.flatMap(block)));
+  doc.appendices.forEach((s, i) => children.push(heading(s.title, 1, i === 0), ...blocks(s.blocks)));
   return new Document({
     creator: doc.members,
     title: doc.title,

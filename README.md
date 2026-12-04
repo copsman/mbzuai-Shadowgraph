@@ -201,7 +201,7 @@ pnpm eval:gate                                # regression gate used in CI
 | Leak trace C, reported only | 82% (title-only baseline 86%, p = 0.63) | — | — |
 | Grounding of graph explanations: first run → fixed checker → fresh sample | 93.3% → 100% → **90.0%** | ≥ 95% | **not met** |
 | Grounding of case summaries: first run → fixed checker (test sample) → fresh sample | 10% → **94.0%** → 96.0% | ≥ 95% | **not met** (test sample) |
-| Accessibility (axe): serious or critical violations | 0 on 17 pages, light and dark | 0 | met |
+| Accessibility (axe): serious or critical violations | 0 on 18 pages, light and dark | 0 | met |
 
 The first grounding run exposed two checker defects (version strings, one-decimal percentages), which are fixed
 with tests. The remaining failures are derived counts and changed quotation marks, with no invented names or facts.

@@ -42,6 +42,21 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
   v1.2, and new screenshots (Overview, link-analysis workspace, leak trace, file page).
 
 ### Fixed
+- **Report and documentation accuracy (blind-grader findings).**
+  - **Identity results:** the report states the class balance (7 of 99 test pairs are "same", so always answering
+    "different" also scores 92.9%) and gives F1 (0.67 for v2 against 0.56 for the rule baseline). It no longer
+    claims every test sample was used once: the identity sample scored v1 and v2. It notes the post-hoc checker fix
+    behind the 100% grounding rates, and that AI raters preferred the template explanations (24 to 0).
+  - **Conclusion:** it drops a calibration claim the results contradict, and qualifies label-based numbers by
+    their label source.
+  - **Graph libraries:** Sigma.js draws the workspace; Cytoscape.js still draws each page's small graph.
+  - **§4:** it points to the README and lists the `.env` and read-only-password steps.
+  - **Tables:** no empty paragraphs after them; the paragraph that follows gets 6 pt instead.
+  - **Figure 1:** shows the interfaces and which parts call each model service.
+  - **`.env.example`:** the real auth modes (`password`/`none` with `AUTH_SECRET`/`AUTH_USERS`; the unsupported
+    Supabase mode is gone), empty API keys and `AI_CACHE_MODE=replay`, so a copied `.env` works without keys.
+  - **`docs/architecture.md`:** current routes, both graph libraries, ADR-010, and the label change.
+  - **README:** 18 accessibility pages.
 - **`pnpm repo:merge-ready` missed merge conflicts.** It printed READY for #71, whose checks were green but whose
   CHANGELOG conflicted with a PR merged just before. It now also requires the PR to be open and conflict-free, and
   waits while GitHub is still computing mergeability. Regression tests in `scripts/repo/merge-ready.test.ts`.

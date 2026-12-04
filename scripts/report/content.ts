@@ -58,6 +58,10 @@ export interface ReportData {
   identity: Record<"jev" | "jev-v2" | "gpt" | "gpt-large" | "baseline", { accuracy: number; f1: number; ece: number }>;
   identityMcnemar: { jev_vs_baseline: number; jev_v2_vs_baseline: number };
   samples: { identity: number; category: number };
+  /** identity test pairs that are the same person (the rest are different people) */
+  identitySame: number;
+  /** AI raters' preference between GPT edge explanations and the template */
+  explanationPreference: { llm: number; template: number; tie: number };
   category: Record<"jev" | "gpt" | "gpt-large" | "baseline", { accuracy: number; macro_f1: number; ece: number }>;
   nl2sql: {
     n: number;
@@ -165,6 +169,12 @@ export function provenance(d: ReportData): {
   };
 }
 
+/** A few words on where the labels come from, for the abstract and the conclusion. */
+export function labelNote(d: ReportData): string {
+  const p = provenance(d);
+  return p.verified ? "author-verified labels" : p.checked ? "AI labels with a blind author spot-check" : "AI-consensus labels";
+}
+
 /** Real participants in the user study (0 when none took part). */
 const participants = (d: ReportData) => d.study?.participants ?? 0;
 
@@ -232,7 +242,7 @@ export function abstractResults(d: ReportData): string {
   const decisionText = clauses.length
     ? ` ${clauses.join(", and ")}.`
     : " The identity and category decisions met their accuracy targets and beat rule baselines.";
-  const head = `Against criteria committed before any evaluation, ${list(reached)} met their targets${missed.length ? `, while ${list(missed)} did not` : ""}.`;
+  const head = `Against criteria committed before any evaluation (on ${labelNote(d)}), ${list(reached)} met their targets${missed.length ? `, while ${list(missed)} did not` : ""}.`;
   return head + decisionText.replace(/^ (\w)/, (_, c: string) => ` ${c.toUpperCase()}`);
 }
 
@@ -248,7 +258,9 @@ export function identityComparison(d: ReportData): string {
       ? `Identity v1 (${pct(v1.accuracy)}) beat the rule baseline (${pct(base.accuracy)}; McNemar p = ${p1.toFixed(3)}).`
       : `Identity v1 (${pct(v1.accuracy)}) did not beat a careful rule baseline (${pct(base.accuracy)}; McNemar p = ${p1.toFixed(3)}); error analysis showed it merging names with conflicting initials.`;
   const rel = v2.accuracy > base.accuracy ? (p2 < 0.05 ? "significantly above" : "level with") : v2.accuracy < base.accuracy ? "below" : "equal to";
-  return `${v1Text} Version 2, developed on a separate sample, reached ${pct(v2.accuracy)} on the test sample, ${rel} the baseline (p = ${p2.toFixed(2)}), with better calibration (ECE ${v2.ece.toFixed(2)} vs ${v1.ece.toFixed(2)}).`;
+  const n = d.samples.identity;
+  const same = d.identitySame;
+  return `${v1Text} Version 2, developed on a separate sample, reached ${pct(v2.accuracy)} on the test sample, ${rel} the baseline (p = ${p2.toFixed(2)}). Only ${same} of ${n} test pairs are the same person, so always answering “different” would also score ${pct((n - same) / n)}; on F1 for “same”, v2 reached ${v2.f1.toFixed(2)} against ${base.f1.toFixed(2)} for the baseline.`;
 }
 
 // ---------- the report ----------
@@ -270,7 +282,7 @@ export function buildReport(d: ReportData): ReportDoc {
   const abstract: Inline[][] = [
     [
       "Analysts who receive large unindexed file collections must find out who produced the files and which belong together. Shadowgraph answers this from metadata alone. A batch worker extracts metadata from ",
-      `${int(d.extraction.files)} Govdocs1 files, links each file to the people, software and devices it names, stores the fields behind every link, and resolves name variants into identities with calibrated TypeSafe Jev judgments and constrained clustering. A web application offers search, a link-analysis workspace, four guided investigations (such as tracing a leaked document) and plain-English questions answered by read-only SQL behind five safety layers. Every model call is recorded and replayed, so CI reproduces all results without API keys. ${abstractResults(d)} Section 3 also reports post-hoc benchmarks of the new features${participants(d) > 0 ? ` and a small user study (n = ${participants(d)})` : "; usefulness was assessed with AI personas only"}.`,
+      `${int(d.extraction.files)} Govdocs1 files, links each file, with its evidence, to the people, software and devices it names, and resolves name variants into identities with TypeSafe Jev and constrained clustering. A web application offers search, a link-analysis workspace, four guided investigations (such as tracing a leaked document) and plain-English questions answered by read-only SQL behind five safety layers. Every model call is recorded and replayed, so CI reproduces all results without API keys. ${abstractResults(d)} Section 3 also reports post-hoc benchmarks of the new features${participants(d) > 0 ? ` and a small user study (n = ${participants(d)})` : "; usefulness was assessed with AI personas only"}.`,
     ],
   ];
 
@@ -280,7 +292,7 @@ export function buildReport(d: ReportData): ReportDoc {
       {
         kind: "p",
         runs: [
-          "Investigators, auditors and records managers often receive large file collections with no index of how the files relate. File metadata (author, last editor, organization, software, creation time, camera) reveals connections without opening any content: one person behind two unrelated reports, files produced in one work session, a leaked copy that matches an internal original. Commercial forensic suites are closed and open tools such as Autopsy are desktop tools built around disk images; neither resolves identities such as “jsmith”, “J. Smith” and “John Smith” or explains each link. Shadowgraph is an open, web-based tool for this workflow. Its value is speed and verifiability: every link states the fields that created it, so findings are leads to check, not opaque scores.",
+          "Investigators, auditors and records managers often receive large file collections with no index of how the files relate. File metadata (author, editor, organization, software, times, camera) reveals connections without opening any content, such as one person behind two unrelated reports or a leaked copy of an internal original. Commercial forensic suites are closed, and Autopsy is a desktop tool built around disk images; neither resolves identities such as “jsmith” and “John Smith” or explains each link. Shadowgraph is an open, web-based tool for this workflow. Its value is speed and verifiability: every link states the fields that created it, so findings are leads to check, not opaque scores.",
         ],
       },
       {
@@ -310,7 +322,7 @@ export function buildReport(d: ReportData): ReportDoc {
         runs: [
           "Shadowgraph is one TypeScript monorepo. ",
           { code: "packages/core" },
-          " holds pure, tested logic (link rules, identity clustering, flags, scenario scoring, statistics); ",
+          " holds pure, tested logic (link rules, clustering, flags, scoring, statistics); ",
           { code: "packages/db" },
           " holds the SQL migrations and parameterized queries; ",
           { code: "packages/ai" },
@@ -324,7 +336,7 @@ export function buildReport(d: ReportData): ReportDoc {
       {
         kind: "figure",
         path: "report/figures/architecture-compact.png",
-        widthCm: 14,
+        widthCm: 13,
         caption:
           "Figure 1. Architecture: the worker builds the graph in PostgreSQL; the web application reads it through parameterized queries (questions through a read-only role); all model calls pass through the record/replay cache.",
       },
@@ -332,21 +344,21 @@ export function buildReport(d: ReportData): ReportDoc {
         kind: "p",
         runs: [
           { b: "Design decisions" },
-          ` (ten ADRs). Files link to person, software and device hubs rather than to each other: ${int(d.ablation.stored)} stored edges instead of ${int(d.ablation.allPairs)} file pairs (${(d.ablation.allPairs / d.ablation.stored).toFixed(0)}× fewer), while two-hop traversal still finds every shared value. Every edge stores the fields that created it; generic values such as “Administrator” (${pct(d.ablation.genericShare)} of edges) are hidden by default. Judgments come from the model, decisions from code: Jev answers typed questions with calibrated probabilities, and code applies thresholds, truth tables and cannot-link clustering. Questions pass five layers: a Jev intent screen, SQL generation from a schema card, an AST allowlist validator, a read-only role in a read-only three-second transaction, and a summary checked against the rows; the SQL and rows are always shown. The workspace (Sigma.js, WebGL) adds evidence paths, Louvain groups, bridge scores and an AI explanation checked against the visible facts. Investigations score leads by noisy-OR evidence combination, so added evidence never lowers a score; dropped files are read in the browser only.`,
+          ` (ten ADRs). Files link to person, software and device hubs rather than to each other: ${int(d.ablation.stored)} stored edges instead of ${int(d.ablation.allPairs)} file pairs (${(d.ablation.allPairs / d.ablation.stored).toFixed(0)}× fewer), while two-hop traversal still finds every shared value. Every edge stores the fields that created it; generic values such as “Administrator” (${pct(d.ablation.genericShare)} of edges) are hidden by default. Jev answers typed questions with probabilities; code applies thresholds, truth tables and cannot-link clustering. Questions pass five layers: a Jev intent screen, SQL generation from a schema card, an AST allowlist validator, a read-only role in a read-only three-second transaction, and a summary checked against the rows; the SQL and rows are always shown. The workspace (Sigma.js, WebGL) adds evidence paths, Louvain groups, bridge scores and an AI explanation checked against the visible facts. Investigations score leads by noisy-OR evidence combination, so added evidence never lowers a score.`,
         ],
       },
       {
         kind: "p",
         runs: [
           { b: "Changes from the proposal. " },
-          "Email headers, the optional extension, moved to the roadmap (issue #40), so the title names files only. Sigma.js replaced Cytoscape.js for larger graphs. Consistency flags became deterministic rules, which are exact and testable. Identity v1 missed its target, so v2 was developed on a separate sample. Following the proposal feedback, NL-to-SQL gained its safety layers and its own evaluation. The operator interface, link-analysis workspace, investigations with saved cases and an identity review queue were added." + studyChange(d),
+          `Email headers (the optional extension) moved to the roadmap (#40). Sigma.js draws the large workspace graphs; Cytoscape.js still draws the small graph on each page. Labels came from two AI annotators${provenance(d).checked ? " with a blind author spot-check" : provenance(d).verified ? ", verified by the author" : ""} rather than by hand. Consistency flags became deterministic rules. Identity v1 missed its target, so v2 was developed on a separate sample. Following the proposal feedback, NL-to-SQL gained its safety layers and its own evaluation. The operator interface, link-analysis workspace, investigations with saved cases and an identity review queue were added.` + studyChange(d),
         ],
       },
       {
         kind: "p",
         runs: [
           { b: "Development process. " },
-          "The software was built with an AI coding agent (Claude Code) under guardrails: AGENTS.md and project skills, one pull request per feature, tests required for every change (enforced in CI), merges only when CI and the deployment succeed, and a production check after each merge (Appendix E).",
+          "Built with an AI coding agent (Claude Code) under enforced guardrails: tests required on every change, one pull request per feature, merges only after CI and the deployment pass (Appendix E).",
         ],
       },
     ],
@@ -385,14 +397,14 @@ export function buildReport(d: ReportData): ReportDoc {
         kind: "p",
         runs: [
           { b: "Testing. " },
-          `${int(totalTests)} automated tests run on every change: ${d.tests.unit} unit and property tests (Vitest, fast-check), ${d.tests.web} component tests, ${d.tests.integration} integration tests against PostgreSQL 16 and ${d.tests.e2e} Playwright end-to-end tests, including axe scans of ${d.tests.a11yPages} pages in light and dark themes. Line coverage of the core and AI packages is ${pct(d.coverage)}. CI rebuilds the graph from the committed metadata, replays every evaluation without API keys, fails on any metric regression, and only then builds the application and runs the end-to-end tests.`,
+          `${int(totalTests)} automated tests run on every change: ${d.tests.unit} unit and property tests (Vitest, fast-check), ${d.tests.web} component tests, ${d.tests.integration} integration tests against PostgreSQL 16 and ${d.tests.e2e} Playwright end-to-end tests, including axe scans of ${d.tests.a11yPages} pages in light and dark themes. Line coverage of the core and AI packages is ${pct(d.coverage)}. CI rebuilds the graph from the committed metadata, replays every evaluation without API keys and fails on any metric regression before it builds the application.`,
         ],
       },
       {
         kind: "p",
         runs: [
           { b: "Evaluation method. " },
-          `Success criteria were committed before any evaluation ran. Samples use fixed seeds; labels were ${prov.phrase}. Proportions carry Wilson 95% intervals, paired comparisons use exact McNemar tests, and all tuning used separate development samples, so each test sample was used once.`,
+          `Success criteria were committed before any evaluation ran. Samples use fixed seeds; labels were ${prov.phrase}. Proportions carry Wilson 95% intervals, paired comparisons use exact McNemar tests, and tuning used separate development samples; the identity test sample was scored twice, for v1 and for v2, which was designed after v1's errors there.`,
         ],
       },
       {
@@ -406,14 +418,14 @@ export function buildReport(d: ReportData): ReportDoc {
         kind: "p",
         runs: [
           { b: "Comparisons. " },
-          `${identityComparison(d)} Categories from metadata alone reach only ${pct(Math.min(d.category.jev.accuracy, d.category.gpt.accuracy, d.category.baseline.accuracy), 0)}–${pct(Math.max(d.category.jev.accuracy, d.category["gpt-large"].accuracy, d.category.baseline.accuracy), 0)} for every system, as web pages and text files carry little metadata. Few-shot prompting raised question accuracy from ${pct(d.nl2sql.configs["zero-shot"]!.accuracy, 0)} to ${pct(d.nl2sql.configs["few-shot"]!.accuracy, 0)}; the validator blocked ${d.nl2sql.layers.validator_blocked}/${d.nl2sql.layers.n} malicious statements and the read-only role alone refused ${d.nl2sql.layers.db_refused_without_validator}/${d.nl2sql.layers.n}, so the layers are independent. Jev took ${ms(d.latency["identity (jev-v2)"]!.p50_ms)} per decision against ${ms(d.latency["identity (gpt)"]!.p50_ms)} for GPT, at about 1/${Math.round(d.costPer1k.gpt / d.costPer1k.jev)} of the cost.`,
+          `${identityComparison(d)} Categories reach only ${pct(Math.min(d.category.jev.accuracy, d.category.gpt.accuracy, d.category.baseline.accuracy), 0)}–${pct(Math.max(d.category.jev.accuracy, d.category["gpt-large"].accuracy, d.category.baseline.accuracy), 0)} for every system, as web pages and text files carry little metadata. Few-shot prompting raised question accuracy from ${pct(d.nl2sql.configs["zero-shot"]!.accuracy, 0)} to ${pct(d.nl2sql.configs["few-shot"]!.accuracy, 0)}; the validator blocked ${d.nl2sql.layers.validator_blocked}/${d.nl2sql.layers.n} malicious statements and the read-only role alone refused ${d.nl2sql.layers.db_refused_without_validator}/${d.nl2sql.layers.n}, so the layers are independent. AI raters preferred the template to GPT's edge explanations (${d.explanationPreference.template} to ${d.explanationPreference.llm}, ${d.explanationPreference.tie} ties), so the template is the default. Latency and cost are in Table A4.`,
         ],
       },
       {
         kind: "p",
         runs: [
           { b: "New features (post-hoc). " },
-          "Criteria for the investigations and graph AI were committed before their first run but after the proposal, so Table 2 reports them as post-hoc; leak tracing is tested on synthetic leaked copies at three difficulty levels. The first grounding run exposed two checker defects (fixed); the remaining failures are derived counts and changed quotation marks, never invented names, and the application then falls back to a template.",
+          "Criteria for the investigations and graph AI were committed before their first run but after the proposal, so Table 2 reports them as post-hoc; leak tracing is tested on synthetic leaked copies at three difficulty levels. The first grounding run exposed two checker defects; fixing them post hoc also raised the Table 1 summary and explanation rates to 100%. The remaining failures are derived counts and changed quotation marks, never invented names, and the application then falls back to a template.",
         ],
       },
       {
@@ -428,7 +440,7 @@ export function buildReport(d: ReportData): ReportDoc {
         kind: "p",
         runs: [
           { b: "Simulated users (agent personas, not human data). " },
-          `In the head-to-head tasks of rounds 1–2, personas were faster with the spreadsheet (median ${sheetS} s against ${sgS} s) and in round 1 more often fully correct (${pct(r1.spreadsheet.fully_correct, 0)} against ${pct(r1.shadowgraph.fully_correct, 0)}); an agent reads a whole sheet at once, so this says little about people. Later rounds found hidden work sessions and an unlabelled search box; after the fixes, fresh personas used the author wizard ${w4 ? `${w4.used_feature_action}/${w4.personas}` : "—"} times instead of ${w3 ? `${w3.used_feature_action}/${w3.personas}` : "—"} (median ${w3 ? int(w3.median_seconds) : "—"} s → ${w4 ? int(w4.median_seconds) : "—"} s).`,
+          `In the head-to-head tasks of rounds 1–2, personas were faster with the spreadsheet (median ${sheetS} s against ${sgS} s) and in round 1 more often fully correct (${pct(r1.spreadsheet.fully_correct, 0)} against ${pct(r1.shadowgraph.fully_correct, 0)}); an agent reads a whole sheet at once, so this says little about people. Rounds 3–4 found an unlabelled search box; after the fix, personas used the author wizard ${w4 ? `${w4.used_feature_action}/${w4.personas}` : "—"} times instead of ${w3 ? `${w3.used_feature_action}/${w3.personas}` : "—"} (Appendix D).`,
         ],
       },
     ],
@@ -454,15 +466,14 @@ export function buildReport(d: ReportData): ReportDoc {
       {
         kind: "p",
         runs: [
-          "Setup needs Node.js 22 and PostgreSQL 16 but no API key (model calls replay from the cache):",
+          "Setup needs Node.js 22 and PostgreSQL 16 but no API key (the template replays recorded model calls); full commands, configuration and data access are in the README:",
         ],
       },
       {
         kind: "code",
         lines: [
-          "corepack enable && pnpm install --frozen-lockfile",
-          "docker compose up -d && pnpm db:migrate",
-          "export AI_CACHE_MODE=replay   # no API keys needed",
+          "cp .env.example .env && corepack enable && pnpm install --frozen-lockfile",
+          "docker compose up -d && pnpm db:migrate && pnpm sg db:readonly-password",
           "pnpm sg load && pnpm sg link && pnpm sg identities && pnpm sg categorize",
           "pnpm build && pnpm start      # http://localhost:3000",
           "pnpm eval:all && pnpm eval:gate   # reproduce all results",
@@ -471,7 +482,7 @@ export function buildReport(d: ReportData): ReportDoc {
       {
         kind: "p",
         runs: [
-          "Main workflow: Overview → Search or Ctrl/⌘+K → a file or person with its evidence → link analysis (expand, paths, AI explanation) or an investigation such as a leak trace → a saved case and printable report. Ask answers plain-English questions and shows its SQL.",
+          "Main workflow: Overview → Search or Ctrl/⌘+K → a file or person with its evidence → link analysis or an investigation (e.g. a leak trace) → a saved case with a printable report. Ask shows its SQL and rows.",
         ],
       },
     ],
@@ -483,7 +494,7 @@ export function buildReport(d: ReportData): ReportDoc {
       {
         kind: "p",
         runs: [
-          `File metadata alone supports useful, verifiable analysis: ${pct(n("links.valid_rate"))} of sampled links are valid, the author suggestions ${met(d, "attribution.code.beats_baseline_top1") ? "beat" : "do not clearly beat"} a frequency baseline, and leaked-copy tracing ${d.leak.A.source_top5.p === 1 && d.leak.B.source_top5.p === 1 ? "ranks the source among the top five leads in every synthetic case at the two main difficulty levels" : `ranks the source among the top five leads in ${pct(d.leak.A.source_top5.p, 0)} and ${pct(d.leak.B.source_top5.p, 0)} of the synthetic cases at the two main difficulty levels`}, each lead with its evidence. Plain-English questions reached ${pct(n("nl2sql.execution_accuracy"))} execution accuracy, and ${d.nl2sql.adversarial.neutralized} of ${d.nl2sql.adversarial.n} attacks were neutralized. ${m["identity.jev.beats_baseline"] && m["category.jev.beats_baseline"] ? "The AI decision model beat the rule baselines on identity and categories, and its calibrated judgments combine well with explicit rules in code." : "The AI decision model did not beat strong rule baselines on every task; its value lies in calibrated judgments that code combines with explicit rules."} Pre-registration, keyless replay and grounding checks kept claims checkable and caught the coding agent's own mistakes. Next steps are email headers, privately hosted models and a larger user study.`,
+          `File metadata alone supports useful, verifiable analysis: ${pct(n("links.valid_rate"))} of sampled links are valid (${labelNote(d)}), the author suggestions ${met(d, "attribution.code.beats_baseline_top1") ? "beat" : "do not clearly beat"} a frequency baseline, and leaked-copy tracing ${d.leak.A.source_top5.p === 1 && d.leak.B.source_top5.p === 1 ? "ranks the source in the top five in every synthetic case at the two main levels" : `ranks the source among the top five leads in ${pct(d.leak.A.source_top5.p, 0)} and ${pct(d.leak.B.source_top5.p, 0)} of the synthetic cases at the two main difficulty levels`}, each lead with its evidence. Plain-English questions reached ${pct(n("nl2sql.execution_accuracy"))} execution accuracy, and ${d.nl2sql.adversarial.neutralized} of ${d.nl2sql.adversarial.n} attacks were neutralized. ${m["identity.jev.beats_baseline"] && m["category.jev.beats_baseline"] ? "The AI decision model beat the rule baselines on identity and categories, and its calibrated judgments combine well with explicit rules in code." : "The AI decision model did not beat strong rule baselines on accuracy; here it supplies typed judgments that code combines with explicit rules."} Pre-registration, keyless replay and grounding checks kept claims checkable and caught the coding agent's own mistakes. Next steps are email headers, privately hosted models and a larger user study.`,
         ],
       },
     ],

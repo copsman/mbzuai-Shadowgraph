@@ -189,7 +189,9 @@ describe("user study", () => {
 describe("deliverables", () => {
   it("never contains a login without --submission", () => {
     const t = text(base());
-    expect(t).not.toMatch(/password/i);
+    // the setup commands may name the read-only role's password command, but no login is ever printed
+    expect(t).not.toMatch(/Grader login: user/);
+    expect(t).not.toMatch(/, password \S/);
     expect(t).toContain("Grader login: given in the submitted PDF only, never in the repository");
   });
 
@@ -244,5 +246,42 @@ describe("met", () => {
     expect(met(d({ a: 600 }, { a: { max: 500, source: "t" } }), "a")).toBe(false);
     expect(met(d({ a: true }, { a: { equals: true, source: "t" } }), "a")).toBe(true);
     expect(met(d({}, { a: { min: 0.8, source: "t" } }), "a")).toBeNull();
+  });
+});
+
+describe("evaluation framing (blind-grader findings)", () => {
+  const t = () => text(base());
+
+  it("states the identity class balance and leads with F1", () => {
+    expect(t()).toContain(
+      "Only 7 of 99 test pairs are the same person, so always answering “different” would also score 92.9%; on F1 for “same”, v2 reached 0.67 against 0.56 for the baseline.",
+    );
+  });
+
+  it("does not claim each test sample was used once, and says how the identity sample was reused", () => {
+    expect(t()).not.toContain("each test sample was used once");
+    expect(t()).toContain("the identity test sample was scored twice, for v1 and for v2, which was designed after v1's errors there");
+  });
+
+  it("reports the post-hoc checker fix and the template preference", () => {
+    expect(t()).toContain("fixing them post hoc also raised the Table 1 summary and explanation rates to 100%");
+    expect(t()).toContain("AI raters preferred the template to GPT's edge explanations (24 to 0, 4 ties)");
+  });
+
+  it("makes no calibration claim the results contradict, and qualifies label-based numbers", () => {
+    expect(t()).not.toContain("value lies in calibrated judgments");
+    expect(t()).toMatch(/Against criteria committed before any evaluation \(on AI-consensus labels\)/);
+    expect(t()).toMatch(/of sampled links are valid \(AI-consensus labels\)/);
+  });
+
+  it("describes the graph libraries accurately", () => {
+    expect(t()).not.toContain("Sigma.js replaced Cytoscape.js");
+    expect(t()).toContain("Cytoscape.js still draws the small graph on each page");
+  });
+
+  it("points to the README and lists every setup step", () => {
+    expect(t()).toContain("full commands, configuration and data access are in the README");
+    expect(t()).toContain("cp .env.example .env && corepack enable && pnpm install --frozen-lockfile");
+    expect(t()).toContain("docker compose up -d && pnpm db:migrate && pnpm sg db:readonly-password");
   });
 });
