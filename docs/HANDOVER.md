@@ -99,7 +99,7 @@ Decisions and their reasons: `docs/adr/001–010`. Diagram: `docs/diagrams/`. De
 |---|---|
 | Local `.env` (git-ignored) | `DATABASE_URL`, `DATABASE_URL_READONLY`, `SG_READONLY_PASSWORD`, `AI_CACHE_MODE`, `JEV_API_KEY`, `OPENAI_API_KEY`, `AUTH_*` |
 | `.data/secrets.env` (git-ignored, generated) | `SG_APP_PASSWORD`, `SG_READONLY_PASSWORD`, `AUTH_SECRET`, grader/study login passwords, `LOAD_TOKEN` |
-| Vercel project env | `DATABASE_URL`, `DATABASE_URL_READONLY`, `AUTH_MODE`, `AUTH_SECRET`, `AUTH_USERS`, `OPENAI_API_KEY`, `OPENAI_MODEL`, `JEV_API_KEY`, `JEV_MODEL` |
+| Vercel project env | `DATABASE_URL`, `DATABASE_URL_READONLY`, `AUTH_MODE`, `AUTH_SECRET`, `AUTH_USERS`, `OPENAI_API_KEY`, `OPENAI_MODEL`, `JEV_API_KEY`, `JEV_MODEL`; optional, not secret: `EDGE_EXPLANATIONS` (unset = template) |
 | Agent environment (cloud) | `JEV_API_KEY`, `OPENAI_API_KEY` |
 
 Grader credentials are given in the final report (§4), not in the repository.
@@ -166,7 +166,8 @@ Grader credentials are given in the final report (§4), not in the repository.
   1. labels: `python3 eval/scripts/import_author_check.py path/to/author_check.xlsx`;
   2. study: export `study_events` and `sus_responses` (codes P1…, never P90 or above) from Supabase to
      `eval/data/study/{events,sus}.json`, then `pnpm eval:study`;
-  3. `AI_CACHE_MODE=replay pnpm eval:all --skip-perf && pnpm eval:gate`, explaining every metric change;
+  3. `AI_CACHE_MODE=replay pnpm eval:all --skip-perf && pnpm eval:gate --base origin/main`, declaring every drop in
+     `eval/results/metric-changes.json` and explaining every metric change;
   4. `pnpm report:collect` (test counts) and `pnpm report:check`. If page 4 overflows, cut words in `content.ts`,
      never the type size, margins or spacing;
   5. a patch release (v1.3.1), then the submission copy below with its tag.
@@ -197,7 +198,12 @@ Grader credentials are given in the final report (§4), not in the repository.
 | e2e "Timed out waiting … from config.webServer" | The sandbox's local PostgreSQL stopped (worker restart) | `pg_isready -h /tmp -p 54329`; restart the cluster, then re-run |
 | Replay results differ between machines | text collation and unordered rows | C.UTF-8 database locale everywhere; canonical row sort before summaries |
 | `CacheMissError` in CI | prompt, model or input changed | re-record with `AI_CACHE_MODE=auto` and keys; commit the cache |
-| e2e Ask test fails in CI with a 502 (replay miss) | the NL-to-SQL or screen prompt, a model or the question changed | with both keys: `pkill -f next-server; rm -r tests/e2e/cache; NODE_USE_ENV_PROXY=1 AI_CACHE_MODE=auto AI_WEB_CACHE_DIR=$PWD/tests/e2e/cache pnpm e2e -g "US-8\|US-9"`; commit `tests/e2e/cache` |
+| e2e Ask test fails in CI with a 503 "not in the recorded demo set" (replay miss) | the NL-to-SQL, summary or screen prompt, a model, a suggested question or the graph's rows changed (the summary's key includes the rows) | against a graph rebuilt from committed data (step 3 of §3), with both keys: `pkill -f next-server; rm -r tests/e2e/cache; NODE_USE_ENV_PROXY=1 AI_CACHE_MODE=auto AI_WEB_CACHE_DIR=$PWD/tests/e2e/cache pnpm e2e -g "US-8\|US-9"`; commit `tests/e2e/cache` and update the README's list of replayable questions |
+| Ask answers "not in the recorded demo set" on a local server | no `OPENAI_API_KEY`, so the server replays `AI_WEB_CACHE_DIR` and the question was never recorded | ask one of the questions listed in the README (*Ask without API keys*), or set the keys |
+| A local or preview server asks for a login that used to be off, or nobody can sign in | login fails closed: only `AUTH_MODE=none` turns it off; an unset or misspelled value keeps it on (the server logs `[auth] …` warnings, also for an empty `AUTH_USERS`) | set `AUTH_MODE=none` for local use; on Vercel previews set `AUTH_USERS` and `AUTH_SECRET` like production |
+| An API answers 500 `{ "error": …, "request_id": … }` | an unexpected exception in a route handler (`withErrors`) | find the `request_id` in the server logs (`get_runtime_logs` on Vercel): the entry has the error, method and path |
+| Link explanations stopped coming from GPT | after v1.3.0 the template is the default even with `OPENAI_API_KEY` set; stored GPT sentences are rewritten by the template when next requested | set `EDGE_EXPLANATIONS=llm` to opt back in |
+| A pull request lowered metrics and the regression gate still passed | the gate compared `metrics.json` with `git show HEAD:…`, which on a PR is the PR itself | the gate takes `--base` (CI: the PR's target commit, or the commit before a push to main; `fetch-depth: 0`); an intended drop is declared in `eval/results/metric-changes.json` (skill `run-evaluations`) |
 | Live model calls hang in the sandbox | Node `fetch` ignores the proxy | `NODE_USE_ENV_PROXY=1` |
 | UI change not visible after rebuild | old `next-server` still running | `pkill -f next-server` before `next start` |
 | Local Postgres gone after a container restart | sandbox restarts kill background processes | restart the cluster (`pg_ctl -D <dir> start`); check with `pg_isready -p 54329` |

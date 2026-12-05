@@ -20,8 +20,16 @@ interface Connection {
  * last editor is the author under another spelling, the link pipeline stores no separate edge, so the editor links
  * to the author's page.
  */
+/** The metadata values that can become links. */
+interface LinkableFields {
+  author?: string | null;
+  last_modified_by?: string | null;
+  camera_make?: string | null;
+  camera_model?: string | null;
+}
+
 export function metadataLinks(
-  file: Record<string, unknown>,
+  file: LinkableFields,
   connections: Connection[],
 ): Partial<Record<string, string>> {
   const out: Partial<Record<string, string>> = {};

@@ -1,6 +1,10 @@
+import { mkdirSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
-import { askSetup, webAiOptions } from "@/lib/aiOptions";
+import { describe, expect, it, vi } from "vitest";
+import { askSetup, repoRoot, webAiOptions } from "@/lib/aiOptions";
+
+const ROOT = path.resolve(__dirname, "../../..");
 
 describe("webAiOptions (record/replay in the web server)", () => {
   it("calls the models live with no disk cache by default", () => {
@@ -18,6 +22,21 @@ describe("webAiOptions (record/replay in the web server)", () => {
     expect(webAiOptions({ AI_WEB_CACHE_DIR: dir, AI_CACHE_MODE: "auto" }).mode).toBe("auto");
     expect(webAiOptions({ AI_WEB_CACHE_DIR: dir, AI_CACHE_MODE: "live" }).mode).toBe("live");
     expect(webAiOptions({ AI_WEB_CACHE_DIR: dir, AI_CACHE_MODE: "bogus" }).mode).toBe("replay");
+  });
+
+  it("resolves a relative cache directory against the repository root, not apps/web (regression)", () => {
+    // `pnpm start` runs Next inside apps/web; the documented AI_WEB_CACHE_DIR=tests/e2e/cache missed every question
+    vi.spyOn(process, "cwd").mockReturnValue(path.join(ROOT, "apps/web"));
+    expect(webAiOptions({ AI_WEB_CACHE_DIR: "tests/e2e/cache" }).cacheDir).toBe(
+      path.join(ROOT, "tests/e2e/cache"),
+    );
+  });
+
+  it("keeps an absolute cache directory as it is", () => {
+    expect(webAiOptions({ AI_WEB_CACHE_DIR: "/srv/cache" }, path.join(ROOT, "apps/web"))).toEqual({
+      cacheDir: "/srv/cache",
+      mode: "replay",
+    });
   });
 
   it("never uses a disk cache when hosted on Vercel", () => {
@@ -53,5 +72,19 @@ describe("askSetup", () => {
       available: false,
       screen: false,
     });
+  });
+});
+
+describe("repoRoot", () => {
+  it("finds the folder with pnpm-workspace.yaml from the repository or any folder inside it", () => {
+    expect(repoRoot(ROOT)).toBe(ROOT);
+    expect(repoRoot(path.join(ROOT, "apps/web"))).toBe(ROOT);
+    expect(repoRoot(path.join(ROOT, "apps/web/src/lib"))).toBe(ROOT);
+  });
+
+  it("falls back to the starting folder outside a workspace", () => {
+    const dir = path.join(mkdtempSync(path.join(tmpdir(), "sg-root-")), "a/b");
+    mkdirSync(dir, { recursive: true });
+    expect(repoRoot(dir)).toBe(dir);
   });
 });

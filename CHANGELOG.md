@@ -3,17 +3,6 @@
 All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
-### Changed
-- **Evaluation labels are author-verified** (#45). The author verified the AI pre-annotations of the link, name-pair
-  and category samples item by item (`eval/data/verified/*.xlsx` → `import_verified.py` → `eval/data/gold/`): 5 of
-  the 381 agreed labels changed (name pairs 2, files 3, links 0) and all 19 disagreements were decided, so the samples
-  are back at their pre-registered sizes. Re-run in replay; the 22 Jev/GPT calls for the returned disagreements were
-  recorded once and committed. Metric changes: link validity 88.7% → 88.0% (weighted 85.5% → 84.9%), identity v1
-  76.8% → 76.0%, identity v2 92.9% → 92.0% (baseline 91.0%), category accuracy 71.4% → 71.0%. No target changes
-  status. The blind spot-check done first matched the AI consensus on 28 of 30 agreed items (93.3%).
-- **NL-to-SQL gold verified.** The author confirmed 29 of the 30 gold queries and corrected H10 (it ignored the author
-  role); `eval-nl2sql.ts` applies `eval/data/gold/nl2sql_gold.json`. The corrected query returns the same rows, so
-  no NL-to-SQL result changes.
 ### Added
 - **User study with 4 real participants** (#46): Shadowgraph 92% fully correct (mean F1 0.99, SUS 91.9) against 58%
   (F1 0.61, SUS 13.1) with a spreadsheet; participants gave up on 4 of 12 spreadsheet tasks and none with
@@ -28,7 +17,55 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
   lines and decides which secrets the PDF check may allow; `access.test.ts` covers both. The public build only says
   where the credentials are.
 - `report/figures/render.mjs` renders the report figures at device scale 3.
-### Fixed (report and docs, from the v1.3.0 blind grading)
+### Changed
+- **Evaluation labels are author-verified** (#45). The author verified the AI pre-annotations of the link, name-pair
+  and category samples item by item (`eval/data/verified/*.xlsx` → `import_verified.py` → `eval/data/gold/`): 5 of
+  the 381 agreed labels changed (name pairs 2, files 3, links 0) and all 19 disagreements were decided, so the samples
+  are back at their pre-registered sizes. Re-run in replay; the 22 Jev/GPT calls for the returned disagreements were
+  recorded once and committed. Metric changes: link validity 88.7% → 88.0% (weighted 85.5% → 84.9%), identity v1
+  76.8% → 76.0%, identity v2 92.9% → 92.0% (baseline 91.0%), category accuracy 71.4% → 71.0%. No target changes
+  status. The blind spot-check done first matched the AI consensus on 28 of 30 agreed items (93.3%).
+- **NL-to-SQL gold verified.** The author confirmed 29 of the 30 gold queries and corrected H10 (it ignored the author
+  role); `eval-nl2sql.ts` applies `eval/data/gold/nl2sql_gold.json`. The corrected query returns the same rows, so
+  no NL-to-SQL result changes.
+- **Edge explanations use the template by default**, as the design decided (AI raters preferred it). GPT writes
+  them only with `EDGE_EXPLANATIONS=llm` and `OPENAI_API_KEY`. A stored explanation of the other kind is not shown
+  and is rewritten in the configured mode when next requested (`edge-explanations.test.ts`).
+- One `NodeKey` zod schema in `@sg/core` (with `parseNodeKey`) validates graph node keys in every graph route and
+  in `@sg/db`'s graph queries.
+- The web server takes its model configuration from `loadAiConfig`, like the worker and the evaluations.
+- `AskResponse` is derived from `@sg/ai`'s `AskResult` (type-only import; a test keeps server packages out of client
+  components).
+- Removed the unused `withCorrelation` logger helper.
+- Integration tests for `neighborhood()` (generic hubs, the per-hub cap, identity starts) and `fileDetail`.
+### Fixed
+- **Login fails closed.** Only `AUTH_MODE=none` turns login off; an unset, empty or misspelled value used to turn
+  it off and now keeps it on. The server logs a warning once for an unknown `AUTH_MODE`, an `AUTH_USERS` without a
+  `user:password` entry and an `AUTH_SECRET` shorter than 32 characters (`session.test.ts`, including the
+  middleware).
+- **Route errors answer JSON.** Every API route handler is wrapped in `withErrors`: an unexpected exception (for
+  example the database being down) is logged with the request id, method and path, and the client gets a 500
+  `{ error, request_id }` instead of an HTML error page (`with-errors.test.ts`).
+- **Ask without API keys.**
+  - A relative `AI_WEB_CACHE_DIR` is resolved against the repository root, so `pnpm start` (which runs in
+    `apps/web`) finds `tests/e2e/cache`.
+  - The five suggested questions on the Ask page are recorded there, through the app's own code path, and listed in
+    the README; an e2e test clicks each one.
+  - A question that is not recorded answers 503 `code: "not_recorded"` with "not in the recorded demo set…" instead
+    of a generic 502.
+- **"Explaining…" no longer sticks.** When an edge explanation request fails, the button is freed and an alert says
+  so, on the page graphs and in the link-analysis details panel (`page-graph.test.tsx`, `graph-panels.test.tsx`).
+- **"Who wrote this?" saves its case when the AI summary fails**: it falls back to the template summary, as the
+  other investigations do (`scenarios-api.test.ts`).
+- **Worker numeric options are validated.** `--concurrency`, `--window` and `--seed` reject `abc`, `0` or `-1`
+  with a clear message instead of passing `NaN` or `0` to the stage (`options.test.ts`).
+- **The regression gate compares with the base commit.** On a pull request it compared `metrics.json` with the
+  PR's own HEAD, so a PR that lowered and committed metrics passed. `pnpm eval:gate --base <ref>` now compares with
+  the PR's target commit (CI: the base SHA, or the commit before a push to main; checkout with full history). Every
+  gated metric must stay at or above the base, and a drop passes only when `eval/results/metric-changes.json`
+  declares it with the exact old and new values and a reason (`eval/scripts/regression.test.ts`).
+- **Typed file page.** `fileDetail` returns typed rows (`FileDetailRow`, numeric `id` and `size_bytes`, flags in
+  rule order), so the file page no longer casts every field.
 - Figure 1 shows the system at run time with one arrow convention and the database role of each path (owner,
   `sg_app`, `sg_readonly`).
 - The report states the held-out NL-to-SQL result in the abstract, the category comparison (macro-F1 and

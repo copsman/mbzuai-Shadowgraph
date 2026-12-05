@@ -7,6 +7,7 @@ import { InsightsPanel, fileKeysFromRows } from "@/components/graph/InsightsPane
 import { PathPanel } from "@/components/graph/PathPanel";
 import { ReviewQueue } from "@/components/ReviewQueue";
 import { defaultFilters, type WNode } from "@/lib/graph/analysis";
+import { EXPLAIN_FAILED } from "@/lib/useEdgeExplanation";
 
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
@@ -151,6 +152,60 @@ describe("DetailsPanel", () => {
       "Both name Smith as author.",
     );
     expect(fetchMock).toHaveBeenLastCalledWith("/api/edges/11?explain=1");
+  });
+  it("frees the Explain button and shows an error when the request fails (regression)", async () => {
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        json({
+          id: 11,
+          evidence: { fields: [{ field: "author", value: "Smith" }] },
+          explanation: null,
+          explanation_source: null,
+        }),
+      )
+      .mockRejectedValueOnce(new TypeError("Failed to fetch"))
+      .mockResolvedValueOnce(json({ error: "rate limited" }, 429))
+      .mockResolvedValueOnce(
+        json({
+          id: 11,
+          evidence: { fields: [] },
+          explanation: 'Report lists "Smith" as its author.',
+          explanation_source: "template",
+        }),
+      );
+    const user = userEvent.setup();
+    render(
+      <DetailsPanel
+        node={null}
+        edge={{
+          id: "e11",
+          source: "file:1",
+          target: "person:5",
+          rule: "authored_by",
+          generic: false,
+          edge_id: 11,
+        }}
+        edgeEnds={[node("file:1", "Report"), node("person:5", "Smith")]}
+        onExpand={vi.fn()}
+        onHide={vi.fn()}
+        onPin={vi.fn()}
+        onPathFrom={vi.fn()}
+        onPathTo={vi.fn()}
+      />,
+    );
+    const button = screen.getByRole("button", { name: /Explain in plain English/ });
+    await waitFor(() => expect(button).toBeEnabled()); // enabled once the evidence has loaded
+    await user.click(button);
+    expect(await screen.findByRole("alert")).toHaveTextContent(EXPLAIN_FAILED);
+    expect(button).toBeEnabled();
+    await user.click(button);
+    expect(await screen.findByRole("alert")).toHaveTextContent(EXPLAIN_FAILED);
+    expect(button).toBeEnabled();
+    await user.click(button);
+    expect(await screen.findByTestId("explanation")).toHaveTextContent(
+      "(written from the evidence fields by a fixed template)",
+    );
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
   it("explains what to do when nothing is selected", () => {
     render(

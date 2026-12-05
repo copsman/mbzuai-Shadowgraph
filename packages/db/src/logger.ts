@@ -8,8 +8,3 @@ export const logger = pino({
 });
 
 export type Logger = typeof logger;
-
-/** Child logger carrying a correlation id (pipeline run id or request id). */
-export function withCorrelation(id: string | number, extra: Record<string, unknown> = {}): Logger {
-  return logger.child({ cid: String(id), ...extra });
-}

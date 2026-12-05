@@ -15,7 +15,8 @@ description: Run, add or report Shadowgraph evaluations (extraction, links, iden
 
 ```bash
 AI_CACHE_MODE=replay pnpm eval:all --skip-perf   # everything except timing, no API keys
-pnpm eval:gate                                   # fails on regression vs committed metrics.json
+pnpm eval:gate --base origin/main                # fails if a metric dropped below its value on main
+pnpm eval:gate                                   # the same against HEAD (your uncommitted results)
 pnpm eval:targets                                # pre-registered threshold attainment → eval/results/targets.md
 pnpm eval:<name>                                 # one evaluation (see package.json)
 ```
@@ -25,6 +26,28 @@ Some evaluations stay outside `eval:all`:
 - `eval-latency.ts`: live cost and latency; needs keys and cannot be replayed by design.
 - `eval:study`: real participants only.
 - `eval:simulated`: agent personas.
+
+## Regression gate
+
+- `eval/scripts/gate.ts` reads `eval/results/metrics.json` and compares it with the same file at a **base**
+  commit; the decision is the pure, unit-tested `regressionGate` in `eval/scripts/regression.ts`.
+- **Base:** `--base <ref>`, default `HEAD`. CI passes the pull request's target commit
+  (`github.event.pull_request.base.sha`), the previous commit of a push to main (`github.event.before`), or the fork
+  point from main for other pushes; the checkout uses `fetch-depth: 0`. An unknown base fails the gate.
+  (Up to v1.3.0 the gate compared with `HEAD`, which on a pull request is the PR itself, so committed drops passed.)
+- **Rule:** every gated metric must be at least its base value (no tolerance: replay is byte-identical), booleans
+  that were true stay true, no metric disappears, `nl2sql.writes_executed` is 0 and every adversarial prompt is
+  neutralized. Timings (`perf.*`, `*files_per_second`) and `design.*` are not gated.
+- **An intended drop** (for example, gold labels verified by a person) is declared in the same PR, in
+  `eval/results/metric-changes.json`:
+
+  ```json
+  { "links.valid_rate": { "from": 0.8866, "to": 0.85, "reason": "gold labels verified by the author (#45)" } }
+  ```
+
+  The entry allows exactly that change: `from` must equal the base value and `to` the new one, and `reason` is
+  required. Say the same in the PR body and the release notes. Entries that no longer match a drop are only
+  reported.
 
 ## Adding an evaluation (e.g. a new feature benchmark)
 

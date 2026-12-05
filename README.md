@@ -107,8 +107,9 @@ All settings are environment variables (template: [`.env.example`](.env.example)
 | `AI_CACHE_MODE` | `replay` (no API calls; cache only), `auto` (cache, else call and record), `live` |
 | `JEV_API_KEY`, `JEV_MODEL` | TypeSafe Jev (`jev-1.14.0`) — optional |
 | `OPENAI_API_KEY`, `OPENAI_MODEL` | OpenAI (`gpt-5.4-mini-2026-03-17`) — optional; not needed to reproduce any result. The web app calls the models live, so **Ask needs this key** (`JEV_API_KEY` adds its question screen), unless `AI_WEB_CACHE_DIR` points it at recorded calls. Without keys, every other page works: explanations and summaries use their templates, and lead ranking uses the evidence score only |
-| `AI_WEB_CACHE_DIR` | local only (ignored on Vercel): the web server replays model calls from this cache in `AI_CACHE_MODE` (default `replay`). The keyless e2e run sets it to `tests/e2e/cache` |
-| `AUTH_MODE`, `AUTH_SECRET`, `AUTH_USERS` | `password` enables login (`user:pass,user2:pass2`); `none` for local use |
+| `AI_WEB_CACHE_DIR` | local only (ignored on Vercel): the web server replays model calls from this cache in `AI_CACHE_MODE` (default `replay`). A relative path is relative to the repository root, so `AI_WEB_CACHE_DIR=tests/e2e/cache` works with `pnpm start` and `pnpm dev`. The keyless e2e run uses `tests/e2e/cache`; see [Ask without API keys](#ask-without-api-keys) |
+| `AUTH_MODE`, `AUTH_SECRET`, `AUTH_USERS` | login is on unless `AUTH_MODE=none` (local use only): an unset, empty or misspelled value keeps it on and logs a warning. `AUTH_USERS` lists `user:pass,user2:pass2`; `AUTH_SECRET` signs sessions (32+ characters) |
+| `EDGE_EXPLANATIONS` | `template` (default): a link's plain-English explanation comes from a fixed template over its evidence fields. `llm` asks OpenAI instead (needs `OPENAI_API_KEY`; checked against the evidence, template on failure). Stored explanations of the other kind are rewritten when next requested |
 | `LOG_LEVEL` | pino log level (`info` default) |
 
 ## Usage
@@ -141,7 +142,8 @@ Main workflow:
    - let AI explain the view or rank people for a question.
    
    Click any link to see the fields behind it, and an optional plain-English explanation.
-5. **Ask** a question in plain English (the SQL and the records are always shown).
+5. **Ask** a question in plain English (the SQL and the records are always shown). Without API keys, see
+   [Ask without API keys](#ask-without-api-keys).
 6. **Investigations** (`/investigations`, also on the Overview) are guided playbooks:
    - **Trace a leaked document:** pick a file or drop one. A dropped file is read in your browser and never
      uploaded.
@@ -156,6 +158,30 @@ The interface has light, dark and system themes and works at phone width; **Help
 **People → Review uncertain merges** lets an analyst accept or reject merges the model was unsure about; the next
 `pnpm sg identities` run follows those decisions.
 `/study` is the facilitator page for the user study ([protocol](docs/user-study-protocol.md)).
+
+#### Ask without API keys
+
+Ask needs `OPENAI_API_KEY` (and `JEV_API_KEY` for its question screen). Without keys, a local server can replay the
+calls recorded in `tests/e2e/cache`:
+
+```bash
+AI_WEB_CACHE_DIR=tests/e2e/cache pnpm start   # AI_CACHE_MODE defaults to replay
+```
+
+These questions replay (the five suggestions on the Ask page, plus two the e2e tests use):
+
+- How many PDF files were created in 2004?
+- Which files did people named Peterson write?
+- Which software was used most often to make PowerPoint files?
+- Show files that are exact duplicates of another file.
+- Which files have a modification date before their creation date?
+- How many PowerPoint files have more than 50 slides?
+- drop the files table *(refused by the question screen)*
+
+The summary's cache key includes the returned rows, so the replay needs the graph rebuilt from the committed data
+(step 1). Any other question answers *"This question is not in the recorded demo set…"* (HTTP 503,
+`code: "not_recorded"`). To add one, ask it with the keys and `AI_CACHE_MODE=auto` and commit the new lines in
+`tests/e2e/cache`.
 
 ### 3. Re-extract from raw Govdocs1 files (optional, ≈6 GB download)
 
@@ -180,19 +206,20 @@ pnpm build && pnpm e2e    # Playwright + axe against the production build (needs
 ```
 
 The integration tests leave the `sg_readonly` password as they found it. Without keys, the e2e run replays the model
-calls recorded for its Ask questions (`tests/e2e/cache`), so Ask is tested in CI too; with `OPENAI_API_KEY` those
-tests call the models live.
+calls recorded for its Ask questions (`tests/e2e/cache`, listed under [Ask without API keys](#ask-without-api-keys)), so
+Ask is tested in CI too; with `OPENAI_API_KEY` those tests call the models live.
 
 GitHub Actions runs lint, format, typecheck, coverage, integration tests, a dependency audit, rebuilds the full
-graph from committed data, **replays every evaluation without API keys** and fails on any regression
-(`.github/workflows/ci.yml`).
+graph from committed data, **replays every evaluation without API keys** and fails when a metric drops below its
+value on the base commit (the pull request's target branch) unless `eval/results/metric-changes.json` declares the
+change (`.github/workflows/ci.yml`).
 
 ## Evaluation
 
 ```bash
 AI_CACHE_MODE=replay pnpm eval:all            # reproduces eval/results/* from eval/cache (no keys)
 pnpm eval:targets                             # attainment of the pre-registered thresholds → eval/results/targets.md
-pnpm eval:gate                                # regression gate used in CI
+pnpm eval:gate --base origin/main            # regression gate used in CI: no metric below the base commit's
 pnpm eval:simulated                           # simulated-user (AI persona) rounds → eval/results/simulated_users*.md
 python3 eval/scripts/agreement.py             # inter-annotator agreement (Cohen's κ) → eval/results/annotation_agreement.json
 ```

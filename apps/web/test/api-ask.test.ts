@@ -2,7 +2,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const ask = vi.fn();
 const logAsk = vi.fn();
-vi.mock("@sg/ai", () => ({ ask: (...a: unknown[]) => ask(...a) }));
+vi.mock("@sg/ai", async () => ({
+  ask: (...a: unknown[]) => ask(...a),
+  CacheMissError: (await import("@sg/ai/cache")).CacheMissError,
+}));
 vi.mock("@sg/db", () => ({
   logAsk: (...a: unknown[]) => logAsk(...a),
   readonlyExecutor: () => "ro",
@@ -17,7 +20,9 @@ vi.mock("@/lib/server", () => ({
   }),
 }));
 
+import { CacheMissError } from "@sg/ai/cache";
 import { POST } from "@/app/api/ask/route";
+import { ASK_NOT_RECORDED } from "@/lib/aiOptions";
 
 const KEYS = ["OPENAI_API_KEY", "JEV_API_KEY", "AI_WEB_CACHE_DIR", "AI_CACHE_MODE", "VERCEL"];
 const saved = Object.fromEntries(KEYS.map((k) => [k, process.env[k]]));
@@ -75,6 +80,24 @@ describe("POST /api/ask", () => {
     process.env.OPENAI_API_KEY = "k";
     expect((await post("hi")).status).toBe(400);
     expect(ask).not.toHaveBeenCalled();
+  });
+
+  it("says when a keyless question is not in the recorded demo set (replay cache miss)", async () => {
+    process.env.AI_WEB_CACHE_DIR = "tests/e2e/cache";
+    ask.mockRejectedValue(new CacheMissError("0".repeat(64), "openai-nl2sql"));
+    const res = await post("How many spreadsheets mention budgets?");
+    expect(res.status).toBe(503);
+    const body = await res.json();
+    expect(body).toEqual({ error: ASK_NOT_RECORDED, code: "not_recorded" });
+    expect(body.error).toMatch(/not in the recorded demo set/);
+    expect(body.error).toMatch(/OPENAI_API_KEY/);
+    expect(logAsk).toHaveBeenCalledWith(
+      "sql",
+      expect.objectContaining({
+        outcome: "error",
+        error: expect.stringMatching(/replay cache miss/),
+      }),
+    );
   });
 
   it("logs a failure and hides it behind a 502", async () => {

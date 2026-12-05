@@ -1,18 +1,16 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { mapPool, rankLeads, type LeadCandidate } from "@sg/core";
+import { DrawnNodeKey, mapPool, rankLeads, type LeadCandidate } from "@sg/core";
 import type { JevContent } from "@sg/ai";
 import { subgraph } from "@sg/db";
 import { ai } from "@/lib/ai";
 import { db, rateLimit, requestContext } from "@/lib/server";
+import { withErrors } from "@/lib/withErrors";
 
 export const dynamic = "force-dynamic";
 const Body = z.object({
   question: z.string().trim().min(3).max(300),
-  nodes: z
-    .array(z.string().regex(/^(file|person|software|device):\d+$/))
-    .min(1)
-    .max(400),
+  nodes: z.array(DrawnNodeKey).min(1).max(400),
 });
 const ROLE: Record<string, string> = { authored_by: "author", last_modified_by: "last editor" };
 
@@ -20,7 +18,7 @@ const ROLE: Record<string, string> = { authored_by: "author", last_modified_by: 
  * Rank the people in view for a case question (US-18): Jev judges each candidate's metadata facts, code combines the
  * judgment with connectedness and amount of evidence (weights in @sg/core). Without Jev, code-only ranking.
  */
-export async function POST(req: Request) {
+export const POST = withErrors(async (req: Request) => {
   const { log, user } = await requestContext();
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "invalid request" }, { status: 400 });
@@ -74,4 +72,4 @@ export async function POST(req: Request) {
   );
   log.info({ candidates: candidates.length, source, ms: Date.now() - t0 }, "graph leads");
   return NextResponse.json({ source, leads: ranked.slice(0, 15) });
-}
+});

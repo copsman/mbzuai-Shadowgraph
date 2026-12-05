@@ -90,10 +90,55 @@ export async function collectionStats(sql: Sql) {
   return { ...r!, types, categories };
 }
 
+/** One file as the file page shows it: every column except the raw ExifTool record and the pipeline run. */
+export interface FileDetailRow {
+  id: number;
+  source_path: string;
+  file_name: string;
+  ext: string | null;
+  file_type: string | null;
+  mime_type: string | null;
+  size_bytes: number | null;
+  sha256: string;
+  title: string | null;
+  subject: string | null;
+  author: string | null;
+  last_modified_by: string | null;
+  company: string | null;
+  creator_tool: string | null;
+  producer: string | null;
+  software: string | null;
+  camera_make: string | null;
+  camera_model: string | null;
+  page_count: number | null;
+  revision: number | null;
+  word_count: number | null;
+  created_at: Date | null;
+  modified_at: Date | null;
+  extract_ok: boolean;
+  extract_error: string | null;
+  category: string | null;
+  category_confidence: number | null;
+  category_source: string | null;
+}
+
+export interface FileFlagRow {
+  rule: string;
+  detail: JsonObject;
+}
+
 export async function fileDetail(sql: Sql, id: number) {
-  const [file] = await sql`select * from files where id = ${id}`;
+  // bigint columns are cast so they arrive as numbers (postgres.js returns int8 as strings)
+  const [file] = await sql<FileDetailRow[]>`
+    select id::int, source_path, file_name, ext, file_type, mime_type, size_bytes::float8 as size_bytes, sha256,
+           title, subject, author, last_modified_by, company, creator_tool, producer, software, camera_make,
+           camera_model, page_count, revision, word_count, created_at, modified_at, extract_ok, extract_error,
+           category, category_confidence, category_source
+    from files where id = ${id}`;
   if (!file) return null;
-  const flags = await sql`select rule, detail from flags where file_id = ${id}`;
+  const flags = await sql<
+    FileFlagRow[]
+  >`select rule, detail from flags where file_id = ${id} order by rule`;
   const connections = await sql<
     {
       id: number;
