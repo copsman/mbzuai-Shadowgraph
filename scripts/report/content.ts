@@ -293,6 +293,17 @@ export function credentials(d: ReportData): Inline[][] {
 }
 
 /** Appendix G, in the submission build only: what the credentials give, how to use them, and when they expire. */
+/** The dedicated pooler is IPv6-only: say so, and give the shared pooler's lines (IPv4) when they were configured. */
+function ipv4Note(a: NonNullable<ReportData["access"]>): Block[] {
+  if (!a.dedicated) return [];
+  const lead = "The database host above is the project's dedicated pooler, which Supabase serves over IPv6 only.";
+  if (!a.ipv4Env.length) return [{ kind: "p", runs: [`${lead} The computer therefore needs an IPv6 connection.`] }];
+  return [
+    { kind: "p", runs: [`${lead} On a network without IPv6, use these two lines instead (the shared pooler, over IPv4):`] },
+    { kind: "code", lines: a.ipv4Env.map((e) => `${e.name}=${e.value}`) },
+  ];
+}
+
 export function accessAppendix(d: ReportData): Section | null {
   const a = d.access;
   if (!a || !d.grader) return null;
@@ -325,6 +336,7 @@ export function accessAppendix(d: ReportData): Section | null {
         ],
       },
       { kind: "code", lines: a.env.map((e) => `${e.name}=${e.value}`) },
+      ...ipv4Note(a),
       {
         kind: "p",
         runs: [
