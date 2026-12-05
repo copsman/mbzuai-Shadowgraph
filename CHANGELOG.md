@@ -3,6 +3,24 @@
 All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
+### Changed
+- **Evaluation labels are author-verified** (#45). The author verified the AI pre-annotations of the link, name-pair
+  and category samples item by item (`eval/data/verified/*.xlsx` → `import_verified.py` → `eval/data/gold/`): 5 of
+  the 381 agreed labels changed (name pairs 2, files 3, links 0) and all 19 disagreements were decided, so the samples
+  are back at their pre-registered sizes. Re-run in replay; the 22 Jev/GPT calls for the returned disagreements were
+  recorded once and committed. Metric changes: link validity 88.7% → 88.0% (weighted 85.5% → 84.9%), identity v1
+  76.8% → 76.0%, identity v2 92.9% → 92.0% (baseline 91.0%), category accuracy 71.4% → 71.0%. No target changes
+  status. The blind spot-check done first matched the AI consensus on 28 of 30 agreed items (93.3%).
+- **NL-to-SQL gold verified.** The author confirmed 29 of the 30 gold queries and corrected H10 (it ignored the author
+  role); `eval-nl2sql.ts` applies `eval/data/gold/nl2sql_gold.json`. The corrected query returns the same rows, so
+  no NL-to-SQL result changes.
+### Added
+- **User study with 4 real participants** (#46): Shadowgraph 92% fully correct (mean F1 0.99, SUS 91.9) against 58%
+  (F1 0.61, SUS 13.1) with a spreadsheet; participants gave up on 4 of 12 spreadsheet tasks and none with
+  Shadowgraph. Sessions exported read-only from production to `eval/data/study/`; `eval-study.ts` now counts
+  give-ups and runs in `eval:all`.
+- The report states the verification counts, the blind spot-check and the study results; the README, HANDOVER and
+  `docs/evaluation.md` describe the verified labels and the study.
 
 ## [1.3.0] — 2026-12-05
 ### Added

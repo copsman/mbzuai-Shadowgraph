@@ -1,0 +1,23 @@
+{
+  "name_pairs": {
+    "n": 100,
+    "author_changed_agreed_label": 2,
+    "agreed": 99,
+    "disagreements_resolved": 1,
+    "author_correction_rate": 0.020202020202020204
+  },
+  "files": {
+    "n": 200,
+    "author_changed_agreed_label": 3,
+    "agreed": 185,
+    "disagreements_resolved": 15,
+    "author_correction_rate": 0.016216216216216217
+  },
+  "links": {
+    "n": 100,
+    "author_changed_agreed_label": 0,
+    "agreed": 97,
+    "disagreements_resolved": 3,
+    "author_correction_rate": 0.0
+  }
+}

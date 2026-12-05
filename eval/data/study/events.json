@@ -1,0 +1,194 @@
+[
+  {
+    "participant_code": "P1",
+    "condition": "shadowgraph",
+    "task_id": "A1",
+    "started_at": "2026-12-05T21:06:28.628053Z",
+    "finished_at": "2026-12-05T21:07:05.938815Z",
+    "answer": "FOOD AND DRUG ADMINISTRATION,000258.rtf,004156.rtf,FEDERAL COMMUNICATIONS COMMISSION,006800.doc,011900.doc,018686.doc"
+  },
+  {
+    "participant_code": "P1",
+    "condition": "shadowgraph",
+    "task_id": "A2",
+    "started_at": "2026-12-05T21:07:13.336809Z",
+    "finished_at": "2026-12-05T21:08:09.103481Z",
+    "answer": "006024.ppt,007638.ppt,007657.ppt,015754.ppt"
+  },
+  {
+    "participant_code": "P1",
+    "condition": "shadowgraph",
+    "task_id": "A3",
+    "started_at": "2026-12-05T21:08:10.217452Z",
+    "finished_at": "2026-12-05T21:08:50.295180Z",
+    "answer": "006785.pdf"
+  },
+  {
+    "participant_code": "P1",
+    "condition": "spreadsheet",
+    "task_id": "B1",
+    "started_at": "2026-12-05T21:11:19.548292Z",
+    "finished_at": "2026-12-05T21:14:47.693949Z",
+    "answer": "004595.ppt,004591.ppt,004594.ppt,009940.xls,010467.ppt,019533.ppt"
+  },
+  {
+    "participant_code": "P1",
+    "condition": "spreadsheet",
+    "task_id": "B2",
+    "started_at": "2026-12-05T21:14:51.845694Z",
+    "finished_at": "2026-12-05T21:15:25.624327Z",
+    "answer": "i dont know"
+  },
+  {
+    "participant_code": "P1",
+    "condition": "spreadsheet",
+    "task_id": "B3",
+    "started_at": "2026-12-05T21:15:32.816448Z",
+    "finished_at": "2026-12-05T21:16:16.650416Z",
+    "answer": "003937.html"
+  },
+  {
+    "participant_code": "P2",
+    "condition": "spreadsheet",
+    "task_id": "A1",
+    "started_at": "2026-12-05T21:18:09.903436Z",
+    "finished_at": "2026-12-05T21:19:29.023240Z",
+    "answer": "000257.rtf,000258.rtf,004156.rtf,005313.doc,006800.doc,011900.doc,018686.doc"
+  },
+  {
+    "participant_code": "P2",
+    "condition": "spreadsheet",
+    "task_id": "A2",
+    "started_at": "2026-12-05T21:19:33.066974Z",
+    "finished_at": "2026-12-05T21:19:37.449204Z",
+    "answer": "i dont know"
+  },
+  {
+    "participant_code": "P2",
+    "condition": "spreadsheet",
+    "task_id": "A3",
+    "started_at": "2026-12-05T21:19:38.584332Z",
+    "finished_at": "2026-12-05T21:20:13.678319Z",
+    "answer": "006785.pdf"
+  },
+  {
+    "participant_code": "P2",
+    "condition": "shadowgraph",
+    "task_id": "B1",
+    "started_at": "2026-12-05T21:20:55.176577Z",
+    "finished_at": "2026-12-05T21:22:30.544388Z",
+    "answer": "004591.ppt,004594.ppt,004595.ppt,009940.xls,010467.ppt,019533.ppt,"
+  },
+  {
+    "participant_code": "P2",
+    "condition": "shadowgraph",
+    "task_id": "B2",
+    "started_at": "2026-12-05T21:22:35.756472Z",
+    "finished_at": "2026-12-05T21:23:35.704388Z",
+    "answer": "010276.xls,013356.xls,017615.xls"
+  },
+  {
+    "participant_code": "P2",
+    "condition": "shadowgraph",
+    "task_id": "B3",
+    "started_at": "2026-12-05T21:23:41.023945Z",
+    "finished_at": "2026-12-05T21:23:55.410352Z",
+    "answer": "003937.html"
+  },
+  {
+    "participant_code": "P3",
+    "condition": "shadowgraph",
+    "task_id": "B1",
+    "started_at": "2026-12-05T21:25:05.711983Z",
+    "finished_at": "2026-12-05T21:26:31.791472Z",
+    "answer": "004591.ppt,004594.ppt,004595.ppt,009940.xls,010467.ppt,019533.ppt,"
+  },
+  {
+    "participant_code": "P3",
+    "condition": "shadowgraph",
+    "task_id": "B2",
+    "started_at": "2026-12-05T21:27:26.108971Z",
+    "finished_at": "2026-12-05T21:27:52.740999Z",
+    "answer": "010276.xls,013356.xls,017615.xls"
+  },
+  {
+    "participant_code": "P3",
+    "condition": "shadowgraph",
+    "task_id": "B3",
+    "started_at": "2026-12-05T21:27:54.680867Z",
+    "finished_at": "2026-12-05T21:28:09.051702Z",
+    "answer": "003937.html"
+  },
+  {
+    "participant_code": "P3",
+    "condition": "spreadsheet",
+    "task_id": "A1",
+    "started_at": "2026-12-05T21:28:58.284894Z",
+    "finished_at": "2026-12-05T21:30:03.061629Z",
+    "answer": "000257.rtf,000258.rtf,004156.rtf,005313.doc,006800.doc,011900.doc,018686.doc"
+  },
+  {
+    "participant_code": "P3",
+    "condition": "spreadsheet",
+    "task_id": "A2",
+    "started_at": "2026-12-05T21:30:08.814417Z",
+    "finished_at": "2026-12-05T21:30:15.304398Z",
+    "answer": "I dont know."
+  },
+  {
+    "participant_code": "P3",
+    "condition": "spreadsheet",
+    "task_id": "A3",
+    "started_at": "2026-12-05T21:30:19.674631Z",
+    "finished_at": "2026-12-05T21:30:47.511042Z",
+    "answer": "006785.pdf"
+  },
+  {
+    "participant_code": "P4",
+    "condition": "spreadsheet",
+    "task_id": "B1",
+    "started_at": "2026-12-05T21:31:47.301187Z",
+    "finished_at": "2026-12-05T21:32:19.737918Z",
+    "answer": "004595.ppt"
+  },
+  {
+    "participant_code": "P4",
+    "condition": "spreadsheet",
+    "task_id": "B2",
+    "started_at": "2026-12-05T21:32:29.112568Z",
+    "finished_at": "2026-12-05T21:32:36.116031Z",
+    "answer": "I dont know."
+  },
+  {
+    "participant_code": "P4",
+    "condition": "spreadsheet",
+    "task_id": "B3",
+    "started_at": "2026-12-05T21:32:43.216684Z",
+    "finished_at": "2026-12-05T21:33:11.729887Z",
+    "answer": "003937.html"
+  },
+  {
+    "participant_code": "P4",
+    "condition": "shadowgraph",
+    "task_id": "A1",
+    "started_at": "2026-12-05T21:33:41.284769Z",
+    "finished_at": "2026-12-05T21:36:13.031238Z",
+    "answer": "000257.rtf,000258.rtf,004156.rtf,005313.doc,006800.doc,011900.doc,018686.doc"
+  },
+  {
+    "participant_code": "P4",
+    "condition": "shadowgraph",
+    "task_id": "A2",
+    "started_at": "2026-12-05T21:36:35.659892Z",
+    "finished_at": "2026-12-05T21:36:56.771490Z",
+    "answer": "006024.ppt,007638.ppt,007657.ppt,015754.ppt"
+  },
+  {
+    "participant_code": "P4",
+    "condition": "shadowgraph",
+    "task_id": "A3",
+    "started_at": "2026-12-05T21:37:09.671781Z",
+    "finished_at": "2026-12-05T21:37:11.135185Z",
+    "answer": "006785.pdf"
+  }
+]

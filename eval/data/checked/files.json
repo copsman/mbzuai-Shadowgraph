@@ -1,0 +1,127 @@
+[
+  {
+    "item_id": "FC003",
+    "label": "report",
+    "note": "Seminar session summary"
+  },
+  {
+    "item_id": "FC015",
+    "label": "report",
+    "note": "Program assessment detail page"
+  },
+  {
+    "item_id": "FC025",
+    "label": "other",
+    "note": "Web page listing publication citations"
+  },
+  {
+    "item_id": "FC044",
+    "label": "other",
+    "note": "Promotional web page"
+  },
+  {
+    "item_id": "FC050",
+    "label": "other",
+    "note": "Letter of comments to OSTP (correspondence)"
+  },
+  {
+    "item_id": "FC052",
+    "label": "other",
+    "note": "Staff profile web page"
+  },
+  {
+    "item_id": "FC061",
+    "label": "other",
+    "note": "Web page of statute with site navigation"
+  },
+  {
+    "item_id": "FC092",
+    "label": "other",
+    "note": "One-page list of accessory companies; could be 'report'"
+  },
+  {
+    "item_id": "FC102",
+    "label": "report",
+    "note": "CFR regulatory extract; could also be 'other'"
+  },
+  {
+    "item_id": "FC103",
+    "label": "other",
+    "note": "PHP malicious/obfuscated code"
+  },
+  {
+    "item_id": "FC117",
+    "label": "report",
+    "note": "Meeting transcript; metadata title (EMRISE) does not match the content"
+  },
+  {
+    "item_id": "FC127",
+    "label": "image",
+    "note": ""
+  },
+  {
+    "item_id": "FC134",
+    "label": "report",
+    "note": "Bulletin of human-rights campaigns; heavily OCR-garbled but document-like"
+  },
+  {
+    "item_id": "FC137",
+    "label": "dataset",
+    "note": "Gauge-station metadata page with measurement reference values"
+  },
+  {
+    "item_id": "FC138",
+    "label": "presentation",
+    "note": "PPT file; preview text is only embedded Photoshop image metadata"
+  },
+  {
+    "item_id": "FC139",
+    "label": "dataset",
+    "note": "PDS label for a Mars Global Surveyor image product (structured metadata)"
+  },
+  {
+    "item_id": "FC152",
+    "label": "other",
+    "note": "Web page / educational feature"
+  },
+  {
+    "item_id": "FC160",
+    "label": "dataset",
+    "note": "Package inventory list (structured records)"
+  },
+  {
+    "item_id": "FC162",
+    "label": "other",
+    "note": "Binary compressed archive, no readable content"
+  },
+  {
+    "item_id": "FC163",
+    "label": "dataset",
+    "note": "Excel workbook with tabular safety data"
+  },
+  {
+    "item_id": "FC175",
+    "label": "report",
+    "note": "Cruise summary information sheet"
+  },
+  {
+    "item_id": "FC182",
+    "label": "other",
+    "note": "Web page for a single publication"
+  },
+  {
+    "item_id": "FC184",
+    "label": "other",
+    "note": "Topic landing/navigation web page"
+  },
+  {
+    "item_id": "FC191",
+    "label": "report",
+    "note": "Journal abstract page (PNAS article record)"
+  },
+  {
+    "item_id": "FC197",
+    "label": "dataset",
+    "note": "BibTeX bibliography entries (structured records)"
+  }
+]

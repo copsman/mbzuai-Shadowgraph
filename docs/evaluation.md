@@ -4,31 +4,41 @@
 - **Pre-registration.** Success criteria were committed in `eval/thresholds.json` (commit `cfafadc`) before any evaluation ran.
 - **Blind, seeded samples.** Samples were drawn with fixed seeds before any model predicted on them (`sg sample`).
 - **Labels.** Two independent AI annotators (Claude agents; a different model family from Jev and GPT) pre-annotated
-  every item from [`labeling-guide.md`](labeling-guide.md), blind to all system outputs. Every result records its
-  label source, one of three:
+  every item from [`labeling-guide.md`](labeling-guide.md), blind to all system outputs. The author then checked
+  them. Every result records its label source, one of three:
+  - `author-verified`: the author went through every item in the verification sheets (`eval/labeling/*.xlsx` →
+    `eval/data/verified/` → `import_verified.py` → `eval/data/gold/`), confirming or changing each agreed label and
+    deciding every disagreement.
+  - `ai-consensus-author-checked`: only the blind spot-check (below) is applied: the author's label where the author
+    labelled an item, the AI consensus everywhere else.
   - `provisional-ai-consensus`: the items both annotators agree on; their disagreements are left out.
-  - `ai-consensus-author-checked`: the author's **blind spot-check** (below) is applied. The author's label is used
-    wherever the author labelled an item, and the AI consensus everywhere else.
-  - `author-verified`: the author checked every item (`eval/labeling/*.xlsx` → `eval/data/verified/` →
-    `import_verified.py`). This was planned, but not done for lack of time.
-- **Status at this commit:** every result's label source is `provisional-ai-consensus`. The spot-check below is
-  prepared (sample fixed, sheet ready), but no person has filled it in yet, so **no person has checked any label**.
-  `eval/results/author_check.md` appears only once the sheet is imported.
-- **Author spot-check (blind; prepared, not yet done).** The sample was fixed and committed before any author label:
+- **Status at this commit:** the link, name-pair and category samples behind the pre-registered results are
+  `author-verified`. The decided disagreements are back in, so the samples have their pre-registered sizes (100
+  links, 100 name pairs, 200 files).
+  - **Changes** (`eval/results/annotation_verification.json`): the author changed 5 of the 381 labels the
+    annotators agreed on (name pairs 2 of 99, files 3 of 185, links 0 of 97) and decided all 19 disagreements.
+  - **NL-to-SQL gold:** the author checked all 30 gold queries, confirmed 29 and corrected H10, which ignored the
+    author role (`eval/data/gold/nl2sql_gold.json`, `eval/results/nl2sql_gold_verification.json`). The corrected query
+    returns the same rows, so no result changes.
+  - **Still AI consensus:** the explanation ratings, the identity development sample and the fresh identity sample
+    (`identity_confirm`).
+- **Author spot-check (blind, done before the verification).** The sample was fixed and committed before any author
+  label:
   - **What was sampled** (`make_author_check.py`, seed 20261204, manifest `eval/data/samples/author_check.json`): every
     item the two annotators disagreed on (3 links, 1 name pair, 15 files), a random 10 agreed items per kind, and 5 of
     the 30 NL-to-SQL gold answers.
   - **How the author labelled:** in `eval/labeling/author_check.xlsx`, with the same evidence the annotators saw, the
-    AI labels hidden and the rows shuffled.
-  - **Import:** `import_author_check.py` checks the rows against the manifest.
-  - **What is reported** (`eval-author-check.ts`):
-    - the author's agreement with the AI consensus on the agreed sample, with a Wilson interval: an estimate of how
-      often the unchecked consensus labels are right;
-    - how each disagreement was decided;
-    - how many gold SQL answers the author confirmed.
-  - **Effect on the samples:** the decided disagreements return to the samples, restoring the pre-registered sizes
-    (100 links, 100 name pairs, 200 files).
-  - **What it does not cover:** the explanation ratings stay AI consensus.
+    AI labels hidden and the rows shuffled. `import_author_check.py` checks the rows against the manifest.
+  - **Result** (`eval/results/author_check.md`): without seeing the AI labels, the author matched the AI consensus on
+    28 of 30 agreed items (93.3%, 95% CI 78.7%–98.2%). Both misses were files the annotators called "report" and the
+    author "other".
+  - **NL-to-SQL in the spot-check:** the author confirmed 4 of the 5 gold answers and flagged M09: its filter
+    `'microsoft word%'` misses the reports whose software is "Microsoft Office Word". In the later full verification,
+    which decides the gold, the author kept M09 and corrected H10 instead. This conflict cannot change a result: the
+    system's answer to M09 (12.4) is wrong under both readings of the gold (11.1, or 9.4 with "Microsoft Office Word").
+  - **Its role now:** the verified labels are the gold. The spot-check stays as an estimate, made without seeing the
+    AI labels, of how often the AI consensus is right. Labelling blind first also limits how much the pre-filled
+    labels could anchor the full verification.
 - **Same inputs for all systems.** Jev, GPT and the rule baselines implement one interface and see identical inputs.
 - **Statistics.** Wilson 95% intervals; exact McNemar tests for paired comparisons; expected calibration error (10 bins).
 - **Reproducibility.** Every model response is recorded; `AI_CACHE_MODE=replay pnpm eval:all` regenerates the results
@@ -343,9 +353,9 @@ the accuracy one by a small margin. The retry repaired nothing, so the configura
 ### Link validity weighted by rule (`eval-links.ts`)
 The link sample is stratified by rule (at least 8 links per rule) and leaves out generic links, so small rules such
 as `duplicate_of` (0.1% of non-generic edges) are over-represented. The pre-registered estimate is unweighted
-(86/97 = 88.7%). Weighting each rule by its share of the 13,194 non-generic edges gives **85.5%** (95% CI
-76.1%–91.7%; Wilson interval at the Kish effective sample size, 79). The ≥ 80% target is met on the unweighted
-estimate, while the weighted interval includes 80%. `created_with` is the weakest rule (76.9% valid): shared
+(88/100 = 88.0%, author-verified labels). Weighting each rule by its share of the 13,194 non-generic edges gives
+**84.9%** (95% CI 75.6%–91.1%; Wilson interval at the Kish effective sample size, 81). The ≥ 80% target is met on the
+unweighted estimate, while the weighted interval includes 80%. `created_with` is the weakest rule (78.6% valid): shared
 software links files that have nothing else in common. Metric: `links.valid_rate_weighted`
 (`stratifiedProportion` in `packages/core/src/stats.ts`, unit-tested).
 
@@ -385,21 +395,38 @@ is not significant (exact McNemar p = 0.11; 8 pairs only v2 got right, 2 only th
 "same", which the imbalance makes the more telling measure, v2 is clearly ahead (0.74 against 0.48). v2 is
 significantly better than v1 (p = 0.001). Always answering "different" would score 88.0%.
 
+## User study (real participants)
+Protocol: [`user-study-protocol.md`](user-study-protocol.md). Four participants (P1–P4; codes P90 and above were test
+sessions and are excluded) each did three tasks with Shadowgraph and three with a spreadsheet of the same metadata
+(`data/study/metadata.csv`), in Latin-square order, and filled in a SUS form for each tool. The `/study` page logged
+the sessions in the production database; they were exported read-only to `eval/data/study/` (`events.json`,
+`sus.json`), and `eval-study.ts` scores them against the committed answer keys (`eval/results/study.md`).
+
+| Tool | Tasks | Median time | Fully correct | Mean F1 | Mean SUS | Gave up |
+|---|---|---|---|---|---|---|
+| Shadowgraph | 12 | 39 s | 11 (92%) | 0.99 | 91.9 | 0 |
+| Spreadsheet | 12 | 33 s | 7 (58%) | 0.61 | 13.1 | 4 |
+
+- "Gave up" counts answers of "I don't know". The four give-ups took 4–34 s, which lowers the spreadsheet's median
+  time; over the answered tasks only, the medians are 39 s and 40 s.
+- Of the answered tasks, 11 of 12 were fully correct with Shadowgraph and 7 of 8 with the spreadsheet.
+- With four participants the results are descriptive; no significance test is reported.
+
 ## Limitations
-- Labels are AI consensus, and at this commit no person has checked them. Items the two annotators disagreed on
-  (3 links, 1 name pair, 15 files) are left out, which removes some of the hardest cases. The AI annotators may
-  share biases; inter-annotator κ is reported. Once the blind spot-check is done, its agreement rate and interval
-  estimate how often the unchecked labels are wrong.
-- The identity test sample is imbalanced (7 "same" of 99): accuracy is dominated by the majority class, so F1 and
+- Labels were pre-annotated by AI and verified by one person, the author, who also built the system; no second
+  human annotator was available. The author changed few agreed labels (5 of 381), so anchoring on the pre-filled
+  labels cannot be ruled out; the blind spot-check (93.3% agreement without the AI labels) bounds it. The explanation
+  ratings and the fresh identity sample are still AI consensus.
+- The identity test sample is imbalanced (9 "same" of 100): accuracy is dominated by the majority class, so F1 and
   McNemar tests are reported alongside.
 - Identity v2 was scored on the same test sample as v1, after v1's errors on it shaped v2, so v2's result there is
   optimistic. A fresh post-hoc sample confirms it (93.0% against 87.0% for the baseline). That sample's labels are
   AI consensus, and its margin over the baseline is not significant.
 - 8 of the 30 NL-to-SQL test questions closely match a prompt example; the clean subset (22) is reported separately.
 - Categorization from metadata alone tops out around 72% for every system (content would be needed for HTML/TXT pages).
-- No real user study has run at this commit (the proposal planned 3–5 people). Usefulness was assessed only with
-  simulated users (AI personas), which is weaker evidence: in rounds 1–2 the personas did better with the
-  spreadsheet baseline than with the app.
+- The user study is small (4 participants, three tasks per tool each) and its results are descriptive, without
+  significance tests. Simulated users (AI personas) are reported separately and never merged with it; in rounds 1–2
+  the personas did better with the spreadsheet baseline than with the app.
 - v1.2 benchmarks:
   - The leaks are synthetic.
   - Attribution is measured only on authors with at least two files, since no metadata method can attribute a

@@ -1,0 +1,802 @@
+[
+  {
+    "item_id": "LK001",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK002",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK003",
+    "label": "invalid",
+    "ai_label_1": "invalid",
+    "ai_label_2": "invalid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK004",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK005",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK006",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK007",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK008",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK009",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK010",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK011",
+    "label": "invalid",
+    "ai_label_1": "invalid",
+    "ai_label_2": "invalid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK012",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK013",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK014",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK015",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK016",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK017",
+    "label": "invalid",
+    "ai_label_1": "valid",
+    "ai_label_2": "invalid",
+    "changed_by_author": false,
+    "author_note": "Opaque ID (M1HMG00), not clearly a person; same as numeric-ID cases"
+  },
+  {
+    "item_id": "LK018",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK019",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK020",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "invalid",
+    "changed_by_author": false,
+    "author_note": "Names Microsoft Word as the tool; leading number is filename noise"
+  },
+  {
+    "item_id": "LK021",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "invalid",
+    "changed_by_author": false,
+    "author_note": "Names a doc-generation tool (CVS revision string); accepted as tool"
+  },
+  {
+    "item_id": "LK022",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK023",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK024",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK025",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK026",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK027",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK028",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK029",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK030",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK031",
+    "label": "invalid",
+    "ai_label_1": "invalid",
+    "ai_label_2": "invalid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK032",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK033",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK034",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK035",
+    "label": "invalid",
+    "ai_label_1": "invalid",
+    "ai_label_2": "invalid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK036",
+    "label": "invalid",
+    "ai_label_1": "invalid",
+    "ai_label_2": "invalid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK037",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK038",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK039",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK040",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK041",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK042",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK043",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK044",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK045",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK046",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK047",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK048",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK049",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK050",
+    "label": "invalid",
+    "ai_label_1": "invalid",
+    "ai_label_2": "invalid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK051",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK052",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK053",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK054",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK055",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK056",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK057",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK058",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK059",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK060",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK061",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK062",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK063",
+    "label": "invalid",
+    "ai_label_1": "invalid",
+    "ai_label_2": "invalid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK064",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK065",
+    "label": "invalid",
+    "ai_label_1": "invalid",
+    "ai_label_2": "invalid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK066",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK067",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK068",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK069",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK070",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK071",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK072",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK073",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK074",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK075",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK076",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK077",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK078",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK079",
+    "label": "invalid",
+    "ai_label_1": "invalid",
+    "ai_label_2": "invalid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK080",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK081",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK082",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK083",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK084",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK085",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK086",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK087",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK088",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK089",
+    "label": "invalid",
+    "ai_label_1": "invalid",
+    "ai_label_2": "invalid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK090",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK091",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK092",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK093",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK094",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK095",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK096",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK097",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK098",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK099",
+    "label": "valid",
+    "ai_label_1": "valid",
+    "ai_label_2": "valid",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "LK100",
+    "label": "invalid",
+    "ai_label_1": "invalid",
+    "ai_label_2": "invalid",
+    "changed_by_author": false,
+    "author_note": ""
+  }
+]

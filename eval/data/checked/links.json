@@ -1,0 +1,67 @@
+[
+  {
+    "item_id": "LK007",
+    "label": "valid",
+    "note": ""
+  },
+  {
+    "item_id": "LK017",
+    "label": "invalid",
+    "note": "M1HMG00' looks like a system user ID, not a person's name"
+  },
+  {
+    "item_id": "LK020",
+    "label": "invalid",
+    "note": "Software string embeds a filename ('75461632 doc') - not a clean software name, although Word is implied"
+  },
+  {
+    "item_id": "LK021",
+    "label": "invalid",
+    "note": "fetch doc cvs revision 1' is a generated producer string, not a clear software name"
+  },
+  {
+    "item_id": "LK024",
+    "label": "valid",
+    "note": ""
+  },
+  {
+    "item_id": "LK033",
+    "label": "valid",
+    "note": ""
+  },
+  {
+    "item_id": "LK034",
+    "label": "valid",
+    "note": ""
+  },
+  {
+    "item_id": "LK039",
+    "label": "valid",
+    "note": ""
+  },
+  {
+    "item_id": "LK061",
+    "label": "valid",
+    "note": ""
+  },
+  {
+    "item_id": "LK065",
+    "label": "invalid",
+    "note": "pdfuser' is a generic account name, not a real person"
+  },
+  {
+    "item_id": "LK066",
+    "label": "valid",
+    "note": ""
+  },
+  {
+    "item_id": "LK082",
+    "label": "valid",
+    "note": "Camera EXIF model is clean; software field is odd but unrelated to this link"
+  },
+  {
+    "item_id": "LK086",
+    "label": "valid",
+    "note": "Username-style surname ('stilgenbauer'); ambiguous but plausibly a person"
+  }
+]
