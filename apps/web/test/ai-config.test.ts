@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type * as SgAi from "@sg/ai";
 
 // The web server's model clients take their keys and model names from @sg/ai's zod-validated loadAiConfig, the
 // configuration the worker and the evaluations use, instead of a second copy of the defaults.
@@ -7,11 +8,11 @@ const loadAiConfig = vi.fn();
 vi.mock("server-only", () => ({}));
 vi.mock("@sg/db", () => ({ getSql: () => "sql" }));
 vi.mock("@sg/ai", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@sg/ai")>()),
+  ...(await importOriginal<typeof SgAi>()),
   createModels,
   loadAiConfig,
 }));
-const actual = await vi.importActual<typeof import("@sg/ai")>("@sg/ai");
+const actual = await vi.importActual<typeof SgAi>("@sg/ai");
 
 const KEYS = [
   "OPENAI_API_KEY",
