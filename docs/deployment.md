@@ -20,7 +20,9 @@ Graders do **not** need the hosted stack: the local Docker path in the README re
    loaded) and the Supabase security advisor reported no issues.
 4. Vercel environment: `DATABASE_URL` / `DATABASE_URL_READONLY` (Supavisor transaction pooler, port 6543,
    `role.project-ref` user names), `AUTH_MODE=password`, `AUTH_SECRET`, `AUTH_USERS`, `OPENAI_API_KEY`,
-   `OPENAI_MODEL`, `JEV_API_KEY`, `JEV_MODEL`. Production deploys from `main`.
+   `OPENAI_MODEL`, `JEV_API_KEY`, `JEV_MODEL`. Production deploys from `main`. Login fails closed: only
+   `AUTH_MODE=none` turns it off, so preview deployments need `AUTH_USERS` and `AUTH_SECRET` too. Link explanations
+   use the template unless `EDGE_EXPLANATIONS=llm` is set.
 
 ## Limits of the hosted setup
 

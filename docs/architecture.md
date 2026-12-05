@@ -55,6 +55,22 @@ erDiagram
 Logging tables: `llm_calls`, `ask_log`, `search_log`; study: `study_events`, `sus_responses`.
 Model-generated SQL may only read the views `v_files`, `v_people`, `v_file_people`, `v_file_links`, `v_flags`.
 
+## Web server
+
+- **Login fails closed.** The middleware requires a signed session unless `AUTH_MODE=none`. An unset, empty or
+  misspelled `AUTH_MODE` keeps login on, and the server logs a warning for it, for an empty `AUTH_USERS` and for an
+  `AUTH_SECRET` shorter than 32 characters.
+- **Route errors.** Every API route handler is wrapped in `withErrors` (`apps/web/src/lib/withErrors.ts`): an
+  unexpected exception is logged with the request id, method and path, and the client gets a JSON 500
+  `{ error, request_id }`. Input is validated with zod; graph node keys share one schema (`NodeKey` in `@sg/core`).
+- **Model clients** take their keys and model names from `loadAiConfig`, the zod-validated configuration the worker
+  and the evaluations use. Hosted, they call the models live. Locally, `AI_WEB_CACHE_DIR` (relative to the
+  repository root) replays recorded calls; a question that was not recorded answers HTTP 503 with
+  `code: "not_recorded"`.
+- **Edge explanations** use the template unless `EDGE_EXPLANATIONS=llm` (and `OPENAI_API_KEY`) is set. A stored
+  explanation from the other mode is not shown, and is rewritten in the configured mode the next time one is asked
+  for.
+
 ## Design decisions
 
 See [`adr/`](adr): hub-node graph (001), evidence on every edge (002), generic-value filter (003), identity
@@ -79,14 +95,14 @@ The report's Table F1 lists the same changes.
 |---|---|---|
 | Email headers (optional extension) | not done; on the roadmap (#40) | out of time; marked "if time allows" in the proposal |
 | Cytoscape.js for the graph | Sigma.js (WebGL) for the link-analysis workspace; Cytoscape.js kept for the small graph on each page | the workspace shows hundreds of items; the page graphs are small (ADR-010) |
-| Supabase Auth | signed-cookie login with configured accounts (`AUTH_USERS`) | graders and study participants need accounts without email verification; no extra dependency |
+| Supabase Auth | signed-cookie login with configured accounts (`AUTH_USERS`); on unless `AUTH_MODE=none` | graders and study participants need accounts without email verification; no extra dependency |
 | GPT as a fallback | GPT as a second adapter, evaluated side by side | the evaluation needs the comparison; GPT also writes SQL and text |
 | Hand-labelled evaluation sets | two AI annotators; a blind author spot-check of a random sample and every disagreement is prepared | not enough time to label every item by hand; disclosed with κ wherever a label-based number appears |
 | 100 randomly sampled links | 100 links stratified by rule (at least 8 per rule), generic links left out; a weighted estimate is reported post hoc | small rules would otherwise get almost no links |
 | AI-detected inconsistency flags | deterministic rules (dates after collection, version mismatches) | exact comparisons need no model; cheaper and testable |
 | One identity design | v1 (pre-registered), then v2 after error analysis; v2 was developed on a separate development sample, scored on the same test sample as v1, and checked once on a fresh post-hoc sample (93.0% against 87.0% for the baseline) | v1 did not beat the rule baseline; the original test sample is no longer untouched for v2 |
 | NL-to-SQL with a short description | five safety layers and their own evaluation | the proposal feedback asked for more detail and an evaluation |
-| Explanation for each edge | on click, cached; template by default | AI raters preferred the template |
+| Explanation for each edge | on click, cached; template by default, GPT only with `EDGE_EXPLANATIONS=llm` | AI raters preferred the template |
 | Standard file browser as study baseline | filterable metadata spreadsheet | a stronger, fairer baseline that exposes every field |
 | User study with 3–5 people | AI personas only (labelled simulated), unless real sessions are added before submission | not enough participants before the deadline |
 | Search, graph and Ask | also link analysis, four investigations, saved cases and a merge review queue | requested during development for analyst workflows; benchmarked post hoc |
