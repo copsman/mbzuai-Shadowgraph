@@ -25,7 +25,15 @@ export interface Access {
   validUntil: string;
   study: { user: string; password: string };
   env: { name: string; value: string }[];
+  /** The database host is the project's dedicated pooler (`db.<ref>.supabase.co`), which Supabase serves over IPv6 only. */
+  dedicated: boolean;
+  /** The two database lines through the shared pooler (IPv4), for networks without IPv6; empty when not configured. */
+  ipv4Env: { name: string; value: string }[];
 }
+
+/** Supabase's shared pooler (Supavisor), reachable over IPv4: `aws-<n>-<region>.pooler.supabase.com`. */
+const SHARED_POOLER = /^aws-\d+-[a-z0-9-]+\.pooler\.supabase\.com$/;
+const dedicatedHost = (projectRef: string) => `db.${projectRef}.supabase.co`;
 
 /** Parses `NAME=value` lines (comments and blank lines ignored). */
 export function parseEnv(text: string): Record<string, string> {
@@ -50,9 +58,17 @@ export function secretsToGuard(env: Record<string, string>, submission: boolean)
   return out;
 }
 
-/** A Supavisor (transaction pooler) URL: user `role.project-ref`, port 6543, password URL-encoded. */
+/**
+ * The pooler's user name: the plain role on the project's dedicated pooler (`db.<ref>.supabase.co`), and
+ * `role.<ref>` on the shared pooler, which serves many projects and finds the project by that suffix.
+ */
+export function poolerUser(role: string, host: string, projectRef: string): string {
+  return host === dedicatedHost(projectRef) ? role : `${role}.${projectRef}`;
+}
+
+/** A transaction-pooler URL (port 6543) with the right user name for the host and the password URL-encoded. */
 export function poolerUrl(role: string, password: string, host: string, projectRef: string): string {
-  return `postgresql://${role}.${projectRef}:${encodeURIComponent(password)}@${host}:6543/postgres`;
+  return `postgresql://${poolerUser(role, host, projectRef)}:${encodeURIComponent(password)}@${host}:6543/postgres`;
 }
 
 /** Builds the appendix data; throws with the missing names (never the values) when something is not set. */
@@ -65,18 +81,30 @@ export function submissionAccess(
   if (missing.length)
     throw new Error(`the submission copy needs ${missing.join(", ")} (in .data/secrets.env or the environment)`);
   const host = env.SUPABASE_POOLER_HOST!;
-  if (!/^[a-z0-9.-]+\.supabase\.(com|co)$/.test(host)) throw new Error("SUPABASE_POOLER_HOST must be a Supabase host name");
+  const dedicated = host === dedicatedHost(opts.projectRef);
+  if (!dedicated && !SHARED_POOLER.test(host))
+    throw new Error(
+      `SUPABASE_POOLER_HOST must be ${dedicatedHost(opts.projectRef)} or a Supabase shared pooler host (aws-<n>-<region>.pooler.supabase.com)`,
+    );
+  const shared = env.SUPABASE_SHARED_POOLER_HOST;
+  if (shared && !SHARED_POOLER.test(shared))
+    throw new Error("SUPABASE_SHARED_POOLER_HOST must be a Supabase shared pooler host (aws-<n>-<region>.pooler.supabase.com)");
+  const dbLines = (h: string) => [
+    { name: "DATABASE_URL", value: poolerUrl("sg_app", env.SG_APP_PASSWORD!, h, opts.projectRef) },
+    { name: "DATABASE_URL_READONLY", value: poolerUrl("sg_readonly", env.SG_READONLY_PASSWORD!, h, opts.projectRef) },
+  ];
   return {
     validUntil: opts.validUntil,
     study: { user: env.STUDY_USER ?? "study", password: env.STUDY_PASSWORD! },
     env: [
-      { name: "DATABASE_URL", value: poolerUrl("sg_app", env.SG_APP_PASSWORD!, host, opts.projectRef) },
-      { name: "DATABASE_URL_READONLY", value: poolerUrl("sg_readonly", env.SG_READONLY_PASSWORD!, host, opts.projectRef) },
+      ...dbLines(host),
       { name: "OPENAI_API_KEY", value: env.OPENAI_API_KEY! },
       { name: "OPENAI_MODEL", value: opts.openaiModel },
       { name: "JEV_API_KEY", value: env.JEV_API_KEY! },
       { name: "JEV_MODEL", value: opts.jevModel },
       { name: "AI_CACHE_MODE", value: "auto" },
     ],
+    dedicated,
+    ipv4Env: dedicated && shared ? dbLines(shared) : [],
   };
 }

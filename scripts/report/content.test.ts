@@ -264,8 +264,29 @@ describe("deliverables", () => {
     expect(gt).toContain("DATABASE_URL=postgresql://sg_app.ref:app-pw-123@aws-9-eu-central-1.pooler.supabase.com:6543/postgres");
     expect(gt).toContain("OPENAI_API_KEY=sk-test-123");
     expect(gt).toContain("JEV_API_KEY=jev-test-123");
+    expect(gt).not.toContain("IPv6"); // the shared pooler serves IPv4
     // Appendix G comes after Appendix A, so it never counts toward the 4 main pages
     expect(doc.appendices.map((a) => a.title.slice(0, 10))).toEqual(["Appendix A", "Appendix B", "Appendix C", "Appendix D", "Appendix E", "Appendix F", "Appendix G"]);
+  });
+
+  it("says the dedicated pooler needs IPv6 and gives the shared pooler's lines for IPv4 networks", () => {
+    const keys = {
+      SG_APP_PASSWORD: "app-pw-123",
+      SG_READONLY_PASSWORD: "ro-pw-123",
+      STUDY_PASSWORD: "study-pw-123",
+      OPENAI_API_KEY: "sk-test-123",
+      JEV_API_KEY: "jev-test-123",
+      SUPABASE_POOLER_HOST: "db.ref.supabase.co",
+    };
+    const o = { projectRef: "ref", validUntil: "5 January 2027", openaiModel: "gpt-x", jevModel: "jev-y" };
+    const g = (access: ReturnType<typeof submissionAccess>) =>
+      allText({ ...buildReport({ ...base(), grader: { user: "grader", password: "s3cret-for-test" }, access }), sections: [] });
+    const ipv6 = g(submissionAccess(keys, o));
+    expect(ipv6).toContain("DATABASE_URL=postgresql://sg_app:app-pw-123@db.ref.supabase.co:6543/postgres");
+    expect(ipv6).toContain("which Supabase serves over IPv6 only. The computer therefore needs an IPv6 connection.");
+    const both = g(submissionAccess({ ...keys, SUPABASE_SHARED_POOLER_HOST: "aws-1-eu-central-1.pooler.supabase.com" }, o));
+    expect(both).toContain("On a network without IPv6, use these two lines instead (the shared pooler, over IPv4):");
+    expect(both).toContain("DATABASE_URL_READONLY=postgresql://sg_readonly.ref:ro-pw-123@aws-1-eu-central-1.pooler.supabase.com:6543/postgres");
   });
 
   it("links the exact commit and names a release only for a version tag", () => {
