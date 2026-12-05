@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 const db = {
   leakInputFromFile: vi.fn(),
@@ -17,7 +17,9 @@ vi.mock("@/lib/server", () => ({
     log: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
   }),
 }));
-vi.mock("@/lib/ai", () => ({ ai: () => ({}) }));
+// the AI summary, when OPENAI_API_KEY is set: a client whose call fails (network, quota, replay miss)
+const llm = { model: "test-llm", complete: vi.fn() };
+vi.mock("@/lib/ai", () => ({ ai: () => ({ llm }) }));
 vi.mock("server-only", () => ({}));
 
 const leakRoute = await import("@/app/api/scenarios/leak/route");
@@ -41,9 +43,15 @@ const file = (id: number, extra = {}) => ({
   ...extra,
 });
 
+const savedKey = process.env.OPENAI_API_KEY;
 beforeEach(() => {
   Object.values(db).forEach((f) => f.mockReset());
+  llm.complete.mockReset().mockRejectedValue(new Error("connect ETIMEDOUT"));
   delete process.env.OPENAI_API_KEY;
+});
+afterAll(() => {
+  if (savedKey === undefined) delete process.env.OPENAI_API_KEY;
+  else process.env.OPENAI_API_KEY = savedKey;
 });
 
 describe("POST /api/scenarios/leak", () => {
@@ -123,6 +131,62 @@ describe("POST /api/scenarios/author", () => {
     expect(body.recorded_author).toBe("Administrator");
     expect(body.leads[0]).toMatchObject({ item: { identity_id: 7, name: "Ann" } });
     expect(body.leads[0].evidence[0].kind).toBe("same_work_session");
+  });
+});
+
+describe("case summaries when the AI summary fails", () => {
+  const author = () => {
+    db.authorTarget.mockResolvedValue({
+      id: 1,
+      file_name: "x.xls",
+      title: "Budget plan",
+      company: "NOAA",
+      software: "microsoft excel 9",
+      created_at: "2004-10-01T09:00:00Z",
+      author: null,
+    });
+    db.authorCandidates.mockResolvedValue([
+      {
+        file_id: 2,
+        identity_id: 7,
+        name: "Ann",
+        title: null,
+        company: "NOAA",
+        software: "microsoft excel 9",
+        created_at: "2004-10-01T09:03:00Z",
+        generic: false,
+      },
+    ]);
+  };
+
+  it("“Who wrote this?” falls back to the template summary, not an empty one (regression)", async () => {
+    process.env.OPENAI_API_KEY = "k";
+    author();
+    const body = await (await authorRoute.POST(post({ file_id: 1 }))).json();
+    expect(llm.complete).toHaveBeenCalled();
+    expect(body.summary.source).toBe("template");
+    expect(body.summary.summary).toMatch(/^The most likely author of “Budget plan” is Ann \(score/);
+  });
+
+  it("gives the same summary as a run without a key", async () => {
+    author();
+    const keyless = await (await authorRoute.POST(post({ file_id: 1 }))).json();
+    process.env.OPENAI_API_KEY = "k";
+    author();
+    const failed = await (await authorRoute.POST(post({ file_id: 1 }))).json();
+    expect(failed.summary).toEqual(keyless.summary);
+  });
+
+  it("the leak trace does the same", async () => {
+    process.env.OPENAI_API_KEY = "k";
+    db.leakCandidates.mockResolvedValue([file(2, { sha256: "a".repeat(64), title: "Budget" })]);
+    db.peopleOnFiles.mockResolvedValue([]);
+    const body = await (
+      await leakRoute.POST(post({ input: { sha256: "a".repeat(64), title: "Budget" } }))
+    ).json();
+    expect(llm.complete).toHaveBeenCalled();
+    expect(body.summary).toMatchObject({ source: "template" });
+    expect(body.summary.summary).toMatch(/most likely source of “Budget”/);
   });
 });
 
