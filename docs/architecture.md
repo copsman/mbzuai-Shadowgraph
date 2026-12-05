@@ -52,7 +52,10 @@ erDiagram
   pipeline_runs ||--o{ files : "run_id"
 ```
 
-Logging tables: `llm_calls`, `ask_log`, `search_log`; study: `study_events`, `sus_responses`.
+Analyst tables: `cases` (saved investigations: inputs, a snapshot of the results, summary and notes) and
+`identity_feedback` (merge verdicts on pairs of normalized names; the next `sg identities` turns "same" into a
+must-link and "different" into a cannot-link). Logging tables: `llm_calls`, `ask_log`, `search_log`; study:
+`study_events`, `sus_responses`.
 Model-generated SQL may only read the views `v_files`, `v_people`, `v_file_people`, `v_file_links`, `v_flags`.
 
 ## Design decisions

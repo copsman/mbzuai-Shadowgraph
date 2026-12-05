@@ -6,7 +6,7 @@ search, open a file or person, follow a 2-hop graph, and ask plain-English quest
 visible, read-only SQL query. It works on metadata only (no content indexing).
 
 - **Live demo:** https://shadowgraph-blond.vercel.app (login required; the grader login is in §4 of the submitted
-  report PDF, never in this repository)
+  report PDF, and credentials for working from your own computer are in its Appendix G; never in this repository)
 - **Course:** Software Engineering and Programming — final project (MBZUAI, 2026)
 - **Data:** 19,726 files from the public Govdocs1 corpus (threads 000–019); 99.1% parsed
 
@@ -245,8 +245,10 @@ pnpm report                  # → report/out/Shadowgraph_Final_Report.docx
 pnpm report:check            # build, convert to PDF (LibreOffice), check A4, ≤ 4 main pages, sections, commit
 ```
 
-`pnpm report:check --commit v1.3.0 --submission` builds the submission copy, which adds the grader login from
-`.data/secrets.env`. `report/out/` is git-ignored; never commit that copy.
+`pnpm report:check --commit <tag> --submission` builds the submission copy, which adds the grader login and
+Appendix G (the hosted database through the Supabase pooler, the API keys and both app accounts, valid for one month)
+from `.data/secrets.env` and the environment; it needs `SUPABASE_POOLER_HOST` (see `docs/HANDOVER.md` §6.1).
+`report/out/` is git-ignored; never commit that copy.
 
 ## Data, models and external services
 
