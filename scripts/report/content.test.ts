@@ -127,6 +127,30 @@ describe("label provenance", () => {
     expect(provenance(verified(checked(base())))).toMatchObject({ verified: true, checked: false });
   });
 
+  it("reports the verification counts, the earlier blind check, the NL-to-SQL gold check and what stays AI consensus", () => {
+    // shaped like eval/results/annotation_verification.json and nl2sql_gold_verification.json; numbers exist only here
+    const d: ReportData = {
+      ...base(),
+      labels: { links: "author-verified", names: "author-verified", files: "author-verified", explanations: "provisional-ai-consensus", confirm: "provisional-ai-consensus" },
+      verification: {
+        links: { n: 100, agreed: 97, author_changed_agreed_label: 0, disagreements_resolved: 3, author_correction_rate: 0 },
+        files: { n: 200, agreed: 185, author_changed_agreed_label: 3, disagreements_resolved: 15, author_correction_rate: 3 / 185 },
+      },
+      authorCheck: { n: 30, agrees: 28, p: 28 / 30, lo: 0.787, hi: 0.982, decided: 19, disagreements: 19 },
+      nl2sqlGold: { n: 30, confirmed: 29, corrected: ["H10"] },
+    };
+    const p = provenance(d);
+    expect(p).toMatchObject({ verified: true, checked: false, short: "author-verified labels" });
+    expect(p.phrase).toContain(
+      "and verified item by item by the author, who changed 3 of 282 agreed labels (links 0.0%, files 1.6%) and decided all 18 disagreements; a random 30 agreed items, labelled first without the AI labels, matched the AI consensus on 28 (93% [79%, 98%]); the author confirmed 29 of 30 NL-to-SQL gold queries and corrected one; the explanation ratings and the fresh identity sample remain AI consensus",
+    );
+    const t = text(d);
+    expect(t).toContain("two AI annotators, then every label verified by the author (plus a blind spot-check)");
+    expect(t).toContain("labels were pre-annotated by two AI annotators and verified by the author rather than labelled from scratch;");
+    expect(t).not.toContain("which no person has checked");
+    expect(t).not.toContain("a blind author spot-check is prepared");
+  });
+
   it("says author-verified only when every label set is verified", () => {
     const v = verified(base());
     expect(text(v)).toContain("verified item by item by the author, who changed name pairs 2.0%, links 5.0%");
@@ -164,12 +188,24 @@ describe("user study", () => {
 
   it("reports the planned study descriptively", () => {
     const t = text(withStudy(base()));
-    expect(t).toContain("User study (n = 4 real participants, indicative only).");
-    expect(t).toContain("the median task time was 95 s against 241 s with the spreadsheet");
-    expect(t).toContain("descriptive results, not significance tests");
-    expect(t).toContain("and a small user study (n = 4)");
+    expect(t).toContain("User study (n = 4 real participants, as planned; descriptive only).");
+    expect(t).toContain("Each participant did three tasks with each tool, in counterbalanced order.");
+    expect(t).toContain("the median task time was 95 s against 241 s with the spreadsheet.");
+    expect(t).toContain("Before the study, personas found usability defects such as an unlabelled search box");
+    expect(t).toContain("and a user study with 4 participants");
+    expect(t).toContain("In the user study (n = 4), 75% of answers were fully correct with Shadowgraph against 50% with a spreadsheet.");
+    expect(t).toContain("Next: a larger user study");
     expect(t).not.toContain("planned 3–5");
     expect(t).not.toMatch(/pending/);
+  });
+
+  it("says how often participants gave up, when the results count it", () => {
+    const d = withStudy(base());
+    const t = text({
+      ...d,
+      study: { ...d.study!, shadowgraph: { ...d.study!.shadowgraph, gave_up: 0 }, spreadsheet: { ...d.study!.spreadsheet, gave_up: 4 } },
+    });
+    expect(t).toContain("against 241 s with the spreadsheet, where participants gave up quickly on 4 of 12 tasks (0 with Shadowgraph).");
   });
 
   it("keeps simulated users labelled as not human data and reports the spreadsheet comparison in full", () => {
@@ -255,7 +291,7 @@ describe("evaluation framing (blind-grader findings)", () => {
 
   it("states the identity class balance and leads with F1", () => {
     expect(t()).toContain(
-      "Only 7 of 99 test pairs are the same person, so always answering “different” would also score 92.9%; on F1 for “same”, v2 reached 0.67 against 0.56 for the baseline.",
+      "Only 9 of 100 test pairs are the same person, so always answering “different” would also score 91.0%; on F1 for “same”, v2 reached 0.67 against 0.57 for the baseline.",
     );
   });
 

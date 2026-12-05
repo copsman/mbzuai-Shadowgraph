@@ -53,6 +53,8 @@ const by = (c: string) => {
     mean_f1: r.reduce((a, x) => a + x.f1, 0) / Math.max(1, r.length),
     mean_sus: s.reduce((a, x) => a + x, 0) / Math.max(1, s.length),
     sus_n: s.length,
+    // answers such as "I don't know": the participant gave up on the task
+    gave_up: r.filter((x) => /^\s*i\s*do(?:n'?t| not)\s*know\.?\s*$/i.test(x.answer ?? "")).length,
   };
 };
 const participants = [...new Set(rows.map((r) => r.participant_code))];

@@ -1,0 +1,802 @@
+[
+  {
+    "item_id": "NP001",
+    "label": "not_a_person",
+    "ai_label_1": "not_a_person",
+    "ai_label_2": "not_a_person",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP002",
+    "label": "not_a_person",
+    "ai_label_1": "not_a_person",
+    "ai_label_2": "not_a_person",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP003",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP004",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP005",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP006",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP007",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP008",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP009",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP010",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP011",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP012",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP013",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP014",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP015",
+    "label": "same",
+    "ai_label_1": "same",
+    "ai_label_2": "same",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP016",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP017",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP018",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP019",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP020",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP021",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP022",
+    "label": "same",
+    "ai_label_1": "same",
+    "ai_label_2": "same",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP023",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP024",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP025",
+    "label": "not_a_person",
+    "ai_label_1": "not_a_person",
+    "ai_label_2": "not_a_person",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP026",
+    "label": "same",
+    "ai_label_1": "same",
+    "ai_label_2": "same",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP027",
+    "label": "not_a_person",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": true,
+    "author_note": "Changed from different: \"Karen Brunelle/Larry Brown\" is a two-person string, same rule as other author lists"
+  },
+  {
+    "item_id": "NP028",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP029",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP030",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP031",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP032",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP033",
+    "label": "not_a_person",
+    "ai_label_1": "not_a_person",
+    "ai_label_2": "not_a_person",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP034",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP035",
+    "label": "not_a_person",
+    "ai_label_1": "not_a_person",
+    "ai_label_2": "not_a_person",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP036",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP037",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP038",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP039",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP040",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP041",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP042",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP043",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP044",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP045",
+    "label": "not_a_person",
+    "ai_label_1": "not_a_person",
+    "ai_label_2": "not_a_person",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP046",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP047",
+    "label": "not_a_person",
+    "ai_label_1": "not_a_person",
+    "ai_label_2": "not_a_person",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP048",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP049",
+    "label": "not_a_person",
+    "ai_label_1": "not_a_person",
+    "ai_label_2": "not_a_person",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP050",
+    "label": "same",
+    "ai_label_1": "same",
+    "ai_label_2": "same",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP051",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP052",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP053",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP054",
+    "label": "same",
+    "ai_label_1": "same",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": "AI split resolved: T. Weber vs surname Weber; no conflict, NSF/CHRNS-type context overlaps, 2001-2004. Low confidence"
+  },
+  {
+    "item_id": "NP055",
+    "label": "same",
+    "ai_label_1": "same",
+    "ai_label_2": "same",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP056",
+    "label": "not_a_person",
+    "ai_label_1": "not_a_person",
+    "ai_label_2": "not_a_person",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP057",
+    "label": "not_a_person",
+    "ai_label_1": "not_a_person",
+    "ai_label_2": "not_a_person",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP058",
+    "label": "same",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": true,
+    "author_note": "Changed from different: both ED Excel files, same year 1998; Sandy plausible for Sanders"
+  },
+  {
+    "item_id": "NP059",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP060",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP061",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP062",
+    "label": "same",
+    "ai_label_1": "same",
+    "ai_label_2": "same",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP063",
+    "label": "not_a_person",
+    "ai_label_1": "not_a_person",
+    "ai_label_2": "not_a_person",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP064",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP065",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP066",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP067",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP068",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP069",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP070",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP071",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP072",
+    "label": "not_a_person",
+    "ai_label_1": "not_a_person",
+    "ai_label_2": "not_a_person",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP073",
+    "label": "not_a_person",
+    "ai_label_1": "not_a_person",
+    "ai_label_2": "not_a_person",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP074",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP075",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP076",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP077",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP078",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP079",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP080",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP081",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP082",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP083",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP084",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP085",
+    "label": "not_a_person",
+    "ai_label_1": "not_a_person",
+    "ai_label_2": "not_a_person",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP086",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP087",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP088",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP089",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP090",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP091",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP092",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP093",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP094",
+    "label": "not_a_person",
+    "ai_label_1": "not_a_person",
+    "ai_label_2": "not_a_person",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP095",
+    "label": "same",
+    "ai_label_1": "same",
+    "ai_label_2": "same",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP096",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP097",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP098",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP099",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  },
+  {
+    "item_id": "NP100",
+    "label": "different",
+    "ai_label_1": "different",
+    "ai_label_2": "different",
+    "changed_by_author": false,
+    "author_note": ""
+  }
+]

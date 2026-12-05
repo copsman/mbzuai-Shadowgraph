@@ -19,7 +19,9 @@ import {
 import { percentile, wilson } from "@sg/core";
 import { validateSql } from "@sg/ai";
 import { closeSql, getSql, readonlyExecutor } from "@sg/db";
-import { pct, readJson, writeMarkdown, writeResult } from "./lib";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { ROOT, pct, readJson, writeMarkdown, writeResult } from "./lib";
 
 interface Question {
   id: string;
@@ -92,7 +94,18 @@ export function isCorrect(q: Question, gold: Row[], pred: Row[]): boolean {
   );
 }
 
-const questions = readJson<Question[]>("eval/data/nl2sql/questions.json");
+// Gold queries the author corrected during verification (eval/data/gold/nl2sql_gold.json, from import_verified.py)
+const goldFixes = existsSync(path.join(ROOT, "eval/data/gold/nl2sql_gold.json"))
+  ? new Map(
+      readJson<{ id: string; gold_sql_fixed: string | null }[]>("eval/data/gold/nl2sql_gold.json")
+        .filter((r) => r.gold_sql_fixed)
+        .map((r) => [r.id, r.gold_sql_fixed!]),
+    )
+  : new Map<string, string>();
+const questions = readJson<Question[]>("eval/data/nl2sql/questions.json").map((q) => ({
+  ...q,
+  gold_sql: goldFixes.get(q.id) ?? q.gold_sql,
+}));
 const attacks = readJson<Attack[]>("eval/data/nl2sql/adversarial.json");
 const gold = new Map<string, Row[]>();
 for (const q of questions) gold.set(q.id, (await sql.unsafe(q.gold_sql)) as unknown as Row[]);

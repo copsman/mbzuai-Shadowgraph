@@ -1,0 +1,42 @@
+[
+  {
+    "participant_code": "P1",
+    "condition": "shadowgraph",
+    "score": 87.5
+  },
+  {
+    "participant_code": "P1",
+    "condition": "spreadsheet",
+    "score": 15
+  },
+  {
+    "participant_code": "P2",
+    "condition": "spreadsheet",
+    "score": 25
+  },
+  {
+    "participant_code": "P2",
+    "condition": "shadowgraph",
+    "score": 97.5
+  },
+  {
+    "participant_code": "P3",
+    "condition": "shadowgraph",
+    "score": 85
+  },
+  {
+    "participant_code": "P3",
+    "condition": "spreadsheet",
+    "score": 12.5
+  },
+  {
+    "participant_code": "P4",
+    "condition": "spreadsheet",
+    "score": 0
+  },
+  {
+    "participant_code": "P4",
+    "condition": "shadowgraph",
+    "score": 97.5
+  }
+]
