@@ -1,13 +1,54 @@
 /**
  * Minimal signed-cookie session (HMAC-SHA256 via Web Crypto; works in middleware and route handlers).
- * AUTH_MODE=password: users come from AUTH_USERS ("user:password,user2:password2"), never from the repo.
- * AUTH_MODE=none: local development only; every request is allowed.
+ * Login is on unless AUTH_MODE=none: a missing, empty or misspelt AUTH_MODE means password mode (fail closed).
+ * Password mode: users come from AUTH_USERS ("user:password,user2:password2"), never from the repo, and sessions
+ * are signed with AUTH_SECRET (at least 32 characters).
+ * AUTH_MODE=none: local use only; every request is allowed.
  */
 export const SESSION_COOKIE = "sg_session";
 const TTL_SECONDS = 8 * 60 * 60;
 
-export function authMode(): "password" | "none" {
-  return process.env.AUTH_MODE === "password" ? "password" : "none";
+type Env = Record<string, string | undefined>;
+export type AuthMode = "password" | "none";
+
+function userEntries(env: Env): string[] {
+  return (env.AUTH_USERS ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/** The login mode for an environment, with what is wrong in its configuration (pure; see authMode). */
+export function authConfig(env: Env = process.env): { mode: AuthMode; warnings: string[] } {
+  const raw = env.AUTH_MODE?.trim() ?? "";
+  if (raw === "none") return { mode: "none", warnings: [] };
+  const warnings: string[] = [];
+  if (raw && raw !== "password")
+    warnings.push(
+      `AUTH_MODE="${raw}" is neither "password" nor "none"; login stays on (password mode). Only AUTH_MODE=none turns it off.`,
+    );
+  if (!userEntries(env).some((e) => e.indexOf(":") > 0))
+    warnings.push(
+      `Login is on (AUTH_MODE=${raw || "unset"}) but AUTH_USERS has no "user:password" entry, so nobody can sign in. Set AUTH_USERS, or AUTH_MODE=none for local use only.`,
+    );
+  if ((env.AUTH_SECRET ?? "").length < 32)
+    warnings.push(
+      "Login is on but AUTH_SECRET is shorter than 32 characters, so no session can be signed. Set AUTH_SECRET.",
+    );
+  return { mode: "password", warnings };
+}
+
+const warned = new Set<string>();
+
+/** The login mode (password unless AUTH_MODE=none). Each configuration problem is logged once per server. */
+export function authMode(env: Env = process.env): AuthMode {
+  const { mode, warnings } = authConfig(env);
+  for (const w of warnings)
+    if (!warned.has(w)) {
+      warned.add(w);
+      console.warn(`[auth] ${w}`);
+    }
+  return mode;
 }
 
 function secret(): string {
@@ -73,11 +114,7 @@ function timingSafeEqualStr(a: string, b: string): boolean {
 }
 
 export function checkCredentials(user: string, password: string): boolean {
-  const entries = (process.env.AUTH_USERS ?? "")
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
-  return entries.some((e) => {
+  return userEntries(process.env).some((e) => {
     const i = e.indexOf(":");
     return i > 0 && e.slice(0, i) === user && timingSafeEqualStr(e.slice(i + 1), password);
   });
