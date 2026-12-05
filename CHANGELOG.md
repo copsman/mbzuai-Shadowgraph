@@ -3,6 +3,8 @@
 All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
+
+## [1.3.1] — 2026-12-06
 ### Added
 - **User study with 4 real participants** (#46): Shadowgraph 92% fully correct (mean F1 0.99, SUS 91.9) against 58%
   (F1 0.61, SUS 13.1) with a spreadsheet; participants gave up on 4 of 12 spreadsheet tasks and none with
