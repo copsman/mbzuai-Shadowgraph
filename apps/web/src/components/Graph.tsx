@@ -12,6 +12,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { themeColors } from "@/lib/colors";
+import { explanationNote } from "@/lib/labels";
+import { useEdgeExplanation } from "@/lib/useEdgeExplanation";
 
 interface GNode {
   id: string;
@@ -79,7 +81,12 @@ export default function Graph({ start }: { start: string }) {
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   const [counts, setCounts] = useState({ nodes: 0, edges: 0 });
   const [edge, setEdge] = useState<EdgeInfo | null>(null);
-  const [explaining, setExplaining] = useState(false);
+  const {
+    busy: explaining,
+    error: explainError,
+    explain: fetchExplanation,
+    clearError,
+  } = useEdgeExplanation<EdgeInfo>();
   const { resolvedTheme } = useTheme();
 
   useEffect(() => {
@@ -163,6 +170,7 @@ export default function Graph({ start }: { start: string }) {
       });
       cy.on("tap", "edge", async (evt) => {
         const e = evt.target.data() as GEdge;
+        clearError();
         if (!e.edge_id) {
           setEdge({
             id: 0,
@@ -190,14 +198,13 @@ export default function Graph({ start }: { start: string }) {
     return () => {
       cancelled = true;
     };
-  }, [start, generic, resolvedTheme]);
+  }, [start, generic, resolvedTheme, clearError]);
 
   async function explain() {
     if (!edge) return;
-    setExplaining(true);
-    const r = await fetch(`/api/edges/${edge.id}?explain=1`);
-    if (r.ok) setEdge((await r.json()) as EdgeInfo);
-    setExplaining(false);
+    const explained = await fetchExplanation(edge.id);
+    // the analyst may have clicked another link meanwhile: only the edge that was explained takes the answer
+    if (explained) setEdge((cur) => (cur && cur.id === explained.id ? explained : cur));
   }
 
   return (
@@ -293,14 +300,24 @@ export default function Graph({ start }: { start: string }) {
                   <Sparkles className="mr-1 inline size-3.5 text-primary" aria-hidden />
                   {edge.explanation}{" "}
                   <span className="text-xs text-muted-foreground">
-                    (AI, {edge.explanation_source}; checked against the evidence)
+                    ({explanationNote(edge.explanation_source)})
                   </span>
                 </p>
               ) : (
-                <Button variant="outline" size="sm" onClick={explain} disabled={explaining}>
-                  <Sparkles className="size-4" aria-hidden />
-                  {explaining ? "Explaining…" : "Explain in plain English"}
-                </Button>
+                <div className="space-y-2">
+                  <Button variant="outline" size="sm" onClick={explain} disabled={explaining}>
+                    <Sparkles className="size-4" aria-hidden />
+                    {explaining ? "Explaining…" : "Explain in plain English"}
+                  </Button>
+                  {explainError ? (
+                    <p
+                      role="alert"
+                      className="rounded-md bg-warning px-2 py-1 text-xs text-warning-foreground"
+                    >
+                      {explainError}
+                    </p>
+                  ) : null}
+                </div>
               )
             ) : null}
             <p className="rounded-md bg-warning px-3 py-2 text-xs text-warning-foreground">

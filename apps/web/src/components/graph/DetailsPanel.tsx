@@ -7,7 +7,8 @@ import { EvidenceChips } from "@/components/EvidenceChips";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { WEdge, WNode } from "@/lib/graph/analysis";
-import { fmtDate, linkLabel } from "@/lib/labels";
+import { explanationNote, fmtDate, linkLabel } from "@/lib/labels";
+import { useEdgeExplanation } from "@/lib/useEdgeExplanation";
 
 export const TYPE_NAME: Record<string, string> = {
   file: "File",
@@ -31,7 +32,7 @@ interface EdgeInfo {
 
 function EdgeDetails({ edge, source, target }: { edge: WEdge; source?: WNode; target?: WNode }) {
   const [info, setInfo] = useState<EdgeInfo | null>(null);
-  const [busy, setBusy] = useState(false);
+  const { busy, error, explain: fetchExplanation } = useEdgeExplanation<EdgeInfo>();
   useEffect(() => {
     setInfo(null);
     if (!edge.edge_id) return;
@@ -45,10 +46,9 @@ function EdgeDetails({ edge, source, target }: { edge: WEdge; source?: WNode; ta
     };
   }, [edge.edge_id]);
   const explain = async () => {
-    setBusy(true);
-    const r = await fetch(`/api/edges/${edge.edge_id}?explain=1`);
-    if (r.ok) setInfo((await r.json()) as EdgeInfo);
-    setBusy(false);
+    if (!edge.edge_id) return;
+    const explained = await fetchExplanation(edge.edge_id);
+    if (explained) setInfo(explained);
   };
   return (
     <div className="space-y-3 text-sm" data-testid="edge-details">
@@ -75,14 +75,24 @@ function EdgeDetails({ edge, source, target }: { edge: WEdge; source?: WNode; ta
             <Sparkles className="mr-1 inline size-3.5 text-primary" aria-hidden />
             {info.explanation}{" "}
             <span className="text-xs text-muted-foreground">
-              (AI, checked against the evidence)
+              ({explanationNote(info.explanation_source)})
             </span>
           </p>
         ) : (
-          <Button variant="outline" size="sm" onClick={explain} disabled={busy || !info}>
-            <Sparkles className="size-4" aria-hidden />{" "}
-            {busy ? "Explaining…" : "Explain in plain English"}
-          </Button>
+          <div className="space-y-2">
+            <Button variant="outline" size="sm" onClick={explain} disabled={busy || !info}>
+              <Sparkles className="size-4" aria-hidden />{" "}
+              {busy ? "Explaining…" : "Explain in plain English"}
+            </Button>
+            {error ? (
+              <p
+                role="alert"
+                className="rounded-md bg-warning px-2 py-1 text-xs text-warning-foreground"
+              >
+                {error}
+              </p>
+            ) : null}
+          </div>
         )
       ) : null}
     </div>
@@ -118,7 +128,8 @@ export function DetailsPanel({
   onPathFrom: (id: string) => void;
   onPathTo: (id: string) => void;
 }) {
-  if (edge) return <EdgeDetails edge={edge} source={edgeEnds?.[0]} target={edgeEnds?.[1]} />;
+  if (edge)
+    return <EdgeDetails key={edge.id} edge={edge} source={edgeEnds?.[0]} target={edgeEnds?.[1]} />;
   if (!node)
     return (
       <p className="text-sm text-muted-foreground">
