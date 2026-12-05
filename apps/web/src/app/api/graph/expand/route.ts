@@ -1,15 +1,15 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { NodeKey } from "@sg/core";
 import { expandNodes } from "@sg/db";
 import { db, requestContext } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
-const KEY = /^(file|person|identity|software|device):\d+$/;
 const Query = z.object({
   nodes: z
     .string()
     .transform((s) => s.split(",").filter(Boolean))
-    .pipe(z.array(z.string().regex(KEY)).min(1).max(20)),
+    .pipe(z.array(NodeKey).min(1).max(20)),
   generic: z.enum(["0", "1"]).default("0"),
   cap: z.coerce.number().int().min(1).max(200).default(25),
 });

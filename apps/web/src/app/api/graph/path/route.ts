@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { NodeKey } from "@sg/core";
 import { findPaths } from "@sg/db";
 import { db, rateLimit, requestContext } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
-const KEY = z.string().regex(/^(file|person|identity|software|device):\d+$/);
 const Query = z.object({
-  from: KEY,
-  to: KEY,
+  from: NodeKey,
+  to: NodeKey,
   hops: z.coerce.number().int().min(1).max(6).default(4),
   generic: z.enum(["0", "1"]).default("0"),
 });

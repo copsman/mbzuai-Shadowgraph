@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { mapPool, rankLeads, type LeadCandidate } from "@sg/core";
+import { DrawnNodeKey, mapPool, rankLeads, type LeadCandidate } from "@sg/core";
 import type { JevContent } from "@sg/ai";
 import { subgraph } from "@sg/db";
 import { ai } from "@/lib/ai";
@@ -9,10 +9,7 @@ import { db, rateLimit, requestContext } from "@/lib/server";
 export const dynamic = "force-dynamic";
 const Body = z.object({
   question: z.string().trim().min(3).max(300),
-  nodes: z
-    .array(z.string().regex(/^(file|person|software|device):\d+$/))
-    .min(1)
-    .max(400),
+  nodes: z.array(DrawnNodeKey).min(1).max(400),
 });
 const ROLE: Record<string, string> = { authored_by: "author", last_modified_by: "last editor" };
 

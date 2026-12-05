@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { DrawnNodeKey } from "@sg/core";
 import { buildGraphFacts, explainGraph } from "@sg/ai";
 import { subgraph } from "@sg/db";
 import { ai } from "@/lib/ai";
@@ -7,10 +8,7 @@ import { db, rateLimit, requestContext } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
 const Body = z.object({
-  nodes: z
-    .array(z.string().regex(/^(file|person|software|device):\d+$/))
-    .min(1)
-    .max(400),
+  nodes: z.array(DrawnNodeKey).min(1).max(400),
   communities: z.record(z.string(), z.number().int().min(0).max(10_000)).default({}),
   /** the links the analyst sees; when given, the summary describes exactly those */
   edges: z

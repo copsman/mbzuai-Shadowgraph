@@ -4,6 +4,7 @@ export * from "./identity";
 export * from "./inconsistency";
 export * from "./links";
 export * from "./names";
+export * from "./nodeKey";
 export * from "./random";
 export * from "./similarity";
 export * from "./software";
