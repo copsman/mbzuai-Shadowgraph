@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { saveIdentityFeedback } from "@sg/db";
 import { db, rateLimit, requestContext } from "@/lib/server";
+import { withErrors } from "@/lib/withErrors";
 
 export const dynamic = "force-dynamic";
 const Body = z.object({
@@ -12,7 +13,7 @@ const Body = z.object({
 });
 
 /** An analyst's verdict on an uncertain merge (US-19); applied by the next `sg identities` run. */
-export async function POST(req: Request) {
+export const POST = withErrors(async (req: Request) => {
   const { log, user } = await requestContext();
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success || parsed.data.a === parsed.data.b)
@@ -22,4 +23,4 @@ export async function POST(req: Request) {
   const id = await saveIdentityFeedback(db(), { ...parsed.data, user_ref: user });
   log.info({ id, verdict: parsed.data.verdict }, "identity feedback");
   return NextResponse.json({ id });
-}
+});

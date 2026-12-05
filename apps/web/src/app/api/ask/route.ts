@@ -1,15 +1,16 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { ask } from "@sg/ai";
+import { CacheMissError, ask } from "@sg/ai";
 import { logAsk, readonlyExecutor } from "@sg/db";
 import { ai } from "@/lib/ai";
-import { askSetup } from "@/lib/aiOptions";
+import { ASK_NOT_RECORDED, askSetup } from "@/lib/aiOptions";
 import { db, rateLimit, requestContext } from "@/lib/server";
+import { withErrors } from "@/lib/withErrors";
 
 const Body = z.object({ question: z.string().trim().min(3).max(500) });
 
 /** Natural-language questions (US-8) with layered safety (US-9). Every question is logged. */
-export async function POST(req: Request) {
+export const POST = withErrors(async (req: Request) => {
   const { log, user } = await requestContext();
   if (!rateLimit(`ask:${user ?? req.headers.get("x-forwarded-for") ?? "anon"}`, 20))
     return NextResponse.json(
@@ -61,9 +62,11 @@ export async function POST(req: Request) {
       latency_ms: Date.now() - t0,
       error: String(err).slice(0, 300),
     }).catch(() => undefined);
+    if (err instanceof CacheMissError)
+      return NextResponse.json({ error: ASK_NOT_RECORDED, code: "not_recorded" }, { status: 503 });
     return NextResponse.json(
       { error: "The question could not be answered right now." },
       { status: 502 },
     );
   }
-}
+});

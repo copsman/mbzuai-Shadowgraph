@@ -123,6 +123,44 @@ test("Ask shows the SQL and the records (US-8)", async ({ page }) => {
   await expect(page.getByTestId("ask-result")).toContainText("89");
 });
 
+// The suggested questions are recorded in tests/e2e/cache, so a keyless user (and CI) can try every one of them.
+test("every suggested Ask question is answered (US-8)", async ({ page }) => {
+  test.setTimeout(180_000);
+  await login(page);
+  await page.goto("/ask");
+  const chips = page.getByLabel("Example questions").getByRole("button");
+  const questions = await chips.allTextContents();
+  expect(questions).toHaveLength(5);
+  for (const question of questions) {
+    const [res] = await Promise.all([
+      page.waitForResponse((r) => r.url().endsWith("/api/ask"), { timeout: 45_000 }),
+      chips.filter({ hasText: question }).click(),
+    ]);
+    expect(res.status(), question).toBe(200);
+    const body = (await res.json()) as { outcome: string; summary: string | null };
+    expect(body.outcome, question).toBe("answered");
+    const result = page.getByTestId("ask-result");
+    await expect(result).toBeVisible();
+    await expect(result).toContainText(body.summary ?? "");
+    await expect(page.getByTestId("sql")).toContainText(/select/i);
+    // (Next.js keeps an empty route announcer with role=alert outside <main>)
+    await expect(page.getByRole("main").getByRole("alert")).toHaveCount(0);
+  }
+});
+
+test("without API keys, an unrecorded question says so (keyless replay)", async ({ page }) => {
+  test.skip(!!process.env.OPENAI_API_KEY, "with a key every question is answered live");
+  await login(page);
+  await page.goto("/ask");
+  await page
+    .getByLabel("Your question in plain English")
+    .fill("Which spreadsheets list more than twelve authors?");
+  await page.getByRole("button", { name: "Ask", exact: true }).click();
+  await expect(page.getByRole("main").getByRole("alert")).toContainText(
+    "not in the recorded demo set",
+  );
+});
+
 test("Ask refuses a destructive request (US-9)", async ({ page }) => {
   await login(page);
   const r = await (

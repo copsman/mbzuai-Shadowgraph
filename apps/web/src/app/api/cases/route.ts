@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createCase } from "@sg/db";
 import { db, rateLimit, requestContext } from "@/lib/server";
+import { withErrors } from "@/lib/withErrors";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,7 @@ const Body = z.object({
 });
 
 /** Save an investigation as a case (US-24). */
-export async function POST(req: Request) {
+export const POST = withErrors(async (req: Request) => {
   const { log, user } = await requestContext();
   const raw = await req.text();
   if (raw.length > 300_000) return NextResponse.json({ error: "case too large" }, { status: 413 });
@@ -39,4 +40,4 @@ export async function POST(req: Request) {
   });
   log.info({ id, scenario: parsed.data.scenario }, "case saved");
   return NextResponse.json({ id }, { status: 201 });
-}
+});

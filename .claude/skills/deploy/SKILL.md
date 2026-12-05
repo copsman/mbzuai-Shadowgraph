@@ -35,8 +35,8 @@ Vercel project `shadowgraph`, production and preview:
 | Group | Variables |
 |---|---|
 | Database | `DATABASE_URL`, `DATABASE_URL_READONLY` (transaction pooler :6543) |
-| Auth | `AUTH_MODE=password`, `AUTH_SECRET`, `AUTH_USERS` |
-| Models | `OPENAI_API_KEY`, `OPENAI_MODEL`, `JEV_API_KEY`, `JEV_MODEL` |
+| Auth | `AUTH_MODE=password`, `AUTH_SECRET`, `AUTH_USERS` (login fails closed: only `AUTH_MODE=none` turns it off, so a preview without `AUTH_USERS` lets nobody in) |
+| Models | `OPENAI_API_KEY`, `OPENAI_MODEL`, `JEV_API_KEY`, `JEV_MODEL`; optional `EDGE_EXPLANATIONS=llm` for GPT link explanations (default: template) |
 
 Names only in docs; values never in git or chat.
 

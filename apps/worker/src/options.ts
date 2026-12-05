@@ -26,3 +26,25 @@ export function modelOption<const M extends readonly [ModelName, ...ModelName[]]
     .default(allowed[0])
     .argParser((value: string) => parseModelOption(value, allowed));
 }
+
+/**
+ * Numeric options. A bare `Number()` turned `--window abc` into NaN (every pair in a context became a
+ * `created_near` edge scored NaN) and `--concurrency abc` into zero workers; these stop the command instead.
+ */
+function numberOption(value: string, what: string, ok: (n: number) => boolean): number {
+  const n = value.trim() === "" ? Number.NaN : Number(value);
+  if (!ok(n)) throw new InvalidArgumentError(`"${value}" is not ${what}`);
+  return n;
+}
+
+/** A positive, finite number (e.g. `--window` in minutes). */
+export const parsePositiveNumber = (value: string): number =>
+  numberOption(value, "a positive number", (n) => Number.isFinite(n) && n > 0);
+
+/** A positive whole number (e.g. `--concurrency`). */
+export const parsePositiveInt = (value: string): number =>
+  numberOption(value, "a positive whole number", (n) => Number.isSafeInteger(n) && n > 0);
+
+/** A whole number that is zero or more (e.g. `--seed`). */
+export const parseNonNegativeInt = (value: string): number =>
+  numberOption(value, "a whole number of 0 or more", (n) => Number.isSafeInteger(n) && n >= 0);

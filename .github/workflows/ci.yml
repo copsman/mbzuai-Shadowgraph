@@ -29,6 +29,9 @@ jobs:
       AI_CACHE_MODE: replay # model calls must come from the committed cache; a miss fails the run
     steps:
       - uses: actions/checkout@v4
+        with:
+          # the regression gate compares with the base commit (the PR's target, or the commit before a push)
+          fetch-depth: 0
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
@@ -56,13 +59,16 @@ jobs:
           pnpm sg link
           pnpm sg identities --model jev-v2
           pnpm sg categorize --model jev
-      - name: Replay every evaluation without API keys and gate regressions
+      - name: Replay every evaluation without API keys and gate regressions against the base
         env:
           DATABASE_URL: postgres://shadowgraph:shadowgraph@localhost:54329/shadowgraph
           DATABASE_URL_READONLY: postgres://sg_readonly:sg-readonly-local@localhost:54329/shadowgraph
+          # the base the metrics must not drop below: a pull request's target commit; for a push to main, the commit
+          # main pointed to before; for a push to another branch, where it forked from main
+          GATE_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.ref == 'refs/heads/main' && github.event.before || '' }}
         run: |
           pnpm eval:all --skip-perf
-          pnpm eval:gate
+          pnpm eval:gate --base "${GATE_BASE:-$(git merge-base HEAD origin/main)}"
           git diff --exit-code -- eval/results/metrics.json
       - name: Unit tests exactly as the Vercel build runs them (NODE_ENV=production)
         run: NODE_ENV=production pnpm test

@@ -1,6 +1,6 @@
 import "server-only";
 import { leakCaseFacts, leakTimeline, rankAuthors, traceLeak, type LeakInput } from "@sg/core";
-import { summarizeCase } from "@sg/ai";
+import { summarizeCase, type CaseFacts } from "@sg/ai";
 import {
   authorCandidates,
   authorTarget,
@@ -85,18 +85,17 @@ export async function runAuthor(req: z.infer<typeof ScenarioRequest>) {
   const files = await authorCandidates(db(), target);
   const leads = rankAuthors(target, files, 10);
   const subject = target.title || target.file_name || "the document";
-  const summary = await summarizeCase(
-    {
-      scenario: "author",
-      subject,
-      leads: leads.slice(0, 5).map((l) => ({
-        label: l.item.name,
-        score: l.score,
-        evidence: l.evidence.map((e) => e.text),
-      })),
-    },
-    llm(),
-  ).catch(() => ({ summary: "", source: "template", grounded: true, unsupported: [] }));
+  const facts: CaseFacts = {
+    scenario: "author",
+    subject,
+    leads: leads.slice(0, 5).map((l) => ({
+      label: l.item.name,
+      score: l.score,
+      evidence: l.evidence.map((e) => e.text),
+    })),
+  };
+  // like the leak trace: when the AI summary fails, the template summary (never an empty one)
+  const summary = await summarizeCase(facts, llm()).catch(() => summarizeCase(facts, null));
   return {
     target,
     recorded_author: target.author ?? null,

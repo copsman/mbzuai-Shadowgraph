@@ -3,6 +3,7 @@ import { cssColorToHex, themeColors, toHex } from "@/lib/colors";
 import {
   FLAG_INFO,
   GENERIC_TEXT,
+  explanationNote,
   flagLabel,
   fmtDate,
   humanize,
@@ -71,5 +72,20 @@ describe("modelLabel (#62: model ids read as jargon)", () => {
   });
   it("explains generic values in plain words", () => {
     expect(GENERIC_TEXT).toMatch(/not used to link files/);
+  });
+});
+
+describe("explanationNote", () => {
+  it("says when the template wrote an explanation, and names the model otherwise", () => {
+    expect(explanationNote("template")).toBe(
+      "written from the evidence fields by a fixed template",
+    );
+    expect(explanationNote("template-fallback")).toBe(
+      "written from the evidence fields by a fixed template",
+    );
+    expect(explanationNote("gpt-test")).toBe(
+      "written by OpenAI GPT (gpt-test) and checked against the evidence",
+    );
+    expect(explanationNote(null)).toBe("AI, checked against the evidence");
   });
 });

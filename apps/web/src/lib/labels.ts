@@ -69,3 +69,12 @@ export function modelLabel(source: unknown): string {
   if (/^gpt-/i.test(s)) return `OpenAI GPT (${s})`;
   return s;
 }
+
+/** The note under an edge explanation: who wrote it. */
+export function explanationNote(source: string | null | undefined): string {
+  if (source === "template" || source === "template-fallback")
+    return "written from the evidence fields by a fixed template";
+  return source
+    ? `written by ${modelLabel(source)} and checked against the evidence`
+    : "AI, checked against the evidence";
+}

@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 import { ScenarioRequest, runLeakTrace } from "@/lib/scenarios";
 import { rateLimit, requestContext } from "@/lib/server";
+import { withErrors } from "@/lib/withErrors";
 
 export const dynamic = "force-dynamic";
 
 /** Leaked-document trace (US-20). Metadata of a dropped file is sent; the file itself never is. */
-export async function POST(req: Request) {
+export const POST = withErrors(async (req: Request) => {
   const { log, user } = await requestContext();
   const parsed = ScenarioRequest.safeParse(await req.json().catch(() => null));
   if (!parsed.success)
@@ -27,4 +28,4 @@ export async function POST(req: Request) {
     "scenario",
   );
   return NextResponse.json(r);
-}
+});

@@ -1,4 +1,4 @@
-import { shortestPaths, type Step } from "@sg/core";
+import { DrawnNodeKey, parseNodeKey, shortestPaths, type Step } from "@sg/core";
 import type { Sql } from "./client";
 import type { GraphEdge, GraphNode } from "./queries";
 
@@ -14,11 +14,8 @@ export interface WorkspaceEdge extends GraphEdge {
   evidence?: unknown;
 }
 
-const NODE_TYPES = new Set(["file", "person", "software", "device"]);
-export const parseKey = (k: string) => {
-  const m = /^(file|person|software|device|identity):(\d+)$/.exec(k);
-  return m ? { type: m[1]!, id: Number(m[2]) } : null;
-};
+/** Node types drawn in a graph (an identity is drawn as its person nodes). */
+const DRAWN_TYPES = new Set(["file", "person", "software", "device"]);
 const key = (t: string, i: number | string) => `${t}:${i}`;
 const iso = (d: unknown) => (d instanceof Date ? d.toISOString() : d ? String(d) : null);
 
@@ -26,8 +23,8 @@ const iso = (d: unknown) => (d instanceof Date ? d.toISOString() : d ? String(d)
 export async function nodeInfo(sql: Sql, keys: string[]): Promise<Map<string, WorkspaceNode>> {
   const byType = new Map<string, number[]>();
   for (const k of new Set(keys)) {
-    const p = parseKey(k);
-    if (p && NODE_TYPES.has(p.type)) byType.set(p.type, [...(byType.get(p.type) ?? []), p.id]);
+    const p = parseNodeKey(k);
+    if (p && DRAWN_TYPES.has(p.type)) byType.set(p.type, [...(byType.get(p.type) ?? []), p.id]);
   }
   const out = new Map<string, WorkspaceNode>();
   for (const [type, ids] of byType) {
@@ -128,7 +125,7 @@ const samePersonEdge = (a: number, b: number): WorkspaceEdge => {
 export async function resolveKeys(sql: Sql, keys: string[]): Promise<string[]> {
   const out: string[] = [];
   for (const k of keys) {
-    const p = parseKey(k);
+    const p = parseNodeKey(k);
     if (!p) continue;
     if (p.type === "identity") {
       const rows = await sql<
@@ -162,7 +159,7 @@ export async function expandNodes(
   const edges = new Map<string, WorkspaceEdge>();
   const more: Record<string, number> = {};
   for (const k of starts) {
-    const p = parseKey(k)!;
+    const p = parseNodeKey(k)!;
     const rows = await sql<(EdgeRow & { total: number })[]>`
       select id::int, src_type, src_id::int, dst_type, dst_id::int, rule, generic, count(*) over ()::int as total from edges
       where ((src_type = ${p.type} and src_id = ${p.id}) or (dst_type = ${p.type} and dst_id = ${p.id}))
@@ -173,7 +170,7 @@ export async function expandNodes(
     if (total > rows.length) more[k] = total - rows.length;
   }
   const persons = starts
-    .map(parseKey)
+    .map(parseNodeKey)
     .filter((p) => p!.type === "person")
     .map((p) => p!.id);
   for (const s of await siblings(sql, persons)) {
@@ -194,8 +191,8 @@ export function graphNeighbors(sql: Sql, opts: { includeGeneric?: boolean } = {}
     const out = new Map<string, Step[]>(keys.map((k) => [k, []]));
     const byType = new Map<string, number[]>();
     for (const k of keys) {
-      const p = parseKey(k);
-      if (p && NODE_TYPES.has(p.type)) byType.set(p.type, [...(byType.get(p.type) ?? []), p.id]);
+      const p = parseNodeKey(k);
+      if (p && DRAWN_TYPES.has(p.type)) byType.set(p.type, [...(byType.get(p.type) ?? []), p.id]);
     }
     for (const [type, ids] of byType) {
       const rows = await sql<EdgeRow[]>`
@@ -356,7 +353,7 @@ export async function identityFeedback(sql: Sql) {
  * the browser). Every stored edge has a file at one end, so edges are found from the files in the set.
  */
 export async function subgraph(sql: Sql, keys: string[], opts: { includeGeneric?: boolean } = {}) {
-  const set = new Set(keys.filter((k) => parseKey(k) && !k.startsWith("identity:")).slice(0, 400));
+  const set = new Set(keys.filter((k) => DrawnNodeKey.safeParse(k).success).slice(0, 400));
   const info = await nodeInfo(sql, [...set]);
   const fileIds = [...info.values()].filter((n) => n.type === "file").map((n) => n.ref);
   const rows = fileIds.length
