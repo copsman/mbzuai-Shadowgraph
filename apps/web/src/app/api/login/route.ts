@@ -6,8 +6,9 @@ import {
   createSession,
 } from "@/lib/session";
 import { rateLimit } from "@/lib/server";
+import { withErrors } from "@/lib/withErrors";
 
-export async function POST(req: Request) {
+export const POST = withErrors(async (req: Request) => {
   const form = await req.formData();
   const user = String(form.get("user") ?? "");
   const password = String(form.get("password") ?? "");
@@ -36,4 +37,4 @@ export async function POST(req: Request) {
     maxAge: SESSION_TTL_SECONDS,
   });
   return res;
-}
+});

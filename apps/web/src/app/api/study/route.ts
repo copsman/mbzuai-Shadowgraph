@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { recordStudyEvent } from "@sg/db";
 import { db, requestContext } from "@/lib/server";
+import { withErrors } from "@/lib/withErrors";
 
 const Event = z.discriminatedUnion("type", [
   z.object({
@@ -26,7 +27,7 @@ const Event = z.discriminatedUnion("type", [
 ]);
 
 /** Records user-study events from real participants (timestamps are taken on the server). */
-export async function POST(req: Request) {
+export const POST = withErrors(async (req: Request) => {
   const { log } = await requestContext();
   const parsed = Event.safeParse(await req.json().catch(() => ({})));
   if (!parsed.success) return NextResponse.json({ error: "invalid event" }, { status: 400 });
@@ -34,4 +35,4 @@ export async function POST(req: Request) {
   await recordStudyEvent(db(), e);
   log.info({ study: e.type, participant: e.participant }, "study event");
   return NextResponse.json({ ok: true });
-}
+});

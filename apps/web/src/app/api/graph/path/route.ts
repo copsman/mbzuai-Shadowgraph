@@ -3,6 +3,7 @@ import { z } from "zod";
 import { NodeKey } from "@sg/core";
 import { findPaths } from "@sg/db";
 import { db, rateLimit, requestContext } from "@/lib/server";
+import { withErrors } from "@/lib/withErrors";
 
 export const dynamic = "force-dynamic";
 const Query = z.object({
@@ -13,7 +14,7 @@ const Query = z.object({
 });
 
 /** "How are A and B connected?" — shortest evidence paths (US-15). */
-export async function GET(req: Request) {
+export const GET = withErrors(async (req: Request) => {
   const { log, user } = await requestContext();
   const parsed = Query.safeParse(Object.fromEntries(new URL(req.url).searchParams));
   if (!parsed.success) return NextResponse.json({ error: "invalid query" }, { status: 400 });
@@ -35,4 +36,4 @@ export async function GET(req: Request) {
     "graph path",
   );
   return NextResponse.json(r);
-}
+});

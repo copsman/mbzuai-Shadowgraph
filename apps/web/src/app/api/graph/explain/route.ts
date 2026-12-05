@@ -5,6 +5,7 @@ import { buildGraphFacts, explainGraph } from "@sg/ai";
 import { subgraph } from "@sg/db";
 import { ai } from "@/lib/ai";
 import { db, rateLimit, requestContext } from "@/lib/server";
+import { withErrors } from "@/lib/withErrors";
 
 export const dynamic = "force-dynamic";
 const Body = z.object({
@@ -18,7 +19,7 @@ const Body = z.object({
 });
 
 /** "Explain this graph" (US-17): facts from the database, a grounded AI summary and group names. */
-export async function POST(req: Request) {
+export const POST = withErrors(async (req: Request) => {
   const { log, user } = await requestContext();
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "invalid graph" }, { status: 400 });
@@ -47,4 +48,4 @@ export async function POST(req: Request) {
       note: "The AI service did not answer; this is the standard summary.",
     });
   }
-}
+});

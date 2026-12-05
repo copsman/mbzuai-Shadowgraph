@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 import { ScenarioRequest, runAuthor } from "@/lib/scenarios";
 import { rateLimit, requestContext } from "@/lib/server";
+import { withErrors } from "@/lib/withErrors";
 
 export const dynamic = "force-dynamic";
 
 /** Who wrote this document? (US-21) */
-export async function POST(req: Request) {
+export const POST = withErrors(async (req: Request) => {
   const { log, user } = await requestContext();
   const parsed = ScenarioRequest.safeParse(await req.json().catch(() => null));
   if (!parsed.success)
@@ -26,4 +27,4 @@ export async function POST(req: Request) {
     "scenario",
   );
   return NextResponse.json(r);
-}
+});

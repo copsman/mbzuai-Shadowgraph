@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { quickSearch } from "@sg/db";
 import { db, requestContext } from "@/lib/server";
+import { withErrors } from "@/lib/withErrors";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +12,7 @@ const Query = z.object({
 });
 
 /** Quick search for the ⌘K command palette: a few files and people (login required by the middleware). */
-export async function GET(req: Request) {
+export const GET = withErrors(async (req: Request) => {
   const { log } = await requestContext();
   const parsed = Query.safeParse(Object.fromEntries(new URL(req.url).searchParams));
   if (!parsed.success) return NextResponse.json({ error: "bad query" }, { status: 400 });
@@ -21,4 +22,4 @@ export async function GET(req: Request) {
     log.error({ err }, "quick search failed");
     return NextResponse.json({ error: "search failed" }, { status: 500 });
   }
-}
+});

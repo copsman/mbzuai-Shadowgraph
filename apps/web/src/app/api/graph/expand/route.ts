@@ -3,6 +3,7 @@ import { z } from "zod";
 import { NodeKey } from "@sg/core";
 import { expandNodes } from "@sg/db";
 import { db, requestContext } from "@/lib/server";
+import { withErrors } from "@/lib/withErrors";
 
 export const dynamic = "force-dynamic";
 const Query = z.object({
@@ -15,7 +16,7 @@ const Query = z.object({
 });
 
 /** One hop around the given nodes, for the link-analysis workspace (US-14). */
-export async function GET(req: Request) {
+export const GET = withErrors(async (req: Request) => {
   const { log } = await requestContext();
   const parsed = Query.safeParse(Object.fromEntries(new URL(req.url).searchParams));
   if (!parsed.success) return NextResponse.json({ error: "invalid nodes" }, { status: 400 });
@@ -29,4 +30,4 @@ export async function GET(req: Request) {
     "graph expand",
   );
   return NextResponse.json(g);
-}
+});
