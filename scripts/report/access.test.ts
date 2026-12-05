@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseEnv, poolerUrl, secretsToGuard, SHARED_IN_SUBMISSION, submissionAccess } from "./access";
+import { parseEnv, poolerUrl, poolerUser, secretsToGuard, SHARED_IN_SUBMISSION, submissionAccess } from "./access";
 
 // made-up values; real ones live only in .data/secrets.env and the environment
 const env = {
@@ -41,6 +41,35 @@ describe("submission credentials", () => {
     );
   });
 
+  it("uses the plain role on the project's dedicated pooler and role.project on the shared pooler (regression)", () => {
+    // the dedicated pooler (db.<ref>.supabase.co:6543) rejects "sg_app.<ref>": it serves one project only
+    expect(poolerUser("sg_app", "db.ref.supabase.co", "ref")).toBe("sg_app");
+    expect(poolerUser("sg_app", "aws-1-eu-central-1.pooler.supabase.com", "ref")).toBe("sg_app.ref");
+    expect(poolerUser("sg_app", "db.other.supabase.co", "ref")).toBe("sg_app.ref");
+    expect(poolerUrl("sg_readonly", "pw", "db.ref.supabase.co", "ref")).toBe("postgresql://sg_readonly:pw@db.ref.supabase.co:6543/postgres");
+  });
+
+  it("marks the dedicated pooler as IPv6-only and adds IPv4 lines through the shared pooler when configured", () => {
+    const dedicated = { ...env, SUPABASE_POOLER_HOST: `db.${opts.projectRef}.supabase.co` };
+    const a = submissionAccess(dedicated, opts);
+    expect(a.dedicated).toBe(true);
+    expect(a.ipv4Env).toEqual([]);
+    expect(a.env[0]!.value).toBe(`postgresql://sg_app:${encodeURIComponent(env.SG_APP_PASSWORD)}@db.abcdefghijklmnop.supabase.co:6543/postgres`);
+    const b = submissionAccess({ ...dedicated, SUPABASE_SHARED_POOLER_HOST: "aws-1-eu-central-1.pooler.supabase.com" }, opts);
+    expect(b.ipv4Env.map((e) => e.name)).toEqual(["DATABASE_URL", "DATABASE_URL_READONLY"]);
+    expect(b.ipv4Env[1]!.value).toBe("postgresql://sg_readonly.abcdefghijklmnop:ro-password-1@aws-1-eu-central-1.pooler.supabase.com:6543/postgres");
+    // a shared primary host needs no fallback
+    const c = submissionAccess({ ...env, SUPABASE_SHARED_POOLER_HOST: "aws-1-eu-central-1.pooler.supabase.com" }, opts);
+    expect([c.dedicated, c.ipv4Env]).toEqual([false, []]);
+  });
+
+  it("rejects another project's database host and a fallback that is not a shared pooler", () => {
+    expect(() => submissionAccess({ ...env, SUPABASE_POOLER_HOST: "db.other.supabase.co" }, opts)).toThrow("db.abcdefghijklmnop.supabase.co");
+    expect(() => submissionAccess({ ...env, SUPABASE_SHARED_POOLER_HOST: "db.abcdefghijklmnop.supabase.co" }, opts)).toThrow(
+      "SUPABASE_SHARED_POOLER_HOST",
+    );
+  });
+
   it("lists the environment for a local checkout: least-privilege roles, keys, models, live cache", () => {
     const a = submissionAccess(env, opts);
     expect(a.validUntil).toBe("5 January 2027");
@@ -73,6 +102,6 @@ describe("submission credentials", () => {
   });
 
   it("rejects a pooler host that is not a Supabase host", () => {
-    expect(() => submissionAccess({ ...env, SUPABASE_POOLER_HOST: "evil.example.com" }, opts)).toThrow("Supabase host");
+    expect(() => submissionAccess({ ...env, SUPABASE_POOLER_HOST: "evil.example.com" }, opts)).toThrow("shared pooler host");
   });
 });

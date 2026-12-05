@@ -28,6 +28,10 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
   lines and decides which secrets the PDF check may allow; `access.test.ts` covers both. The public build only says
   where the credentials are.
 - `report/figures/render.mjs` renders the report figures at device scale 3.
+- Appendix G supports the project's dedicated pooler (`db.<ref>.supabase.co:6543`): the user name is the plain role
+  there (`role.<ref>` only on the shared pooler), the appendix says the host is IPv6-only, and
+  `SUPABASE_SHARED_POOLER_HOST` adds the two database lines through the shared pooler for IPv4 networks
+  (`access.test.ts`, `content.test.ts`).
 ### Fixed (report and docs, from the v1.3.0 blind grading)
 - Figure 1 shows the system at run time with one arrow convention and the database role of each path (owner,
   `sg_app`, `sg_readonly`).

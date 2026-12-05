@@ -180,9 +180,12 @@ Grader credentials are given in the final report (§4), not in the repository.
     included, so the examiner cannot change the schema or sign sessions.
   - The build reads `.data/secrets.env` (`GRADER_PASSWORD`, `STUDY_PASSWORD`, `SG_APP_PASSWORD`,
     `SG_READONLY_PASSWORD`) and, from the file or the environment, `OPENAI_API_KEY`, `JEV_API_KEY` and
-    `SUPABASE_POOLER_HOST` (Supabase → Connect → Transaction pooler, e.g. `aws-0-<region>.pooler.supabase.com`; not a
-    secret). It stops and names whatever is missing. `ACCESS_VALID_UNTIL` overrides the stated expiry (default
-    "5 January 2027").
+    `SUPABASE_POOLER_HOST` (Supabase → Connect → Transaction pooler; not a secret). It stops and names whatever is
+    missing. `ACCESS_VALID_UNTIL` overrides the stated expiry (default "5 January 2027").
+  - The pooler host decides the user name. This project's dedicated pooler, `db.<ref>.supabase.co:6543`, takes the
+    plain role (`sg_app`) and is served over IPv6 only, so the appendix says so. A shared pooler,
+    `aws-<n>-<region>.pooler.supabase.com`, takes `sg_app.<ref>` and works over IPv4. Set
+    `SUPABASE_SHARED_POOLER_HOST` to the shared pooler host to add two IPv4 lines for examiners without IPv6.
   - `report/check-pdf.ts` still fails if any other secret value appears in the submission copy, and if any secret
     appears in the public copy.
   - **When the stated date passes, revoke both API keys and change the `sg_app`, `sg_readonly`, grader and study

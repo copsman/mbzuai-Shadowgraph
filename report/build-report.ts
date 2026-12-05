@@ -7,7 +7,9 @@
  *   pnpm report                                  → report/out/Shadowgraph_Final_Report.docx (no credentials)
  *   pnpm report --commit v1.3.0 --submission     → adds the grader login and Appendix G (credentials for full access
  *                                                  from a local computer) from .data/secrets.env and the environment;
- *                                                  never commit it. Needs SUPABASE_POOLER_HOST; ACCESS_VALID_UNTIL
+ *                                                  never commit it. Needs SUPABASE_POOLER_HOST (the dedicated
+ *                                                  pooler db.<ref>.supabase.co, IPv6 only, or a shared pooler);
+ *                                                  SUPABASE_SHARED_POOLER_HOST adds IPv4 lines; ACCESS_VALID_UNTIL
  *                                                  overrides the expiry date shown.
  *
  * Without --commit the report names the current version's release tag when it exists, otherwise HEAD.
@@ -68,7 +70,7 @@ const out = arg("--out") ?? path.join(ROOT, `report/out/Shadowgraph_Final_Report
 /** `.data/secrets.env`, plus the API keys and pooler host from the process environment when the file lacks them. */
 function secretEnv(): Record<string, string> {
   const env = parseEnv(readFileSync(path.join(ROOT, ".data/secrets.env"), "utf8"));
-  for (const k of [...PROCESS_SECRETS, "SUPABASE_POOLER_HOST", "STUDY_USER"]) {
+  for (const k of [...PROCESS_SECRETS, "SUPABASE_POOLER_HOST", "SUPABASE_SHARED_POOLER_HOST", "STUDY_USER"]) {
     const v = process.env[k]?.trim();
     if (!env[k] && v) env[k] = v;
   }
