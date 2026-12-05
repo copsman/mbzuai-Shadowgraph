@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { ask } from "@sg/ai";
+import { CacheMissError, ask } from "@sg/ai";
 import { logAsk, readonlyExecutor } from "@sg/db";
 import { ai } from "@/lib/ai";
-import { askSetup } from "@/lib/aiOptions";
+import { ASK_NOT_RECORDED, askSetup } from "@/lib/aiOptions";
 import { db, rateLimit, requestContext } from "@/lib/server";
 import { withErrors } from "@/lib/withErrors";
 
@@ -62,6 +62,8 @@ export const POST = withErrors(async (req: Request) => {
       latency_ms: Date.now() - t0,
       error: String(err).slice(0, 300),
     }).catch(() => undefined);
+    if (err instanceof CacheMissError)
+      return NextResponse.json({ error: ASK_NOT_RECORDED, code: "not_recorded" }, { status: 503 });
     return NextResponse.json(
       { error: "The question could not be answered right now." },
       { status: 502 },
