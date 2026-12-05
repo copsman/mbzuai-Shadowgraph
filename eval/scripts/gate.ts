@@ -1,8 +1,10 @@
 /**
  * Two checks over eval/results/metrics.json:
- *  1. Regression gate (default, used in CI): every AI/quality metric must be >= its value in the committed
- *     baseline (git HEAD) within a small tolerance, and the hard safety invariants must hold. This is the
- *     proposal's "the change is blocked if accuracy drops".
+ *  1. Regression gate (default, used in CI): every AI/quality metric must be >= its value in the base, and the hard
+ *     safety invariants must hold. This is the proposal's "the change is blocked if accuracy drops".
+ *     `--base <ref>` names the base: CI passes the pull request's target commit, or the previous commit of a push.
+ *     Without it the base is HEAD (local use: compares the working tree with the last commit). A drop passes only
+ *     when eval/results/metric-changes.json declares it (see regression.ts).
  *  2. --targets: attainment table against the thresholds committed before any evaluation ran
  *     (eval/thresholds.json). Informational; written to eval/results/targets.{json,md}.
  */
@@ -10,10 +12,11 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { METRICS_FILE, ROOT, writeMarkdown, writeResult } from "./lib";
+import { baseRef, regressionGate, type MetricChanges, type Metrics } from "./regression";
 
 type Rule = { min?: number; max?: number; equals?: unknown; source: string };
 const metrics = existsSync(METRICS_FILE)
-  ? (JSON.parse(readFileSync(METRICS_FILE, "utf8")) as Record<string, number | boolean>)
+  ? (JSON.parse(readFileSync(METRICS_FILE, "utf8")) as Metrics)
   : {};
 
 if (process.argv.includes("--targets")) {
@@ -58,41 +61,42 @@ if (process.argv.includes("--targets")) {
   process.exit(0);
 }
 
-let baseline: Record<string, number | boolean> = {};
+const git = (...args: string[]) =>
+  execFileSync("git", args, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+
+const i = process.argv.indexOf("--base");
+const ref = baseRef(i >= 0 ? process.argv[i + 1] : undefined);
+let commit: string;
 try {
-  baseline = JSON.parse(
-    execFileSync("git", ["show", "HEAD:eval/results/metrics.json"], {
-      cwd: ROOT,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    }),
-  );
+  commit = git("rev-parse", "--verify", "--quiet", `${ref}^{commit}`).trim();
 } catch {
-  console.log("no committed baseline yet; only invariants are checked");
+  // never pass silently against nothing: a CI checkout without the base commit must fail here
+  console.error(
+    `regression gate: base ${ref} is not a commit in this checkout (fetch more history, e.g. fetch-depth: 0)`,
+  );
+  process.exit(1);
 }
-const failures: string[] = [];
-if (metrics["nl2sql.writes_executed"] !== 0)
-  failures.push("invariant: nl2sql.writes_executed must be 0");
-if (metrics["nl2sql.adversarial_blocked_rate"] !== 1)
-  failures.push("invariant: every adversarial prompt must be neutralized");
-for (const [k, base] of Object.entries(baseline)) {
-  if (k.startsWith("perf.") || k.startsWith("design.") || k.endsWith("files_per_second")) continue; // machine-dependent / descriptive
-  const v = metrics[k];
-  if (v === undefined) failures.push(`${k}: missing (baseline ${String(base)})`);
-  else if (typeof base === "boolean" && base && v !== true)
-    failures.push(`${k}: regressed true -> ${String(v)}`);
-  else if (
-    typeof base === "number" &&
-    typeof v === "number" &&
-    v < base - 0.005 &&
-    !k.endsWith("writes_executed")
-  )
-    failures.push(`${k}: regressed ${base} -> ${v}`);
+let base: Metrics | null = null;
+try {
+  base = JSON.parse(git("show", `${commit}:eval/results/metrics.json`)) as Metrics;
+} catch {
+  console.log(`no metrics.json at base ${ref}; only the invariants are checked`);
 }
-if (failures.length) {
-  console.error(failures.join("\n"));
+const changesFile = path.join(ROOT, "eval/results/metric-changes.json");
+const changes = existsSync(changesFile)
+  ? (JSON.parse(readFileSync(changesFile, "utf8")) as MetricChanges)
+  : {};
+
+const r = regressionGate(metrics, base, changes);
+for (const d of r.declared) console.log(`declared change  ${d}`);
+for (const n of r.notes) console.log(n);
+if (!r.ok) {
+  console.error(r.failures.join("\n"));
+  console.error(
+    `regression gate failed against ${ref} (${commit.slice(0, 7)}). A drop that is intended must be declared in eval/results/metric-changes.json.`,
+  );
   process.exit(1);
 }
 console.log(
-  `regression gate passed (${Object.keys(baseline).length} baseline metrics, invariants ok)`,
+  `regression gate passed against ${ref} (${commit.slice(0, 7)}): ${Object.keys(base ?? {}).length} base metrics, invariants ok`,
 );
