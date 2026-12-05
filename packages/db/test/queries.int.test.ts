@@ -4,6 +4,7 @@ import {
   fileDetail,
   listIdentities,
   migrate,
+  neighborhood,
   overviewStats,
   quickSearch,
   searchFiles,
@@ -186,7 +187,8 @@ describe("searchFiles: creation-year range and implausible dates (#63)", () => {
   });
 });
 
-// A start file linked to a person shared by many files, to a generic account, and to a duplicate (file page).
+// A start file linked to a person shared by many files, to a generic account, and to a duplicate. Used by the
+// file page (fileDetail) and by /api/graph and the page graphs (neighborhood).
 async function withGraph(
   fn: (
     tx: Sql,
@@ -256,6 +258,67 @@ describe("fileDetail (file page)", () => {
         ["last_modified_by", "person", admin, true],
       ]);
       expect(await fileDetail(tx, -1)).toBeNull();
+    });
+  });
+});
+
+describe("neighborhood (/api/graph and the page graphs)", () => {
+  it("hides generic links by default", async () => {
+    await withGraph(async (tx, { start, admin }) => {
+      const g = await neighborhood(tx, { type: "file", id: start });
+      expect(g.edges.length).toBeGreaterThan(0);
+      expect(g.edges.every((e) => !e.generic)).toBe(true);
+      expect(g.nodes.map((n) => n.id)).not.toContain(`person:${admin}`);
+      expect(g.nodes.find((n) => n.id === `file:${start}`)).toMatchObject({
+        type: "file",
+        label: "Graph file 1",
+        ref: start,
+      });
+    });
+  });
+
+  it("shows generic links and their nodes with includeGeneric", async () => {
+    await withGraph(async (tx, { start, admin }) => {
+      const g = await neighborhood(tx, { type: "file", id: start }, { includeGeneric: true });
+      expect(g.edges).toContainEqual(
+        expect.objectContaining({
+          source: `file:${start}`,
+          target: `person:${admin}`,
+          rule: "last_modified_by",
+          generic: true,
+        }),
+      );
+      expect(g.nodes.find((n) => n.id === `person:${admin}`)).toMatchObject({ generic: true });
+    });
+  });
+
+  it("caps the files drawn around a popular hub at perHub", async () => {
+    await withGraph(async (tx, { start, smith }) => {
+      const intoSmith = async (perHub?: number) =>
+        (await neighborhood(tx, { type: "file", id: start }, { perHub })).edges.filter(
+          (e) => e.target === `person:${smith}`,
+        ).length;
+      // 31 files name Smith: the start file's own link plus at most perHub more
+      expect(await intoSmith(5)).toBeLessThanOrEqual(6);
+      expect(await intoSmith(5)).toBeGreaterThanOrEqual(5);
+      const byDefault = await intoSmith();
+      expect(byDefault).toBeLessThanOrEqual(13);
+      expect(byDefault).toBeGreaterThan(6);
+    });
+  });
+
+  it("starts an identity from all its name variants, joined by same-person links", async () => {
+    await withGraph(async (tx, { identity, smith }) => {
+      const g = await neighborhood(tx, { type: "identity", id: identity });
+      const persons = g.nodes.filter((n) => n.type === "person").map((n) => n.label);
+      expect(persons).toEqual(expect.arrayContaining(["Graph Smith", "gsmith"]));
+      expect(g.edges.filter((e) => e.rule === "same_person")).toEqual([
+        expect.objectContaining({ edge_id: null, generic: false }),
+      ]);
+      // a person drawn from its identity brings its files, capped like any hub
+      const files = g.edges.filter((e) => e.target === `person:${smith}`).length;
+      expect(files).toBeGreaterThan(0);
+      expect(files).toBeLessThanOrEqual(24);
     });
   });
 });
