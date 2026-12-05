@@ -4,12 +4,20 @@ Read this, then [`AGENTS.md`](../AGENTS.md). Together they are everything you ne
 without the chat history of earlier sessions. Keep this file current: update it in the PR that changes
 something listed here.
 
-_Last updated: 5 Dec 2026, at release v1.3.0, the submission version (deadline: final submission 5 Dec 2026)._
+_Last updated: 6 Dec 2026, at release v1.3.1, the submission version._
 
 ## 1. State in one minute
 
-- **v1.3.0** is released and deployed at https://shadowgraph-blond.vercel.app (login required). It is the version
-  the final report describes. Since v1.2.0:
+- **v1.3.1** is released and deployed at https://shadowgraph-blond.vercel.app (login required). It is the version
+  the final report describes. Since v1.3.0:
+  - the author's verified labels and a user study with 4 real participants (#87);
+  - the third blind grading's fixes:
+    - in the code (#89): login fails closed, JSON route errors, keyless Ask answers its suggested questions, edge
+      explanations use the template by default, and the regression gate compares with the base commit;
+    - in the report (#88, #90): Figure 1 shows the system at run time, the claims are clearer, and the submitted
+      copy has Appendix G with one-month credentials for full access.
+
+  v1.3.0, since v1.2.0:
   - usability fixes found by simulated users: a path from two typed names (#65), search by creation year (#63),
     metadata names as links and jargon explained (#62), clue fields that show the file's own values (#66, first
     part);
@@ -49,6 +57,8 @@ _Last updated: 5 Dec 2026, at release v1.3.0, the submission version (deadline: 
   body fits in 4 pages.
 - **Next:**
   - the author exports the submission copy to PDF in Word (#48);
+  - **after 5 January 2027:** revoke the two API keys in Appendix G and change the `sg_app`, `sg_readonly`, grader
+    and study passwords (§6.1);
   - the rest of #66 (it changes benchmark inputs) is in milestone "M5 Next (after submission)". Plan and status:
     the 📋 Roadmap & Kanban issue (label `board`).
 
@@ -162,7 +172,7 @@ Grader credentials are given in the final report (§4), not in the repository.
 - Appendix C's screenshots (`docs/screenshots/report-*.png`) come from `pnpm tsx report/capture-screens.ts` against
   a local `next start -p 3200` with `AUTH_MODE=none`. It captures a 600 px window at 2x, which prints 16 cm wide
   with 14 px text at about 10 pt; `content.test.ts` fails if a screenshot would print smaller.
-- **If the author's data arrives after v1.3.0:**
+- **If more labels or study sessions arrive after v1.3.1:**
   1. labels: `python3 eval/scripts/import_author_check.py path/to/author_check.xlsx`;
   2. study: export `study_events` and `sus_responses` (codes P1…, never P90 or above) from Supabase to
      `eval/data/study/{events,sus}.json`, then `pnpm eval:study`;

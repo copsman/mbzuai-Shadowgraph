@@ -1,9 +1,9 @@
 {
   "tests": {
-    "unit": 416,
-    "web": 157,
-    "integration": 56,
-    "e2e": 45,
+    "unit": 494,
+    "web": 284,
+    "integration": 61,
+    "e2e": 47,
     "a11yPages": 18
   },
   "data": {
