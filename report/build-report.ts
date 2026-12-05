@@ -5,7 +5,10 @@
  * page numbers bottom right). Content and numbers come from scripts/report/content.ts and eval/results.
  *
  *   pnpm report                                  → report/out/Shadowgraph_Final_Report.docx (no credentials)
- *   pnpm report --commit v1.3.0 --submission     → adds the grader login from .data/secrets.env (never commit it)
+ *   pnpm report --commit v1.3.0 --submission     → adds the grader login and Appendix G (credentials for full access
+ *                                                  from a local computer) from .data/secrets.env and the environment;
+ *                                                  never commit it. Needs SUPABASE_POOLER_HOST; ACCESS_VALID_UNTIL
+ *                                                  overrides the expiry date shown.
  *
  * Without --commit the report names the current version's release tag when it exists, otherwise HEAD.
  */
@@ -34,6 +37,8 @@ import {
   type IParagraphOptions,
 } from "docx";
 import { buildReport, type Block, type Inline, type ReportData, type ReportDoc } from "../scripts/report/content";
+import { loadAiConfig } from "@sg/ai/config";
+import { parseEnv, PROCESS_SECRETS, submissionAccess } from "../scripts/report/access";
 import { loadReportData, releaseTag } from "../scripts/report/load";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -60,14 +65,31 @@ const sha = git("rev-parse", `${ref}^{commit}`);
 const out = arg("--out") ?? path.join(ROOT, `report/out/Shadowgraph_Final_Report${submission ? "_submission" : ""}.docx`);
 
 // ---------- data ----------
-function graderLogin(): ReportData["grader"] {
-  if (!submission) return null;
-  const env = readFileSync(path.join(ROOT, ".data/secrets.env"), "utf8");
-  const password = /^GRADER_PASSWORD=(.*)$/m.exec(env)?.[1]?.trim();
-  if (!password) throw new Error("GRADER_PASSWORD missing in .data/secrets.env");
-  return { user: process.env.GRADER_USER ?? "grader", password };
+/** `.data/secrets.env`, plus the API keys and pooler host from the process environment when the file lacks them. */
+function secretEnv(): Record<string, string> {
+  const env = parseEnv(readFileSync(path.join(ROOT, ".data/secrets.env"), "utf8"));
+  for (const k of [...PROCESS_SECRETS, "SUPABASE_POOLER_HOST", "STUDY_USER"]) {
+    const v = process.env[k]?.trim();
+    if (!env[k] && v) env[k] = v;
+  }
+  return env;
 }
-const loadData = () => loadReportData(ROOT, { commit: { sha, ref }, grader: graderLogin() });
+function submissionData(): Pick<ReportData, "grader" | "access"> {
+  if (!submission) return { grader: null, access: null };
+  const env = secretEnv();
+  if (!env.GRADER_PASSWORD) throw new Error("GRADER_PASSWORD missing in .data/secrets.env");
+  const ai = loadAiConfig();
+  return {
+    grader: { user: process.env.GRADER_USER ?? "grader", password: env.GRADER_PASSWORD },
+    access: submissionAccess(env, {
+      projectRef: "vjthzcxnaobgonciolss",
+      validUntil: process.env.ACCESS_VALID_UNTIL ?? "5 January 2027",
+      openaiModel: ai.OPENAI_MODEL,
+      jevModel: ai.JEV_MODEL,
+    }),
+  };
+}
+const loadData = () => loadReportData(ROOT, { commit: { sha, ref }, ...submissionData() });
 
 // ---------- rendering (formats from the brief) ----------
 const FONT = "Times New Roman";
@@ -231,4 +253,4 @@ const data = loadData();
 const report = buildReport(data);
 mkdirSync(path.dirname(out), { recursive: true });
 writeFileSync(out, await Packer.toBuffer(render(report)));
-console.log(`${path.relative(ROOT, out)} — commit ${data.commit.sha.slice(0, 12)} (${data.commit.ref})${submission ? " — SUBMISSION copy with grader login: do not commit or share" : ""}`);
+console.log(`${path.relative(ROOT, out)} — commit ${data.commit.sha.slice(0, 12)} (${data.commit.ref})${submission ? " — SUBMISSION copy with credentials (Appendix G): do not commit it; send it only to the examiner" : ""}`);

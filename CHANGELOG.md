@@ -10,6 +10,13 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
   give-ups and runs in `eval:all`.
 - The report states the verification counts, the blind spot-check and the study results; the README, HANDOVER and
   `docs/evaluation.md` describe the verified labels and the study.
+- **Report Appendix G, "Credentials for full access" (submitted copy only).** The submission build adds the hosted
+  app's two accounts and `.env` lines for the hosted database (`sg_app` and `sg_readonly` through the Supabase
+  pooler), the OpenAI and Jev keys and model names, so the examiner can work from their own computer; they are valid
+  for one month. Never the owner password, `AUTH_SECRET` or `LOAD_TOKEN`. `scripts/report/access.ts` builds the
+  lines and decides which secrets the PDF check may allow; `access.test.ts` covers both. The public build only says
+  where the credentials are.
+- `report/figures/render.mjs` renders the report figures at device scale 3.
 ### Changed
 - **Evaluation labels are author-verified** (#45). The author verified the AI pre-annotations of the link, name-pair
   and category samples item by item (`eval/data/verified/*.xlsx` → `import_verified.py` → `eval/data/gold/`): 5 of
@@ -59,7 +66,15 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
   declares it with the exact old and new values and a reason (`eval/scripts/regression.test.ts`).
 - **Typed file page.** `fileDetail` returns typed rows (`FileDetailRow`, numeric `id` and `size_bytes`, flags in
   rule order), so the file page no longer casts every field.
-
+- Figure 1 shows the system at run time with one arrow convention and the database role of each path (owner,
+  `sg_app`, `sg_readonly`).
+- The report states the held-out NL-to-SQL result in the abstract, the category comparison (macro-F1 and
+  calibration against the baseline), what the CI gate compares, when edge explanations use GPT, that the Table 2
+  criteria came after the proposal, the data scope (20 of the Govdocs1 threads) and every change from the proposal
+  in Table F1.
+- Stale docs: ADRs 001–010 in the HANDOVER, the `cases` and `identity_feedback` tables in `docs/architecture.md`,
+  the axe page count in `docs/traceability.md`, the database pool comment (`sg_app` when hosted) and the
+  `sg identities` help text (constrained clustering, not union-find).
 
 ## [1.3.0] — 2026-12-05
 ### Added

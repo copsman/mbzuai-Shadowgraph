@@ -65,7 +65,7 @@ packages/ai: DecisionModel (Jev | GPT | baseline), record/replay cache, call log
 eval/: pre-registered thresholds → samples → AI pre-annotation (disclosed) → human verification → metrics gate
 ```
 
-Decisions and their reasons: `docs/adr/001–009`. Diagram: `docs/diagrams/`. Details: `docs/architecture.md`.
+Decisions and their reasons: `docs/adr/001–010`. Diagram: `docs/diagrams/`. Details: `docs/architecture.md`.
 
 ## 3. First 30 minutes
 
@@ -171,9 +171,23 @@ Grader credentials are given in the final report (§4), not in the repository.
   4. `pnpm report:collect` (test counts) and `pnpm report:check`. If page 4 overflows, cut words in `content.ts`,
      never the type size, margins or spacing;
   5. a patch release (v1.3.1), then the submission copy below with its tag.
-- **Submission:** after release v1.3.0, `pnpm report:check --commit v1.3.0 --submission` writes
-  `report/out/Shadowgraph_Final_Report_submission.docx` with the grader login. `report/out/` is git-ignored; never
-  commit or share that file outside the submission. The author opens it in Word and exports the PDF (#48).
+- **Submission:** after the release, `pnpm report:check --commit <tag> --submission` writes
+  `report/out/Shadowgraph_Final_Report_submission.{docx,pdf}`. `report/out/` is git-ignored; never commit or share
+  that file outside the submission. The author opens it in Word and exports the PDF (#48).
+  - §4 then gives the grader login and points to **Appendix G, "Credentials for full access"**, which lets the
+    examiner work from their own computer: the hosted app with the grader and study accounts, and `.env` lines for
+    the hosted database (`sg_app` and `sg_readonly` through the Supabase transaction pooler), the OpenAI and Jev keys
+    and model names, and `AI_CACHE_MODE=auto`. The owner password, `AUTH_SECRET` and `LOAD_TOKEN` are never
+    included, so the examiner cannot change the schema or sign sessions.
+  - The build reads `.data/secrets.env` (`GRADER_PASSWORD`, `STUDY_PASSWORD`, `SG_APP_PASSWORD`,
+    `SG_READONLY_PASSWORD`) and, from the file or the environment, `OPENAI_API_KEY`, `JEV_API_KEY` and
+    `SUPABASE_POOLER_HOST` (Supabase → Connect → Transaction pooler, e.g. `aws-0-<region>.pooler.supabase.com`; not a
+    secret). It stops and names whatever is missing. `ACCESS_VALID_UNTIL` overrides the stated expiry (default
+    "5 January 2027").
+  - `report/check-pdf.ts` still fails if any other secret value appears in the submission copy, and if any secret
+    appears in the public copy.
+  - **When the stated date passes, revoke both API keys and change the `sg_app`, `sg_readonly`, grader and study
+    passwords** (then update Vercel's `DATABASE_URL`, `DATABASE_URL_READONLY` and `AUTH_USERS`).
 
 ## 7. Known pitfalls (and fixes already in place)
 

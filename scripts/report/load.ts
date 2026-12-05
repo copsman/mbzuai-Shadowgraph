@@ -17,7 +17,7 @@ export function releaseTag(root: string): string {
 
 export function loadReportData(
   root: string,
-  opts: { commit: ReportData["commit"]; grader?: ReportData["grader"] },
+  opts: { commit: ReportData["commit"]; grader?: ReportData["grader"]; access?: ReportData["access"] },
 ): ReportData {
   const read = <T>(rel: string): T => JSON.parse(readFileSync(path.join(root, rel), "utf8")) as T;
   const maybe = <T>(rel: string): T | null => (existsSync(path.join(root, rel)) ? read<T>(rel) : null);
@@ -199,5 +199,6 @@ export function loadReportData(
     repoUrl: "https://github.com/copsman/mbzuai-Shadowgraph",
     demoUrl: "https://shadowgraph-blond.vercel.app",
     grader: opts.grader ?? null,
+    access: opts.access ?? null,
   };
 }

@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { abstractResults, allText, buildReport, ci, confirmText, heldoutText, met, provenance, type Inline, type ReportData, type ReportDoc } from "./content";
+import { submissionAccess } from "./access";
 import { loadReportData } from "./load";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -189,10 +190,10 @@ describe("user study", () => {
   it("reports the planned study descriptively", () => {
     const t = text(withStudy(base()));
     expect(t).toContain("User study (n = 4 real participants, as planned; descriptive only).");
-    expect(t).toContain("Each participant did three tasks with each tool, in counterbalanced order.");
+    expect(t).toContain("Each did three tasks per tool, in counterbalanced order.");
     expect(t).toContain("the median task time was 95 s against 241 s with the spreadsheet.");
-    expect(t).toContain("Before the study, personas found usability defects such as an unlabelled search box");
-    expect(t).toContain("and a user study with 4 participants");
+    expect(t).toContain("Earlier, they found defects such as an unlabelled search box");
+    expect(t).toContain("and a user study (n = 4)");
     expect(t).toContain("In the user study (n = 4), 75% of answers were fully correct with Shadowgraph against 50% with a spreadsheet.");
     expect(t).toContain("Next: a larger user study");
     expect(t).not.toContain("planned 3–5");
@@ -229,12 +230,42 @@ describe("deliverables", () => {
     // the setup commands may name the read-only role's password command, but no login is ever printed
     expect(t).not.toMatch(/Grader login: user/);
     expect(t).not.toMatch(/, password \S/);
-    expect(t).toContain("Grader login: given in the submitted PDF only, never in the repository");
+    expect(t).toContain("Grader login and full-access credentials: in the submitted PDF only (Appendix G)");
+    expect(buildReport(base()).appendices.map((a) => a.title)).not.toContain(expect.stringContaining("Appendix G"));
   });
 
   it("adds the login only to the submission copy", () => {
     const t = text({ ...base(), grader: { user: "grader", password: "s3cret-for-test" } });
     expect(t).toContain("Grader login: user grader, password s3cret-for-test");
+  });
+
+  it("gives the submission copy a credentials appendix that says why, how and until when", () => {
+    // made-up values; the real ones come from .data/secrets.env and the environment at build time
+    const access = submissionAccess(
+      {
+        SG_APP_PASSWORD: "app-pw-123",
+        SG_READONLY_PASSWORD: "ro-pw-123",
+        STUDY_PASSWORD: "study-pw-123",
+        OPENAI_API_KEY: "sk-test-123",
+        JEV_API_KEY: "jev-test-123",
+        SUPABASE_POOLER_HOST: "aws-9-eu-central-1.pooler.supabase.com",
+      },
+      { projectRef: "ref", validUntil: "5 January 2027", openaiModel: "gpt-x", jevModel: "jev-y" },
+    );
+    const doc = buildReport({ ...base(), grader: { user: "grader", password: "s3cret-for-test" }, access });
+    const t = allText(doc);
+    expect(t).toContain("Full access from your own computer: Appendix G (valid until 5 January 2027)");
+    const g = doc.appendices.at(-1)!;
+    expect(g.title).toBe("Appendix G. Credentials for full access (submitted copy only)");
+    const gt = allText({ ...doc, sections: [], appendices: [g] });
+    expect(gt).toContain("so that the examiner can get full access to the project from their own computer");
+    expect(gt).toContain("They are valid for one month, until 5 January 2027");
+    expect(gt).toContain("Study account (the /study page): user study, password study-pw-123");
+    expect(gt).toContain("DATABASE_URL=postgresql://sg_app.ref:app-pw-123@aws-9-eu-central-1.pooler.supabase.com:6543/postgres");
+    expect(gt).toContain("OPENAI_API_KEY=sk-test-123");
+    expect(gt).toContain("JEV_API_KEY=jev-test-123");
+    // Appendix G comes after Appendix A, so it never counts toward the 4 main pages
+    expect(doc.appendices.map((a) => a.title.slice(0, 10))).toEqual(["Appendix A", "Appendix B", "Appendix C", "Appendix D", "Appendix E", "Appendix F", "Appendix G"]);
   });
 
   it("links the exact commit and names a release only for a version tag", () => {
@@ -313,7 +344,7 @@ describe("evaluation framing (blind-grader findings)", () => {
 
   it("describes the graph libraries accurately", () => {
     expect(t()).not.toContain("Sigma.js replaced Cytoscape.js");
-    expect(t()).toContain("Cytoscape.js still draws the small page graphs");
+    expect(t()).toContain("Sigma.js (WebGL) for the workspace; Cytoscape.js for the small page graphs");
   });
 
   it("points to the README and lists every setup step", () => {
@@ -325,7 +356,7 @@ describe("evaluation framing (blind-grader findings)", () => {
     const code = buildReport(base()).sections.flatMap((s) => s.blocks).flatMap((b) => (b.kind === "code" ? b.lines : []));
     expect(code.length).toBeGreaterThan(0);
     for (const line of code) expect(line.length).toBeLessThanOrEqual(75);
-    expect(t()).toContain("Only the Ask screen of a local app needs an OpenAI key");
+    expect(t()).toContain("only a local Ask screen needs an OpenAI key");
   });
 });
 
@@ -415,8 +446,8 @@ describe("rigor fixes (second blind-grader round)", () => {
     expect(f1.header).toEqual(["Proposal", "Delivered", "Reason"]);
     expect(f1.rows.length).toBeGreaterThanOrEqual(12);
     for (const r of f1.rows) expect(r.every((c) => c.trim().length > 0)).toBe(true);
-    expect(f1.rows.map((r) => r[0])).toEqual(expect.arrayContaining(["Supabase Auth", "User study with 3–5 people", "Hand-labelled evaluation sets"]));
-    expect(t()).toContain("(reasons in Table F1)");
+    expect(f1.rows.map((r) => r[0])).toEqual(expect.arrayContaining(["Supabase Auth", "User study with 3–5 people", "Hand-labelled evaluation sets", "20,000 Govdocs1 files"]));
+    expect(t()).toContain("(all in Table F1, with reasons)");
   });
 
   it("justifies Jev as the default and names the alternative", () => {

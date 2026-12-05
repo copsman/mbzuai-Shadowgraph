@@ -6,6 +6,8 @@
  * real user study vs "pending", simulated users always labelled simulated.
  */
 
+import type { Access } from "./access";
+
 export type Inline =
   | string
   | { b: string }
@@ -132,6 +134,8 @@ export interface ReportData {
   demoUrl: string;
   /** only in the submission build (`--submission`), never committed */
   grader: { user: string; password: string } | null;
+  /** only in the submission build: credentials for full access from a local computer (Appendix G) */
+  access?: Access | null;
 }
 
 // ---------- formatting helpers ----------
@@ -264,7 +268,7 @@ export function studyText(d: ReportData): Inline[] {
     {
       b: `User study (n = ${n} real participant${n === 1 ? "" : "s"}, ${n < 3 ? "indicative only; the proposal planned 3–5" : "as planned; descriptive only"}). `,
     },
-    `Each participant did three tasks with each tool, in counterbalanced order. With Shadowgraph, ${pct(sg.fully_correct, 0)} vs ${pct(sp.fully_correct, 0)} of answers were fully correct (mean F1 ${sg.mean_f1.toFixed(2)} vs ${sp.mean_f1.toFixed(2)}) and the mean SUS was ${sg.mean_sus.toFixed(1)} vs ${sp.mean_sus.toFixed(1)}; the median task time was ${int(Math.round(sg.median_seconds))} s against ${int(Math.round(sp.median_seconds))} s with the spreadsheet${sp.gave_up !== undefined && sg.gave_up !== undefined && sp.gave_up + sg.gave_up > 0 ? `, where participants gave up quickly on ${sp.gave_up} of ${sp.tasks} tasks (${sg.gave_up} with Shadowgraph)` : ""}.${n < 3 ? " With so few participants these are descriptive results, not significance tests." : ""}`,
+    `Each did three tasks per tool, in counterbalanced order. With Shadowgraph, ${pct(sg.fully_correct, 0)} vs ${pct(sp.fully_correct, 0)} of answers were fully correct (mean F1 ${sg.mean_f1.toFixed(2)} vs ${sp.mean_f1.toFixed(2)}) and mean SUS ${sg.mean_sus.toFixed(1)} vs ${sp.mean_sus.toFixed(1)}; the median task time was ${int(Math.round(sg.median_seconds))} s against ${int(Math.round(sp.median_seconds))} s with the spreadsheet${sp.gave_up !== undefined && sg.gave_up !== undefined && sp.gave_up + sg.gave_up > 0 ? `, where participants gave up quickly on ${sp.gave_up} of ${sp.tasks} tasks (${sg.gave_up} with Shadowgraph)` : ""}.${n < 3 ? " With so few participants these are descriptive results, not significance tests." : ""}`,
   ];
 }
 
@@ -276,10 +280,67 @@ export function studyChange(d: ReportData): string {
   return "";
 }
 
-/** The grader login appears only in the submission build (`--submission`); the committed report never holds it. */
-export function credentials(d: ReportData): Inline[] {
-  if (d.grader) return ["Grader login: user ", { code: d.grader.user }, ", password ", { code: d.grader.password }];
-  return ["Grader login: given in the submitted PDF only, never in the repository"];
+/**
+ * The grader login and the pointer to the credentials appendix. The values appear only in the submission build
+ * (`--submission`); the committed report never holds them.
+ */
+export function credentials(d: ReportData): Inline[][] {
+  if (!d.grader) return [["Grader login and full-access credentials: in the submitted PDF only (Appendix G)"]];
+  return [
+    ["Grader login: user ", { code: d.grader.user }, ", password ", { code: d.grader.password }],
+    ...(d.access ? [[`Full access from your own computer: Appendix G (valid until ${d.access.validUntil})`]] : []),
+  ];
+}
+
+/** Appendix G, in the submission build only: what the credentials give, how to use them, and when they expire. */
+export function accessAppendix(d: ReportData): Section | null {
+  const a = d.access;
+  if (!a || !d.grader) return null;
+  return {
+    title: "Appendix G. Credentials for full access (submitted copy only)",
+    blocks: [
+      {
+        kind: "p",
+        runs: [
+          `These credentials are included so that the examiner can get full access to the project from their own computer: a local checkout can read the hosted database and call the live AI models, and the hosted app can be used with both of its accounts. They are valid for one month, until ${a.validUntil}; after that the API keys are revoked and the passwords changed. They appear only in this submitted copy, never in the repository.`,
+        ],
+      },
+      {
+        kind: "bullets",
+        tight: true,
+        items: [
+          ["Hosted app: ", { link: d.demoUrl, url: d.demoUrl }],
+          ["Grader account: user ", { code: d.grader.user }, ", password ", { code: d.grader.password }],
+          ["Study account (the /study page): user ", { code: a.study.user }, ", password ", { code: a.study.password }],
+        ],
+      },
+      {
+        kind: "p",
+        runs: [
+          "To use the hosted database and live models locally, follow the README's installation, then set these lines in ",
+          { code: ".env" },
+          " (each value is one line: rejoin any value the page wraps) and run ",
+          { code: "pnpm build && pnpm start" },
+          ":",
+        ],
+      },
+      { kind: "code", lines: a.env.map((e) => `${e.name}=${e.value}`) },
+      {
+        kind: "p",
+        runs: [
+          "The local app at http://localhost:3000 then reads the hosted graph, and Ask and the AI summaries call the live models. ",
+          { code: "sg_app" },
+          " is the web app's own database role: row-level security applies and it cannot change the schema. ",
+          { code: "sg_readonly" },
+          " runs the generated SQL. The pipeline (",
+          { code: "pnpm sg …" },
+          ") rebuilds tables as the owner, so it runs only against a local database, as in the README. With the keys set, ",
+          { code: "AI_CACHE_MODE=auto" },
+          " lets the evaluations call the models for anything not recorded.",
+        ],
+      },
+    ],
+  };
 }
 
 /** The abstract's results sentence, from the committed criteria (no claim the data does not support). */
@@ -292,7 +353,7 @@ export function abstractResults(d: ReportData): string {
   (ok("links.valid_rate") ? reached : missed).push(`link validity (${pct(Number(m["links.valid_rate"]))})`);
   const qa = ok("nl2sql.execution_accuracy") && ok("nl2sql.adversarial_blocked_rate") && ok("nl2sql.writes_executed");
   (qa ? reached : missed).push(
-    `question answering (${pct(Number(m["nl2sql.execution_accuracy"]))} execution accuracy, ${d.nl2sql.adversarial.neutralized} of ${d.nl2sql.adversarial.n} attacks neutralized)`,
+    `question answering (${pct(Number(m["nl2sql.execution_accuracy"]))} execution accuracy${d.nl2sql.heldout ? `, ${pct(d.nl2sql.heldout.p)} with held-out prompt examples` : ""}, ${d.nl2sql.adversarial.neutralized} of ${d.nl2sql.adversarial.n} attacks neutralized)`,
   );
   const list = (xs: string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
   // decisions have two criteria: an accuracy target and beating a rule baseline
@@ -331,6 +392,14 @@ export function identityComparison(d: ReportData): string {
   return `${v1Text} v2, developed on a separate sample, reached ${pct(v2.accuracy)} on the same test sample, ${rel} the baseline (p = ${p2.toFixed(2)}). Only ${same} of ${n} test pairs are the same person, so always answering “different” would also score ${pct((n - same) / n)}; on F1 for “same”, v2 reached ${v2.f1.toFixed(2)} against ${base.f1.toFixed(2)} for the baseline.${confirmText(d)}`;
 }
 
+/** The category-specific reason to keep Jev as the default, from Table A3 (empty when the numbers do not support it). */
+export function categoryCase(d: ReportData): string {
+  const j = d.category.jev;
+  const b = d.category.baseline;
+  if (!(j.macro_f1 > b.macro_f1 && j.ece < b.ece)) return "";
+  return `for categories it has a higher macro-F1 than the rules (${j.macro_f1.toFixed(2)} vs ${b.macro_f1.toFixed(2)}) and better calibration (ECE ${j.ece.toFixed(2)} vs ${b.ece.toFixed(2)}; Table A3), `;
+}
+
 /** The post-hoc fresh-sample check of identity v2 (empty until it has run). */
 export function confirmText(d: ReportData): string {
   const c = d.identityConfirm;
@@ -367,7 +436,7 @@ export function buildReport(d: ReportData): ReportDoc {
   const abstract: Inline[][] = [
     [
       "Shadowgraph finds who produced the files of a large unindexed collection, and which belong together, from metadata alone. A batch worker extracts metadata from ",
-      `${int(d.extraction.files)} Govdocs1 files, links each file, with evidence, to the people, software and devices it names, and resolves name variants into identities with TypeSafe Jev and constrained clustering. A web application offers search, link analysis, four guided investigations and plain-English questions answered by read-only SQL behind five safety layers. Model calls are recorded and replayed, so CI reproduces every result without API keys. ${abstractResults(d)} Section 3 adds post-hoc benchmarks of the new features${participants(d) >= 3 ? ` and a user study with ${participants(d)} participants` : participants(d) > 0 ? ` and a small user study (n = ${participants(d)})` : "; usefulness was assessed with AI personas only"}.`,
+      `${int(d.extraction.files)} Govdocs1 files, links each file, with evidence, to the people, software and devices it names, and resolves name variants into identities with TypeSafe Jev and constrained clustering. A web application offers search, link analysis, four guided investigations and plain-English questions answered by read-only SQL behind five safety layers. Model calls are recorded and replayed, so CI reproduces every result without API keys. ${abstractResults(d)} Section 3 adds post-hoc benchmarks${participants(d) >= 3 ? ` and a user study (n = ${participants(d)})` : participants(d) > 0 ? ` and a small user study (n = ${participants(d)})` : "; usefulness was assessed with AI personas only"}.`,
     ],
   ];
 
@@ -391,7 +460,7 @@ export function buildReport(d: ReportData): ReportDoc {
           { b: "O3" },
           " resolve identities and categories with an AI decision model that beats rule baselines (≥ 75% accuracy); ",
           { b: "O4" },
-          " answer plain-English questions safely (≥ 70% execution accuracy, every attack neutralized, no writes, ≥ 95% grounded summaries; added after the feedback); ",
+          " answer plain-English questions safely (≥ 70% execution accuracy, every attack neutralized, no writes, ≥ 95% grounded summaries; added after the proposal feedback); ",
           { b: "O5" },
           " make the results usable by an operator (a small user study).",
         ],
@@ -405,14 +474,14 @@ export function buildReport(d: ReportData): ReportDoc {
       {
         kind: "p",
         runs: [
-          "Shadowgraph is one TypeScript monorepo: a batch worker and a Next.js 15 web app share three packages (Figure 1; interfaces in Table A1). The app runs on Vercel over Supabase PostgreSQL, with login, rate limits and row-level security on every table.",
+          "Shadowgraph is one TypeScript monorepo (Figure 1). A batch worker reads metadata with ExifTool and builds the graph in PostgreSQL; a Next.js 15 web app serves it on Vercel over Supabase, with login, rate limits and row-level security on every table. The three shared packages meet at typed interfaces such as DecisionModel (Jev, GPT or rules), ask() and readonlyExecutor() (Table A1).",
         ],
       },
       {
         kind: "p",
         runs: [
           { b: "Design decisions" },
-          ` (ten architecture decision records). Files link to hub nodes (people, software, devices), not to each other, except duplicates and files created within ten minutes (${pct(d.ablation.fileFile / d.ablation.stored)} of edges): ${int(d.ablation.stored)} edges instead of ${int(d.ablation.allPairs)} file pairs, and two hops still find every shared value. Each edge stores its rule and field values; generic values such as “Administrator” (${pct(d.ablation.genericShare)} of edges) are hidden by default. Jev answers typed questions with probabilities; code applies thresholds and never merges names with conflicting initials (cannot-link clustering). Jev stays the default although it did not beat the rule baselines on accuracy (§3): its probabilities send uncertain merges to an analyst review queue, a new judgment needs one typed question rather than new rules, and it costs $${d.costPer1k.jev.toFixed(2)} per 1,000 calls; a rules-first hybrid is the main alternative. Questions pass five layers: a Jev screen for off-topic requests, SQL generation from a schema card (five query views with examples), an allowlist validator on the parsed SQL, a read-only role in a three-second read-only transaction, and a summary checked against the rows shown with the SQL. The workspace (Sigma.js, WebGL) adds evidence paths, Louvain groups, bridge scores and a checked AI explanation; investigations combine evidence so that more never lowers a score (noisy-OR).`,
+          ` (ten architecture decision records in docs/adr/; details in docs/architecture.md). Files link to hub nodes (people, software, devices) rather than to each other; only duplicates and files created within ten minutes link directly (${pct(d.ablation.fileFile / d.ablation.stored)} of edges). This stores ${int(d.ablation.stored)} edges instead of ${int(d.ablation.allPairs)} file pairs, and two hops still find every shared value. Each edge stores its rule and field values; generic values such as “Administrator” (${pct(d.ablation.genericShare)} of edges) are hidden by default. Jev answers typed questions with probabilities; code applies thresholds and never merges names with conflicting initials (cannot-link clustering). Jev stays the default although it did not beat the rule baselines on accuracy (§3): ${categoryCase(d)}its identity probabilities send uncertain merges to an analyst review queue, a new judgment needs one typed question rather than new rules, and it costs $${d.costPer1k.jev.toFixed(2)} per 1,000 calls (Table A5); a rules-first hybrid is the main alternative. Questions pass five layers: a Jev screen for off-topic requests, SQL generation from a schema card of five query views, an allowlist validator on the parsed SQL, a read-only role in a three-second read-only transaction, and a summary checked against the rows. The workspace (Sigma.js, WebGL) adds evidence paths, Louvain groups, bridge scores and a checked AI explanation; investigations combine evidence so that more never lowers a score (noisy-OR).`,
         ],
       },
       {
@@ -420,13 +489,13 @@ export function buildReport(d: ReportData): ReportDoc {
         path: "report/figures/architecture-compact.png",
         widthCm: 16,
         caption:
-          "Figure 1. Architecture. Both applications use three packages whose dependencies run one way (core → db → ai). The web app reads the graph with parameterized SQL; Ask runs generated SQL as the read-only role. Every model call passes through the record/replay cache.",
+          "Figure 1. Shadowgraph at run time; arrows point from the caller or data source to what it calls or writes. The worker writes the graph as the database owner; the web app reads it as sg_app, under row-level security, and runs Ask's generated SQL as sg_readonly. Every model call passes through the record/replay cache.",
       },
       {
         kind: "p",
         runs: [
           { b: "Changes from the proposal " },
-          `(reasons in Table F1). Email headers moved to the roadmap (#40); Sigma.js draws the workspace graph and Cytoscape.js still draws the small page graphs; labels were ${provenance(d).verified ? "pre-annotated by two AI annotators and verified by the author" : `from two AI annotators${provenance(d).checked ? " with a blind author spot-check" : ""}`} rather than labelled from scratch; identity v2 followed v1; and, as the feedback asked, NL-to-SQL gained safety layers and its own evaluation.` + studyChange(d),
+          `(all in Table F1, with reasons): email headers (issue #40) moved to the roadmap; labels were ${provenance(d).verified ? "pre-annotated by two AI annotators and verified by the author" : `from two AI annotators${provenance(d).checked ? " with a blind author spot-check" : ""}`} rather than labelled from scratch; identity v2 followed v1; and, as the proposal feedback asked, NL-to-SQL gained safety layers and its own evaluation.` + studyChange(d),
         ],
       },
     ],
@@ -466,7 +535,7 @@ export function buildReport(d: ReportData): ReportDoc {
         kind: "p",
         runs: [
           { b: "Testing. " },
-          `${int(totalTests)} automated tests run on every change, from unit and property tests to ${d.tests.integration} PostgreSQL integration tests and ${d.tests.e2e} Playwright end-to-end tests with axe scans of ${d.tests.a11yPages} pages in both themes (Table B1); core and AI line coverage is ${pct(d.coverage)}. CI rebuilds the graph from the committed metadata, replays every evaluation without API keys and fails on any metric regression before building the app. An AI coding agent (Claude Code) built the system under these guardrails (Appendix E).`,
+          `${int(totalTests)} automated tests run on every change, from unit and property tests to ${d.tests.integration} PostgreSQL integration tests and ${d.tests.e2e} Playwright end-to-end tests with axe scans of ${d.tests.a11yPages} pages in both themes (Table B1); core and AI line coverage is ${pct(d.coverage)}. CI rebuilds the graph from the committed metadata, replays every evaluation without API keys and fails if a metric falls below its value on the base branch, unless the pull request declares the change; only then does it build the app. An AI coding agent (Claude Code) built it under these guardrails (Appendix E).`,
         ],
       },
       {
@@ -494,19 +563,19 @@ export function buildReport(d: ReportData): ReportDoc {
         kind: "p",
         runs: [
           { b: "Question answering. " },
-          `Few-shot prompting raised execution accuracy from ${pct(d.nl2sql.configs["zero-shot"]!.accuracy, 0)} to ${pct(d.nl2sql.configs["few-shot"]!.accuracy, 0)}, but ${d.nl2sql.overlapping} of the ${d.nl2sql.n} test questions closely match a prompt example (found after the results). ${heldoutText(d)} Alone, the validator blocked ${d.nl2sql.layers.validator_blocked} of ${d.nl2sql.layers.n} malicious SQL statements and the read-only role ${d.nl2sql.layers.db_refused_without_validator}; Table 1's ${d.nl2sql.adversarial.n} adversarial prompts test the whole pipeline. AI raters preferred the template to GPT's edge explanations (${d.explanationPreference.template} to ${d.explanationPreference.llm}, ${d.explanationPreference.tie} ties).`,
+          `Few-shot prompting raised execution accuracy from ${pct(d.nl2sql.configs["zero-shot"]!.accuracy, 0)} to ${pct(d.nl2sql.configs["few-shot"]!.accuracy, 0)}, but ${d.nl2sql.overlapping} of the ${d.nl2sql.n} test questions closely match a prompt example (found after the results). ${heldoutText(d)} Tested separately, the validator blocked ${d.nl2sql.layers.validator_blocked === d.nl2sql.layers.n ? "all" : d.nl2sql.layers.validator_blocked + " of"} ${d.nl2sql.layers.n} malicious SQL statements and the read-only role blocked ${d.nl2sql.layers.db_refused_without_validator}; Table 1's ${d.nl2sql.adversarial.n} adversarial prompts test the whole pipeline. AI raters preferred the template to GPT's edge explanations (${d.explanationPreference.template} to ${d.explanationPreference.llm}, ${d.explanationPreference.tie} ties), so the app shows the template by default.`,
         ],
       },
       {
         kind: "p",
         runs: [
           { b: "New features (post-hoc). " },
-          `Table 2's criteria were committed before its first run. Leak tracing uses synthetic copies: level A keeps the title, B perturbs it, and C also drops the organization and times; a title-only baseline already finds ${pct(d.leak.A.baseline_top5.p, 0)} at level A. The first grounding run exposed two checker defects; fixing them also raised the Table 1 summary and explanation rates to 100%. No remaining ungrounded text invents a name; the app then shows a template.`,
+          `Table 2 (details in Table A7) covers the features added in release v1.2; its criteria were set after the proposal but before the first run. Leak tracing uses synthetic copies: level A keeps the title, B perturbs it, and C also drops the organization and times; a title-only baseline already finds ${pct(d.leak.A.baseline_top5.p, 0)} at level A. The first grounding run exposed two checker defects; fixing them also raised the Table 1 summary and explanation rates to 100%. Rejected texts are replaced by a template; none of the remaining failures invented a name.`,
         ],
       },
       {
         kind: "table",
-        caption: "Table 2. Post-hoc v1.2 benchmarks; test samples ran once, grounding again after the checker fix.",
+        caption: "Table 2. Post-hoc benchmarks of the v1.2 features; test samples ran once, grounding again after the checker fix.",
         header: ["Measure", "Result", "Target", "Status"],
         rows: t2Rows,
         widths: [52, 21, 16, 11],
@@ -519,7 +588,7 @@ export function buildReport(d: ReportData): ReportDoc {
               ...studyText(d),
               " ",
               { b: "Simulated users (agent personas, not human data)." },
-              " Before the study, personas found usability defects such as an unlabelled search box; Appendix D gives their results, some favouring the spreadsheet.",
+              " Earlier, they found defects such as an unlabelled search box (Appendix D; some results favour the spreadsheet).",
             ],
           }
         : { kind: "p", runs: studyText(d) },
@@ -543,13 +612,13 @@ export function buildReport(d: ReportData): ReportDoc {
             { link: d.commit.sha, url: commitUrl },
           ],
           ["Live demo: ", { link: d.demoUrl, url: d.demoUrl }, " (login required)"],
-          credentials(d),
+          ...credentials(d),
         ],
       },
       {
         kind: "p",
         runs: [
-          "Reproducing every result needs Node.js 22 and PostgreSQL 16 but no API key: the recorded model responses in the repository are replayed. Only the Ask screen of a local app needs an OpenAI key. Full commands and configuration are in the README:",
+          "Reproducing every result needs Node.js 22 and PostgreSQL 16 but no API key, as the recorded model responses are replayed; only a local Ask screen needs an OpenAI key. Full commands and configuration are in the README:",
         ],
       },
       {
@@ -566,7 +635,7 @@ export function buildReport(d: ReportData): ReportDoc {
       {
         kind: "p",
         runs: [
-          "Main workflow: Overview → search or Ctrl/⌘+K → a file or person with its evidence → link analysis or an investigation → a saved case with a printable report (screens in Appendix C).",
+          "Main workflow: search or Ctrl/⌘+K → a file or person → link analysis or an investigation → a saved case (Appendix C).",
         ],
       },
     ],
@@ -662,7 +731,7 @@ export function buildReport(d: ReportData): ReportDoc {
       },
       {
         kind: "table",
-        caption: "Table A7. v1.2 benchmarks in detail.",
+        caption: "Table A7. Benchmarks of the features added in release v1.2, in detail.",
         header: ["Measure", "Result"],
         rows: [
           ["Who wrote this?, top 1 / top 5 (scorer)", `${ci(d.attribution.top1)} / ${ci(d.attribution.top5)}`],
@@ -784,7 +853,8 @@ export function buildReport(d: ReportData): ReportDoc {
         caption: "Table F1. Every change from the proposal, with its reason.",
         header: ["Proposal", "Delivered", "Reason"],
         rows: [
-          ["Email headers (optional extension)", "not done; on the roadmap (#40)", "out of time; marked “if time allows” in the proposal"],
+          ["Email headers (optional extension)", "not done; on the roadmap (issue #40)", "out of time; marked “if time allows” in the proposal"],
+          ["20,000 Govdocs1 files", `${int(d.extraction.files)} files (20 complete threads, 000–019)`, `Govdocs1 threads hold about 985 files each, so 20 whole threads give ${int(d.extraction.files)}`],
           ["Cytoscape.js for the graph", "Sigma.js (WebGL) for the workspace; Cytoscape.js for the small page graphs", "the workspace shows hundreds of items; page graphs are small (ADR-010)"],
           ["Supabase Auth", "signed-cookie login with configured accounts", "graders and study participants need accounts without email verification"],
           ["GPT as a fallback", "GPT as a second adapter, evaluated side by side", "the evaluation needs the comparison; GPT also writes SQL and text"],
@@ -795,7 +865,7 @@ export function buildReport(d: ReportData): ReportDoc {
           ["AI-detected inconsistency flags", "deterministic rules (dates, versions)", "exact comparisons need no model; cheaper and testable"],
           ["One identity design", "v1 (pre-registered), then v2 after error analysis", "v1 did not beat the rule baseline; v2 was built on a separate development sample and checked once on a fresh sample (post hoc)"],
           ["NL-to-SQL with a short description", "five safety layers and their own evaluation", "the proposal feedback asked for detail and an evaluation"],
-          ["Explanation for each edge", "on click, cached; template by default", "AI raters preferred the template"],
+          ["Explanation for each edge", "on click, cached; template by default, GPT only when configured", "AI raters preferred the template"],
           ["File-browser baseline for the study", "a filterable spreadsheet of the same metadata", "a stronger, fairer baseline"],
           ["User study with 3–5 people", participants(d) >= 3 ? "as planned" : participants(d) > 0 ? `${participants(d)} participant(s), plus AI personas` : "AI personas only", participants(d) >= 3 ? "—" : "not enough participants before the deadline"],
           ["Search, graph and Ask", "also link analysis, four investigations, saved cases, a merge review queue", "requested during development for analyst workflows; benchmarked post hoc"],
@@ -810,7 +880,7 @@ export function buildReport(d: ReportData): ReportDoc {
     members: "Majed Khamis Almazrouei",
     abstract,
     sections: [s1, s2, s3, s4, s5],
-    appendices: [appA, appB, appC, appD, appE, appF],
+    appendices: [appA, appB, appC, appD, appE, appF, ...(accessAppendix(d) ? [accessAppendix(d)!] : [])],
   };
 }
 
