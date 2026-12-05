@@ -23,7 +23,7 @@ import { profileRecords } from "./commands/profile";
 import { drawSamples } from "./commands/sample";
 import { categorizeFiles, resolveIdentities } from "./commands/decide";
 import { CATEGORY_MODELS, IDENTITY_MODELS, createModels } from "@sg/ai";
-import { modelOption } from "./options";
+import { modelOption, parseNonNegativeInt, parsePositiveInt, parsePositiveNumber } from "./options";
 
 // Load the repository's .env (Node >= 21.7); real environment variables take precedence.
 if (existsSync(".env")) process.loadEnvFile(".env");
@@ -95,7 +95,7 @@ program
   .option("--out <dir>", "output directory for NNN.jsonl", "data/metadata")
   .option("--work <dir>", "scratch directory for unzipped files", ".data/work")
   .option("--threads <range>", "thread range, e.g. 0-19", "0-19")
-  .option("--concurrency <n>", "parallel files", "8")
+  .option("--concurrency <n>", "parallel files", parsePositiveInt, 8)
   .action(async (o) => {
     await stage("extract", o, async () =>
       extractThreads({
@@ -103,7 +103,7 @@ program
         outDir: path.resolve(o.out),
         workDir: path.resolve(o.work),
         threads: threadRange(o.threads),
-        concurrency: Number(o.concurrency),
+        concurrency: o.concurrency,
       }),
     );
   });
@@ -133,9 +133,9 @@ program
 program
   .command("link")
   .description("build hub nodes, edges (with evidence) and consistency flags")
-  .option("--window <minutes>", "created_near window in minutes", "10")
+  .option("--window <minutes>", "created_near window in minutes", parsePositiveNumber, 10)
   .action(async (o) => {
-    await stage("link", o, async () => buildGraph(getSql(), { windowMinutes: Number(o.window) }));
+    await stage("link", o, async () => buildGraph(getSql(), { windowMinutes: o.window }));
   });
 
 program
@@ -145,10 +145,10 @@ program
   )
   .option("--zips <dir>", "Govdocs1 zips (for annotator content previews)", ".data/zips")
   .option("--out <dir>", "output directory", "eval/data/samples")
-  .option("--seed <n>", "random seed", "20261128")
+  .option("--seed <n>", "random seed", parseNonNegativeInt, 20261128)
   .action(async (o) => {
     await stage("sample", o, async () =>
-      drawSamples(getSql(), path.resolve(o.zips), path.resolve(o.out), Number(o.seed)),
+      drawSamples(getSql(), path.resolve(o.zips), path.resolve(o.out), o.seed),
     );
   });
 
