@@ -1,0 +1,32 @@
+[
+  {
+    "id": "H02",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "note": "Returns every name variant for the identity; result matches expectation."
+  },
+  {
+    "id": "H10",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "note": "Resolves via identity so spelling variants are covered. Caveat: the join does not restrict to the author role, so last-modified-by links could slip in; not verifiable from the preview."
+  },
+  {
+    "id": "M01",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "note": "Ties not handled, but a single top software is a reasonable reading."
+  },
+  {
+    "id": "M02",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "note": "Ties not handled; organization values are not normalized (USDA vs USDA/NRCS), but the gold answer is a fair literal reading."
+  },
+  {
+    "id": "M09",
+    "gold_ok": "no",
+    "gold_sql_fixed": "SELECT round(avg(page_count)::numeric, 1) FROM v_files WHERE category = 'report' AND software ILIKE '%microsoft%word%' AND page_count IS NOT NULL",
+    "note": "ILIKE 'microsoft word%' misses variants such as 'microsoft office word' that exist in the data."
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "method": "blind re-labelling of a seeded random sample (eval/data/samples/author_check.json)",
+  "overall": {
+    "n": 30,
+    "author_agrees": 28,
+    "p": 0.9333333333333333,
+    "lo": 0.7867618227892791,
+    "hi": 0.9815233646723066
+  },
+  "byKind": {
+    "links": {
+      "agreed": {
+        "n": 10,
+        "author_agrees": 10,
+        "rate": 1,
+        "lo": 0.7224598312333834,
+        "hi": 1
+      },
+      "disagreements": {
+        "n": 3,
+        "decided": 3,
+        "matched_a": 0,
+        "matched_b": 3,
+        "matched_neither": 0
+      },
+      "changed": []
+    },
+    "name_pairs": {
+      "agreed": {
+        "n": 10,
+        "author_agrees": 10,
+        "rate": 1,
+        "lo": 0.7224598312333834,
+        "hi": 1
+      },
+      "disagreements": {
+        "n": 1,
+        "decided": 1,
+        "matched_a": 0,
+        "matched_b": 1,
+        "matched_neither": 0
+      },
+      "changed": []
+    },
+    "files": {
+      "agreed": {
+        "n": 10,
+        "author_agrees": 8,
+        "rate": 0.8,
+        "lo": 0.49015684672072335,
+        "hi": 0.9433190520193067
+      },
+      "disagreements": {
+        "n": 15,
+        "decided": 15,
+        "matched_a": 4,
+        "matched_b": 9,
+        "matched_neither": 2
+      },
+      "changed": [
+        {
+          "item_id": "FC050",
+          "ai": "report",
+          "author": "other"
+        },
+        {
+          "item_id": "FC152",
+          "ai": "report",
+          "author": "other"
+        }
+      ]
+    }
+  },
+  "nl2sql": {
+    "n": 5,
+    "confirmed": 4,
+    "wrong": [
+      "M09"
+    ]
+  },
+  "nl2sql_verified": {
+    "n": 30,
+    "confirmed": 29,
+    "corrected": [
+      "H10"
+    ]
+  }
+}

@@ -20,8 +20,11 @@ const steps = [
   "eval-leak",
   "eval-graph-ai",
   "eval-graph-ai --confirm",
+  "eval-study",
 ];
 if (!process.argv.includes("--skip-perf")) steps.push("eval-perf");
+// last, so the met/not-met table always matches the metrics just written
+steps.push("gate --targets");
 for (const s of steps) {
   const t0 = Date.now();
   const [script, ...args] = s.split(" ");

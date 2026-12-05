@@ -82,8 +82,10 @@ export function loadReportData(
     models: Record<"jev-v2" | "jev" | "baseline", { accuracy: number; lo: number; hi: number; f1: number }>;
     mcnemar: { jev_v2_vs_baseline: { p_value: number } };
   }>("eval/results/identity_confirm.json");
+  const confirmLabels = maybe<{ label_source: ReportData["labels"]["explanations"] }>("eval/results/identity_confirm.json")?.label_source;
   const study = maybe<ReportData["study"]>("eval/results/study.json");
   const verification = maybe<ReportData["verification"]>("eval/results/annotation_verification.json");
+  const nl2sqlGold = maybe<NonNullable<ReportData["nl2sqlGold"]>>("eval/results/nl2sql_gold_verification.json");
   const check = maybe<{
     overall: { n: number; author_agrees: number; p: number; lo: number; hi: number };
     byKind: Record<string, { disagreements: { n: number; decided: number } }>;
@@ -111,9 +113,16 @@ export function loadReportData(
   return {
     metrics: read("eval/results/metrics.json"),
     thresholds: read("eval/thresholds.json"),
-    labels: { links: links.label_source, names: decisions.label_source.name_pairs, files: decisions.label_source.files, explanations: expl.label_source },
+    labels: {
+      links: links.label_source,
+      names: decisions.label_source.name_pairs,
+      files: decisions.label_source.files,
+      explanations: expl.label_source,
+      ...(confirmLabels ? { confirm: confirmLabels } : {}),
+    },
     kappa: { names: agree.name_pairs.cohen_kappa, files: agree.files.cohen_kappa, links: agree.links.cohen_kappa },
     verification,
+    nl2sqlGold,
     authorCheck,
     links: {
       n: links.n,

@@ -14,18 +14,18 @@ visible, read-only SQL query. It works on metadata only (no content indexing).
 
 | Member | Contributions |
 |---|---|
-| **Majed Khamis Almazrouei** (sole member) | Requirements, architecture and design decisions, implementation of all packages (with an AI coding assistant, disclosed below), evaluation design, deployment, report. Not done at this commit: the blind check of the evaluation labels ([#45](https://github.com/copsman/mbzuai-Shadowgraph/issues/45)) and the real user study ([#46](https://github.com/copsman/mbzuai-Shadowgraph/issues/46)). |
+| **Majed Khamis Almazrouei** (sole member) | Requirements, architecture and design decisions, implementation of all packages (with an AI coding assistant, disclosed below), evaluation design, deployment, report. Verification of every evaluation label ([#45](https://github.com/copsman/mbzuai-Shadowgraph/issues/45)) and the user study with 4 participants ([#46](https://github.com/copsman/mbzuai-Shadowgraph/issues/46)). |
 
 **Use of AI assistance (disclosed).** Development used an AI coding assistant (Claude Code), as encouraged in the
 course; all generated code was reviewed and is covered by automated tests. Evaluation labels were **pre-annotated by
 two independent AI annotators** (a different model family from the evaluated systems) following
-[`docs/labeling-guide.md`](docs/labeling-guide.md); agreement (κ) is reported in `eval/results/`. **At this commit
-no person has checked the labels:** every result uses the AI consensus, and items the annotators disagreed on are
-left out. A blind spot-check for the author is prepared but not yet done (#45): every disagreement plus a random
-sample of agreed items, with the AI labels hidden (`eval/labeling/author_check.xlsx`). Once it is imported,
-`eval/results/author_check.md` reports how often the author matched the consensus. **No real user study has run yet**
-(#46); usefulness was assessed only with simulated users (AI personas), which are always labelled simulated and
-never merged with real data.
+[`docs/labeling-guide.md`](docs/labeling-guide.md); agreement (κ) is reported in `eval/results/`. **The author then
+verified every label item by item** (#45): 5 of the 381 labels the annotators agreed on were changed and all 19
+disagreements decided (`eval/results/annotation_verification.json`). Before that, a blind spot-check with the AI
+labels hidden matched the AI consensus on 28 of 30 items (`eval/results/author_check.md`). The explanation ratings
+and the fresh identity sample remain AI consensus. **A user study with 4 real participants** (#46) compared
+Shadowgraph with a spreadsheet of the same metadata (`eval/results/study.md`). Simulated users (AI personas) are
+reported separately, always labelled simulated and never merged with real data.
 
 ## Project structure
 

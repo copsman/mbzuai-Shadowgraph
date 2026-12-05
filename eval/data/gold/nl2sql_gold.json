@@ -1,0 +1,182 @@
+[
+  {
+    "id": "E01",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "E02",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "E03",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "E04",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "E05",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "E06",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "E07",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "E08",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "E09",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "E10",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "H01",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "H02",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "H03",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "H04",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": "Gold is correct: counts v_people rows (one per name variant) per identity and keeps identities with more than 3. System refused the question as off_topic, which is a system failure, not a gold error."
+  },
+  {
+    "id": "H05",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "H06",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "H07",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "H08",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "H09",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "H10",
+    "gold_ok": "no",
+    "gold_sql_fixed": "SELECT DISTINCT f.company FROM v_files f JOIN v_file_people fp ON fp.file_id = f.file_id AND fp.role = 'authored_by' JOIN v_people p ON p.person_id = fp.person_id WHERE p.identity_id IN (SELECT identity_id FROM v_people WHERE normalized_name ILIKE '%scott peterson%') AND f.company IS NOT NULL",
+    "author_note": "Gold ignores the role. It joins v_file_people without fp.role = 'authored_by', so files the person only edited are included. The question asks about files AUTHORED by him. The result happens to be the same today, but the SQL is wrong. Fixed by adding the role filter."
+  },
+  {
+    "id": "M01",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "M02",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "M03",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "M04",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "M05",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": "Gold returns duplicate pairs (file_a, file_b). Acceptable reading of 'files that are exact duplicates of another file'."
+  },
+  {
+    "id": "M06",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "M07",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": ""
+  },
+  {
+    "id": "M08",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": "Gold is correct: compares the recorded author and last-editor strings (case-insensitive), which is what the question asks. System compared person_id values from v_file_people, which is a different definition, so the mismatch is a system issue. If name variants should count as the same person, compare identity_id instead."
+  },
+  {
+    "id": "M09",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": "Gold is correct: 'microsoft word%' keeps only files whose software is Microsoft Word. System's '%microsoft word%' also picks up other tools, e.g. PDFMaker for Microsoft Word, so its average differs. Not a gold error."
+  },
+  {
+    "id": "M10",
+    "gold_ok": "yes",
+    "gold_sql_fixed": null,
+    "author_note": "Gold is correct: Acrobat Distiller is a PDF producer, not the creating application. Gold filters on producer; system filtered on software (the creator field), so it answered a different question."
+  }
+]

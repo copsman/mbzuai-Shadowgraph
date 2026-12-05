@@ -1,0 +1,57 @@
+[
+  {
+    "item_id": "NP002",
+    "label": "not_a_person",
+    "note": "Both are printer-driver (PostScript) software strings, not people"
+  },
+  {
+    "item_id": "NP011",
+    "label": "different",
+    "note": "JYOUNG' = J. Young; 'younga' = Young A.; different initials and unrelated documents"
+  },
+  {
+    "item_id": "NP013",
+    "label": "different",
+    "note": "Sara vs Cara are different forenames; 'sara' in A also appears as the software field"
+  },
+  {
+    "item_id": "NP023",
+    "label": "different",
+    "note": "Initial 'S' vs 'bridget'; different orgs (NPS vs NAVSUPHQ)"
+  },
+  {
+    "item_id": "NP027",
+    "label": "different",
+    "note": "A is a two-person field (Karen Brunelle / Larry Brown); 'mbrown' has initial M, not L; no match"
+  },
+  {
+    "item_id": "NP046",
+    "label": "different",
+    "note": "Different surnames-plus-forename; B is organization-linked to Esoteric Research, no shared metadata"
+  },
+  {
+    "item_id": "NP054",
+    "label": "different",
+    "note": "Surname-only match; different orgs (TWEBER with neutron research slides vs WEBER at NSF); no shared forename"
+  },
+  {
+    "item_id": "NP064",
+    "label": "different",
+    "note": "Initial 'a' vs forename 'laverne'; different orgs (DHHS vs DOT/OMB)"
+  },
+  {
+    "item_id": "NP069",
+    "label": "different",
+    "note": "johnsonl' = Johnson L., Cindy = C. Johnson; initials differ"
+  },
+  {
+    "item_id": "NP095",
+    "label": "same",
+    "note": "Ambiguous: B is surname-only, but its document (Human Health Fact Sheet: Depleted Uranium) is an Argonne (ANL) product, same org as A; moderate confidence"
+  },
+  {
+    "item_id": "NP100",
+    "label": "different",
+    "note": "Forenames differ (Mark vs jeff); different orgs"
+  }
+]

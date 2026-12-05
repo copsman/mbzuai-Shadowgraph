@@ -40,15 +40,15 @@ _Last updated: 5 Dec 2026, at release v1.3.0, the submission version (deadline: 
 
   #58 was found this way.
 - **Evidence status, stated the same way in the README, docs and report:**
-  - every evaluation label is AI consensus from two independent AI annotators; no person has checked them yet
-    (#45, the blind sheet `eval/labeling/author_check.xlsx` is ready);
-  - usefulness was assessed with AI personas only, labelled simulated; no human study ran (#46).
+  - the link, name-pair and category labels were pre-annotated by two independent AI annotators and then verified
+    item by item by the author (#45, closed); the explanation ratings and the fresh identity sample remain AI
+    consensus;
+  - a user study with 4 real participants ran (#46, closed); simulated users (AI personas) are reported separately
+    and always labelled simulated.
 - **Final report:** generated from the committed results (`pnpm report`, `pnpm report:check`; see §6.1). The main
   body fits in 4 pages.
 - **Next:**
   - the author exports the submission copy to PDF in Word (#48);
-  - if the author's label sheet or real study sessions arrive, import them (§6.1), re-run the evaluations, cut a
-    patch release and rebuild the report;
   - the rest of #66 (it changes benchmark inputs) is in milestone "M5 Next (after submission)". Plan and status:
     the 📋 Roadmap & Kanban issue (label `board`).
 
@@ -108,10 +108,6 @@ Grader credentials are given in the final report (§4), not in the repository.
 
 | Item | Issue | Who |
 |---|---|---|
-| Verify the AI pre-annotations (sheets in `eval/labeling/` → `eval/data/verified/`) | #45 | 👤 author |
-| Run the user study with 3–5 real participants on the new UI | #46 | 👤 author |
-| Create the GitHub Projects board (2 min, steps in CONTRIBUTING.md §5) | #47 | 👤 author |
-| Protect `main` (require PR + `test`, `conventions` and `Vercel`; agent tokens cannot set this) | #51 | 👤 author |
 | Export the final report to PDF | #48 | 👤 author |
 | Rest of #66: evidence wording, generic accounts in "Who wrote this", "blank in the copy" (changes benchmark inputs; after submission) | #66 | agent |
 | Final report + final release | #28 | agent + author |
@@ -122,10 +118,10 @@ Grader credentials are given in the final report (§4), not in the repository.
 | Metric | Result | Pre-registered target | |
 |---|---|---|---|
 | Extraction parse rate | 99.1% | ≥ 90% | ✅ |
-| Link validity (100 links) | 88.7% | ≥ 80% | ✅ |
-| Identity accuracy, Jev v1 (100 pairs) | 76.8% | ≥ 75% **and** beat baseline | ✅ / ❌ (baseline is better) |
-| Identity, Jev v2 (post-hoc, built on a separate dev sample) | 92.9% | — | post-hoc |
-| Category accuracy (200 files) | 71.4% | ≥ 75% | ❌ (every system 71–74%) |
+| Link validity (100 links) | 88.0% | ≥ 80% | ✅ |
+| Identity accuracy, Jev v1 (100 pairs) | 76.0% | ≥ 75% **and** beat baseline | ✅ / ❌ (baseline is better) |
+| Identity, Jev v2 (post-hoc, built on a separate dev sample) | 92.0% (baseline 91.0%) | — | post-hoc |
+| Category accuracy (200 files) | 71.0% | ≥ 75% | ❌ (every system 70–73%) |
 | NL→SQL execution accuracy (30 questions) | 86.7% | ≥ 70% | ✅ |
 | NL→SQL with held-out examples that overlap no test question (post-hoc, 30 questions) | 73.3%, the same as zero-shot | ≥ 70% | ✅ (few-shot gain came from the overlap) |
 | Adversarial prompts blocked / writes executed | 15/15 / 0 | 100% / 0 | ✅ |
@@ -137,13 +133,18 @@ Grader credentials are given in the final report (§4), not in the repository.
 | Grounding: graph explanations (fresh sample) / case summaries (test sample) | 90.0% / 94.0% | ≥ 95% | ❌ / ❌ (first run exposed 2 checker defects, fixed) |
 | Accessibility: serious or critical axe violations | 0 on 18 pages in the main sweep (plus the Path tab and the `?file=` wizard pages), light and dark | 0 | ✅ |
 
-**Labels are AI consensus.**
-- They are the consensus of two independent AI annotators: κ = 0.97 for name pairs, 0.90 for categories, 0.86 for
-  links, 1.0 for the fresh identity sample (disclosed: same model family).
-- No person has checked them yet (#45). The author's blind spot-check sheet is `eval/labeling/author_check.xlsx`;
-  once it is filled, `import_author_check.py` brings it in and the gold labels become
-  `ai-consensus-author-checked`.
-- **User study:** 0 real sessions (#46). The report says usefulness was assessed with AI personas only.
+**Labels are author-verified** (since the v1.3.1 import; `eval/data/gold/`).
+- Two independent AI annotators pre-annotated them: κ = 0.97 for name pairs, 0.90 for categories, 0.86 for links,
+  1.0 for the fresh identity sample (disclosed: same model family).
+- The author verified the link, name-pair and category samples item by item (`import_verified.py`): 5 of 381 agreed
+  labels changed, all 19 disagreements decided. A blind spot-check before that matched the AI consensus on 28 of 30
+  (`eval/results/author_check.md`). The author also checked the 30 NL-to-SQL gold queries and corrected H10.
+- Still AI consensus: the explanation ratings and the fresh identity sample.
+- Open question for the author: the blind spot-check flagged M09's gold (`'microsoft word%'` misses "Microsoft
+  Office Word"), but the full verification kept it. The system's answer is wrong under both readings, so no result
+  depends on it.
+- **User study:** 4 real participants (P1–P4; `eval/data/study/`, `eval/results/study.md`). Shadowgraph 92% fully
+  correct and SUS 91.9, against 58% and 13.1 with the spreadsheet, where participants gave up on 4 of 12 tasks.
 - **Simulated-user rounds** (agent personas, labelled simulated) are in `eval/results/simulated_users.md`.
 
 ### 6.1 The final report
@@ -151,7 +152,7 @@ Grader credentials are given in the final report (§4), not in the repository.
 - `scripts/report/content.ts` holds the text and takes every number from `eval/results/*.json`,
   `eval/thresholds.json` and `report/data/inventory.json`; `scripts/report/load.ts` reads them. Nothing is typed by
   hand.
-- Wording follows provenance: AI-consensus labels until the author's spot-check is imported; the study in three
+- Wording follows provenance: author-verified, author spot-checked or AI-consensus labels; the study in three
   states (no participants: AI personas only, weaker evidence; 1–2: indicative; 3 or more: as planned), never
   "pending"; simulated users always "not human data".
 - `report/build-report.ts` renders the brief's exact format with `docx`. `report/check.sh` converts to PDF with

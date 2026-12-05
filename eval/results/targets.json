@@ -8,14 +8,14 @@
   },
   {
     "metric": "links.valid_rate",
-    "value": 0.8866,
+    "value": 0.88,
     "target": ">= 0.8",
     "source": "proposal",
     "met": true
   },
   {
     "metric": "identity.jev.accuracy",
-    "value": 0.7677,
+    "value": 0.76,
     "target": ">= 0.75",
     "source": "proposal",
     "met": true
@@ -29,7 +29,7 @@
   },
   {
     "metric": "category.jev.accuracy",
-    "value": 0.7135,
+    "value": 0.71,
     "target": ">= 0.75",
     "source": "proposal",
     "met": false
@@ -92,7 +92,7 @@
   },
   {
     "metric": "perf.neighborhood_p95_ms",
-    "value": 5.0089,
+    "value": 3.6138,
     "target": "<= 500",
     "source": "design",
     "met": true
@@ -152,5 +152,33 @@
     "target": ">= 0.95",
     "source": "post-hoc v1.2",
     "met": false
+  },
+  {
+    "metric": "identity.confirm.jev_v2.accuracy",
+    "value": 0.93,
+    "target": ">= 0.75",
+    "source": "post-hoc confirmation",
+    "met": true
+  },
+  {
+    "metric": "identity.confirm.jev_v2.beats_baseline",
+    "value": true,
+    "target": "= true",
+    "source": "post-hoc confirmation",
+    "met": true
+  },
+  {
+    "metric": "nl2sql.heldout.execution_accuracy",
+    "value": 0.7333,
+    "target": ">= 0.7",
+    "source": "post-hoc held-out examples",
+    "met": true
+  },
+  {
+    "metric": "nl2sql.heldout.valid_sql_rate",
+    "value": 0.9667,
+    "target": ">= 0.95",
+    "source": "post-hoc held-out examples",
+    "met": true
   }
 ]

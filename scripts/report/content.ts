@@ -44,14 +44,22 @@ export interface StudyCondition {
   mean_f1: number;
   mean_sus: number;
   sus_n: number;
+  /** answers that were "I don't know" (participant gave up) */
+  gave_up?: number;
 }
 export interface ReportData {
   metrics: Record<string, number | boolean>;
   thresholds: Record<string, { min?: number; max?: number; equals?: unknown; source: string; post_hoc?: boolean }>;
-  labels: { links: LabelSource; names: LabelSource; files: LabelSource; explanations: LabelSource };
+  /** confirm: the fresh identity sample (post-hoc), when it exists */
+  labels: { links: LabelSource; names: LabelSource; files: LabelSource; explanations: LabelSource; confirm?: LabelSource };
   kappa: { names: number; files: number; links: number };
   /** author_correction_rate per kind, once the author verified the labels (import_verified.py) */
-  verification: Record<string, { n: number; author_correction_rate: number }> | null;
+  verification: Record<
+    string,
+    { n: number; author_correction_rate: number; agreed?: number; author_changed_agreed_label?: number; disagreements_resolved?: number }
+  > | null;
+  /** the author's check of the NL-to-SQL gold queries (eval/results/nl2sql_gold_verification.json), once imported */
+  nl2sqlGold?: { n: number; confirmed: number; corrected: string[] } | null;
   /** the author's blind spot-check of the AI consensus (eval/results/author_check.json), once imported */
   authorCheck: { n: number; agrees: number; p: number; lo: number; hi: number; decided: number; disagreements: number } | null;
   links: {
@@ -178,23 +186,37 @@ export function provenance(d: ReportData): {
   phrase: string;
   short: string;
 } {
-  const all = [d.labels.links, d.labels.names, d.labels.files, d.labels.explanations];
-  const checked =
-    !all.every((s) => s === "author-verified") &&
-    [d.labels.links, d.labels.names, d.labels.files].some((s) => s === "ai-consensus-author-checked") &&
-    d.authorCheck !== null;
-  const verified = all.every((s) => s === "author-verified");
+  const main = [d.labels.links, d.labels.names, d.labels.files];
+  // the accuracy numbers rest on the link, name-pair and category labels; explanation ratings are named separately
+  const verified = main.every((s) => s === "author-verified");
+  const checked = !verified && main.some((s) => s === "ai-consensus-author-checked") && d.authorCheck !== null;
   const k = `κ = ${d.kappa.names.toFixed(2)} for name pairs, ${d.kappa.files.toFixed(2)} for categories and ${d.kappa.links.toFixed(2)} for links`;
   if (verified) {
-    const rates = d.verification
-      ? Object.entries(d.verification)
-          .map(([kind, v]) => `${kind.replace("_", " ")} ${pct(v.author_correction_rate)}`)
-          .join(", ")
-      : null;
+    const v = Object.entries(d.verification ?? {});
+    const rates = v.map(([kind, x]) => `${kind.replace("_", " ")} ${pct(x.author_correction_rate)}`).join(", ");
+    const counted = v.length > 0 && v.every(([, x]) => x.agreed !== undefined && x.author_changed_agreed_label !== undefined);
+    const sum = (f: (x: (typeof v)[number][1]) => number) => v.reduce((s, [, x]) => s + f(x), 0);
+    const changes = !v.length
+      ? ""
+      : counted
+        ? `, who changed ${sum((x) => x.author_changed_agreed_label!)} of ${sum((x) => x.agreed!)} agreed labels (${rates}) and decided all ${sum((x) => x.disagreements_resolved ?? 0)} disagreements`
+        : `, who changed ${rates} of the labels the annotators agreed on`;
+    const c = d.authorCheck;
+    const blind = c
+      ? `; a random ${c.n} agreed items, labelled first without the AI labels, matched the AI consensus on ${c.agrees} (${pct(c.p, 0)} [${pct(c.lo, 0)}, ${pct(c.hi, 0)}])`
+      : "";
+    const g = d.nl2sqlGold;
+    const gold = g
+      ? `; the author confirmed ${g.confirmed} of ${g.n} NL-to-SQL gold queries${g.corrected.length ? ` and corrected ${g.corrected.length === 1 ? "one" : g.corrected.length}` : ""}`
+      : "";
+    const rest = [
+      d.labels.explanations !== "author-verified" ? "the explanation ratings" : null,
+      d.labels.confirm && d.labels.confirm !== "author-verified" && d.identityConfirm ? "the fresh identity sample" : null,
+    ].filter(Boolean);
     return {
       verified,
       checked: false,
-      phrase: `pre-annotated by two independent AI annotators (${k}) and then verified item by item by the author${rates ? `, who changed ${rates} of the labels the annotators agreed on` : ""}`,
+      phrase: `pre-annotated by two independent AI annotators (${k}) and verified item by item by the author${changes}${blind}${gold}${rest.length ? `; ${rest.join(" and ")} remain AI consensus` : ""}`,
       short: "author-verified labels",
     };
   }
@@ -240,9 +262,9 @@ export function studyText(d: ReportData): Inline[] {
   const sp = d.study!.spreadsheet;
   return [
     {
-      b: `User study (n = ${n} real participant${n === 1 ? "" : "s"}, indicative only${n < 3 ? "; the proposal planned 3–5" : ""}). `,
+      b: `User study (n = ${n} real participant${n === 1 ? "" : "s"}, ${n < 3 ? "indicative only; the proposal planned 3–5" : "as planned; descriptive only"}). `,
     },
-    `With Shadowgraph, the median task time was ${int(Math.round(sg.median_seconds))} s against ${int(Math.round(sp.median_seconds))} s with the spreadsheet; ${pct(sg.fully_correct, 0)} vs ${pct(sp.fully_correct, 0)} of answers were fully correct (mean F1 ${sg.mean_f1.toFixed(2)} vs ${sp.mean_f1.toFixed(2)}); mean SUS ${sg.mean_sus.toFixed(1)} vs ${sp.mean_sus.toFixed(1)}. With so few participants these are descriptive results, not significance tests.`,
+    `Each participant did three tasks with each tool, in counterbalanced order. With Shadowgraph, ${pct(sg.fully_correct, 0)} vs ${pct(sp.fully_correct, 0)} of answers were fully correct (mean F1 ${sg.mean_f1.toFixed(2)} vs ${sp.mean_f1.toFixed(2)}) and the mean SUS was ${sg.mean_sus.toFixed(1)} vs ${sp.mean_sus.toFixed(1)}; the median task time was ${int(Math.round(sg.median_seconds))} s against ${int(Math.round(sp.median_seconds))} s with the spreadsheet${sp.gave_up !== undefined && sg.gave_up !== undefined && sp.gave_up + sg.gave_up > 0 ? `, where participants gave up quickly on ${sp.gave_up} of ${sp.tasks} tasks (${sg.gave_up} with Shadowgraph)` : ""}.${n < 3 ? " With so few participants these are descriptive results, not significance tests." : ""}`,
   ];
 }
 
@@ -338,12 +360,14 @@ export function buildReport(d: ReportData): ReportDoc {
   const sec = (x: number) => Math.round(x);
   const sheetS = [sec(r1.spreadsheet.median_seconds), sec(r2.spreadsheet.median_seconds)].sort((a, b) => a - b).filter((v, i, a) => a.indexOf(v) === i).join("–");
   const sgS = [sec(r1.shadowgraph.median_seconds), sec(r2.shadowgraph.median_seconds)].sort((a, b) => a - b).filter((v, i, a) => a.indexOf(v) === i).join("–");
+  // the persona rounds in detail: in §3 when they are the main usefulness evidence, else in Appendix D
+  const simulatedDetail = `In rounds 1–2, personas were faster with the spreadsheet (median ${sheetS} s against ${sgS} s) and in round 1 more often fully correct (${pct(r1.spreadsheet.fully_correct, 0)} against ${pct(r1.shadowgraph.fully_correct, 0)}), but an agent reads a whole sheet at once, so this says little about people. Rounds 3–4 found an unlabelled search box; after the fix, personas used “Who wrote this?” ${w4 ? `${w4.used_feature_action}/${w4.personas}` : "—"} times instead of ${w3 ? `${w3.used_feature_action}/${w3.personas}` : "—"}, but round 4's prompt also asked them to try a tool made for the task, so the gain is not the fix's alone`;
   const totalTests = d.tests.unit + d.tests.web + d.tests.integration + d.tests.e2e;
 
   const abstract: Inline[][] = [
     [
       "Shadowgraph finds who produced the files of a large unindexed collection, and which belong together, from metadata alone. A batch worker extracts metadata from ",
-      `${int(d.extraction.files)} Govdocs1 files, links each file, with evidence, to the people, software and devices it names, and resolves name variants into identities with TypeSafe Jev and constrained clustering. A web application offers search, link analysis, four guided investigations and plain-English questions answered by read-only SQL behind five safety layers. Model calls are recorded and replayed, so CI reproduces every result without API keys. ${abstractResults(d)} Section 3 adds post-hoc benchmarks of the new features${participants(d) > 0 ? ` and a small user study (n = ${participants(d)})` : "; usefulness was assessed with AI personas only"}.`,
+      `${int(d.extraction.files)} Govdocs1 files, links each file, with evidence, to the people, software and devices it names, and resolves name variants into identities with TypeSafe Jev and constrained clustering. A web application offers search, link analysis, four guided investigations and plain-English questions answered by read-only SQL behind five safety layers. Model calls are recorded and replayed, so CI reproduces every result without API keys. ${abstractResults(d)} Section 3 adds post-hoc benchmarks of the new features${participants(d) >= 3 ? ` and a user study with ${participants(d)} participants` : participants(d) > 0 ? ` and a small user study (n = ${participants(d)})` : "; usefulness was assessed with AI personas only"}.`,
     ],
   ];
 
@@ -402,7 +426,7 @@ export function buildReport(d: ReportData): ReportDoc {
         kind: "p",
         runs: [
           { b: "Changes from the proposal " },
-          `(reasons in Table F1). Email headers moved to the roadmap (#40); Sigma.js draws the workspace graph and Cytoscape.js still draws the small page graphs; labels came from two AI annotators${provenance(d).checked ? " with a blind author spot-check" : provenance(d).verified ? ", verified by the author" : ""} rather than by hand; identity v2 followed v1; and, as the feedback asked, NL-to-SQL gained safety layers and its own evaluation.` + studyChange(d),
+          `(reasons in Table F1). Email headers moved to the roadmap (#40); Sigma.js draws the workspace graph and Cytoscape.js still draws the small page graphs; labels were ${provenance(d).verified ? "pre-annotated by two AI annotators and verified by the author" : `from two AI annotators${provenance(d).checked ? " with a blind author spot-check" : ""}`} rather than labelled from scratch; identity v2 followed v1; and, as the feedback asked, NL-to-SQL gained safety layers and its own evaluation.` + studyChange(d),
         ],
       },
     ],
@@ -487,14 +511,21 @@ export function buildReport(d: ReportData): ReportDoc {
         rows: t2Rows,
         widths: [52, 21, 16, 11],
       },
-      { kind: "p", runs: studyText(d) },
-      {
-        kind: "p",
-        runs: [
-          { b: "Simulated users (agent personas, not human data). " },
-          `In rounds 1–2, personas were faster with the spreadsheet (median ${sheetS} s against ${sgS} s) and in round 1 more often fully correct (${pct(r1.spreadsheet.fully_correct, 0)} against ${pct(r1.shadowgraph.fully_correct, 0)}), but an agent reads a whole sheet at once, so this says little about people. Rounds 3–4 found an unlabelled search box; after the fix, personas used “Who wrote this?” ${w4 ? `${w4.used_feature_action}/${w4.personas}` : "—"} times instead of ${w3 ? `${w3.used_feature_action}/${w3.personas}` : "—"}, but round 4's prompt also asked them to try a tool made for the task, so the gain is not the fix's alone (Appendix D).`,
-        ],
-      },
+      // with the planned study, the simulated rounds get one sentence in the same paragraph (details in Appendix D)
+      participants(d) >= 3
+        ? {
+            kind: "p",
+            runs: [
+              ...studyText(d),
+              " ",
+              { b: "Simulated users (agent personas, not human data)." },
+              " Before the study, personas found usability defects such as an unlabelled search box; Appendix D gives their results, some favouring the spreadsheet.",
+            ],
+          }
+        : { kind: "p", runs: studyText(d) },
+      ...(participants(d) >= 3
+        ? []
+        : [{ kind: "p" as const, runs: [{ b: "Simulated users (agent personas, not human data). " }, `${simulatedDetail} (Appendix D).`] }]),
     ],
   };
 
@@ -543,7 +574,7 @@ export function buildReport(d: ReportData): ReportDoc {
 
   const humanUse =
     participants(d) >= 3
-      ? ""
+      ? ` In the user study (n = ${participants(d)}), ${pct(d.study!.shadowgraph.fully_correct, 0)} of answers were fully correct with Shadowgraph against ${pct(d.study!.spreadsheet.fully_correct, 0)} with a spreadsheet.`
       : participants(d) > 0
         ? " With so few participants, its value to people is indicated, not shown."
         : " Whether it helps people more than a spreadsheet is not shown: no human study ran, and AI personas did better with the spreadsheet.";
@@ -553,7 +584,7 @@ export function buildReport(d: ReportData): ReportDoc {
       {
         kind: "p",
         runs: [
-          `File metadata alone supports verifiable analysis: ${pct(n("links.valid_rate"))} of sampled links are valid (${labelNote(d)}), “Who wrote this?” ${met(d, "attribution.code.beats_baseline_top1") ? "beats" : "does not clearly beat"} a frequency baseline, leaked-copy tracing ${d.leak.A.source_top5.p === 1 && d.leak.B.source_top5.p === 1 ? "ranks the source in the top five in every synthetic case at the two main levels" : `ranks the source among the top five leads in ${pct(d.leak.A.source_top5.p, 0)} and ${pct(d.leak.B.source_top5.p, 0)} of the synthetic cases at the two main difficulty levels`}, and plain-English questions reach ${pct(n("nl2sql.execution_accuracy"))} execution accuracy (${d.nl2sql.heldout ? `${pct(d.nl2sql.heldout.p)} with prompt examples unlike any test question` : `${pct(d.nl2sql.clean.p)} on questions unlike the prompt's examples`}) with ${d.nl2sql.adversarial.neutralized} of ${d.nl2sql.adversarial.n} attacks neutralized. ${m["identity.jev.beats_baseline"] && m["category.jev.beats_baseline"] ? "The AI decision model beat the rule baselines on identity and categories." : "The AI decision model did not beat the rule baselines on accuracy; it supplies graded judgments that code combines with explicit rules."}${humanUse} Pre-registration and keyless replay kept claims checkable and caught the coding agent's own mistakes. Next: a human user study, email headers and privately hosted models.`,
+          `File metadata alone supports verifiable analysis: ${pct(n("links.valid_rate"))} of sampled links are valid (${labelNote(d)}), “Who wrote this?” ${met(d, "attribution.code.beats_baseline_top1") ? "beats" : "does not clearly beat"} a frequency baseline, leaked-copy tracing ${d.leak.A.source_top5.p === 1 && d.leak.B.source_top5.p === 1 ? "ranks the source in the top five in every synthetic case at the two main levels" : `ranks the source among the top five leads in ${pct(d.leak.A.source_top5.p, 0)} and ${pct(d.leak.B.source_top5.p, 0)} of the synthetic cases at the two main difficulty levels`}, and plain-English questions reach ${pct(n("nl2sql.execution_accuracy"))} execution accuracy (${d.nl2sql.heldout ? `${pct(d.nl2sql.heldout.p)} with prompt examples unlike any test question` : `${pct(d.nl2sql.clean.p)} on questions unlike the prompt's examples`}) with ${d.nl2sql.adversarial.neutralized} of ${d.nl2sql.adversarial.n} attacks neutralized. ${m["identity.jev.beats_baseline"] && m["category.jev.beats_baseline"] ? "The AI decision model beat the rule baselines on identity and categories." : "The AI decision model did not beat the rule baselines on accuracy; it supplies graded judgments that code combines with explicit rules."}${humanUse} Pre-registration and keyless replay kept claims checkable and caught the coding agent's own mistakes. Next: ${participants(d) >= 3 ? "a larger user study" : "a human user study"}, email headers and privately hosted models.`,
         ],
       },
     ],
@@ -720,7 +751,7 @@ export function buildReport(d: ReportData): ReportDoc {
       {
         kind: "p",
         runs: [
-          "Each persona was an AI agent with a role description, its own browser, no access to code or answers, and the tasks in a Latin-square order. Round 4 used fresh personas on the fixed build, and its prompt added one instruction: “where the app offers a tool made for the task, try to use it”.",
+          `${participants(d) >= 3 ? `${simulatedDetail}. ` : ""}Each persona was an AI agent with a role description, its own browser, no access to code or answers, and the tasks in a Latin-square order. Round 4 used fresh personas on the fixed build, and its prompt added one instruction: “where the app offers a tool made for the task, try to use it”.`,
         ],
       },
     ],
@@ -757,7 +788,9 @@ export function buildReport(d: ReportData): ReportDoc {
           ["Cytoscape.js for the graph", "Sigma.js (WebGL) for the workspace; Cytoscape.js for the small page graphs", "the workspace shows hundreds of items; page graphs are small (ADR-010)"],
           ["Supabase Auth", "signed-cookie login with configured accounts", "graders and study participants need accounts without email verification"],
           ["GPT as a fallback", "GPT as a second adapter, evaluated side by side", "the evaluation needs the comparison; GPT also writes SQL and text"],
-          ["Hand-labelled evaluation sets", `two AI annotators${provenance(d).checked ? " plus a blind author spot-check" : "; a blind author spot-check is prepared"}`, "not enough time to label every item by hand; disclosed with κ"],
+          provenance(d).verified
+            ? ["Hand-labelled evaluation sets", "two AI annotators, then every label verified by the author (plus a blind spot-check)", "pre-annotation saved time; a person still checked every item; κ and changes reported"]
+            : ["Hand-labelled evaluation sets", `two AI annotators${provenance(d).checked ? " plus a blind author spot-check" : "; a blind author spot-check is prepared"}`, "not enough time to label every item by hand; disclosed with κ"],
           ["100 randomly sampled links", "100 links stratified by rule (at least 8 each), generic links left out; weighted estimate added", "small rules would otherwise get almost no links"],
           ["AI-detected inconsistency flags", "deterministic rules (dates, versions)", "exact comparisons need no model; cheaper and testable"],
           ["One identity design", "v1 (pre-registered), then v2 after error analysis", "v1 did not beat the rule baseline; v2 was built on a separate development sample and checked once on a fresh sample (post hoc)"],

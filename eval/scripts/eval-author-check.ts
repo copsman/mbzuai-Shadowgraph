@@ -27,6 +27,12 @@ const byKind = Object.fromEntries(
 const agreedN = Object.values(byKind).reduce((s, x) => s + x.agreed.n, 0);
 const agrees = Object.values(byKind).reduce((s, x) => s + x.agreed.author_agrees, 0);
 const overall = { n: agreedN, author_agrees: agrees, ...wilson(agrees, agreedN) };
+// The later item-by-item verification (import_verified.py) decides the gold queries; this check only measures.
+const verifiedNl2sql = existsSync(path.join(ROOT, "eval/results/nl2sql_gold_verification.json"))
+  ? readJson<{ n: number; confirmed: number; corrected: string[] }>(
+      "eval/results/nl2sql_gold_verification.json",
+    )
+  : null;
 const nl2sqlFile = "eval/data/checked/nl2sql_gold.json";
 const nl2sql = existsSync(path.join(ROOT, nl2sqlFile))
   ? (() => {
@@ -47,6 +53,7 @@ writeResult(
     overall,
     byKind,
     nl2sql,
+    nl2sql_verified: verifiedNl2sql,
   },
   { "labels.author_check.agreement_rate": overall.p },
 );
@@ -56,6 +63,6 @@ const line = (k: string) => {
 };
 writeMarkdown(
   "author_check",
-  `# Author spot-check of the AI labels (blind)\n\nThe author re-labelled a seeded random sample of items both AI annotators agreed on, plus every item they disagreed on, without seeing the AI labels.\n\n| Kind | Author agrees with AI consensus | Disagreements decided | Changed agreed labels |\n|---|---|---|---|\n${Object.keys(byKind).map(line).join("\n")}\n\nOverall agreement on the agreed sample: ${overall.author_agrees}/${overall.n} = ${pct(overall.p)} (95% CI ${pct(overall.lo)}–${pct(overall.hi)}).${nl2sql ? `\n\nNL-to-SQL gold answers confirmed by the author: ${nl2sql.confirmed}/${nl2sql.n}${nl2sql.wrong.length ? ` (corrected: ${nl2sql.wrong.join(", ")})` : ""}.` : ""}\n`,
+  `# Author spot-check of the AI labels (blind)\n\nThe author re-labelled a seeded random sample of items both AI annotators agreed on, plus every item they disagreed on, without seeing the AI labels.\n\n| Kind | Author agrees with AI consensus | Disagreements decided | Changed agreed labels |\n|---|---|---|---|\n${Object.keys(byKind).map(line).join("\n")}\n\nOverall agreement on the agreed sample: ${overall.author_agrees}/${overall.n} = ${pct(overall.p)} (95% CI ${pct(overall.lo)}–${pct(overall.hi)}).${nl2sql ? `\n\nNL-to-SQL gold answers confirmed by the author in this blind check: ${nl2sql.confirmed}/${nl2sql.n}${nl2sql.wrong.length ? ` (flagged: ${nl2sql.wrong.join(", ")})` : ""}.` : ""}${verifiedNl2sql ? ` In the later item-by-item verification of all ${verifiedNl2sql.n} gold queries, which decides the gold, the author confirmed ${verifiedNl2sql.confirmed}${verifiedNl2sql.corrected.length ? ` and corrected ${verifiedNl2sql.corrected.join(", ")}` : ""}.` : ""}\n`,
 );
 console.log(JSON.stringify(overall));
