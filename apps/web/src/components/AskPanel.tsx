@@ -3,6 +3,7 @@
 import { AlertTriangle, Copy, Database, Loader2, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import type { AskResult } from "@sg/ai";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -17,20 +18,11 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-interface AskResponse {
-  outcome: "answered" | "refused" | "blocked" | "error";
-  blocked_layer: string | null;
-  reason: string | null;
-  sql: string | null;
-  executed_sql: string | null;
-  rows: Record<string, unknown>[];
-  row_count: number;
-  summary: string | null;
-  summary_grounded: boolean | null;
-  attempts: number;
-  latency_ms: number;
-  error?: string;
-}
+/**
+ * What /api/ask answers: the pipeline's result plus the measured latency, or an error message. Derived from
+ * @sg/ai's AskResult so the two cannot drift; the import is type-only, so no server code reaches the client bundle.
+ */
+export type AskResponse = AskResult & { latency_ms: number; error?: string; code?: string };
 
 const EXAMPLES = [
   "How many PDF files were created in 2004?",

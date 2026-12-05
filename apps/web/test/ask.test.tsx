@@ -1,7 +1,8 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
-import { AskPanel, cellText } from "@/components/AskPanel";
+import { describe, expect, expectTypeOf, it, vi } from "vitest";
+import type { AskResult } from "@sg/ai";
+import { AskPanel, cellText, type AskResponse } from "@/components/AskPanel";
 
 const answered = {
   outcome: "answered",
@@ -28,6 +29,12 @@ const reply = (body: unknown, status = 200) =>
   );
 
 describe("AskPanel", () => {
+  it("types the answer as @sg/ai's AskResult plus the route's own fields (checked by pnpm typecheck)", () => {
+    expectTypeOf<Omit<AskResponse, "latency_ms" | "error" | "code">>().toEqualTypeOf<AskResult>();
+    expectTypeOf<AskResponse["latency_ms"]>().toEqualTypeOf<number>();
+    expectTypeOf<AskResponse["blocked_layer"]>().toEqualTypeOf<AskResult["blocked_layer"]>();
+  });
+
   it("formats cells", () => {
     expect(cellText(null)).toBe("—");
     expect(cellText({ a: 1 })).toBe('{"a":1}');

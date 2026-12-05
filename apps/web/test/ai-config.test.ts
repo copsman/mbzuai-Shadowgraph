@@ -52,7 +52,7 @@ describe("ai() model configuration", () => {
         OPENAI_API_KEY: "sk-test",
         OPENAI_MODEL: "test-openai-model",
         JEV_API_KEY: undefined,
-        JEV_MODEL: actual.loadAiConfig({}).JEV_MODEL,
+        JEV_MODEL: actual.loadAiConfig({ ...process.env, JEV_MODEL: undefined }).JEV_MODEL,
         AI_CACHE_MODE: "live",
       },
     });
