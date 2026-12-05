@@ -620,7 +620,8 @@ export function buildReport(d: ReportData): ReportDoc {
         items: [
           ["Repository (code, tests, data, results): ", { link: d.repoUrl, url: d.repoUrl }],
           [
-            `Submitted version: ${/^v\d/.test(d.commit.ref) ? `release ${d.commit.ref}, ` : ""}commit `,
+            // "release" is left out so that the full hash fits on the same line
+            `Submitted version: ${/^v\d/.test(d.commit.ref) ? `${d.commit.ref}, ` : ""}commit `,
             { link: d.commit.sha, url: commitUrl },
           ],
           ["Live demo: ", { link: d.demoUrl, url: d.demoUrl }, " (login required)"],

@@ -3,6 +3,10 @@
 All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
+### Fixed
+- **Report §4:** the "Submitted version" bullet wrapped the commit hash onto a second line and stretched the spaces
+  of the first. It now reads "v1.3.1, commit <hash>" on one line, which also gives page 4 of the submitted copy a
+  line to spare (it had 1 pt). Regression test in `content.test.ts`.
 
 ## [1.3.1] — 2026-12-06
 ### Added

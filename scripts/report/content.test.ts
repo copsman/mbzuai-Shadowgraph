@@ -296,7 +296,8 @@ describe("deliverables", () => {
     expect(allText(head)).toContain("Submitted version: commit ");
     expect(allText(head)).not.toContain("release HEAD");
     const tagged = text({ ...base(), commit: { sha: SHA, ref: "v1.3.0" } });
-    expect(tagged).toContain("Submitted version: release v1.3.0, commit ");
+    expect(tagged).toContain("Submitted version: v1.3.0, commit ");
+    expect(tagged).not.toContain("release v1.3.0");
   });
 });
 
