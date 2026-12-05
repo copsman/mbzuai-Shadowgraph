@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlertTriangle, Clock, FileSearch, Link2, UserSearch } from "lucide-react";
-import { fileDetail } from "@sg/db";
+import { fileDetail, type FileDetailRow } from "@sg/db";
 import { EvidenceChips } from "@/components/EvidenceChips";
 import { GenericBadge } from "@/components/GenericBadge";
 import Graph from "@/components/Graph";
@@ -24,7 +24,7 @@ import { db } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
 
-const FIELDS: [string, string][] = [
+const FIELDS: [keyof FileDetailRow, string][] = [
   ["file_type", "Type"],
   ["title", "Title"],
   ["subject", "Subject"],
@@ -55,7 +55,7 @@ export default async function FilePage({ params }: { params: Promise<{ id: strin
   if (!Number.isInteger(id)) notFound();
   const d = await fileDetail(db(), id);
   if (!d) notFound();
-  const f = d.file as Record<string, unknown>;
+  const f = d.file;
   const hrefFor = hubHref;
   // names in the Metadata block link like the ones in Connections (#62)
   const fieldLinks = metadataLinks(f, d.connections);
@@ -63,9 +63,9 @@ export default async function FilePage({ params }: { params: Promise<{ id: strin
   return (
     <>
       <PageHeader
-        eyebrow={`${String(f.file_type ?? "File")} · ${String(f.source_path)}`}
-        title={String(f.title ?? f.file_name)}
-        description={f.title ? String(f.file_name) : undefined}
+        eyebrow={`${f.file_type ?? "File"} · ${f.source_path}`}
+        title={f.title ?? f.file_name}
+        description={f.title ? f.file_name : undefined}
         actions={
           <div className="flex flex-wrap gap-2">
             <OpenInGraph node={`file:${id}`} />
@@ -87,12 +87,12 @@ export default async function FilePage({ params }: { params: Promise<{ id: strin
         <div role="note" className="mb-4 flex flex-wrap gap-2">
           {d.flags.map((fl) => (
             <span
-              key={String(fl.rule)}
-              title={FLAG_INFO[String(fl.rule)]?.description}
+              key={fl.rule}
+              title={FLAG_INFO[fl.rule]?.description}
               className="inline-flex items-center gap-1.5 rounded-md bg-warning px-2 py-1 text-xs font-medium text-warning-foreground"
             >
               <AlertTriangle className="size-3.5" aria-hidden />
-              {flagLabel(String(fl.rule))}
+              {flagLabel(fl.rule)}
             </span>
           ))}
         </div>
@@ -123,13 +123,13 @@ export default async function FilePage({ params }: { params: Promise<{ id: strin
                       fmtDate(f[k])
                     ) : k === "category" ? (
                       <>
-                        {humanize(String(f[k]))}{" "}
+                        {humanize(f.category ?? "")}{" "}
                         <span className="text-xs text-muted-foreground">
                           (decided by{" "}
                           <Link href="/help#models" className="underline-offset-2 hover:underline">
                             {modelLabel(f.category_source)}
                           </Link>
-                          , confidence {Number(f.category_confidence ?? 0).toFixed(2)})
+                          , confidence {(f.category_confidence ?? 0).toFixed(2)})
                         </span>
                       </>
                     ) : fieldLinks[k] ? (
@@ -148,7 +148,7 @@ export default async function FilePage({ params }: { params: Promise<{ id: strin
             </dl>
             {!f.extract_ok ? (
               <p className="mt-3 rounded-md bg-warning px-3 py-2 text-xs text-warning-foreground">
-                Extraction failed: {String(f.extract_error)}
+                Extraction failed: {f.extract_error ?? "unknown error"}
               </p>
             ) : null}
           </CardContent>

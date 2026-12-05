@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   createSql,
+  fileDetail,
   listIdentities,
   migrate,
   overviewStats,
@@ -181,6 +182,80 @@ describe("searchFiles: creation-year range and implausible dates (#63)", () => {
         "memo.doc",
         "late.jpg",
       ]);
+    });
+  });
+});
+
+// A start file linked to a person shared by many files, to a generic account, and to a duplicate (file page).
+async function withGraph(
+  fn: (
+    tx: Sql,
+    ids: { start: number; dup: number; smith: number; admin: number; identity: number },
+  ) => Promise<void>,
+) {
+  await withRows(async (tx) => {
+    const files = await tx<{ id: number }[]>`
+      insert into files (source_path, file_name, sha256, title, extract_ok, created_at, file_type, size_bytes,
+                         page_count, category, category_confidence, category_source)
+      select 'g/' || n || '.doc', 'g' || n || '.doc', lpad(n::text, 64, '0'), 'Graph file ' || n, true,
+             '2004-01-01'::timestamptz + n * interval '1 day', 'DOC', 1000 + n, n, 'report', 0.875, 'rules'
+      from generate_series(1, 31) n order by n
+      returning id::int`;
+    const ids = files.map((f) => f.id);
+    const start = ids[0]!;
+    const dup = ids[1]!;
+    const [identity] = await tx<{ id: number }[]>`
+      insert into identities (display_name, member_count, file_count) values ('Graph Smith', 2, 31) returning id::int`;
+    const [smith, , admin] = await tx<{ id: number }[]>`
+      insert into persons (name_norm, display_name, file_count, identity_id, is_generic) values
+        ('graph smith', 'Graph Smith', 31, ${identity!.id}, false),
+        ('gsmith', 'gsmith', 0, ${identity!.id}, false),
+        ('graph admin', 'Admin', 1, null, true)
+      returning id::int`;
+    // every file names Smith as its author; the start file also names the generic Admin account
+    await tx`
+      insert into edges (src_type, src_id, dst_type, dst_id, rule, generic, evidence)
+      select 'file', f, 'person', ${smith!.id}, 'authored_by', false,
+             jsonb_build_object('fields', jsonb_build_array(jsonb_build_object('file_id', f, 'field', 'author', 'value', 'Graph Smith')))
+      from unnest(${ids}::bigint[]) f`;
+    await tx`insert into edges (src_type, src_id, dst_type, dst_id, rule, generic, evidence) values
+      ('file', ${start}, 'person', ${admin!.id}, 'last_modified_by', true, '{"fields": []}'),
+      ('file', ${start}, 'file', ${dup}, 'duplicate_of', false, '{"fields": []}')`;
+    await tx`insert into flags (file_id, rule, detail) values
+      (${start}, 'modified_before_created', '{"gap_days": 3}'), (${start}, 'date_after_collection', '{}')`;
+    await fn(tx, { start, dup, smith: smith!.id, admin: admin!.id, identity: identity!.id });
+  });
+}
+
+describe("fileDetail (file page)", () => {
+  it("returns typed rows: numbers for bigint columns, dates as Date, flags in rule order", async () => {
+    await withGraph(async (tx, { start, dup, smith, admin }) => {
+      const d = (await fileDetail(tx, start))!;
+      expect(d.file).toMatchObject({
+        id: start,
+        file_name: "g1.doc",
+        title: "Graph file 1",
+        size_bytes: 1001,
+        page_count: 1,
+        extract_ok: true,
+        category: "report",
+        category_confidence: 0.875,
+        sha256: "1".padStart(64, "0"),
+      });
+      expect(typeof d.file.id).toBe("number"); // select * returned int8 as a string
+      expect(typeof d.file.size_bytes).toBe("number");
+      expect(d.file.created_at).toBeInstanceOf(Date);
+      expect(d.file).not.toHaveProperty("raw");
+      expect(d.flags).toEqual([
+        { rule: "date_after_collection", detail: {} },
+        { rule: "modified_before_created", detail: { gap_days: 3 } },
+      ]);
+      expect(d.connections.map((c) => [c.rule, c.other_type, c.other_id, c.generic])).toEqual([
+        ["authored_by", "person", smith, false],
+        ["duplicate_of", "file", dup, false],
+        ["last_modified_by", "person", admin, true],
+      ]);
+      expect(await fileDetail(tx, -1)).toBeNull();
     });
   });
 });
