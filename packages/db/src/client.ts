@@ -9,7 +9,10 @@ export type Queryable = Sql | Tx;
 
 let shared: Sql | undefined;
 
-/** Shared connection pool for the application role (owner of the schema). */
+/**
+ * Shared connection pool for DATABASE_URL: the schema owner for the worker and local runs; on the hosted app the
+ * `sg_app` role (row-level security applies, no schema changes). Model-generated SQL uses `readonlyExecutor` instead.
+ */
 export function getSql(url = loadDbConfig().DATABASE_URL): Sql {
   if (!shared) {
     shared = postgres(url, {

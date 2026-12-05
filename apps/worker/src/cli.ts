@@ -154,7 +154,9 @@ program
 
 program
   .command("identities")
-  .description("resolve name variants into identities (blocking + decision model + union-find)")
+  .description(
+    "resolve name variants into identities (blocking + decision model + constrained clustering)",
+  )
   .addOption(modelOption(IDENTITY_MODELS))
   .option("--cache <dir>", "model response cache directory", "data/cache")
   .action(async (o: { model: (typeof IDENTITY_MODELS)[number]; cache: string }) => {
