@@ -521,7 +521,7 @@ export function buildReport(d: ReportData): ReportDoc {
         path: "report/figures/architecture-compact.png",
         widthCm: 16,
         caption:
-          "Figure 1. Shadowgraph at run time; arrows point from the caller or data source to what it calls or writes. The worker writes the graph as the database owner; the web app reads it as sg_app, which may write only logs, cases, feedback and cached explanations, and runs Ask's SQL as sg_readonly. Every model call passes through the record/replay cache.",
+          "Figure 1. Shadowgraph at run time; arrows point from caller or data source to what it calls or writes. The worker writes the graph as the database owner; the web app reads it as sg_app, which writes only logs, cases, feedback and cached explanations, and runs Ask's SQL as sg_readonly. All model calls use the record/replay cache.",
       },
       {
         kind: "p",

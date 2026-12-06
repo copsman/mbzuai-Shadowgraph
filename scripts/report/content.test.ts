@@ -618,7 +618,7 @@ describe("third blind review: clarity", () => {
 
   it("says what the web app's role may write (migration 007), not that it only reads", () => {
     const t = text(base());
-    expect(t).toContain("the web app reads it as sg_app, which may write only logs, cases, feedback and cached explanations");
+    expect(t).toContain("the web app reads it as sg_app, which writes only logs, cases, feedback and cached explanations");
     expect(t).not.toContain("reads it as sg_app, under row-level security");
   });
 
