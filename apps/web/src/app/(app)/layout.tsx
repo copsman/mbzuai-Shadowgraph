@@ -4,7 +4,7 @@ import { CommandPalette } from "@/components/shell/CommandPalette";
 import { TopBar } from "@/components/shell/TopBar";
 import { SIDEBAR_COOKIE } from "@/components/shell/nav";
 
-/** Application shell: skip link, sidebar, top bar (breadcrumbs, search, ⌘K, theme, account) and the palette. */
+/** Application shell: skip link, sidebar, top bar (breadcrumbs, the "Search or jump to…" palette button, theme, account) and the palette. */
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const [h, c] = await Promise.all([headers(), cookies()]);
   const user = h.get("x-sg-user");

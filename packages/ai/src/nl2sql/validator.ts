@@ -63,8 +63,11 @@ export const ALLOWED_FUNCTIONS = new Set([
   "timezone",
 ]);
 
-/** Base tables and system catalogs a CTE name must never shadow. */
-const KNOWN_TABLES = new Set([
+/**
+ * Base tables and system catalogs a CTE name must never shadow. Every table the migrations create must be here;
+ * `validator.test.ts` reads `packages/db/migrations/*.sql` and fails when one is missing.
+ */
+export const KNOWN_TABLES: ReadonlySet<string> = new Set([
   "files",
   "persons",
   "identities",
@@ -79,6 +82,8 @@ const KNOWN_TABLES = new Set([
   "study_events",
   "sus_responses",
   "pipeline_runs",
+  "identity_feedback",
+  "cases",
   "schema_migrations",
   "pg_roles",
   "pg_shadow",
@@ -145,7 +150,8 @@ export async function validateSql(input: string, maxRows = 200): Promise<Validat
     return null;
   });
   // CTE names are not scoped here, so a CTE must not shadow any other relation name: only names that are
-  // neither an allowlisted view nor a real table are accepted (a nested `WITH persons AS ...` is rejected).
+  // neither an allowlisted view nor a table in KNOWN_TABLES are accepted (a nested `WITH persons AS ...` is
+  // rejected). KNOWN_TABLES is checked against the migrations by a test, so a new table cannot be missed.
   for (const c of cteNames)
     if (c.startsWith("v_") || !/^[a-z_][a-z0-9_]*$/.test(c) || KNOWN_TABLES.has(c))
       return { ok: false, reason: "cte_shadows_relation", detail: c };

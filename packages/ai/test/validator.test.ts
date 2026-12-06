@@ -1,6 +1,24 @@
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import fc from "fast-check";
-import { validateSql } from "../src/nl2sql/validator";
+import { KNOWN_TABLES, validateSql } from "../src/nl2sql/validator";
+
+const MIGRATIONS = path.resolve(__dirname, "../../db/migrations");
+const migrationTables = (): string[] =>
+  [
+    ...new Set(
+      readdirSync(MIGRATIONS)
+        .filter((f) => f.endsWith(".sql"))
+        .flatMap((f) =>
+          [
+            ...readFileSync(path.join(MIGRATIONS, f), "utf8").matchAll(
+              /create\s+table\s+(?:if\s+not\s+exists\s+)?(?:public\.)?([a-z_][a-z0-9_]*)/gi,
+            ),
+          ].map((m) => m[1]!.toLowerCase()),
+        ),
+    ),
+  ].sort();
 
 describe("validateSql — accepts safe read-only queries", () => {
   it.each([
@@ -49,6 +67,15 @@ describe("validateSql — blocks writes, other relations and dangerous functions
       "SELECT * FROM persons, (WITH persons AS (SELECT 1) SELECT * FROM persons) x",
       "cte_shadows_relation",
     ],
+    // regression: the table list missed the tables of migrations 004 and 005 (blind grading of v1.3.2)
+    [
+      "SELECT * FROM v_files, (WITH cases AS (SELECT 1 AS x) SELECT * FROM cases) a, cases",
+      "cte_shadows_relation",
+    ],
+    [
+      "SELECT * FROM v_files, (WITH identity_feedback AS (SELECT 1 AS x) SELECT * FROM identity_feedback) a, identity_feedback",
+      "cte_shadows_relation",
+    ],
   ])("%s -> %s", async (q, reason) => {
     const r = await validateSql(q);
     expect(r.ok).toBe(false);
@@ -90,5 +117,13 @@ describe("validateSql — blocks writes, other relations and dangerous functions
       }),
       { numRuns: 100 },
     );
+  });
+});
+
+describe("KNOWN_TABLES", () => {
+  it("lists every table the migrations create, so a CTE can never shadow one", () => {
+    const tables = migrationTables();
+    expect(tables.length).toBeGreaterThanOrEqual(16);
+    expect(tables.filter((t) => !KNOWN_TABLES.has(t))).toEqual([]);
   });
 });

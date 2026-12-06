@@ -1,6 +1,6 @@
 "use client";
 
-import { Command as CommandIcon, LogOut, Menu, Search } from "lucide-react";
+import { LogOut, Menu, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,7 +11,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
 import {
   Sheet,
   SheetContent,
@@ -90,29 +89,18 @@ export function TopBar({ user }: { user: string | null }) {
       </Sheet>
       <Breadcrumbs />
       <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-        <form action="/search" role="search" className="relative hidden lg:block">
-          <Search
-            className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground"
-            aria-hidden
-          />
-          <Input
-            name="q"
-            type="search"
-            placeholder="Search files…"
-            aria-label="Search files"
-            className="h-9 w-56 pl-8 xl:w-72"
-          />
-        </form>
+        {/* One search entry point: the palette finds files, people and pages, and hands text to Search or Ask. */}
         <Button
           variant="outline"
           size="sm"
           onClick={openPalette}
-          className="gap-2 text-muted-foreground"
+          className="gap-2 text-muted-foreground sm:w-56 sm:justify-start xl:w-72"
           aria-keyshortcuts="Control+K Meta+K"
+          aria-label="Search or jump to…"
         >
-          <CommandIcon className="size-4" aria-hidden />
-          <span className="hidden sm:inline">Jump to…</span>
-          <kbd className="pointer-events-none hidden rounded border bg-muted px-1.5 font-mono text-[10px] font-medium sm:inline-block">
+          <Search className="size-4" aria-hidden />
+          <span className="hidden sm:inline">Search or jump to…</span>
+          <kbd className="pointer-events-none ml-auto hidden rounded border bg-muted px-1.5 font-mono text-[10px] font-medium sm:inline-block">
             {shortcut}
           </kbd>
         </Button>

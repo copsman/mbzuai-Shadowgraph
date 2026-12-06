@@ -111,6 +111,8 @@ export interface ReportData {
   perf: { medianNodes: number; largestHubsP95: number | null; largestHubsNodes: number | null };
   latency: Record<string, { p50_ms: number; p95_ms: number }>;
   costPer1k: { jev: number; gpt: number };
+  /** Migration numbers in packages/db/migrations, e.g. ["001", ..., "007"]. */
+  migrations: string[];
   ablation: { stored: number; fileFile: number; allPairs: number; genericShare: number };
   extraction: { files: number; parsed: number };
   attribution: { top1: Ci; top5: Ci; baseTop1: Ci; baseTop5: Ci; n: number };
@@ -288,7 +290,7 @@ export function studyText(d: ReportData): Inline[] {
     {
       b: `User study (n = ${n} real participant${n === 1 ? "" : "s"}, ${n < 3 ? "indicative only; the proposal planned 3–5" : "descriptive only"}). `,
     },
-    `Each did three tasks per tool (counterbalanced). With Shadowgraph, ${pct(sg.fully_correct, 0)} vs ${pct(sp.fully_correct, 0)} of answers were fully correct (mean F1 ${sg.mean_f1.toFixed(2)} vs ${sp.mean_f1.toFixed(2)}) and SUS ${sg.mean_sus.toFixed(1)} vs ${sp.mean_sus.toFixed(1)}; the median task time was ${int(Math.round(sg.median_seconds))} s vs ${int(Math.round(sp.median_seconds))} s${sp.gave_up !== undefined && sg.gave_up !== undefined && sp.gave_up + sg.gave_up > 0 ? `, and spreadsheet users gave up on ${sp.gave_up} of ${sp.tasks} tasks${quick ? ` after a median of ${Math.round(quick)} s` : ""} (${sg.gave_up} with Shadowgraph)` : ""}.${short ? ` Sessions were shorter than the protocol (${Math.round(short.min)}–${Math.round(short.max)} min, not ${PROTOCOL_MINUTES}${d.study!.debrief_notes === false ? "; no debrief notes" : ""}), so the comparison likely favours Shadowgraph.` : ""}${n < 3 ? " With so few participants these are descriptive results, not significance tests." : ""}`,
+    `Each did three tasks per tool (counterbalanced). With Shadowgraph, ${pct(sg.fully_correct, 0)} vs ${pct(sp.fully_correct, 0)} of answers were fully correct (mean F1 ${sg.mean_f1.toFixed(2)} vs ${sp.mean_f1.toFixed(2)}) and System Usability Scale (SUS) scores ${sg.mean_sus.toFixed(1)} vs ${sp.mean_sus.toFixed(1)}; the median task time was ${int(Math.round(sg.median_seconds))} s vs ${int(Math.round(sp.median_seconds))} s${sp.gave_up !== undefined && sg.gave_up !== undefined && sp.gave_up + sg.gave_up > 0 ? `, and spreadsheet users gave up on ${sp.gave_up} of ${sp.tasks} tasks${quick ? ` after a median of ${Math.round(quick)} s` : ""} (${sg.gave_up} with Shadowgraph)` : ""}.${short ? ` Sessions were shorter than the protocol (${Math.round(short.min)}–${Math.round(short.max)} min, not ${PROTOCOL_MINUTES}${d.study!.debrief_notes === false ? "; no debrief notes" : ""}), so the comparison likely favours Shadowgraph.` : ""}${n < 3 ? " With so few participants these are descriptive results, not significance tests." : ""}`,
   ];
 }
 
@@ -492,7 +494,7 @@ export function buildReport(d: ReportData): ReportDoc {
           { b: "O3" },
           " resolve identities and categories with an AI decision model that beats rule baselines (≥ 75% accuracy); ",
           { b: "O4" },
-          " answer plain-English questions safely (≥ 70% execution accuracy, every attack neutralized, no writes, ≥ 95% grounded summaries; added after the proposal feedback); ",
+          " answer plain-English questions safely (≥ 70% execution accuracy, every attack neutralized, no writes, ≥ 95% grounded summaries); ",
           { b: "O5" },
           " make the results usable by an operator (a small user study).",
         ],
@@ -513,7 +515,7 @@ export function buildReport(d: ReportData): ReportDoc {
         kind: "p",
         runs: [
           { b: "Design decisions" },
-          ` (eleven architecture decision records in docs/adr/; details in docs/architecture.md). Files link to hub nodes (people, software, devices), not to each other; only duplicates and files created within ten minutes link directly (${pct(d.ablation.fileFile / d.ablation.stored)} of edges). This stores ${int(d.ablation.stored)} edges instead of the ${int(d.ablation.allPairs)} file pairs that share a value, and two hops still find every such pair. Each edge stores its rule and field values; generic values such as “Administrator” (${pct(d.ablation.genericShare)} of edges) are hidden by default. Jev answers typed questions with probabilities; code applies thresholds and never merges names with conflicting initials (cannot-link clustering). Jev stays the default although it did not beat the rule baselines on accuracy (§3). ${categoryCase(d)}Its identity probabilities send uncertain merges to a review queue, a new judgment needs one typed question, not new rules, and it costs $${d.costPer1k.jev.toFixed(2)} per 1,000 calls (Table A5); a rules-first hybrid is the main alternative. Ask (NL-to-SQL) passes five layers: a Jev off-topic screen, SQL from a schema card of five views, an allowlist validator on parsed SQL, a read-only role in a 3-second read-only transaction, and a summary checked against the rows. The workspace (Sigma.js) adds evidence paths, Louvain groups, bridge scores and a checked AI explanation. The four investigations (leak trace, who wrote this, person footprint, tampering check) combine evidence so that more never lowers a score (noisy-OR).`,
+          ` (eleven architecture decision records in docs/adr/; details in docs/architecture.md). Files link to hub nodes (people, software, devices), not to each other; only duplicates and files created within ten minutes link directly (${pct(d.ablation.fileFile / d.ablation.stored)} of edges). This stores ${int(d.ablation.stored)} edges instead of the ${int(d.ablation.allPairs)} file pairs that share a value, and two hops still find every such pair. Each edge stores its rule and field values; generic values such as “Administrator” (${pct(d.ablation.genericShare)} of edges) are hidden by default. Jev answers typed questions with probabilities; code applies thresholds and never merges names with conflicting initials (cannot-link clustering). Jev stays the default although it did not beat the rule baselines on accuracy (§3). ${categoryCase(d)}It is kept because its probabilities send uncertain merges to review, a new judgment needs only one typed question, and it costs $${d.costPer1k.jev.toFixed(2)} per 1,000 calls (Table A5). The main alternative is a rules-first hybrid. Ask (NL-to-SQL) passes five layers: a Jev off-topic screen, SQL from a schema card of five views, an allowlist validator on parsed SQL, a read-only role in a 3-second read-only transaction, and a summary checked against the rows. The link-analysis workspace (Sigma.js) adds evidence paths, Louvain groups, bridge scores and a checked AI graph summary. The four investigations (leak trace, who wrote this, person footprint, tampering check) combine evidence so that more never lowers a score (noisy-OR).`,
         ],
       },
       {
@@ -521,7 +523,7 @@ export function buildReport(d: ReportData): ReportDoc {
         path: "report/figures/architecture-compact.png",
         widthCm: 16,
         caption:
-          "Figure 1. Shadowgraph at run time; arrows point from caller or data source to what it calls or writes. The worker writes the graph as the database owner; the web app reads it as sg_app, which writes only logs, cases, feedback and cached explanations, and runs Ask's SQL as sg_readonly. All model calls use the record/replay cache.",
+          "Figure 1. Shadowgraph at run time; arrows point from caller or data source to what it calls or writes. The worker writes the graph as the database owner; the web app reads it as sg_app, which writes only logs, cases, feedback and cached explanations, and runs Ask's SQL as sg_readonly.",
       },
       {
         kind: "p",
@@ -557,7 +559,7 @@ export function buildReport(d: ReportData): ReportDoc {
     [`Leak source in top 5, level A / B (n = ${d.leak.n} each)`, `${pct(d.leak.A.source_top5.p)} / ${pct(d.leak.B.source_top5.p)}`, "≥ 90% / ≥ 70%", met(d, "leak.A.source_top5_rate") && met(d, "leak.B.source_top5_rate") ? "met" : "not met"],
     ["… level C (reported only; title-only baseline)", `${pct(d.leak.C.source_top5.p)} (${pct(d.leak.C.baseline_top5.p)})`, "—", "—"],
     ["Leak author in top 3 suspects (level A)", pct(d.leak.A.author_top3.p), "≥ 70%", verdict(d, "leak.A.author_top3_rate")],
-    [`Grounded graph explanations (fresh sample, n = ${d.grounding.graphConfirm.n})`, ci(d.grounding.graphConfirm), "≥ 95%", verdict(d, "graph.summary_grounded_rate_confirm") === "pending" ? (d.grounding.graphConfirm.p >= 0.95 ? "met" : "not met") : verdict(d, "graph.summary_grounded_rate_confirm")],
+    [`Grounded graph summaries (fresh sample, n = ${d.grounding.graphConfirm.n})`, ci(d.grounding.graphConfirm), "≥ 95%", verdict(d, "graph.summary_grounded_rate_confirm") === "pending" ? (d.grounding.graphConfirm.p >= 0.95 ? "met" : "not met") : verdict(d, "graph.summary_grounded_rate_confirm")],
     [`Grounded case summaries (test sample, n = ${d.grounding.cases.n})`, ci(d.grounding.cases), "≥ 95%", verdict(d, "cases.summary_grounded_rate")],
     ["Serious accessibility violations (axe)", `0 on ${d.tests.a11yPages} pages`, "0", "met"],
   ];
@@ -569,14 +571,14 @@ export function buildReport(d: ReportData): ReportDoc {
         kind: "p",
         runs: [
           { b: "Testing. " },
-          `${int(totalTests)} automated tests run on every change, from unit and property tests to ${d.tests.integration} PostgreSQL integration tests and ${d.tests.e2e} Playwright end-to-end tests with axe scans of ${d.tests.a11yPages} pages in both themes (Table B1); core and AI line coverage is ${pct(d.coverage)}. CI rebuilds the graph from the committed metadata, replays every evaluation without API keys and fails if a metric falls below its value on the base branch, unless the pull request declares the change; only then does it build the app. An AI coding agent (Claude Code) built it under these guardrails (Appendix E).`,
+          `${int(totalTests)} automated tests run on every change, from unit and property tests to ${d.tests.integration} PostgreSQL integration tests and ${d.tests.e2e} Playwright end-to-end tests with axe scans of ${d.tests.a11yPages} pages in both themes (Table B1); core and AI line coverage is ${pct(d.coverage)}. CI rebuilds the graph from the committed metadata and replays every evaluation without API keys. A metric below its base-branch value fails CI unless the pull request declares the change. The app is built last. An AI coding agent (Claude Code) built it under these guardrails (Appendix E).`,
         ],
       },
       {
         kind: "p",
         runs: [
           { b: "Evaluation method. " },
-          `Table 1's criteria were committed before any evaluation, samples use fixed seeds, and labels were ${prov.phrase}. Execution accuracy counts a question as correct when its SQL returns the reference SQL's rows. Proportions carry Wilson 95% intervals, paired comparisons use exact McNemar tests, and tuning used development samples; the identity test sample was scored for v1 and again for v2, which was designed after v1's errors there.`,
+          `Table 1's criteria were committed before any evaluation, and samples use fixed seeds. Labels were ${prov.phrase}. Execution accuracy counts a question as correct when its SQL returns the reference SQL's rows. Proportions carry Wilson 95% intervals, and paired comparisons use exact McNemar tests. Tuning used development samples. The identity test sample was scored twice: for v1, and for v2, which was designed after v1's errors there.`,
         ],
       },
       {
@@ -604,7 +606,7 @@ export function buildReport(d: ReportData): ReportDoc {
         kind: "p",
         runs: [
           { b: "New features (post-hoc). " },
-          `Table 2 (details in Table A7) covers the features added in release v1.2; its criteria were set after the proposal but before the first run. Leak tracing uses synthetic copies: level A keeps the title, B perturbs it, and C also drops the organization and times; a title-only baseline already finds ${pct(d.leak.A.baseline_top5.p, 0)} at level A${d.leak.C.baseline_top5.p > d.leak.C.source_top5.p ? ` and beats the scorer at level C (p = ${d.leak.C.mcnemar_p.toFixed(2)})` : ""}. Fixing two checker defects found by the first grounding run also raised Table 1's grounding rates to 100%; as the fix followed their test outputs, graph explanations are reported on a fresh sample. Failing text is replaced by a template.`,
+          `Table 2 (details in Table A7) covers the v1.2 features; its criteria were set after the proposal but before the first run. Leak tracing uses synthetic copies: level A keeps the title, B perturbs it, and C also drops the organization and times; a title-only baseline already finds ${pct(d.leak.A.baseline_top5.p, 0)} at level A${d.leak.C.baseline_top5.p > d.leak.C.source_top5.p ? ` and beats the scorer at level C (p = ${d.leak.C.mcnemar_p.toFixed(2)})` : ""}. Fixing two checker defects found by the first grounding run also raised Table 1's grounding rates to 100%. Because that fix followed their test outputs, graph summaries are reported on a fresh sample. Text that fails the check is replaced by a template.`,
         ],
       },
       {
@@ -664,13 +666,13 @@ export function buildReport(d: ReportData): ReportDoc {
           "pnpm sg db:readonly-password   # sets the read-only role's password",
           "pnpm sg load && pnpm sg link && pnpm sg identities && pnpm sg categorize",
           "pnpm build && pnpm start      # http://localhost:3000",
-          "pnpm eval:all && pnpm eval:gate   # reproduce all results",
+          "pnpm eval:all --skip-perf && git diff --exit-code eval/results",
         ],
       },
       {
         kind: "p",
         runs: [
-          "Main workflow: search or Ctrl/⌘+K → a file or person → link analysis or an investigation → a saved case (Appendix C).",
+          "Main workflow: Ctrl/⌘+K → a file or person → link analysis or an investigation → a saved case (Appendix C).",
         ],
       },
     ],
@@ -727,7 +729,7 @@ export function buildReport(d: ReportData): ReportDoc {
         rows: [
           ["apps/worker (CLI sg)", "pipeline: extract (ExifTool), load, link, identities, categorize; seeded samples", "reads data/metadata.jsonl.gz; writes through @sg/db as the owner; one pipeline_runs row per stage"],
           ["@sg/core", "link rules, generic filter, flags, name blocking, cannot-link clustering, scenario scoring, statistics", "pure TypeScript functions, no I/O"],
-          ["@sg/db", "migrations 001–006, typed parameterized queries, read-only executor", "functions over a postgres.js client; model SQL only through sg_readonly"],
+          ["@sg/db", `migrations ${d.migrations[0]}–${d.migrations.at(-1)}, typed parameterized queries, read-only executor`, "functions over a postgres.js client; model SQL only through sg_readonly"],
           ["@sg/ai", "Jev and GPT adapters, question wording, NL-to-SQL, grounding check, record/replay cache, call log", "decision-model interface (same person, category); JSON-schema GPT calls; ask()"],
           ["apps/web pages", "Overview, search, file, person and hub pages, link analysis, investigations, cases, Ask, review queue, study, help", "server components reading @sg/db; login required"],
           ["apps/web API", "/api/search, /api/graph/{expand, path, explain, leads}, /api/edges/:id, /api/ask, /api/scenarios/*, /api/cases, /api/identity-feedback, /api/study, /api/health", "JSON over HTTPS; zod-validated input; login and rate limits"],
@@ -746,11 +748,10 @@ export function buildReport(d: ReportData): ReportDoc {
       },
       {
         kind: "table",
-        caption: "Table A5. Latency of model calls (live, development sandbox) and cost per 1,000 calls.",
+        caption: `Table A5. Latency of model calls (live, development sandbox). Cost per 1,000 calls: Jev $${d.costPer1k.jev.toFixed(3)}, GPT-5.4-mini $${d.costPer1k.gpt.toFixed(3)}.`,
         header: ["Call", "p50", "p95"],
         rows: [
           ...Object.entries(d.latency).map(([k, v]) => [k, ms(v.p50_ms), ms(v.p95_ms)]),
-          ["Cost per 1,000 calls: Jev / GPT-5.4-mini", `$${d.costPer1k.jev.toFixed(3)}`, `$${d.costPer1k.gpt.toFixed(3)}`],
         ],
         widths: [50, 25, 25],
       },
@@ -775,7 +776,7 @@ export function buildReport(d: ReportData): ReportDoc {
             `Leak level ${l}: source top 5 / baseline / author top 3 (McNemar p)`,
             `${pct(d.leak[l].source_top5.p)} / ${pct(d.leak[l].baseline_top5.p)} / ${pct(d.leak[l].author_top3.p)} (p = ${d.leak[l].mcnemar_p.toFixed(2)})`,
           ]),
-          ["Grounded graph explanations: test sample / fresh sample", `${d.grounding.graph.k}/${d.grounding.graph.n} / ${d.grounding.graphConfirm.k}/${d.grounding.graphConfirm.n}`],
+          ["Grounded graph summaries: test sample / fresh sample", `${d.grounding.graph.k}/${d.grounding.graph.n} / ${d.grounding.graphConfirm.k}/${d.grounding.graphConfirm.n}`],
           ["Grounded case summaries: test sample / fresh sample", `${d.grounding.cases.k}/${d.grounding.cases.n} / ${d.grounding.casesConfirm.k}/${d.grounding.casesConfirm.n}`],
           ...(d.perf.largestHubsP95 === null
             ? []

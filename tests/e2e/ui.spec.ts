@@ -63,7 +63,7 @@ test("command palette (Ctrl+K) finds a file by title and opens it", async ({ pag
 
 test("command palette hands a question to Ask and a search to Search files", async ({ page }) => {
   await login(page);
-  await page.getByRole("button", { name: /Jump to/ }).click();
+  await page.getByRole("button", { name: "Search or jump to…" }).click();
   await page.getByRole("combobox", { name: "Command palette search" }).fill("water quality");
   await page.getByRole("option", { name: /Search files for/ }).click();
   await expect(page).toHaveURL(/\/search\?q=water(\+|%20)quality/);

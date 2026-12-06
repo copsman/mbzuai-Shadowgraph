@@ -71,6 +71,13 @@ how they were produced).
 
 Output: an array of `{ "item_id", "A_correct", "B_correct", "preference", "note" }`.
 
+**Author check (blind).** `python3 eval/scripts/make_explanation_check.py` writes `eval/labeling/explanations.xlsx`:
+the same 30 items with no AI rating and no hint which side is the template. The author fills `A_correct`,
+`B_correct` and `preference` for every row, saves the file as `eval/data/verified/explanations.xlsx` and runs
+`python3 eval/scripts/import_explanations.py`. That writes `eval/data/gold/explanations.json`, which
+`eval-explanations.ts` uses instead of the AI raters, and `eval/results/explanations_author_check.json` with the
+author's agreement with the AI raters.
+
 ## 5. Confirmation name pairs (`eval/data/samples/name_pairs_confirm.json`)
 
 Same rules as section 1. This third sample (seed 20261204, disjoint from the test and development samples) is

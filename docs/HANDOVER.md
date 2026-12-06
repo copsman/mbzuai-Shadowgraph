@@ -143,7 +143,7 @@ Grader credentials are given in the final report (§4), not in the repository.
 | NL→SQL with held-out examples that overlap no test question (post-hoc, 30 questions) | 73.3%, the same as zero-shot | ≥ 70% | ✅ (few-shot gain came from the overlap) |
 | Adversarial prompts blocked / writes executed | 15/15 / 0 | 100% / 0 | ✅ |
 | Summary grounding / explanation grounding | 96.6% / 96.7% (100% / 100% with the v1.2 checker fix) | ≥ 95% | ✅ |
-| Neighbourhood p95 | 5 ms | < 500 ms | ✅ |
+| Neighbourhood p95 | 4 ms | < 500 ms | ✅ |
 | Line coverage core + ai | 96.3% | ≥ 80% | ✅ |
 | **v1.2, post-hoc:** attribution top 5 / beats baseline on top 1 | 53% / 40% vs 15% (p < 0.0001) | ≥ 50% / yes | ✅ / ✅ |
 | Leak trace (synthetic), source in top 5 at A / B / C | 100% / 100% / 82% | ≥ 90% / ≥ 70% / — | ✅ / ✅ |

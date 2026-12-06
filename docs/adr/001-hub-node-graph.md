@@ -16,3 +16,13 @@ Neighbourhood queries stay small (p95 4 ms locally; 13 ms for the largest hubs; 
 
 **Alternatives.** All-pairs links (rejected: size, unreadable graphs); a graph database (rejected: PostgreSQL with
 two indexes suffices at this scale and keeps one stack).
+
+**Schema note: one polymorphic `edges` table without foreign keys.** `edges` stores every link as
+`(src_type, src_id, dst_type, dst_id, rule)`, so all rules share two indexes and one evidence format. PostgreSQL
+cannot put a foreign key on a column that points to one of five tables, so the database does not check that an edge's
+endpoints exist; a `check` constraint only limits the types. Integrity comes from the worker instead:
+`writeGraph` (`packages/db/src/pipeline.ts`) truncates and rewrites the hubs and edges in one transaction, an edge
+that names an unknown hub aborts it, and the previous graph stays. The web app never writes edges (ADR-009).
+*Alternative:* one table per edge kind with real foreign keys (rejected: seven tables and a `UNION` in every
+neighbourhood and path query); a trigger that checks endpoints on insert (rejected: the graph is only ever rewritten
+as a whole, inside one transaction).
