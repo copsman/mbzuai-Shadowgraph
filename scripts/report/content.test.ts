@@ -604,9 +604,9 @@ describe("third blind review: clarity", () => {
   it("says when the title-only baseline beats the leak scorer at level C, and only then", () => {
     const d = base();
     const worse: ReportData = { ...d, leak: { ...d.leak, C: { ...d.leak.C, source_top5: { ...d.leak.C.source_top5, p: 0.82 }, baseline_top5: { ...d.leak.C.baseline_top5, p: 0.86 }, mcnemar_p: 0.625 } } };
-    expect(text(worse)).toContain("and beats the scorer at level C (p = 0.63)");
+    expect(text(worse)).toContain("and is ahead of the scorer at level C (86% vs 82%, p = 0.63)");
     const better: ReportData = { ...d, leak: { ...d.leak, C: { ...d.leak.C, source_top5: { ...d.leak.C.source_top5, p: 0.9 }, baseline_top5: { ...d.leak.C.baseline_top5, p: 0.86 } } } };
-    expect(text(better)).not.toContain("beats the scorer at level C");
+    expect(text(better)).not.toContain("ahead of the scorer at level C");
   });
 
   it("explains the grounding samples and the link-sample floor without overstating it", () => {

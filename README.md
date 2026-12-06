@@ -231,6 +231,7 @@ change (`.github/workflows/ci.yml`).
 ```bash
 AI_CACHE_MODE=replay pnpm eval:all            # reproduces eval/results/* from eval/cache (no keys; ~3 min)
 AI_CACHE_MODE=replay pnpm eval:all --skip-perf && git diff --exit-code eval/results   # check: no diff = reproduced
+pnpm eval:targets                             # after running one eval script on its own: refresh targets.* (targets.test.ts checks them)
 pnpm eval:targets                             # attainment of the pre-registered thresholds → eval/results/targets.md
 pnpm eval:gate --base origin/main            # regression gate used in CI: no metric below the base commit's
 pnpm eval:simulated                           # simulated-user (AI persona) rounds → eval/results/simulated_users*.md
@@ -305,7 +306,9 @@ from `.data/secrets.env` and the environment; it needs `SUPABASE_POOLER_HOST` (s
 Public data only. No secrets in the repository (`.env.example` holds placeholders). The hosted app requires login;
 all tables have row-level security; model-generated SQL runs as a least-privilege read-only role after an AST
 allowlist check; searches, questions and model calls are logged. Links and identity merges are presented as leads
-to verify, not conclusions. A deployment on sensitive data would need privately hosted models.
+to verify, not conclusions. A deployment on sensitive data would need privately hosted models. Rate limits on the
+model-backed routes are counted per server instance, in memory; a public deployment would need a shared limiter
+([`docs/deployment.md`](docs/deployment.md#limits-of-the-hosted-setup)).
 
 ## Troubleshooting
 

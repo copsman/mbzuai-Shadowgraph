@@ -22,7 +22,7 @@ two indexes suffices at this scale and keeps one stack).
 cannot put a foreign key on a column that points to one of five tables, so the database does not check that an edge's
 endpoints exist; a `check` constraint only limits the types. Integrity comes from the worker instead:
 `writeGraph` (`packages/db/src/pipeline.ts`) truncates and rewrites the hubs and edges in one transaction, an edge
-that names an unknown hub aborts it, and the previous graph stays. The web app never writes edges (ADR-009).
+that names an unknown hub aborts it, and the previous graph stays. The web app never inserts or deletes edges; it only updates their cached explanation columns (ADR-009).
 *Alternative:* one table per edge kind with real foreign keys (rejected: seven tables and a `UNION` in every
 neighbourhood and path query); a trigger that checks endpoints on insert (rejected: the graph is only ever rewritten
 as a whole, inside one transaction).

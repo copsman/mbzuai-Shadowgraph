@@ -16,3 +16,12 @@ sentence is replaced by a deterministic one. The SQL and records are always show
 **Why several layers.** Each covers another's gap: the layer tests show the database role alone still lets any role
 read system catalogs (`pg_roles`, `information_schema`), which only the validator stops; the validator alone
 cannot stop a model from misreading intent, which the screen and model refusal handle.
+
+**Alternatives considered.**
+- *Validator only* (rejected: a valid SELECT can still answer a different question than the one asked, and the
+  validator cannot see intent; the screen and the model's refusal cover that).
+- *Read-only role only* (rejected: the layer tests show the role alone still reads system catalogs).
+- *No generated SQL: fixed query templates* (rejected: covers only the questions someone anticipated, so the
+  plain-English questions of US-8 would shrink to a menu).
+- *Let the model answer from retrieved rows without SQL* (rejected: the answer could not be checked against an
+  exact query, and counts over 19,726 files do not fit in a prompt).
