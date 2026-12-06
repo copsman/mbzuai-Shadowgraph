@@ -69,7 +69,7 @@ jobs:
         run: |
           pnpm eval:all --skip-perf
           pnpm eval:gate --base "${GATE_BASE:-$(git merge-base HEAD origin/main)}"
-          git diff --exit-code -- eval/results/metrics.json
+          git diff --exit-code -- eval/results/metrics.json eval/results/targets.json eval/results/targets.md
       - name: Unit tests exactly as the Vercel build runs them (NODE_ENV=production)
         run: NODE_ENV=production pnpm test
       - name: Build the web app (only reached when every test above passed)

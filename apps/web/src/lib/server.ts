@@ -25,9 +25,3 @@ export function rateLimit(key: string, limit = 20, windowMs = 60_000): boolean {
   w.n++;
   return w.n <= limit;
 }
-
-export function fmtDate(d: unknown): string {
-  if (!d) return "—";
-  const date = d instanceof Date ? d : new Date(String(d));
-  return Number.isNaN(date.getTime()) ? "—" : date.toISOString().slice(0, 16).replace("T", " ");
-}

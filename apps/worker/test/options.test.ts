@@ -11,6 +11,8 @@ import {
   parseNonNegativeInt,
   parsePositiveInt,
   parsePositiveNumber,
+  parseThreadRange,
+  parseThreadsOption,
 } from "../src/options";
 
 const run = promisify(execFile);
@@ -118,6 +120,55 @@ describe("numeric options (regression: bare Number() let NaN and 0 through)", ()
   });
 });
 
+describe("--threads (regression: `0-abc` and `5-2` gave zero threads and an empty, successful extract)", () => {
+  it.each([
+    ["0", ["000"]],
+    ["7", ["007"]],
+    ["999", ["999"]],
+    ["3-5", ["003", "004", "005"]],
+    ["000-002", ["000", "001", "002"]],
+    ["19-19", ["019"]],
+    [" 1-2 ", ["001", "002"]],
+  ])("accepts %j", (value, threads) => {
+    expect(parseThreadRange(value)).toEqual(threads);
+  });
+  it("expands the default range to the 20 Govdocs1 threads 000-019", () => {
+    const threads = parseThreadRange("0-19");
+    expect(threads).toHaveLength(20);
+    expect([threads[0], threads[19]]).toEqual(["000", "019"]);
+  });
+  it.each(["5-2", "19-0"])("rejects the reversed range %j", (value) => {
+    expect(() => parseThreadRange(value)).toThrow(InvalidArgumentError);
+    expect(() => parseThreadRange(value)).toThrow(/ends before it starts/);
+  });
+  it.each([
+    "abc",
+    "0-abc",
+    "a-3",
+    "1-2-3",
+    "1.5",
+    "0x10",
+    "1e2",
+    "",
+    " ",
+    "-",
+    "3-",
+    "-1",
+    "-3-2",
+    "1000",
+    "0-1000",
+  ])("rejects %j", (value) => {
+    expect(() => parseThreadRange(value)).toThrow(InvalidArgumentError);
+    expect(() => parseThreadRange(value)).toThrow(
+      `"${value}" is not a thread range: use N or N-M with thread numbers from 0 to 999 (e.g. 0-19)`,
+    );
+  });
+  it("keeps the text of a valid range for the run record and stops on a bad one", () => {
+    expect(parseThreadsOption("0-19")).toBe("0-19");
+    expect(() => parseThreadsOption("0-abc")).toThrow(/is not a thread range/);
+  });
+});
+
 describe("sg CLI", () => {
   it.each(["identities", "categorize"])(
     "`sg %s --model foo` fails before touching the database",
@@ -138,6 +189,8 @@ describe("sg CLI", () => {
     ["link", "--window", "abc", /"abc" is not a positive number/],
     ["extract", "--concurrency", "abc", /"abc" is not a positive whole number/],
     ["sample", "--seed", "-1", /"-1" is not a whole number of 0 or more/],
+    ["extract", "--threads", "0-abc", /"0-abc" is not a thread range/],
+    ["extract", "--threads", "5-2", /"5-2" is not a thread range: it ends before it starts/],
   ])(
     "`sg %s %s %s` fails before touching the database",
     async (command, option, value, message) => {
