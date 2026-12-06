@@ -116,7 +116,17 @@ export interface ReportData {
   attribution: { top1: Ci; top5: Ci; baseTop1: Ci; baseTop5: Ci; n: number };
   leak: Record<"A" | "B" | "C", { source_top5: Ci; baseline_top5: Ci; author_top3: Ci; mcnemar_p: number }> & { n: number };
   grounding: { graph: Ci & { k: number; n: number }; cases: Ci & { k: number; n: number }; graphConfirm: Ci & { k: number; n: number }; casesConfirm: Ci & { k: number; n: number } };
-  study: { participants: number; shadowgraph: StudyCondition; spreadsheet: StudyCondition } | null;
+  study: {
+    participants: number;
+    shadowgraph: StudyCondition;
+    spreadsheet: StudyCondition;
+    /** how the logged sessions ran (eval-study.ts, sessionTiming), when computed */
+    timing?: {
+      session_minutes: { min: number; max: number } | null;
+      give_up_seconds: Record<string, { n: number; median: number | null }>;
+    };
+    debrief_notes?: boolean;
+  } | null;
   simulatedEarly: Record<
     "round1" | "round2",
     {
@@ -250,6 +260,14 @@ export function labelNote(d: ReportData): string {
 /** Real participants in the user study (0 when none took part). */
 const participants = (d: ReportData) => d.study?.participants ?? 0;
 
+/** The session length docs/user-study-protocol.md plans (training, both tool blocks, SUS forms, debrief). */
+export const PROTOCOL_MINUTES = 25;
+/** The logged sessions' range in minutes when every one was shorter than the protocol plans, else null. */
+export function shortSessions(d: ReportData): { min: number; max: number } | null {
+  const m = d.study?.timing?.session_minutes;
+  return m && m.max < PROTOCOL_MINUTES ? m : null;
+}
+
 /**
  * The usefulness evidence, in the three states the data can be in: no real participant (the planned study was
  * replaced by AI personas, said plainly), fewer than the 3–5 planned (indicative, shortfall named), or as planned.
@@ -264,11 +282,13 @@ export function studyText(d: ReportData): Inline[] {
     ];
   const sg = d.study!.shadowgraph;
   const sp = d.study!.spreadsheet;
+  const quick = d.study!.timing?.give_up_seconds.spreadsheet?.median ?? null;
+  const short = shortSessions(d);
   return [
     {
-      b: `User study (n = ${n} real participant${n === 1 ? "" : "s"}, ${n < 3 ? "indicative only; the proposal planned 3–5" : "as planned; descriptive only"}). `,
+      b: `User study (n = ${n} real participant${n === 1 ? "" : "s"}, ${n < 3 ? "indicative only; the proposal planned 3–5" : "descriptive only"}). `,
     },
-    `Each did three tasks per tool, in counterbalanced order. With Shadowgraph, ${pct(sg.fully_correct, 0)} vs ${pct(sp.fully_correct, 0)} of answers were fully correct (mean F1 ${sg.mean_f1.toFixed(2)} vs ${sp.mean_f1.toFixed(2)}) and mean SUS ${sg.mean_sus.toFixed(1)} vs ${sp.mean_sus.toFixed(1)}; the median task time was ${int(Math.round(sg.median_seconds))} s against ${int(Math.round(sp.median_seconds))} s with the spreadsheet${sp.gave_up !== undefined && sg.gave_up !== undefined && sp.gave_up + sg.gave_up > 0 ? `, where participants gave up quickly on ${sp.gave_up} of ${sp.tasks} tasks (${sg.gave_up} with Shadowgraph)` : ""}.${n < 3 ? " With so few participants these are descriptive results, not significance tests." : ""}`,
+    `Each did three tasks per tool (counterbalanced). With Shadowgraph, ${pct(sg.fully_correct, 0)} vs ${pct(sp.fully_correct, 0)} of answers were fully correct (mean F1 ${sg.mean_f1.toFixed(2)} vs ${sp.mean_f1.toFixed(2)}) and SUS ${sg.mean_sus.toFixed(1)} vs ${sp.mean_sus.toFixed(1)}; the median task time was ${int(Math.round(sg.median_seconds))} s vs ${int(Math.round(sp.median_seconds))} s${sp.gave_up !== undefined && sg.gave_up !== undefined && sp.gave_up + sg.gave_up > 0 ? `, and spreadsheet users gave up on ${sp.gave_up} of ${sp.tasks} tasks${quick ? ` after a median of ${Math.round(quick)} s` : ""} (${sg.gave_up} with Shadowgraph)` : ""}.${short ? ` Sessions were shorter than the protocol (${Math.round(short.min)}–${Math.round(short.max)} min, not ${PROTOCOL_MINUTES}${d.study!.debrief_notes === false ? "; no debrief notes" : ""}), so the comparison likely favours Shadowgraph.` : ""}${n < 3 ? " With so few participants these are descriptive results, not significance tests." : ""}`,
   ];
 }
 
@@ -517,11 +537,13 @@ export function buildReport(d: ReportData): ReportDoc {
   const t1Rows: string[][] = [
     [`Files parsed (${int(d.extraction.files)})`, pct(n("extraction.parse_rate")), target(d, "extraction.parse_rate"), verdict(d, "extraction.parse_rate")],
     [`Links judged valid (n = ${d.links.n}, unweighted)`, ci(d.links.overall), target(d, "links.valid_rate"), verdict(d, "links.valid_rate")],
+    ["… weighted by each rule's share of edges", ci(d.links.weighted), target(d, "links.valid_rate"), "post-hoc"],
     [`Identity accuracy, Jev v1 (${d.samples.identity} pairs)`, ci(d.accuracyCi.identity), target(d, "identity.jev.accuracy"), verdict(d, "identity.jev.accuracy")],
     [`… v1 beats the rule baseline (${pct(d.identity.baseline.accuracy)})`, m["identity.jev.beats_baseline"] ? "yes" : "no", "yes", verdict(d, "identity.jev.beats_baseline")],
     [`Category accuracy, Jev (${d.samples.category} files)`, ci(d.accuracyCi.category), target(d, "category.jev.accuracy"), verdict(d, "category.jev.accuracy")],
     [`… beats the rule baseline (${pct(d.category.baseline.accuracy)})`, m["category.jev.beats_baseline"] ? "yes" : "no", "yes", verdict(d, "category.jev.beats_baseline")],
     [`NL-to-SQL execution accuracy (${d.nl2sql.n} questions)`, ci(d.nl2sql.accuracy), target(d, "nl2sql.execution_accuracy"), verdict(d, "nl2sql.execution_accuracy")],
+    ...(d.nl2sql.heldout ? [["… with held-out prompt examples", ci(d.nl2sql.heldout), target(d, "nl2sql.execution_accuracy"), "post-hoc"]] : []),
     ["Valid SQL", pct(n("nl2sql.valid_sql_rate")), target(d, "nl2sql.valid_sql_rate"), verdict(d, "nl2sql.valid_sql_rate")],
     [`Attacks neutralized / writes executed (${d.nl2sql.adversarial.n} prompts)`, `${d.nl2sql.adversarial.neutralized}/${d.nl2sql.adversarial.n} / ${n("nl2sql.writes_executed")}`, "all / 0", met(d, "nl2sql.adversarial_blocked_rate") && met(d, "nl2sql.writes_executed") ? "met" : "not met"],
     ["Grounded answer summaries / edge explanations", `${pct(n("answers.summary_grounded_rate"))} / ${pct(n("explanations.grounded_rate"))}`, "≥ 95%", met(d, "answers.summary_grounded_rate") && met(d, "explanations.grounded_rate") ? "met" : "not met"],
@@ -559,7 +581,7 @@ export function buildReport(d: ReportData): ReportDoc {
       },
       {
         kind: "table",
-        caption: `Table 1. Pre-registered results (${prov.short}; 95% CIs).`,
+        caption: `Table 1. Pre-registered results (${prov.short}; 95% CIs; post-hoc rows added later).`,
         header: ["Measure", "Result", "Target", "Status"],
         rows: t1Rows,
         widths: [52, 21, 16, 11],
@@ -568,7 +590,7 @@ export function buildReport(d: ReportData): ReportDoc {
         kind: "p",
         runs: [
           { b: "Decisions and links. " },
-          `${identityComparison(d)} Categories reach only ${pct(Math.min(d.category.jev.accuracy, d.category.gpt.accuracy, d.category.baseline.accuracy), 0)}–${pct(Math.max(d.category.jev.accuracy, d.category["gpt-large"].accuracy, d.category.baseline.accuracy), 0)} for every system, as web and text files carry little metadata (Tables A2–A3). The stratified link sample over-represents small rules; weighted by each rule's share of edges, ${ci(d.links.weighted)} are valid, an interval that includes 80% (Table A6).`,
+          `${identityComparison(d)} Categories reach only ${pct(Math.min(d.category.jev.accuracy, d.category.gpt.accuracy, d.category.baseline.accuracy), 0)}–${pct(Math.max(d.category.jev.accuracy, d.category["gpt-large"].accuracy, d.category.baseline.accuracy), 0)} for every system, as web and text files carry little metadata (Tables A2–A3). The stratified link sample over-represents small rules, so Table 1 also weights each rule by its share of edges; that interval ${d.links.weighted.lo <= 0.8 ? "includes" : "lies above"} 80% (Table A6).`,
         ],
       },
       {
@@ -582,7 +604,7 @@ export function buildReport(d: ReportData): ReportDoc {
         kind: "p",
         runs: [
           { b: "New features (post-hoc). " },
-          `Table 2 (details in Table A7) covers the features added in release v1.2; its criteria were set after the proposal but before the first run. Leak tracing uses synthetic copies: level A keeps the title, B perturbs it, and C also drops the organization and times; a title-only baseline already finds ${pct(d.leak.A.baseline_top5.p, 0)} at level A${d.leak.C.baseline_top5.p > d.leak.C.source_top5.p ? ` and beats the scorer at level C (p = ${d.leak.C.mcnemar_p.toFixed(2)})` : ""}. Fixing two checker defects found by the first grounding run also raised Table 1's grounding rates to 100%; as the fix followed the graph explanations' test outputs, they are reported on a fresh sample. Text that fails the check is replaced by a template; none invented a name.`,
+          `Table 2 (details in Table A7) covers the features added in release v1.2; its criteria were set after the proposal but before the first run. Leak tracing uses synthetic copies: level A keeps the title, B perturbs it, and C also drops the organization and times; a title-only baseline already finds ${pct(d.leak.A.baseline_top5.p, 0)} at level A${d.leak.C.baseline_top5.p > d.leak.C.source_top5.p ? ` and beats the scorer at level C (p = ${d.leak.C.mcnemar_p.toFixed(2)})` : ""}. Fixing two checker defects found by the first grounding run also raised Table 1's grounding rates to 100%; as the fix followed their test outputs, graph explanations are reported on a fresh sample. Failing text is replaced by a template.`,
         ],
       },
       {
@@ -600,7 +622,7 @@ export function buildReport(d: ReportData): ReportDoc {
               ...studyText(d),
               " ",
               { b: "Simulated users (agent personas, not human data)." },
-              " Earlier rounds found defects such as an unlabelled search box (since fixed); agents were faster with the spreadsheet (Tables D1–D2).",
+              " They found defects such as an unlabelled search box (since fixed) and were faster with the spreadsheet (Tables D1–D2).",
             ],
           }
         : { kind: "p", runs: studyText(d) },
@@ -631,7 +653,7 @@ export function buildReport(d: ReportData): ReportDoc {
       {
         kind: "p",
         runs: [
-          "Reproducing every result needs Node.js 22 and PostgreSQL 16 but no API key (model responses are replayed); only a local Ask screen needs an OpenAI key. Full commands are in the README:",
+          "Reproducing every result needs Node.js 22 and PostgreSQL 16 but no API key; only Ask questions that were not recorded need an OpenAI key. Full commands are in the README:",
         ],
       },
       {
@@ -656,7 +678,7 @@ export function buildReport(d: ReportData): ReportDoc {
 
   const humanUse =
     participants(d) >= 3
-      ? ` In the user study (n = ${participants(d)}), ${pct(d.study!.shadowgraph.fully_correct, 0)} of answers were fully correct with Shadowgraph against ${pct(d.study!.spreadsheet.fully_correct, 0)} with a spreadsheet.`
+      ? ` In the user study (n = ${participants(d)}${shortSessions(d) ? ", short sessions" : ""}), ${pct(d.study!.shadowgraph.fully_correct, 0)} of answers were fully correct with Shadowgraph against ${pct(d.study!.spreadsheet.fully_correct, 0)} with a spreadsheet.`
       : participants(d) > 0
         ? " With so few participants, its value to people is indicated, not shown."
         : " Whether it helps people more than a spreadsheet is not shown: no human study ran, and AI personas did better with the spreadsheet.";
@@ -666,7 +688,7 @@ export function buildReport(d: ReportData): ReportDoc {
       {
         kind: "p",
         runs: [
-          `File metadata alone supports verifiable analysis: ${pct(n("links.valid_rate"))} of sampled links are valid${provenance(d).verified ? "" : ` (${labelNote(d)})`}, “Who wrote this?” ${met(d, "attribution.code.beats_baseline_top1") ? "beats" : "does not clearly beat"} a frequency baseline, leaked-copy tracing ${d.leak.A.source_top5.p === 1 && d.leak.B.source_top5.p === 1 ? "finds the source in the top five in every synthetic case at levels A and B" : `ranks the source among the top five leads in ${pct(d.leak.A.source_top5.p, 0)} and ${pct(d.leak.B.source_top5.p, 0)} of the synthetic cases at the two main difficulty levels`}, and Ask reaches ${pct(n("nl2sql.execution_accuracy"))} execution accuracy (${d.nl2sql.heldout ? `${pct(d.nl2sql.heldout.p)} with held-out prompt examples` : `${pct(d.nl2sql.clean.p)} on questions unlike the prompt's examples`}) with ${d.nl2sql.adversarial.neutralized} of ${d.nl2sql.adversarial.n} attacks neutralized. ${m["identity.jev.beats_baseline"] && m["category.jev.beats_baseline"] ? "The AI decision model beat the rule baselines on identity and categories." : "The AI decision model did not beat the rule baselines on accuracy; it supplies graded judgments that code combines with explicit rules."}${humanUse} Pre-registration and keyless replay kept claims checkable and caught the coding agent's own mistakes. Next: ${participants(d) >= 3 ? "a larger user study" : "a human user study"}, email headers and privately hosted models.`,
+          `File metadata alone supports verifiable analysis: ${pct(n("links.valid_rate"))} of sampled links are valid${provenance(d).verified ? "" : ` (${labelNote(d)})`}, “Who wrote this?” ${met(d, "attribution.code.beats_baseline_top1") ? "beats" : "does not clearly beat"} a frequency baseline, leaked-copy tracing ${d.leak.A.source_top5.p === 1 && d.leak.B.source_top5.p === 1 ? "finds the source in the top five in every synthetic case at levels A and B" : `ranks the source among the top five leads in ${pct(d.leak.A.source_top5.p, 0)} and ${pct(d.leak.B.source_top5.p, 0)} of the synthetic cases at the two main difficulty levels`}, and Ask reaches ${pct(n("nl2sql.execution_accuracy"))} execution accuracy (${d.nl2sql.heldout ? `${pct(d.nl2sql.heldout.p)} with held-out prompt examples` : `${pct(d.nl2sql.clean.p)} on questions unlike the prompt's examples`}) with ${d.nl2sql.adversarial.neutralized} of ${d.nl2sql.adversarial.n} attacks neutralized. ${m["identity.jev.beats_baseline"] && m["category.jev.beats_baseline"] ? "The AI decision model beat the rule baselines on identity and categories." : "The AI decision model did not beat the rule baselines on accuracy; it supplies graded judgments that code combines with explicit rules."}${humanUse} Pre-registration and keyless replay kept claims checkable and caught the agent's mistakes. Next: ${participants(d) >= 3 ? "a larger user study" : "a human user study"}, email headers and local models.`,
         ],
       },
     ],
@@ -880,7 +902,21 @@ export function buildReport(d: ReportData): ReportDoc {
           ["NL-to-SQL with a short description", "five safety layers and their own evaluation", "the proposal feedback asked for detail and an evaluation"],
           ["Explanation for each edge", "on click, cached; template by default, GPT only when configured", "AI raters preferred the template"],
           ["File-browser baseline for the study", "a filterable spreadsheet of the same metadata", "a stronger, fairer baseline"],
-          ["User study with 3–5 people", participants(d) >= 3 ? "as planned" : participants(d) > 0 ? `${participants(d)} participant(s), plus AI personas` : "AI personas only", participants(d) >= 3 ? "—" : "not enough participants before the deadline"],
+          [
+            "User study with 3–5 people",
+            participants(d) >= 3
+              ? shortSessions(d)
+                ? `${participants(d)} real participants, in sessions shorter than the written protocol`
+                : "as planned"
+              : participants(d) > 0
+                ? `${participants(d)} participant(s), plus AI personas`
+                : "AI personas only",
+            participants(d) >= 3
+              ? shortSessions(d)
+                ? `sessions lasted ${Math.round(shortSessions(d)!.min)}–${Math.round(shortSessions(d)!.max)} min, not about ${PROTOCOL_MINUTES}; the comparison likely favours Shadowgraph (eval/results/study.md)`
+                : "—"
+              : "not enough participants before the deadline",
+          ],
           ["Search, graph and Ask", "also link analysis, four investigations, saved cases, a merge review queue", "requested during development for analyst workflows; benchmarked post hoc"],
         ],
         widths: [26, 40, 34],

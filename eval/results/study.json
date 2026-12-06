@@ -18,6 +18,34 @@
     "sus_n": 4,
     "gave_up": 4
   },
+  "timing": {
+    "session_minutes": {
+      "min": 5.397233333333333,
+      "max": 9.800366666666667
+    },
+    "block_gap_seconds": {
+      "min": 29.555,
+      "max": 149.253
+    },
+    "give_up_seconds": {
+      "shadowgraph": {
+        "n": 0,
+        "median": null,
+        "values": []
+      },
+      "spreadsheet": {
+        "n": 4,
+        "median": 6.747,
+        "values": [
+          4.383,
+          6.49,
+          7.004,
+          33.779
+        ]
+      }
+    }
+  },
+  "debrief_notes": false,
   "per_task": [
     {
       "participant_code": "P1",

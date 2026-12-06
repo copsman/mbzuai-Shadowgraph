@@ -24,7 +24,9 @@ verified every label item by item** (#45): 5 of the 381 labels the annotators ag
 disagreements decided (`eval/results/annotation_verification.json`). Before that, a blind spot-check with the AI
 labels hidden matched the AI consensus on 28 of 30 items (`eval/results/author_check.md`). The explanation ratings
 and the fresh identity sample remain AI consensus. **A user study with 4 real participants** (#46) compared
-Shadowgraph with a spreadsheet of the same metadata (`eval/results/study.md`). Simulated users (AI personas) are
+Shadowgraph with a spreadsheet of the same metadata (`eval/results/study.md`). Its sessions were shorter than the
+written protocol and spreadsheet give-ups came quickly, so the comparison likely favours Shadowgraph
+([details](docs/evaluation.md#how-the-sessions-ran-deviations-from-the-protocol)). Simulated users (AI personas) are
 reported separately, always labelled simulated and never merged with real data.
 
 ## Project structure

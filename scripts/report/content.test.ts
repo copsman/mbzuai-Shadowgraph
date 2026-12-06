@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { abstractResults, allText, buildReport, ci, confirmText, heldoutText, met, provenance, type Inline, type ReportData, type ReportDoc } from "./content";
+import { abstractResults, allText, buildReport, ci, confirmText, heldoutText, met, PROTOCOL_MINUTES, provenance, shortSessions, type Inline, type ReportData, type ReportDoc } from "./content";
 import { submissionAccess } from "./access";
 import { loadReportData } from "./load";
 
@@ -189,10 +189,11 @@ describe("user study", () => {
 
   it("reports the planned study descriptively", () => {
     const t = text(withStudy(base()));
-    expect(t).toContain("User study (n = 4 real participants, as planned; descriptive only).");
-    expect(t).toContain("Each did three tasks per tool, in counterbalanced order.");
-    expect(t).toContain("the median task time was 95 s against 241 s with the spreadsheet.");
-    expect(t).toContain("Earlier rounds found defects such as an unlabelled search box (since fixed); agents were faster with the spreadsheet (Tables D1–D2).");
+    expect(t).toContain("User study (n = 4 real participants, descriptive only).");
+    expect(t).not.toContain("participants, as planned");
+    expect(t).toContain("Each did three tasks per tool (counterbalanced).");
+    expect(t).toContain("the median task time was 95 s vs 241 s.");
+    expect(t).toContain("They found defects such as an unlabelled search box (since fixed) and were faster with the spreadsheet (Tables D1–D2).");
     expect(t).toContain("and a user study (n = 4)");
     expect(t).toContain("In the user study (n = 4), 75% of answers were fully correct with Shadowgraph against 50% with a spreadsheet.");
     expect(t).toContain("Next: a larger user study");
@@ -206,7 +207,44 @@ describe("user study", () => {
       ...d,
       study: { ...d.study!, shadowgraph: { ...d.study!.shadowgraph, gave_up: 0 }, spreadsheet: { ...d.study!.spreadsheet, gave_up: 4 } },
     });
-    expect(t).toContain("against 241 s with the spreadsheet, where participants gave up quickly on 4 of 12 tasks (0 with Shadowgraph).");
+    expect(t).toContain("95 s vs 241 s, and spreadsheet users gave up on 4 of 12 tasks (0 with Shadowgraph).");
+  });
+
+  it("puts the weighted link rate and the held-out NL-to-SQL accuracy next to the headline rows of Table 1, marked post-hoc", () => {
+    const d = base();
+    const t1 = buildReport(d).sections.flatMap((s) => s.blocks).find((b) => b.kind === "table" && b.caption.startsWith("Table 1"));
+    if (t1?.kind !== "table") throw new Error("no Table 1");
+    const at = (label: string) => t1.rows.findIndex((r) => r[0]!.startsWith(label));
+    const links = at("Links judged valid");
+    expect(t1.rows[links + 1]).toEqual(["… weighted by each rule's share of edges", ci(d.links.weighted), "≥ 80%", "post-hoc"]);
+    const nl = at("NL-to-SQL execution accuracy");
+    expect(t1.rows[nl + 1]).toEqual(["… with held-out prompt examples", ci(d.nl2sql.heldout!), "≥ 70%", "post-hoc"]);
+    expect(t1.caption).toContain("post-hoc rows added later");
+  });
+
+  it("states how the sessions deviated from the protocol, from the logged timing (v1.3.1 blind review)", () => {
+    const d = withStudy(base());
+    const timed = (max: number, notes: boolean): ReportData => ({
+      ...d,
+      study: {
+        ...d.study!,
+        spreadsheet: { ...d.study!.spreadsheet, gave_up: 4 },
+        shadowgraph: { ...d.study!.shadowgraph, gave_up: 0 },
+        timing: { session_minutes: { min: 5.4, max }, give_up_seconds: { spreadsheet: { n: 4, median: 6.7 }, shadowgraph: { n: 0, median: null } } },
+        debrief_notes: notes,
+      },
+    });
+    const short = text(timed(9.8, false));
+    expect(short).toContain("spreadsheet users gave up on 4 of 12 tasks after a median of 7 s (0 with Shadowgraph).");
+    expect(short).toContain("Sessions were shorter than the protocol (5–10 min, not 25; no debrief notes), so the comparison likely favours Shadowgraph.");
+    expect(short).toContain("In the user study (n = 4, short sessions), ");
+    expect(short).toContain("4 real participants, in sessions shorter than the written protocol");
+    expect(text(timed(9.8, true))).toContain("(5–10 min, not 25), so");
+    // sessions as long as the protocol plans: no deviation sentence
+    const full = text(timed(PROTOCOL_MINUTES, true));
+    expect(full).not.toContain("Sessions were shorter");
+    expect(full).not.toContain("short sessions");
+    expect(shortSessions(timed(PROTOCOL_MINUTES, true))).toBeNull();
   });
 
   it("keeps simulated users labelled as not human data and reports the spreadsheet comparison in full", () => {
@@ -378,7 +416,7 @@ describe("evaluation framing (blind-grader findings)", () => {
     const code = buildReport(base()).sections.flatMap((s) => s.blocks).flatMap((b) => (b.kind === "code" ? b.lines : []));
     expect(code.length).toBeGreaterThan(0);
     for (const line of code) expect(line.length).toBeLessThanOrEqual(75);
-    expect(t()).toContain("only a local Ask screen needs an OpenAI key");
+    expect(t()).toContain("only Ask questions that were not recorded need an OpenAI key");
   });
 });
 
@@ -438,7 +476,10 @@ describe("rigor fixes (second blind-grader round)", () => {
   it("reports the weighted link estimate next to the stratified one", () => {
     const d = base();
     expect(d.links.byRule.reduce((s, r) => s + r.population, 0)).toBe(d.links.populationTotal);
-    expect(t()).toContain(`weighted by each rule's share of edges, ${ci(d.links.weighted)} are valid`);
+    expect(t()).toContain("so Table 1 also weights each rule by its share of edges; that interval includes 80% (Table A6)");
+    expect(table(doc(), "Table 1").rows.find((r) => r[0]!.startsWith("… weighted"))?.[1]).toBe(ci(d.links.weighted));
+    const above: ReportData = { ...d, links: { ...d.links, weighted: { ...d.links.weighted, p: 0.9, lo: 0.82, hi: 0.95 } } };
+    expect(text(above)).toContain("that interval lies above 80% (Table A6)");
     const a6 = table(doc(), "Table A6");
     expect(a6.rows).toHaveLength(d.links.byRule.length + 1);
     expect(a6.rows.at(-1)).toEqual(["Unweighted / weighted", "", String(d.links.n), `${ci(d.links.overall)} / ${ci(d.links.weighted)}`]);
@@ -570,7 +611,7 @@ describe("third blind review: clarity", () => {
 
   it("explains the grounding samples and the link-sample floor without overstating it", () => {
     const t = text(base());
-    expect(t).toContain("as the fix followed the graph explanations' test outputs, they are reported on a fresh sample.");
+    expect(t).toContain("as the fix followed their test outputs, graph explanations are reported on a fresh sample.");
     expect(t).not.toContain("at least 8");
     expect(t).toContain("a floor of 8");
   });

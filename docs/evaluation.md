@@ -2,6 +2,13 @@
 
 ## Principles
 - **Pre-registration.** Success criteria were committed in `eval/thresholds.json` (commit `cfafadc`) before any evaluation ran.
+- **Targets and the regression gate are separate checks.**
+  - `pnpm eval:targets` compares the metrics with those pre-registered targets. It writes `eval/results/targets.md`
+    and is informational: a missed target is reported, not hidden.
+  - The CI gate (`pnpm eval:gate`, `eval/scripts/regression.ts`) compares the replayed metrics with the base
+    commit's. A pull request cannot lower a metric unless `eval/results/metric-changes.json` declares the change.
+  - The `$comment` in `thresholds.json` was written before the gate existed and describes it as a threshold gate.
+    The file is left unchanged because it is the pre-registration.
 - **Blind, seeded samples.** Samples were drawn with fixed seeds before any model predicted on them (`sg sample`).
 - **Labels.** Two independent AI annotators (Claude agents; a different model family from Jev and GPT) pre-annotated
   every item from [`labeling-guide.md`](labeling-guide.md), blind to all system outputs. The author then checked
@@ -414,6 +421,19 @@ the sessions in the production database; they were exported read-only to `eval/d
 - Of the answered tasks, 11 of 12 were fully correct with Shadowgraph and 7 of 8 with the spreadsheet.
 - With four participants the results are descriptive; no significance test is reported.
 
+### How the sessions ran (deviations from the protocol)
+`eval-study.ts` measures the logged sessions (`sessionTiming` in `@sg/core`; `eval/results/study.md`):
+- **Length:** each session lasted 5.4–9.8 min, from the first task's start to the last task's end. The protocol
+  plans about 25 min, including 3 min of training before each tool's block and a SUS form after it.
+- **Pause between the two tool blocks:** 30–149 s. That is too short for that training and a SUS form, so at least
+  one of them happened at another time or was shortened.
+- **Give-ups:** all four were with the spreadsheet, after 4, 6, 7 and 34 s.
+- **Debrief notes:** none were kept (`eval/data/study_notes.md` does not exist).
+
+Short sessions and quick give-ups suggest the spreadsheet tasks were not attempted with full effort. The comparison
+therefore likely favours Shadowgraph and may include demand effects. The report says so next to the results. A
+repeat under the written protocol, with a minimum time per task, would be needed for a fair comparison.
+
 ## Limitations
 - Labels were pre-annotated by AI and verified by one person, the author, who also built the system; no second
   human annotator was available. The author changed few agreed labels (5 of 381), so anchoring on the pre-filled
@@ -427,7 +447,8 @@ the sessions in the production database; they were exported read-only to `eval/d
 - 8 of the 30 NL-to-SQL test questions closely match a prompt example; the clean subset (22) is reported separately.
 - Categorization from metadata alone tops out around 72% for every system (content would be needed for HTML/TXT pages).
 - The user study is small (4 participants, three tasks per tool each) and its results are descriptive, without
-  significance tests. Simulated users (AI personas) are reported separately and never merged with it; in rounds 1–2
+  significance tests. Its sessions were shorter than the protocol, with quick give-ups on the spreadsheet (above), so
+  the comparison likely favours Shadowgraph. Simulated users (AI personas) are reported separately and never merged with it; in rounds 1–2
   the personas did better with the spreadsheet baseline than with the app.
 - v1.2 benchmarks:
   - The leaks are synthetic.
