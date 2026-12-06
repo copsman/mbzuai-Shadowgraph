@@ -4,6 +4,8 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
 
+## [1.3.5] — 2026-12-06
+
 ### Fixed
 - **Server pages read a repeated query key as an array.** `/search?q=a&q=b` threw a `TypeError`, and `?page=1.3`
   gave a fractional OFFSET. `readParams` keeps each key's first value and `pageParam` accepts only whole pages ≥ 1;
