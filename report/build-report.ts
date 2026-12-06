@@ -5,7 +5,7 @@
  * page numbers bottom right). Content and numbers come from scripts/report/content.ts and eval/results.
  *
  *   pnpm report                                  → report/out/Shadowgraph_Final_Report.docx (no credentials)
- *   pnpm report --commit v1.3.4 --submission     → adds the grader login and Appendix G (credentials for full access
+ *   pnpm report --commit v1.3.5 --submission     → adds the grader login and Appendix G (credentials for full access
  *                                                  from a local computer) from .data/secrets.env and the environment;
  *                                                  never commit it. Needs SUPABASE_POOLER_HOST (the dedicated
  *                                                  pooler db.<ref>.supabase.co, IPv6 only, or a shared pooler);
