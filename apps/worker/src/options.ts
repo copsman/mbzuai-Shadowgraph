@@ -48,3 +48,30 @@ export const parsePositiveInt = (value: string): number =>
 /** A whole number that is zero or more (e.g. `--seed`). */
 export const parseNonNegativeInt = (value: string): number =>
   numberOption(value, "a whole number of 0 or more", (n) => Number.isSafeInteger(n) && n >= 0);
+
+/** Govdocs1 has 1,000 zip threads, 000.zip to 999.zip; `sg extract` reads `<NNN>.zip` for each thread number. */
+const MAX_THREAD = 999;
+
+/**
+ * `--threads N` or `N-M` (M ≥ N) as the zero-padded thread names `sg extract` reads. The old parser let `0-abc`
+ * (NaN end) and `5-2` (reversed) through as zero threads, and `sg extract` then recorded a successful run with no
+ * files; anything but whole thread numbers from 0 to 999 now stops the command.
+ */
+export function parseThreadRange(value: string): string[] {
+  const m = /^(\d{1,3})(?:-(\d{1,3}))?$/.exec(value.trim());
+  if (!m)
+    throw new InvalidArgumentError(
+      `"${value}" is not a thread range: use N or N-M with thread numbers from 0 to ${MAX_THREAD} (e.g. 0-19)`,
+    );
+  const start = Number(m[1]);
+  const end = m[2] === undefined ? start : Number(m[2]);
+  if (end < start)
+    throw new InvalidArgumentError(`"${value}" is not a thread range: it ends before it starts`);
+  return Array.from({ length: end - start + 1 }, (_, i) => String(start + i).padStart(3, "0"));
+}
+
+/** `--threads` for commander: stops on a bad range before any work, and keeps the text the run record stores. */
+export function parseThreadsOption(value: string): string {
+  parseThreadRange(value);
+  return value;
+}
