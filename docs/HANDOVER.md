@@ -4,12 +4,18 @@ Read this, then [`AGENTS.md`](../AGENTS.md). Together they are everything you ne
 without the chat history of earlier sessions. Keep this file current: update it in the PR that changes
 something listed here.
 
-_Last updated: 6 Dec 2026, at release v1.3.1, the submission version._
+_Last updated: 6 Dec 2026, at release v1.3.2, the submission version._
 
 ## 1. State in one minute
 
-- **v1.3.1** is released and deployed at https://shadowgraph-blond.vercel.app (login required). It is the version
-  the final report describes. Since v1.3.0:
+- **v1.3.2** is released and deployed at https://shadowgraph-blond.vercel.app (login required). It is the version
+  the final report describes. Since v1.3.1, the fourth blind grading's fixes:
+  - in the code (#93): `sg_app` writes only what the web app writes (migration 007), `/api/health` hides database
+    errors, `sg extract --threads` is validated, and each read-only layer for generated SQL is tested on its own;
+  - in the report and docs (#92, #94): the user study is described as it ran, Table 1 shows the post-hoc headline
+    rows, ADR-011 records the investigation design, and stale values are regenerated and tested.
+
+  v1.3.1, since v1.3.0:
   - the author's verified labels and a user study with 4 real participants (#87);
   - the third blind grading's fixes:
     - in the code (#89): login fails closed, JSON route errors, keyless Ask answers its suggested questions, edge
@@ -32,7 +38,7 @@ _Last updated: 6 Dec 2026, at release v1.3.1, the submission version._
   - v1.0.0: the MVP.
 - **Hosting:**
   - Vercel project `shadowgraph`, region fra1, deploys `main`.
-  - Supabase project ref `vjthzcxnaobgonciolss`, eu-central-1; migrations 001–006 applied.
+  - Supabase project ref `vjthzcxnaobgonciolss`, eu-central-1; migrations 001–007 applied.
 - **Data:** 19,726 Govdocs1 files (threads 000–019), 99.1% parsed, 19,569 edges, 6,440 identities (identity v2).
 - **Version:** one version for the whole repository (`scripts/repo/versions.test.ts`). The CLI reads it from
   `package.json`, and the report names the release tag `v<version>` once it exists.
@@ -176,7 +182,7 @@ Grader credentials are given in the final report (§4), not in the repository.
 - Appendix C's screenshots (`docs/screenshots/report-*.png`) come from `pnpm tsx report/capture-screens.ts` against
   a local `next start -p 3200` with `AUTH_MODE=none`. It captures a 600 px window at 2x, which prints 16 cm wide
   with 14 px text at about 10 pt; `content.test.ts` fails if a screenshot would print smaller.
-- **If more labels or study sessions arrive after v1.3.1:**
+- **If more labels or study sessions arrive after v1.3.2:**
   1. labels: `python3 eval/scripts/import_author_check.py path/to/author_check.xlsx`;
   2. study: export `study_events` and `sus_responses` (codes P1…, never P90 or above) from Supabase to
      `eval/data/study/{events,sus}.json`, then `pnpm eval:study`;
@@ -184,7 +190,7 @@ Grader credentials are given in the final report (§4), not in the repository.
      `eval/results/metric-changes.json` and explaining every metric change;
   4. `pnpm report:collect` (test counts) and `pnpm report:check`. If page 4 overflows, cut words in `content.ts`,
      never the type size, margins or spacing;
-  5. a patch release (v1.3.1), then the submission copy below with its tag.
+  5. a patch release (v1.3.3), then the submission copy below with its tag.
 - **Submission:** after the release, `pnpm report:check --commit <tag> --submission` writes
   `report/out/Shadowgraph_Final_Report_submission.{docx,pdf}`. `report/out/` is git-ignored; never commit or share
   that file outside the submission. The author opens it in Word and exports the PDF (#48).

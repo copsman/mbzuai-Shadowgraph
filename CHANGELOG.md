@@ -3,6 +3,8 @@
 All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
+
+## [1.3.2] — 2026-12-06
 ### Added
 - **How the user-study sessions ran.** `sessionTiming` (`@sg/core`, unit and property tests) measures each logged
   session's length, the pause between the two tool blocks and the time before each give-up. `eval-study.ts` writes
