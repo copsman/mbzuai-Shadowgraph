@@ -66,6 +66,30 @@ describe("sg_readonly role", () => {
       /permission denied|read-only transaction|must be owner/i,
     );
   });
+  // Two read-only layers stand behind the role's grants: the role's own default (migration 002) and the READ ONLY
+  // transaction the executor opens. Each would hide the other's removal, so each is tested on its own (regression: a
+  // mutation removing the executor's READ ONLY went unnoticed).
+  it("has default_transaction_read_only and a statement timeout set on the role", async () => {
+    const [row] = await sql<{ config: string[] }[]>`
+      select rolconfig as config from pg_roles where rolname = 'sg_readonly'`;
+    expect(row?.config).toEqual(
+      expect.arrayContaining(["default_transaction_read_only=on", "statement_timeout=3s"]),
+    );
+  });
+  it("opens a READ ONLY transaction with a 3 s timeout itself, even for a role without those defaults", async () => {
+    // the owner role has no read-only default or timeout and may create temporary tables, so only the executor's
+    // transaction can set these
+    const owner = readonlyExecutor(admin);
+    await expect(owner("select current_setting('transaction_read_only') as ro")).resolves.toEqual([
+      { ro: "on" },
+    ]);
+    await expect(owner("select current_setting('statement_timeout') as t")).resolves.toEqual([
+      { t: "3s" },
+    ]);
+    await expect(owner("create temp table scratch (x int)")).rejects.toThrow(
+      /read-only transaction/i,
+    );
+  });
   it("is stopped by the statement timeout", async () => {
     await expect(exec()("select pg_sleep(5)")).rejects.toThrow(
       /statement timeout|canceling statement/i,

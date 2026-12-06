@@ -3,7 +3,7 @@
  * checkout to the hosted database and the live models. Pure: the caller passes the environment (from
  * `.data/secrets.env` and the process environment); nothing here reads files or prints a value.
  *
- * Least privilege: the copy carries the web app's role (`sg_app`: row-level security, no DDL), the read-only role,
+ * Least privilege: the copy carries the web app's role (`sg_app`: reads everything, writes only the web app's own tables, no DDL), the read-only role,
  * the two model API keys and the two app logins. It never carries the session-signing key, the load token or the
  * database owner's password. The committed report carries none of them.
  */

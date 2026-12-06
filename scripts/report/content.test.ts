@@ -616,6 +616,12 @@ describe("third blind review: clarity", () => {
     expect(t).toContain("a floor of 8");
   });
 
+  it("says what the web app's role may write (migration 007), not that it only reads", () => {
+    const t = text(base());
+    expect(t).toContain("the web app reads it as sg_app, which may write only logs, cases, feedback and cached explanations");
+    expect(t).not.toContain("reads it as sg_app, under row-level security");
+  });
+
   it("cites Tables D1 and D2 in Appendix D", () => {
     expect(text(base())).toContain("Tables D1 and D2 summarize the four rounds.");
   });

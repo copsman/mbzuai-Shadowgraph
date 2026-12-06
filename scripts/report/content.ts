@@ -362,7 +362,7 @@ export function accessAppendix(d: ReportData): Section | null {
         runs: [
           "The local app at http://localhost:3000 then reads the hosted graph, and Ask and the AI summaries call the live models. ",
           { code: "sg_app" },
-          " is the web app's own database role: row-level security applies and it cannot change the schema. ",
+          " is the web app's own database role: it reads every table, but writes only its logs, saved cases, identity feedback, study answers and cached link explanations, and cannot change the schema. ",
           { code: "sg_readonly" },
           " runs the generated SQL. The pipeline (",
           { code: "pnpm sg …" },
@@ -521,7 +521,7 @@ export function buildReport(d: ReportData): ReportDoc {
         path: "report/figures/architecture-compact.png",
         widthCm: 16,
         caption:
-          "Figure 1. Shadowgraph at run time; arrows point from the caller or data source to what it calls or writes. The worker writes the graph as the database owner; the web app reads it as sg_app, under row-level security, and runs Ask's generated SQL as sg_readonly. Every model call passes through the record/replay cache.",
+          "Figure 1. Shadowgraph at run time; arrows point from the caller or data source to what it calls or writes. The worker writes the graph as the database owner; the web app reads it as sg_app, which may write only logs, cases, feedback and cached explanations, and runs Ask's SQL as sg_readonly. Every model call passes through the record/replay cache.",
       },
       {
         kind: "p",
