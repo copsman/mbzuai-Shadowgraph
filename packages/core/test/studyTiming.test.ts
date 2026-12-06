@@ -18,9 +18,15 @@ const ev = (
 });
 
 describe("isGiveUp", () => {
-  it.each(["I don't know", "i dont know.", " I do not know ", "I DON'T KNOW"])("counts %j", (a) =>
-    expect(isGiveUp(a)).toBe(true),
-  );
+  // "I dont know.." (P5) was missed while only one closing full stop was allowed
+  it.each([
+    "I don't know",
+    "i dont know.",
+    " I do not know ",
+    "I DON'T KNOW",
+    "I dont know..",
+    "i don't know?!",
+  ])("counts %j", (a) => expect(isGiveUp(a)).toBe(true));
   it.each(["000001.pdf", "I don't know, maybe 000001.pdf", "", null])("does not count %j", (a) =>
     expect(isGiveUp(a)).toBe(false),
   );

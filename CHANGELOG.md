@@ -4,6 +4,12 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
 
+## [1.3.4] — 2026-12-06
+
+### Added
+- **A fifth real study participant (P5).** The user study now has n = 5, the protocol's maximum: Shadowgraph 93%
+  fully correct (SUS 92.0) against 53% (SUS 14.5) with the spreadsheet.
+
 ### Changed
 - **Report:** the §4 and Appendix G lists keep the 6 pt paragraph spacing after every item; Table A6 says its shares
   are of non-generic edges; the level C leak sentence gives both rates ("ahead of the scorer", not "beats", at
@@ -12,6 +18,8 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
   the per-instance rate limits and `pnpm eval:targets` after a single eval script.
 
 ### Fixed
+- **`isGiveUp`** missed "I dont know.." (two full stops); it now allows any closing punctuation, with a regression
+  test.
 - **ADR-001** said the web app never writes edges; it updates their cached explanation columns (migration 007).
 - **HANDOVER** gave line coverage as 96.3%; the measured value is 96.4%.
 

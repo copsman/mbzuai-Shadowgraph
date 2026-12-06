@@ -190,5 +190,53 @@
     "started_at": "2026-12-05T21:37:09.671781Z",
     "finished_at": "2026-12-05T21:37:11.135185Z",
     "answer": "006785.pdf"
+  },
+  {
+    "participant_code": "P5",
+    "condition": "shadowgraph",
+    "task_id": "A1",
+    "started_at": "2026-12-06T08:36:09.916610Z",
+    "finished_at": "2026-12-06T08:37:10.413354Z",
+    "answer": "000257.rtf,000258.rtf,004156.rtf,005313.doc,006800.doc,011900.doc,018686.doc"
+  },
+  {
+    "participant_code": "P5",
+    "condition": "shadowgraph",
+    "task_id": "A2",
+    "started_at": "2026-12-06T08:37:36.892410Z",
+    "finished_at": "2026-12-06T08:37:56.280254Z",
+    "answer": "006024.ppt,007638.ppt,007657.ppt,015754.ppt"
+  },
+  {
+    "participant_code": "P5",
+    "condition": "shadowgraph",
+    "task_id": "A3",
+    "started_at": "2026-12-06T08:38:01.405217Z",
+    "finished_at": "2026-12-06T08:38:15.841783Z",
+    "answer": "006785.pdf"
+  },
+  {
+    "participant_code": "P5",
+    "condition": "spreadsheet",
+    "task_id": "B1",
+    "started_at": "2026-12-06T08:38:55.101933Z",
+    "finished_at": "2026-12-06T08:40:34.395101Z",
+    "answer": "004595.ppt,004591.ppt,004594.ppt,009940.xls,010467.ppt,019533.ppt"
+  },
+  {
+    "participant_code": "P5",
+    "condition": "spreadsheet",
+    "task_id": "B2",
+    "started_at": "2026-12-06T08:40:40.962460Z",
+    "finished_at": "2026-12-06T08:40:51.392428Z",
+    "answer": "I dont know.."
+  },
+  {
+    "participant_code": "P5",
+    "condition": "spreadsheet",
+    "task_id": "B3",
+    "started_at": "2026-12-06T08:40:51.771587Z",
+    "finished_at": "2026-12-06T08:41:23.543801Z",
+    "answer": ""
   }
 ]

@@ -109,9 +109,9 @@ export interface StudyEvent {
   answer: string | null;
 }
 
-/** An answer meaning the participant gave up ("I don't know", "I do not know"). */
+/** An answer meaning the participant gave up ("I don't know", "I do not know", any closing punctuation). */
 export const isGiveUp = (answer: string | null): boolean =>
-  /^\s*i\s*do(?:n'?t| not)\s*know\.?\s*$/i.test(answer ?? "");
+  /^\s*i\s*do(?:n'?t| not)\s*know[.!?…]*\s*$/i.test(answer ?? "");
 
 const range = (xs: number[]) => (xs.length ? { min: Math.min(...xs), max: Math.max(...xs) } : null);
 const median = (xs: number[]) => {

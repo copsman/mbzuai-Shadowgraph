@@ -1,26 +1,26 @@
 {
-  "participants": 4,
+  "participants": 5,
   "shadowgraph": {
-    "tasks": 12,
-    "median_seconds": 38.694,
-    "fully_correct": 0.9166666666666666,
-    "mean_f1": 0.986111111111111,
-    "mean_sus": 91.875,
-    "sus_n": 4,
+    "tasks": 15,
+    "median_seconds": 37.31,
+    "fully_correct": 0.9333333333333333,
+    "mean_f1": 0.9888888888888888,
+    "mean_sus": 92,
+    "sus_n": 5,
     "gave_up": 0
   },
   "spreadsheet": {
-    "tasks": 12,
-    "median_seconds": 33.1075,
-    "fully_correct": 0.5833333333333334,
-    "mean_f1": 0.6071428571428571,
-    "mean_sus": 13.125,
-    "sus_n": 4,
-    "gave_up": 4
+    "tasks": 15,
+    "median_seconds": 32.436,
+    "fully_correct": 0.5333333333333333,
+    "mean_f1": 0.5523809523809523,
+    "mean_sus": 14.5,
+    "sus_n": 5,
+    "gave_up": 5
   },
   "timing": {
     "session_minutes": {
-      "min": 5.397233333333333,
+      "min": 5.227116666666666,
       "max": 9.800366666666667
     },
     "block_gap_seconds": {
@@ -34,12 +34,13 @@
         "values": []
       },
       "spreadsheet": {
-        "n": 4,
-        "median": 6.747,
+        "n": 5,
+        "median": 7.004,
         "values": [
           4.383,
           6.49,
           7.004,
+          10.43,
           33.779
         ]
       }
@@ -382,6 +383,90 @@
       "recall": 1,
       "f1": 1,
       "correct": true
+    },
+    {
+      "participant_code": "P5",
+      "condition": "shadowgraph",
+      "task_id": "A1",
+      "started_at": "2026-12-06T08:36:09.916610Z",
+      "finished_at": "2026-12-06T08:37:10.413354Z",
+      "answer": "000257.rtf,000258.rtf,004156.rtf,005313.doc,006800.doc,011900.doc,018686.doc",
+      "seconds": 60.497,
+      "kind": "identity",
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "participant_code": "P5",
+      "condition": "shadowgraph",
+      "task_id": "A2",
+      "started_at": "2026-12-06T08:37:36.892410Z",
+      "finished_at": "2026-12-06T08:37:56.280254Z",
+      "answer": "006024.ppt,007638.ppt,007657.ppt,015754.ppt",
+      "seconds": 19.388,
+      "kind": "batch",
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "participant_code": "P5",
+      "condition": "shadowgraph",
+      "task_id": "A3",
+      "started_at": "2026-12-06T08:38:01.405217Z",
+      "finished_at": "2026-12-06T08:38:15.841783Z",
+      "answer": "006785.pdf",
+      "seconds": 14.436,
+      "kind": "duplicate",
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "participant_code": "P5",
+      "condition": "spreadsheet",
+      "task_id": "B1",
+      "started_at": "2026-12-06T08:38:55.101933Z",
+      "finished_at": "2026-12-06T08:40:34.395101Z",
+      "answer": "004595.ppt,004591.ppt,004594.ppt,009940.xls,010467.ppt,019533.ppt",
+      "seconds": 99.294,
+      "kind": "identity",
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "correct": true
+    },
+    {
+      "participant_code": "P5",
+      "condition": "spreadsheet",
+      "task_id": "B2",
+      "started_at": "2026-12-06T08:40:40.962460Z",
+      "finished_at": "2026-12-06T08:40:51.392428Z",
+      "answer": "I dont know..",
+      "seconds": 10.43,
+      "kind": "batch",
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "correct": false
+    },
+    {
+      "participant_code": "P5",
+      "condition": "spreadsheet",
+      "task_id": "B3",
+      "started_at": "2026-12-06T08:40:51.771587Z",
+      "finished_at": "2026-12-06T08:41:23.543801Z",
+      "answer": "",
+      "seconds": 31.772,
+      "kind": "duplicate",
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "correct": false
     }
   ]
 }

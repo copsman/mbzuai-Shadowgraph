@@ -405,7 +405,7 @@ is not significant (exact McNemar p = 0.11; 8 pairs only v2 got right, 2 only th
 significantly better than v1 (p = 0.001). Always answering "different" would score 88.0%.
 
 ## User study (real participants)
-Protocol: [`user-study-protocol.md`](user-study-protocol.md). Four participants (P1–P4; codes P90 and above were test
+Protocol: [`user-study-protocol.md`](user-study-protocol.md). Five participants (P1–P5; codes P90 and above were test
 sessions and are excluded) each did three tasks with Shadowgraph and three with a spreadsheet of the same metadata
 (`data/study/metadata.csv`), in Latin-square order, and filled in a SUS form for each tool. The `/study` page logged
 the sessions in the production database; they were exported read-only to `eval/data/study/` (`events.json`,
@@ -413,21 +413,23 @@ the sessions in the production database; they were exported read-only to `eval/d
 
 | Tool | Tasks | Median time | Fully correct | Mean F1 | Mean SUS | Gave up |
 |---|---|---|---|---|---|---|
-| Shadowgraph | 12 | 39 s | 11 (92%) | 0.99 | 91.9 | 0 |
-| Spreadsheet | 12 | 33 s | 7 (58%) | 0.61 | 13.1 | 4 |
+| Shadowgraph | 15 | 37 s | 14 (93%) | 0.99 | 92.0 | 0 |
+| Spreadsheet | 15 | 32 s | 8 (53%) | 0.55 | 14.5 | 5 |
 
-- "Gave up" counts answers of "I don't know". The four give-ups took 4–34 s, which lowers the spreadsheet's median
-  time; over the answered tasks only, the medians are 39 s and 40 s.
-- Of the answered tasks, 11 of 12 were fully correct with Shadowgraph and 7 of 8 with the spreadsheet.
-- With four participants the results are descriptive; no significance test is reported.
+- "Gave up" counts answers of "I don't know". The five give-ups took 4–34 s, which lowers the spreadsheet's median
+  time; over the answered tasks only, the medians are 37 s and 39 s.
+- Of the answered tasks, 14 of 15 were fully correct with Shadowgraph and 8 of 10 with the spreadsheet (one of the 10
+  was submitted blank and is scored as wrong, not as a give-up).
+- P5 was added on 6 December 2026, after the v1.3.3 report; P1–P4 ran on 5 December.
+- With five participants the results are descriptive; no significance test is reported.
 
 ### How the sessions ran (deviations from the protocol)
 `eval-study.ts` measures the logged sessions (`sessionTiming` in `@sg/core`; `eval/results/study.md`):
-- **Length:** each session lasted 5.4–9.8 min, from the first task's start to the last task's end. The protocol
+- **Length:** each session lasted 5.2–9.8 min, from the first task's start to the last task's end. The protocol
   plans about 25 min, including 3 min of training before each tool's block and a SUS form after it.
 - **Pause between the two tool blocks:** 30–149 s. That is too short for that training and a SUS form, so at least
   one of them happened at another time or was shortened.
-- **Give-ups:** all four were with the spreadsheet, after 4, 6, 7 and 34 s.
+- **Give-ups:** all five were with the spreadsheet, after 4, 6, 7, 10 and 34 s.
 - **Debrief notes:** none were kept (`eval/data/study_notes.md` does not exist).
 
 Short sessions and quick give-ups suggest the spreadsheet tasks were not attempted with full effort. The comparison
@@ -446,7 +448,7 @@ repeat under the written protocol, with a minimum time per task, would be needed
   AI consensus, and its margin over the baseline is not significant.
 - 8 of the 30 NL-to-SQL test questions closely match a prompt example; the clean subset (22) is reported separately.
 - Categorization from metadata alone tops out around 72% for every system (content would be needed for HTML/TXT pages).
-- The user study is small (4 participants, three tasks per tool each) and its results are descriptive, without
+- The user study is small (5 participants, three tasks per tool each) and its results are descriptive, without
   significance tests. Its sessions were shorter than the protocol, with quick give-ups on the spreadsheet (above), so
   the comparison likely favours Shadowgraph. Simulated users (AI personas) are reported separately and never merged with it; in rounds 1–2
   the personas did better with the spreadsheet baseline than with the app.
