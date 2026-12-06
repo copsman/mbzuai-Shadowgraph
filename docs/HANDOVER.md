@@ -4,12 +4,16 @@ Read this, then [`AGENTS.md`](../AGENTS.md). Together they are everything you ne
 without the chat history of earlier sessions. Keep this file current: update it in the PR that changes
 something listed here.
 
-_Last updated: 6 Dec 2026, at release v1.3.3, the submission version._
+_Last updated: 6 Dec 2026, at release v1.3.4, the submission version._
 
 ## 1. State in one minute
 
-- **v1.3.3** is released and deployed at https://shadowgraph-blond.vercel.app (login required). It is the version
-  the final report describes. Since v1.3.2 (#96):
+- **v1.3.4** is released and deployed at https://shadowgraph-blond.vercel.app (login required). It is the version
+  the final report describes. Since v1.3.3 (#98), the sixth blind grading's small fixes: ADR-001's statement about
+  edge writes, alternatives in ADRs 003/004/006, the report's list spacing and two wordings, README notes, and three
+  unused UI components removed.
+
+  v1.3.3, since v1.3.2 (#96):
   - the top bar has one search entry point, the "Search or jump to…" palette button; the file-only box is gone;
   - the NL-to-SQL validator knows every table, and a test ties its list to the migrations;
   - the fifth blind grading's clarity fixes in the report, README, ADRs and AGENTS.md;

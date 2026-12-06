@@ -4,6 +4,8 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
 
+## [1.3.4] — 2026-12-06
+
 ### Changed
 - **Report:** the §4 and Appendix G lists keep the 6 pt paragraph spacing after every item; Table A6 says its shares
   are of non-generic edges; the level C leak sentence gives both rates ("ahead of the scorer", not "beats", at

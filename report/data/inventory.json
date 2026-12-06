@@ -1,7 +1,7 @@
 {
   "tests": {
     "unit": 552,
-    "web": 289,
+    "web": 286,
     "integration": 91,
     "e2e": 47,
     "a11yPages": 18
