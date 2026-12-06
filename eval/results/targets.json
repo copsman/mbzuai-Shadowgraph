@@ -99,7 +99,7 @@
   },
   {
     "metric": "tests.core_ai_line_coverage",
-    "value": 0.9635,
+    "value": 0.9636,
     "target": ">= 0.8",
     "source": "engineering",
     "met": true
