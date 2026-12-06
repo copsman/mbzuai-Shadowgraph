@@ -10,6 +10,13 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 - `/api/health` and `/api/logout` are wrapped in `withErrors` like every other API route; a test checks that every
   route handler is (`with-errors.test.ts`).
 - Removed the unused `fmtDate` from `apps/web/src/lib/server.ts` (the pages use the one in `lib/labels.ts`).
+- **Each read-only layer for generated SQL is now tested on its own.** The role's read-only default and the READ
+  ONLY transaction with a 3 s timeout that `readonlyExecutor` opens hid each other, so removing the executor's
+  (a grader's mutation test) went unnoticed. `readonly.int.test.ts` now checks the role's settings, and runs the
+  executor as a role without them: the transaction must be read-only with a 3 s timeout and refuse a temporary table.
+- CI also fails when the replayed `eval/results/targets.{json,md}` differ from the committed ones, not only
+  `metrics.json`.
+- The `deploy` skill describes least-privilege grants for new tables (migration 007), not a blanket `for all` policy.
 ### Security
 - **The web server's database role writes only what the web app writes.** Migration
   `007_app_role_least_privilege.sql` replaces the SELECT/INSERT/UPDATE/DELETE that migration 006 gave `sg_app` on

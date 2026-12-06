@@ -19,10 +19,14 @@ runs the unit tests before `next build` (`apps/web/vercel.json`).
    (`if not exists`).
 2. New tables:
    - `alter table … enable row level security;`
-   - `create policy sg_app_all … to sg_app using (true) with check (true);`
-   - grants to `sg_app`;
+   - one policy `sg_app_all … to sg_app`: `for select using (true)` when only the worker writes the table;
+     `for all using (true) with check (true)` only when the web app writes it;
+   - grants to `sg_app` by least privilege (migration 007): `select`, plus `insert`, column-level `update` and the
+     id sequence's `usage` only for what the web app writes. Never `delete` or `truncate`;
    - nothing for `anon`/`authenticated`.
-   - `packages/db/test/rls.int.test.ts` fails if a table lacks RLS or its one `sg_app` policy.
+   - `packages/db/test/rls.int.test.ts` fails if a table lacks RLS or its one `sg_app` policy, if `sg_app` holds a
+     write it does not need, or if a web write function fails as `sg_app`. Add a new table or write path to its
+     lists.
 3. Test locally (`pnpm db:migrate`, `pnpm test:integration`), then apply to Supabase with the Supabase MCP
    `apply_migration`, or `psql` with the session pooler as the owner. Check that `schema_migrations` lists it.
 4. Run the Supabase security and performance advisors (`get_advisors`) and fix any new findings.
