@@ -351,8 +351,10 @@ the accuracy one by a small margin. The retry repaired nothing, so the configura
 - Metrics: `nl2sql.heldout.execution_accuracy`, `nl2sql.heldout.valid_sql_rate`.
 
 ### Link validity weighted by rule (`eval-links.ts`)
-The link sample is stratified by rule (at least 8 links per rule) and leaves out generic links, so small rules such
-as `duplicate_of` (0.1% of non-generic edges) are over-represented. The pre-registered estimate is unweighted
+The link sample is stratified by rule and leaves out generic links. `stratifiedSample` gives each rule a quota of
+its proportional share with a floor of 8, then shuffles and keeps 100, so the floor is not guaranteed: the draw kept
+7 to 33 links per rule (`duplicate_of` 7). Small rules such as `duplicate_of` (0.1% of non-generic edges) are
+therefore over-represented. The pre-registered estimate is unweighted
 (88/100 = 88.0%, author-verified labels). Weighting each rule by its share of the 13,194 non-generic edges gives
 **84.9%** (95% CI 75.6%–91.1%; Wilson interval at the Kish effective sample size, 81). The ≥ 80% target is met on the
 unweighted estimate, while the weighted interval includes 80%. `created_with` is the weakest rule (78.6% valid): shared

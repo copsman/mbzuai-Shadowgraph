@@ -1,7 +1,8 @@
 /**
  * Link quality (proposal: 100 sampled links judged, >=80% valid), overall and by rule, with Wilson CIs.
  *
- * The sample is stratified by rule (at least 8 links per rule) and drawn from the links shown by default, i.e.
+ * The sample is stratified by rule (proportional quotas with a floor of 8, then a random cut to 100, so a small rule
+ * can end with fewer than 8) and drawn from the links shown by default, i.e.
  * without generic values (`sg sample`). Its unweighted rate over-represents the three small rules, so a weighted
  * estimate is reported as well (post-hoc): each rule's rate weighted by its share of the non-generic edges.
  */
@@ -58,7 +59,7 @@ writeResult(
 );
 writeMarkdown(
   "links",
-  `# Link quality (labels: ${gold.source})\n\n${valid.length}/${judged.length} valid = ${pct(overall.p)} (95% CI ${pct(overall.lo)}–${pct(overall.hi)}), unweighted.\n\nThe sample is stratified by rule (at least 8 links each) and excludes generic links (hidden by default). Weighted by each rule's share of the ${popTotal.toLocaleString("en-US")} non-generic edges (post-hoc): ${pct(weighted.p)} (95% CI ${pct(weighted.lo)}–${pct(weighted.hi)}, effective n ${weighted.nEff.toFixed(0)}).\n\n| Rule | Edges (non-generic) | Share | n | Valid |\n|---|---|---|---|---|\n${Object.entries(
+  `# Link quality (labels: ${gold.source})\n\n${valid.length}/${judged.length} valid = ${pct(overall.p)} (95% CI ${pct(overall.lo)}–${pct(overall.hi)}), unweighted.\n\nThe sample is stratified by rule (quotas with a floor of 8 before a random cut to 100, so the n column can be below 8) and excludes generic links (hidden by default). Weighted by each rule's share of the ${popTotal.toLocaleString("en-US")} non-generic edges (post-hoc): ${pct(weighted.p)} (95% CI ${pct(weighted.lo)}–${pct(weighted.hi)}, effective n ${weighted.nEff.toFixed(0)}).\n\n| Rule | Edges (non-generic) | Share | n | Valid |\n|---|---|---|---|---|\n${Object.entries(
     byRule,
   )
     .map(

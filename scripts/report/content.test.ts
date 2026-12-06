@@ -143,11 +143,11 @@ describe("label provenance", () => {
     const p = provenance(d);
     expect(p).toMatchObject({ verified: true, checked: false, short: "author-verified labels" });
     expect(p.phrase).toContain(
-      "and verified item by item by the author, who changed 3 of 282 agreed labels (links 0.0%, files 1.6%) and decided all 18 disagreements; a random 30 agreed items, labelled first without the AI labels, matched the AI consensus on 28 (93% [79%, 98%]); the author confirmed 29 of 30 NL-to-SQL gold queries and corrected one; the explanation ratings and the fresh identity sample remain AI consensus",
+      "and verified item by item by the author, who changed 3 of 282 agreed labels and decided all 18 disagreements; a blind check of 30 random agreed items, labelled first, matched the AI consensus on 28 (93% [79%, 98%]); the author confirmed 29 of 30 NL-to-SQL gold queries and corrected one; the explanation ratings and the fresh identity sample remain AI consensus",
     );
     const t = text(d);
     expect(t).toContain("two AI annotators, then every label verified by the author (plus a blind spot-check)");
-    expect(t).toContain("labels were pre-annotated by two AI annotators and verified by the author rather than labelled from scratch;");
+    expect(t).toContain("labels were pre-annotated by AI and then verified by the author, identity v2 followed v1");
     expect(t).not.toContain("which no person has checked");
     expect(t).not.toContain("a blind author spot-check is prepared");
   });
@@ -192,7 +192,7 @@ describe("user study", () => {
     expect(t).toContain("User study (n = 4 real participants, as planned; descriptive only).");
     expect(t).toContain("Each did three tasks per tool, in counterbalanced order.");
     expect(t).toContain("the median task time was 95 s against 241 s with the spreadsheet.");
-    expect(t).toContain("Earlier, they found defects such as an unlabelled search box");
+    expect(t).toContain("Earlier rounds found defects such as an unlabelled search box (since fixed); agents were faster with the spreadsheet (Tables D1–D2).");
     expect(t).toContain("and a user study (n = 4)");
     expect(t).toContain("In the user study (n = 4), 75% of answers were fully correct with Shadowgraph against 50% with a spreadsheet.");
     expect(t).toContain("Next: a larger user study");
@@ -296,7 +296,8 @@ describe("deliverables", () => {
     expect(allText(head)).toContain("Submitted version: commit ");
     expect(allText(head)).not.toContain("release HEAD");
     const tagged = text({ ...base(), commit: { sha: SHA, ref: "v1.3.0" } });
-    expect(tagged).toContain("Submitted version: release v1.3.0, commit ");
+    expect(tagged).toContain("Submitted version: v1.3.0, commit ");
+    expect(tagged).not.toContain("release v1.3.0");
   });
 });
 
@@ -353,7 +354,7 @@ describe("evaluation framing (blind-grader findings)", () => {
   });
 
   it("reports the post-hoc checker fix and the template preference", () => {
-    expect(t()).toContain("fixing them also raised the Table 1 summary and explanation rates to 100%");
+    expect(t()).toContain("Fixing two checker defects found by the first grounding run also raised Table 1's grounding rates to 100%");
     expect(t()).toContain("AI raters preferred the template to GPT's edge explanations (24 to 0, 4 ties)");
   });
 
@@ -369,7 +370,7 @@ describe("evaluation framing (blind-grader findings)", () => {
   });
 
   it("points to the README and lists every setup step", () => {
-    expect(t()).toContain("Full commands and configuration are in the README");
+    expect(t()).toContain("Full commands are in the README");
     expect(t()).toContain("cp .env.example .env && corepack enable && pnpm install --frozen-lockfile");
     expect(t()).toContain("docker compose up -d --wait && pnpm db:migrate");
     expect(t()).toContain("pnpm sg db:readonly-password");
@@ -410,7 +411,7 @@ describe("rigor fixes (second blind-grader round)", () => {
     expect(h.k).toBe(Math.round(d.nl2sql.configs["held-out few-shot+retry"]!.accuracy * d.nl2sql.n));
     expect(t()).toContain(heldoutText(d));
     expect(heldoutText(d)).toContain(`With eight new examples that overlap none, accuracy is ${ci(h)}`);
-    expect(t()).toContain("with prompt examples unlike any test question");
+    expect(t()).toContain("with held-out prompt examples");
     const row = table(doc(), "Table A4").rows.find((r) => r[0] === "held-out few-shot+retry");
     expect(row?.[1]).toBe(`${(h.p * 100).toFixed(1)}%`);
     expect(row?.[2]).not.toBe("—");
@@ -515,6 +516,67 @@ describe("identity v2 on a fresh sample (post-hoc)", () => {
     expect(fresh.map((r) => r[0])).toEqual(["Jev v2, fresh sample (n = 100)", "Jev v1, fresh sample (n = 100)", "Rule baseline, fresh sample (n = 100)"]);
     for (const r of fresh) expect(r[3]).toBe("—");
     expect(a2.caption).toContain("and on the post-hoc fresh sample");
+  });
+
+  it("names the fresh sample's own label source in the Table A2 caption (third blind review)", () => {
+    const caption = (d: ReportData) => {
+      const a2 = buildReport(d).appendices.flatMap((a) => a.blocks).find((b) => b.kind === "table" && b.caption.startsWith("Table A2"));
+      if (a2?.kind !== "table") throw new Error("no Table A2");
+      return a2.caption;
+    };
+    const verifiedTest: ReportData = {
+      ...base(),
+      labels: { links: "author-verified", names: "author-verified", files: "author-verified", explanations: "provisional-ai-consensus", confirm: "provisional-ai-consensus" },
+    };
+    expect(caption(verifiedTest)).toMatch(/^Table A2\. Identity decisions on the test sample \([^)]*\) and on the post-hoc fresh sample \(AI-consensus labels\)\./);
+    const allVerified: ReportData = { ...verifiedTest, labels: { ...verifiedTest.labels, confirm: "author-verified" } };
+    expect(caption(allVerified)).not.toContain("AI-consensus labels)");
+  });
+});
+
+describe("third blind review: clarity", () => {
+  it("defines ECE where it is first used and keeps the category case a sentence of its own", () => {
+    const t = text(base());
+    expect(t).toContain("For categories it has a higher macro-F1 than the rules (0.73 vs 0.59) and a lower expected calibration error (ECE 0.16 vs 0.28; Table A3). Its identity probabilities");
+    expect(t.indexOf("expected calibration error")).toBeLessThan(t.indexOf("ECE"));
+  });
+
+  it("says what the edge count is compared with and counts eleven ADRs", () => {
+    const t = text(base());
+    expect(t).toMatch(/edges instead of the [\d,]+ file pairs that share a value/);
+    expect(t).toContain("eleven architecture decision records");
+  });
+
+  it("names Ask once with its other names and lists the four investigations", () => {
+    const t = text(base());
+    expect(t).toContain("plain-English questions (Ask)");
+    expect(t).toContain("Ask (NL-to-SQL) passes five layers");
+    expect(t).toContain("Ask (NL-to-SQL). Few-shot prompting");
+    expect(t).not.toContain("Question answering.");
+    expect(t).toContain("The four investigations (leak trace, who wrote this, person footprint, tampering check)");
+  });
+
+  it("says the read-only role was tested with the validator bypassed", () => {
+    expect(text(base())).toMatch(/the validator blocked (all|\d+ of) \d+ malicious SQL statements and, with it bypassed, the read-only role alone refused \d+/);
+  });
+
+  it("says when the title-only baseline beats the leak scorer at level C, and only then", () => {
+    const d = base();
+    const worse: ReportData = { ...d, leak: { ...d.leak, C: { ...d.leak.C, source_top5: { ...d.leak.C.source_top5, p: 0.82 }, baseline_top5: { ...d.leak.C.baseline_top5, p: 0.86 }, mcnemar_p: 0.625 } } };
+    expect(text(worse)).toContain("and beats the scorer at level C (p = 0.63)");
+    const better: ReportData = { ...d, leak: { ...d.leak, C: { ...d.leak.C, source_top5: { ...d.leak.C.source_top5, p: 0.9 }, baseline_top5: { ...d.leak.C.baseline_top5, p: 0.86 } } } };
+    expect(text(better)).not.toContain("beats the scorer at level C");
+  });
+
+  it("explains the grounding samples and the link-sample floor without overstating it", () => {
+    const t = text(base());
+    expect(t).toContain("as the fix followed the graph explanations' test outputs, they are reported on a fresh sample.");
+    expect(t).not.toContain("at least 8");
+    expect(t).toContain("a floor of 8");
+  });
+
+  it("cites Tables D1 and D2 in Appendix D", () => {
+    expect(text(base())).toContain("Tables D1 and D2 summarize the four rounds.");
   });
 });
 

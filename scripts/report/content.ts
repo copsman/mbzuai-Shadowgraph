@@ -203,11 +203,11 @@ export function provenance(d: ReportData): {
     const changes = !v.length
       ? ""
       : counted
-        ? `, who changed ${sum((x) => x.author_changed_agreed_label!)} of ${sum((x) => x.agreed!)} agreed labels (${rates}) and decided all ${sum((x) => x.disagreements_resolved ?? 0)} disagreements`
+        ? `, who changed ${sum((x) => x.author_changed_agreed_label!)} of ${sum((x) => x.agreed!)} agreed labels and decided all ${sum((x) => x.disagreements_resolved ?? 0)} disagreements`
         : `, who changed ${rates} of the labels the annotators agreed on`;
     const c = d.authorCheck;
     const blind = c
-      ? `; a random ${c.n} agreed items, labelled first without the AI labels, matched the AI consensus on ${c.agrees} (${pct(c.p, 0)} [${pct(c.lo, 0)}, ${pct(c.hi, 0)}])`
+      ? `; a blind check of ${c.n} random agreed items, labelled first, matched the AI consensus on ${c.agrees} (${pct(c.p, 0)} [${pct(c.lo, 0)}, ${pct(c.hi, 0)}])`
       : "";
     const g = d.nl2sqlGold;
     const gold = g
@@ -409,7 +409,7 @@ export function categoryCase(d: ReportData): string {
   const j = d.category.jev;
   const b = d.category.baseline;
   if (!(j.macro_f1 > b.macro_f1 && j.ece < b.ece)) return "";
-  return `for categories it has a higher macro-F1 than the rules (${j.macro_f1.toFixed(2)} vs ${b.macro_f1.toFixed(2)}) and better calibration (ECE ${j.ece.toFixed(2)} vs ${b.ece.toFixed(2)}; Table A3), `;
+  return `For categories it has a higher macro-F1 than the rules (${j.macro_f1.toFixed(2)} vs ${b.macro_f1.toFixed(2)}) and a lower expected calibration error (ECE ${j.ece.toFixed(2)} vs ${b.ece.toFixed(2)}; Table A3). `;
 }
 
 /** The post-hoc fresh-sample check of identity v2 (empty until it has run). */
@@ -448,7 +448,7 @@ export function buildReport(d: ReportData): ReportDoc {
   const abstract: Inline[][] = [
     [
       "Shadowgraph finds who produced the files of a large unindexed collection, and which belong together, from metadata alone. A batch worker extracts metadata from ",
-      `${int(d.extraction.files)} Govdocs1 files, links each file, with evidence, to the people, software and devices it names, and resolves name variants into identities with TypeSafe Jev and constrained clustering. A web application offers search, link analysis, four guided investigations and plain-English questions answered by read-only SQL behind five safety layers. Model calls are recorded and replayed, so CI reproduces every result without API keys. ${abstractResults(d)} Section 3 adds post-hoc benchmarks${participants(d) >= 3 ? ` and a user study (n = ${participants(d)})` : participants(d) > 0 ? ` and a small user study (n = ${participants(d)})` : "; usefulness was assessed with AI personas only"}.`,
+      `${int(d.extraction.files)} Govdocs1 files, links each file, with evidence, to the people, software and devices it names, and resolves name variants into identities with TypeSafe Jev and constrained clustering. A web application offers search, link analysis, four guided investigations and plain-English questions (Ask) answered by read-only SQL behind five safety layers. Model calls are recorded and replayed, so CI reproduces every result without API keys. ${abstractResults(d)} §3 adds post-hoc benchmarks${participants(d) >= 3 ? ` and a user study (n = ${participants(d)})` : participants(d) > 0 ? ` and a small user study (n = ${participants(d)})` : "; usefulness was assessed with AI personas only"}.`,
     ],
   ];
 
@@ -493,7 +493,7 @@ export function buildReport(d: ReportData): ReportDoc {
         kind: "p",
         runs: [
           { b: "Design decisions" },
-          ` (ten architecture decision records in docs/adr/; details in docs/architecture.md). Files link to hub nodes (people, software, devices) rather than to each other; only duplicates and files created within ten minutes link directly (${pct(d.ablation.fileFile / d.ablation.stored)} of edges). This stores ${int(d.ablation.stored)} edges instead of ${int(d.ablation.allPairs)} file pairs, and two hops still find every shared value. Each edge stores its rule and field values; generic values such as “Administrator” (${pct(d.ablation.genericShare)} of edges) are hidden by default. Jev answers typed questions with probabilities; code applies thresholds and never merges names with conflicting initials (cannot-link clustering). Jev stays the default although it did not beat the rule baselines on accuracy (§3): ${categoryCase(d)}its identity probabilities send uncertain merges to an analyst review queue, a new judgment needs one typed question rather than new rules, and it costs $${d.costPer1k.jev.toFixed(2)} per 1,000 calls (Table A5); a rules-first hybrid is the main alternative. Questions pass five layers: a Jev screen for off-topic requests, SQL generation from a schema card of five query views, an allowlist validator on the parsed SQL, a read-only role in a three-second read-only transaction, and a summary checked against the rows. The workspace (Sigma.js, WebGL) adds evidence paths, Louvain groups, bridge scores and a checked AI explanation; investigations combine evidence so that more never lowers a score (noisy-OR).`,
+          ` (eleven architecture decision records in docs/adr/; details in docs/architecture.md). Files link to hub nodes (people, software, devices), not to each other; only duplicates and files created within ten minutes link directly (${pct(d.ablation.fileFile / d.ablation.stored)} of edges). This stores ${int(d.ablation.stored)} edges instead of the ${int(d.ablation.allPairs)} file pairs that share a value, and two hops still find every such pair. Each edge stores its rule and field values; generic values such as “Administrator” (${pct(d.ablation.genericShare)} of edges) are hidden by default. Jev answers typed questions with probabilities; code applies thresholds and never merges names with conflicting initials (cannot-link clustering). Jev stays the default although it did not beat the rule baselines on accuracy (§3). ${categoryCase(d)}Its identity probabilities send uncertain merges to a review queue, a new judgment needs one typed question, not new rules, and it costs $${d.costPer1k.jev.toFixed(2)} per 1,000 calls (Table A5); a rules-first hybrid is the main alternative. Ask (NL-to-SQL) passes five layers: a Jev off-topic screen, SQL from a schema card of five views, an allowlist validator on parsed SQL, a read-only role in a 3-second read-only transaction, and a summary checked against the rows. The workspace (Sigma.js) adds evidence paths, Louvain groups, bridge scores and a checked AI explanation. The four investigations (leak trace, who wrote this, person footprint, tampering check) combine evidence so that more never lowers a score (noisy-OR).`,
         ],
       },
       {
@@ -507,7 +507,7 @@ export function buildReport(d: ReportData): ReportDoc {
         kind: "p",
         runs: [
           { b: "Changes from the proposal " },
-          `(all in Table F1, with reasons): email headers (issue #40) moved to the roadmap; labels were ${provenance(d).verified ? "pre-annotated by two AI annotators and verified by the author" : `from two AI annotators${provenance(d).checked ? " with a blind author spot-check" : ""}`} rather than labelled from scratch; identity v2 followed v1; and, as the proposal feedback asked, NL-to-SQL gained safety layers and its own evaluation.` + studyChange(d),
+          `(all in Table F1, with reasons): email headers (#40) moved to the roadmap, labels ${provenance(d).verified ? "were pre-annotated by AI and then verified by the author" : `came from two AI annotators${provenance(d).checked ? " with a blind author spot-check" : ""}`}, identity v2 followed v1, and NL-to-SQL gained safety layers and its own evaluation, as the proposal feedback asked.` + studyChange(d),
         ],
       },
     ],
@@ -574,15 +574,15 @@ export function buildReport(d: ReportData): ReportDoc {
       {
         kind: "p",
         runs: [
-          { b: "Question answering. " },
-          `Few-shot prompting raised execution accuracy from ${pct(d.nl2sql.configs["zero-shot"]!.accuracy, 0)} to ${pct(d.nl2sql.configs["few-shot"]!.accuracy, 0)}, but ${d.nl2sql.overlapping} of the ${d.nl2sql.n} test questions closely match a prompt example (found after the results). ${heldoutText(d)} Tested separately, the validator blocked ${d.nl2sql.layers.validator_blocked === d.nl2sql.layers.n ? "all" : d.nl2sql.layers.validator_blocked + " of"} ${d.nl2sql.layers.n} malicious SQL statements and the read-only role blocked ${d.nl2sql.layers.db_refused_without_validator}; Table 1's ${d.nl2sql.adversarial.n} adversarial prompts test the whole pipeline. AI raters preferred the template to GPT's edge explanations (${d.explanationPreference.template} to ${d.explanationPreference.llm}, ${d.explanationPreference.tie} ties), so the app shows the template by default.`,
+          { b: "Ask (NL-to-SQL). " },
+          `Few-shot prompting raised accuracy from ${pct(d.nl2sql.configs["zero-shot"]!.accuracy, 0)} to ${pct(d.nl2sql.configs["few-shot"]!.accuracy, 0)}, but ${d.nl2sql.overlapping} of the ${d.nl2sql.n} test questions closely match a prompt example (found after the results). ${heldoutText(d)} Tested separately, the validator blocked ${d.nl2sql.layers.validator_blocked === d.nl2sql.layers.n ? "all" : d.nl2sql.layers.validator_blocked + " of"} ${d.nl2sql.layers.n} malicious SQL statements and, with it bypassed, the read-only role alone refused ${d.nl2sql.layers.db_refused_without_validator}; Table 1's ${d.nl2sql.adversarial.n} attack prompts test the whole pipeline. AI raters preferred the template to GPT's edge explanations (${d.explanationPreference.template} to ${d.explanationPreference.llm}, ${d.explanationPreference.tie} ties), so the app shows it by default.`,
         ],
       },
       {
         kind: "p",
         runs: [
           { b: "New features (post-hoc). " },
-          `Table 2 (details in Table A7) covers the features added in release v1.2; its criteria were set after the proposal but before the first run. Leak tracing uses synthetic copies: level A keeps the title, B perturbs it, and C also drops the organization and times; a title-only baseline already finds ${pct(d.leak.A.baseline_top5.p, 0)} at level A. The first grounding run exposed two checker defects; fixing them also raised the Table 1 summary and explanation rates to 100%. Rejected texts are replaced by a template; none of the remaining failures invented a name.`,
+          `Table 2 (details in Table A7) covers the features added in release v1.2; its criteria were set after the proposal but before the first run. Leak tracing uses synthetic copies: level A keeps the title, B perturbs it, and C also drops the organization and times; a title-only baseline already finds ${pct(d.leak.A.baseline_top5.p, 0)} at level A${d.leak.C.baseline_top5.p > d.leak.C.source_top5.p ? ` and beats the scorer at level C (p = ${d.leak.C.mcnemar_p.toFixed(2)})` : ""}. Fixing two checker defects found by the first grounding run also raised Table 1's grounding rates to 100%; as the fix followed the graph explanations' test outputs, they are reported on a fresh sample. Text that fails the check is replaced by a template; none invented a name.`,
         ],
       },
       {
@@ -600,7 +600,7 @@ export function buildReport(d: ReportData): ReportDoc {
               ...studyText(d),
               " ",
               { b: "Simulated users (agent personas, not human data)." },
-              " Earlier, they found defects such as an unlabelled search box (Appendix D; some results favour the spreadsheet).",
+              " Earlier rounds found defects such as an unlabelled search box (since fixed); agents were faster with the spreadsheet (Tables D1–D2).",
             ],
           }
         : { kind: "p", runs: studyText(d) },
@@ -620,7 +620,8 @@ export function buildReport(d: ReportData): ReportDoc {
         items: [
           ["Repository (code, tests, data, results): ", { link: d.repoUrl, url: d.repoUrl }],
           [
-            `Submitted version: ${/^v\d/.test(d.commit.ref) ? `release ${d.commit.ref}, ` : ""}commit `,
+            // "release" is left out so that the full hash fits on the same line
+            `Submitted version: ${/^v\d/.test(d.commit.ref) ? `${d.commit.ref}, ` : ""}commit `,
             { link: d.commit.sha, url: commitUrl },
           ],
           ["Live demo: ", { link: d.demoUrl, url: d.demoUrl }, " (login required)"],
@@ -630,7 +631,7 @@ export function buildReport(d: ReportData): ReportDoc {
       {
         kind: "p",
         runs: [
-          "Reproducing every result needs Node.js 22 and PostgreSQL 16 but no API key, as the recorded model responses are replayed; only a local Ask screen needs an OpenAI key. Full commands and configuration are in the README:",
+          "Reproducing every result needs Node.js 22 and PostgreSQL 16 but no API key (model responses are replayed); only a local Ask screen needs an OpenAI key. Full commands are in the README:",
         ],
       },
       {
@@ -665,7 +666,7 @@ export function buildReport(d: ReportData): ReportDoc {
       {
         kind: "p",
         runs: [
-          `File metadata alone supports verifiable analysis: ${pct(n("links.valid_rate"))} of sampled links are valid (${labelNote(d)}), “Who wrote this?” ${met(d, "attribution.code.beats_baseline_top1") ? "beats" : "does not clearly beat"} a frequency baseline, leaked-copy tracing ${d.leak.A.source_top5.p === 1 && d.leak.B.source_top5.p === 1 ? "ranks the source in the top five in every synthetic case at the two main levels" : `ranks the source among the top five leads in ${pct(d.leak.A.source_top5.p, 0)} and ${pct(d.leak.B.source_top5.p, 0)} of the synthetic cases at the two main difficulty levels`}, and plain-English questions reach ${pct(n("nl2sql.execution_accuracy"))} execution accuracy (${d.nl2sql.heldout ? `${pct(d.nl2sql.heldout.p)} with prompt examples unlike any test question` : `${pct(d.nl2sql.clean.p)} on questions unlike the prompt's examples`}) with ${d.nl2sql.adversarial.neutralized} of ${d.nl2sql.adversarial.n} attacks neutralized. ${m["identity.jev.beats_baseline"] && m["category.jev.beats_baseline"] ? "The AI decision model beat the rule baselines on identity and categories." : "The AI decision model did not beat the rule baselines on accuracy; it supplies graded judgments that code combines with explicit rules."}${humanUse} Pre-registration and keyless replay kept claims checkable and caught the coding agent's own mistakes. Next: ${participants(d) >= 3 ? "a larger user study" : "a human user study"}, email headers and privately hosted models.`,
+          `File metadata alone supports verifiable analysis: ${pct(n("links.valid_rate"))} of sampled links are valid${provenance(d).verified ? "" : ` (${labelNote(d)})`}, “Who wrote this?” ${met(d, "attribution.code.beats_baseline_top1") ? "beats" : "does not clearly beat"} a frequency baseline, leaked-copy tracing ${d.leak.A.source_top5.p === 1 && d.leak.B.source_top5.p === 1 ? "finds the source in the top five in every synthetic case at levels A and B" : `ranks the source among the top five leads in ${pct(d.leak.A.source_top5.p, 0)} and ${pct(d.leak.B.source_top5.p, 0)} of the synthetic cases at the two main difficulty levels`}, and Ask reaches ${pct(n("nl2sql.execution_accuracy"))} execution accuracy (${d.nl2sql.heldout ? `${pct(d.nl2sql.heldout.p)} with held-out prompt examples` : `${pct(d.nl2sql.clean.p)} on questions unlike the prompt's examples`}) with ${d.nl2sql.adversarial.neutralized} of ${d.nl2sql.adversarial.n} attacks neutralized. ${m["identity.jev.beats_baseline"] && m["category.jev.beats_baseline"] ? "The AI decision model beat the rule baselines on identity and categories." : "The AI decision model did not beat the rule baselines on accuracy; it supplies graded judgments that code combines with explicit rules."}${humanUse} Pre-registration and keyless replay kept claims checkable and caught the coding agent's own mistakes. Next: ${participants(d) >= 3 ? "a larger user study" : "a human user study"}, email headers and privately hosted models.`,
         ],
       },
     ],
@@ -712,7 +713,7 @@ export function buildReport(d: ReportData): ReportDoc {
         ],
         widths: [17, 43, 40],
       },
-      { kind: "table", caption: `Table A2. Identity decisions on the test sample${d.identityConfirm ? " and on the post-hoc fresh sample" : ""} (${prov.short}). ECE: expected calibration error of the probability that two names are the same person.`, header: ["System", "Accuracy", "F1 (same)", "ECE"], rows: identityRows, widths: [40, 20, 20, 20] },
+      { kind: "table", caption: `Table A2. Identity decisions on the test sample (${prov.short})${d.identityConfirm ? (d.labels.confirm && d.labels.confirm !== "author-verified" ? " and on the post-hoc fresh sample (AI-consensus labels)" : " and on the post-hoc fresh sample") : ""}. ECE: expected calibration error of the probability that two names are the same person.`, header: ["System", "Accuracy", "F1 (same)", "ECE"], rows: identityRows, widths: [40, 20, 20, 20] },
       { kind: "table", caption: "Table A3. Category decisions (six classes).", header: ["System", "Accuracy", "Macro-F1", "ECE"], rows: categoryRows, widths: [40, 20, 20, 20] },
       {
         kind: "table",
@@ -733,7 +734,7 @@ export function buildReport(d: ReportData): ReportDoc {
       },
       {
         kind: "table",
-        caption: `Table A6. Link validity by rule. The sample took at least 8 links per rule from the ${int(d.links.populationTotal)} non-generic edges; the weighted estimate (post-hoc) weights each rule by its share.`,
+        caption: `Table A6. Link validity by rule. Each rule got a quota with a floor of 8 before a random cut to 100 (so n can be below 8), from the ${int(d.links.populationTotal)} non-generic edges; the weighted estimate (post-hoc) weights each rule by its share.`,
         header: ["Rule", "Share of edges", "Sampled", "Valid"],
         rows: [
           ...d.links.byRule.map((r) => [r.rule, pct(r.population / d.links.populationTotal), String(r.n), `${r.valid} (${pct(r.valid / r.n, 0)})`]),
@@ -832,7 +833,7 @@ export function buildReport(d: ReportData): ReportDoc {
       {
         kind: "p",
         runs: [
-          `${participants(d) >= 3 ? `${simulatedDetail}. ` : ""}Each persona was an AI agent with a role description, its own browser, no access to code or answers, and the tasks in a Latin-square order. Round 4 used fresh personas on the fixed build, and its prompt added one instruction: “where the app offers a tool made for the task, try to use it”.`,
+          `Tables D1 and D2 summarize the four rounds. ${participants(d) >= 3 ? `${simulatedDetail}. ` : ""}Each persona was an AI agent with a role description, its own browser, no access to code or answers, and the tasks in a Latin-square order. Round 4 used fresh personas on the fixed build, and its prompt added one instruction: “where the app offers a tool made for the task, try to use it”.`,
         ],
       },
     ],
@@ -873,7 +874,7 @@ export function buildReport(d: ReportData): ReportDoc {
           provenance(d).verified
             ? ["Hand-labelled evaluation sets", "two AI annotators, then every label verified by the author (plus a blind spot-check)", "pre-annotation saved time; a person still checked every item; κ and changes reported"]
             : ["Hand-labelled evaluation sets", `two AI annotators${provenance(d).checked ? " plus a blind author spot-check" : "; a blind author spot-check is prepared"}`, "not enough time to label every item by hand; disclosed with κ"],
-          ["100 randomly sampled links", "100 links stratified by rule (at least 8 each), generic links left out; weighted estimate added", "small rules would otherwise get almost no links"],
+          ["100 randomly sampled links", "100 links stratified by rule (a floor of 8 each before the cut to 100), generic links left out; weighted estimate added", "small rules would otherwise get almost no links"],
           ["AI-detected inconsistency flags", "deterministic rules (dates, versions)", "exact comparisons need no model; cheaper and testable"],
           ["One identity design", "v1 (pre-registered), then v2 after error analysis", "v1 did not beat the rule baseline; v2 was built on a separate development sample and checked once on a fresh sample (post hoc)"],
           ["NL-to-SQL with a short description", "five safety layers and their own evaluation", "the proposal feedback asked for detail and an evaluation"],
