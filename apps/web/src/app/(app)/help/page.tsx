@@ -89,7 +89,10 @@ const TASKS: { q: string; a: React.ReactNode }[] = [
 ];
 
 const SHORTCUTS: [string, string][] = [
-  ["Ctrl/⌘ + K", "Jump to any page, file or person; search; ask; switch theme"],
+  [
+    "Ctrl/⌘ + K",
+    "Search or jump to any page, file or person (also the search button in the top bar); full search; ask; switch theme",
+  ],
   ["Tab / Shift + Tab", "Move between controls (a skip link jumps straight to the content)"],
   ["Enter", "Open the selected item"],
   ["Esc", "Close a dialog or menu"],

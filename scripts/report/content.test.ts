@@ -388,7 +388,7 @@ describe("evaluation framing (blind-grader findings)", () => {
 
   it("does not claim each test sample was used once, and says how the identity sample was reused", () => {
     expect(t()).not.toContain("each test sample was used once");
-    expect(t()).toContain("the identity test sample was scored for v1 and again for v2, which was designed after v1's errors there");
+    expect(t()).toContain("The identity test sample was scored twice: for v1, and for v2, which was designed after v1's errors there");
   });
 
   it("reports the post-hoc checker fix and the template preference", () => {
@@ -515,7 +515,7 @@ describe("rigor fixes (second blind-grader round)", () => {
 
   it("justifies Jev as the default and names the alternative", () => {
     expect(t()).toContain("Jev stays the default although it did not beat the rule baselines on accuracy");
-    expect(t()).toContain("a rules-first hybrid is the main alternative");
+    expect(t()).toContain("The main alternative is a rules-first hybrid.");
   });
 
   it("does not claim a benefit to people without a study", () => {
@@ -578,7 +578,7 @@ describe("identity v2 on a fresh sample (post-hoc)", () => {
 describe("third blind review: clarity", () => {
   it("defines ECE where it is first used and keeps the category case a sentence of its own", () => {
     const t = text(base());
-    expect(t).toContain("For categories it has a higher macro-F1 than the rules (0.73 vs 0.59) and a lower expected calibration error (ECE 0.16 vs 0.28; Table A3). Its identity probabilities");
+    expect(t).toContain("For categories it has a higher macro-F1 than the rules (0.73 vs 0.59) and a lower expected calibration error (ECE 0.16 vs 0.28; Table A3). It is kept because its probabilities");
     expect(t.indexOf("expected calibration error")).toBeLessThan(t.indexOf("ECE"));
   });
 
@@ -611,7 +611,7 @@ describe("third blind review: clarity", () => {
 
   it("explains the grounding samples and the link-sample floor without overstating it", () => {
     const t = text(base());
-    expect(t).toContain("as the fix followed their test outputs, graph explanations are reported on a fresh sample.");
+    expect(t).toContain("Because that fix followed their test outputs, graph summaries are reported on a fresh sample.");
     expect(t).not.toContain("at least 8");
     expect(t).toContain("a floor of 8");
   });
@@ -654,5 +654,29 @@ describe("figure legibility (second blind review)", () => {
       .map((r) => (typeof r === "string" ? r : "code" in r ? r.code : ""))
       .join(" ");
     expect(prose).toContain("Figures C1–C3");
+  });
+
+  it("lists the migrations that exist and keeps latency and cost apart in Table A5", () => {
+    const table = (d: ReportDoc, prefix: string) => {
+      const found = [...d.sections, ...d.appendices].flatMap((s) => s.blocks).find((b) => b.kind === "table" && b.caption.startsWith(prefix));
+      if (found?.kind !== "table") throw new Error(`no ${prefix}`);
+      return found;
+    };
+    const a1 = table(doc(), "Table A1");
+    expect(a1.rows.find((r) => r[0] === "@sg/db")![1]).toMatch(/^migrations 001–007,/);
+    const later: ReportData = { ...base(), migrations: ["001", "002", "008"] };
+    expect(table(buildReport(later), "Table A1").rows.find((r) => r[0] === "@sg/db")![1]).toMatch(/^migrations 001–008,/);
+    const a5 = table(doc(), "Table A5");
+    expect(a5.header).toEqual(["Call", "p50", "p95"]);
+    expect(a5.rows.some((r) => r[0]!.startsWith("Cost"))).toBe(false);
+    expect(a5.caption).toMatch(/Cost per 1,000 calls: Jev \$\d+\.\d{3}, GPT-5\.4-mini \$\d+\.\d{3}\./);
+  });
+
+  it("names the two kinds of grounded text consistently and spells out SUS", () => {
+    const t = text(withStudy(base()));
+    expect(t).toContain("System Usability Scale (SUS)");
+    expect(t).toContain("a checked AI graph summary");
+    expect(t).not.toMatch(/graph explanations/);
+    expect(t).toContain("The link-analysis workspace (Sigma.js)");
   });
 });

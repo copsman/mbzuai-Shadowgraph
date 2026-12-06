@@ -19,3 +19,11 @@ every table, INSERT on the seven tables, UPDATE only on the columns the app sets
 
 *Correction (after v1.3.1):* this ADR used to say the Next.js app "only reads", while migration 006 gave `sg_app`
 INSERT, UPDATE and DELETE on every table; migration 007 narrows the grants to the writes listed above.
+
+**Alternatives considered.**
+- *Run the pipeline in Vercel functions or a queue* (rejected: extracting 19,726 files takes minutes and needs
+  ExifTool and Perl, which exceed serverless time limits and bundle size).
+- *A Python worker* next to the TypeScript app (rejected: two languages and duplicated types for the same tables;
+  the shared `@sg/core` and `@sg/db` packages would be lost).
+- *Database functions (PL/pgSQL) for linking* (rejected: the link rules are pure TypeScript with unit and property
+  tests; in SQL they would be harder to test).

@@ -16,7 +16,8 @@ vi.mock("next-themes", () => ({
 import { CommandPalette } from "@/components/shell/CommandPalette";
 import { SidebarNav } from "@/components/shell/SidebarNav";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
-import { openPalette } from "@/components/shell/palette";
+import { OPEN_PALETTE_EVENT, openPalette } from "@/components/shell/palette";
+import { TopBar } from "@/components/shell/TopBar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 beforeEach(() => {
@@ -112,5 +113,23 @@ describe("CommandPalette", () => {
     await user.type(await screen.findByLabelText("Command palette search"), "dark");
     await user.click(screen.getByRole("option", { name: /Dark theme/ }));
     expect(setTheme).toHaveBeenCalledWith("dark");
+  });
+});
+
+describe("TopBar", () => {
+  it("has one search entry point, the palette, and no separate file-only search box", async () => {
+    const opened = vi.fn();
+    window.addEventListener(OPEN_PALETTE_EVENT, opened);
+    render(
+      <TooltipProvider>
+        <TopBar user={null} />
+      </TooltipProvider>,
+    );
+    expect(screen.queryByRole("search")).toBeNull();
+    expect(screen.queryByRole("searchbox")).toBeNull();
+    expect(screen.queryByLabelText("Search files")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Search or jump to…" }));
+    expect(opened).toHaveBeenCalledTimes(1);
+    window.removeEventListener(OPEN_PALETTE_EVENT, opened);
   });
 });

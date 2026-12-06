@@ -70,9 +70,9 @@ PRs, releases, board) · [`AGENTS.md`](AGENTS.md) (instructions for AI coding ag
 | OS (tested) | Ubuntu 24.04 LTS, x86_64 (also works on macOS with Docker) |
 | Node.js | 22.x (tested 22.23); `corepack enable` provides pnpm 10.28 |
 | PostgreSQL | 16 via Docker Compose (`docker-compose.yml`), or any local PostgreSQL ≥ 15 created with `--locale=C.UTF-8` (needed for byte-identical replay of the evaluation; Compose sets it; without Docker see below) |
-| Perl + unzip | only for re-extracting raw files (ExifTool is bundled with `exiftool-vendored` and needs Perl) |
+| Perl + unzip | Perl for `pnpm test:integration` (it runs ExifTool on fixture files) and for re-extracting raw files (ExifTool is bundled with `exiftool-vendored` and needs Perl); unzip only for re-extraction |
 | Python | 3.13 with `openpyxl`, only for the labeling-sheet scripts |
-| Hardware | 2 CPU cores, 4 GB RAM, 1 GB disk (+6 GB to re-download Govdocs1); no GPU |
+| Hardware | 2 CPU cores, 4 GB RAM, about 2 GB disk for dependencies, the database and the Playwright browser (+6 GB to re-download Govdocs1); no GPU |
 | Paid APIs | **None needed to reproduce results** (replay mode). Live runs use TypeSafe Jev and OpenAI (see below). |
 
 ## Installation
@@ -199,6 +199,10 @@ pnpm sg extract --zips .data/zips --threads 0-19
 cat data/metadata/*.jsonl | gzip -9 > data/metadata.jsonl.gz && pnpm sg profile --in data/metadata.jsonl.gz
 ```
 
+Re-extraction is not byte-identical to the committed `data/metadata.jsonl.gz`: ExifTool and file-system details
+differ slightly (in one check, 87 of 981 re-extracted records differed in at least one field). A graph built from a
+re-extraction can therefore miss a few replay-cache entries. All reported results use the committed metadata.
+
 `pnpm sg --help` lists all commands. Every stage is recorded in the `pipeline_runs` table (git SHA, configuration
 hash, counts, errors) and logs structured JSON.
 
@@ -226,6 +230,7 @@ change (`.github/workflows/ci.yml`).
 
 ```bash
 AI_CACHE_MODE=replay pnpm eval:all            # reproduces eval/results/* from eval/cache (no keys; ~3 min)
+AI_CACHE_MODE=replay pnpm eval:all --skip-perf && git diff --exit-code eval/results   # check: no diff = reproduced
 pnpm eval:targets                             # attainment of the pre-registered thresholds → eval/results/targets.md
 pnpm eval:gate --base origin/main            # regression gate used in CI: no metric below the base commit's
 pnpm eval:simulated                           # simulated-user (AI persona) rounds → eval/results/simulated_users*.md

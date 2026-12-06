@@ -137,8 +137,10 @@ How to write the tests: the `testing` skill.
 ## 6. Code and AI conventions
 
 - **TypeScript strict** everywhere; `zod` at I/O boundaries (API routes, env, model output).
-- **Logic placement:** pure logic goes in `@sg/core` (no I/O, fully unit-tested); SQL lives only in
-  `packages/db` (parameterised, never string-concatenated user input).
+- **Logic placement:** pure logic goes in `@sg/core` (no I/O, fully unit-tested); application SQL lives only in
+  `packages/db` (parameterised, never string-concatenated user input). The one exception is evaluation code:
+  `eval/scripts` may run its own read-only measurement queries (e.g. gold SQL in `eval-nl2sql.ts`, timings in
+  `eval-perf.ts`), never writes, so a benchmark cannot change the code path it measures.
 - **Logging and records:** structured logs via `pino` (`packages/db/src/logger.ts`), and every pipeline stage
   writes a `pipeline_runs` row.
 - **Jev (TypeSafe):**

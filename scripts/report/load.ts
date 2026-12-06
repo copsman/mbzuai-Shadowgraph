@@ -3,7 +3,7 @@
  * report/data/inventory.json. Optional inputs appear once they exist: eval/results/study.json (the real user study)
  * and eval/results/annotation_verification.json (the author's label verification).
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { wilson } from "@sg/core";
 import type { LabelSource, ReportData } from "./content";
@@ -179,6 +179,10 @@ export function loadReportData(
     },
     latency: lat.latency,
     costPer1k: { jev: lat.cost["jev-1.14.0"]!.usd_per_1000_calls, gpt: lat.cost["gpt-5.4-mini-2026-03-17"]!.usd_per_1000_calls },
+    migrations: readdirSync(path.join(root, "packages/db/migrations"))
+      .map((f) => /^(\d{3})_.*\.sql$/.exec(f)?.[1])
+      .filter((n): n is string => n !== undefined)
+      .sort(),
     ablation: { stored: abl.stored_edges.total, fileFile: abl.stored_edges.file_file, allPairs: abl.all_pairs_file_links_with_generic, genericShare: abl.generic_share_of_edges },
     extraction: { files: ext.files, parsed: ext.parsed_ok },
     attribution: { n: attr.summary.n, top1: attr.summary.code.top1, top5: attr.summary.code.top5, baseTop1: attr.summary.baseline.top1, baseTop5: attr.summary.baseline.top5 },

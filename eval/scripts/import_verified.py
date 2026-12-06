@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 VER, GOLD = ROOT / "eval/data/verified", ROOT / "eval/data/gold"
 GOLD.mkdir(parents=True, exist_ok=True)
 summary = {}
-for kind in ["name_pairs", "files", "links", "explanations"]:
+for kind in ["name_pairs", "files", "links"]:  # explanations: import_explanations.py
     path = VER / f"{kind}.xlsx"
     if not path.exists():
         continue

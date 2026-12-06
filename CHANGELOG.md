@@ -4,6 +4,36 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
 
+### Added
+- **Blind author check of the explanation ratings.** `eval/scripts/make_explanation_check.py` builds
+  `eval/labeling/explanations.xlsx` from the blind A/B sample, with no AI rating and no hint which side is the
+  template. `eval/scripts/import_explanations.py` validates every row, writes `eval/data/gold/explanations.json`
+  (which `eval-explanations.ts` already prefers) and `eval/results/explanations_author_check.json` (how often the
+  author agreed with the two AI raters where they agreed).
+- ADRs 002, 005, 007, 008 and 009 list the alternatives that were considered; ADR-001 explains why the polymorphic
+  `edges` table has no foreign keys and where integrity comes from instead.
+
+### Changed
+- **One search entry point in the top bar.** The file-only "Search files…" box is gone; the "Search or jump to…"
+  button (Ctrl/⌘+K) opens the palette, which finds files, people and pages and hands text to Search or Ask.
+- Report clarity: overloaded sentences split (§2 design decisions, §3 testing, evaluation method, new features);
+  "link-analysis workspace", "graph summaries" (whole visible graph) vs "edge explanations" (one link), and the
+  System Usability Scale spelled out. Table A1 lists the migrations that exist (001–007), read from
+  `packages/db/migrations`; Table A5's cost moved from a latency row into the caption. §4 shows the reproduction
+  check `pnpm eval:all --skip-perf && git diff --exit-code eval/results`.
+- README: Perl is needed for `pnpm test:integration`, about 2 GB of disk, the reproduction check, and a note that a
+  re-extraction differs slightly from the committed metadata. `scripts/fetch-govdocs.sh` works on macOS (`wc -c`,
+  `shasum`).
+- AGENTS.md: the "SQL only in `packages/db`" rule names its one exception, read-only measurement queries in
+  `eval/scripts`.
+
+### Fixed
+- **NL-to-SQL validator:** a nested CTE could shadow `cases`, `identity_feedback`, `schema_migrations` and other
+  tables missing from the validator's list of known tables. The list now covers every table, and a test reads the
+  migrations and fails when a new table is missing (regression tests for the nested `cases` and
+  `identity_feedback` CTEs).
+- HANDOVER: neighbourhood p95 is 4 ms (from `eval/results/metrics.json`), not 5 ms.
+
 ## [1.3.2] — 2026-12-06
 ### Added
 - **How the user-study sessions ran.** `sessionTiming` (`@sg/core`, unit and property tests) measures each logged
