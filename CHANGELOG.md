@@ -13,6 +13,8 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 - **Report:** direct time links are scoped to one device or software, as the link rule does.
 - **Docs:** one `pnpm eval:targets` line in the README instead of two; the `eval-latency` command and `DB_POOL_MAX`
   are documented; the `sg profile` help names its 1,000-file sample; a comment in `decide.ts` named union-find.
+- **README:** the setup without Docker ends with `pnpm db:migrate`, and the two `eval:all` lines are marked as
+  alternatives (a run with perf writes this machine's timings, which the reproduction check would report as a diff).
 
 ## [1.3.4] — 2026-12-06
 

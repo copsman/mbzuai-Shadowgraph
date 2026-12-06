@@ -100,6 +100,7 @@ sudo -u postgres env PATH="$PATH" pg_ctl -D "$PGDATA" -o "-p 54329 -k /tmp" -l "
 psql -h localhost -p 54329 -U postgres -c "create role shadowgraph login superuser password 'shadowgraph'"
 createdb -h localhost -p 54329 -U postgres -O shadowgraph shadowgraph
 createdb -h localhost -p 54329 -U postgres -O shadowgraph shadowgraph_test
+pnpm db:migrate
 ```
 
 The cluster must use `C.UTF-8` (other collations change `ORDER BY` results and break byte-identical replay).
@@ -230,8 +231,11 @@ change (`.github/workflows/ci.yml`).
 ## Evaluation
 
 ```bash
-AI_CACHE_MODE=replay pnpm eval:all            # reproduces eval/results/* from eval/cache (no keys; ~3 min)
-AI_CACHE_MODE=replay pnpm eval:all --skip-perf && git diff --exit-code eval/results   # check: no diff = reproduced
+# either: reproduce eval/results/* from eval/cache (no keys; ~3 min), including this machine's own latency timings
+AI_CACHE_MODE=replay pnpm eval:all
+# or, on a fresh checkout: check that every committed result reproduces (perf timings depend on the machine, so they
+# are skipped; after a run with perf, `git checkout eval/results` first)
+AI_CACHE_MODE=replay pnpm eval:all --skip-perf && git diff --exit-code eval/results   # no diff = reproduced
 pnpm eval:targets                             # attainment of the pre-registered thresholds → eval/results/targets.*; re-run after any single eval script (targets.test.ts checks it)
 pnpm eval:gate --base origin/main            # regression gate used in CI: no metric below the base commit's
 pnpm eval:simulated                           # simulated-user (AI persona) rounds → eval/results/simulated_users*.md
