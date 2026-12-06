@@ -5,17 +5,14 @@ import { PageHeader } from "@/components/PageHeader";
 import { Pager } from "@/components/Pager";
 import { ReviewQueue } from "@/components/ReviewQueue";
 import { db } from "@/lib/server";
+import { pageParam, readParams, type RawParams } from "@/lib/params";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Review merges" };
 const PAGE = 20;
 
-export default async function ReviewPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | undefined>>;
-}) {
-  const page = Math.max(1, Number((await searchParams).page ?? 1) || 1);
+export default async function ReviewPage({ searchParams }: { searchParams: Promise<RawParams> }) {
+  const page = pageParam(readParams(await searchParams).page);
   const q = await reviewQueue(db(), { limit: PAGE, offset: (page - 1) * PAGE });
   return (
     <>

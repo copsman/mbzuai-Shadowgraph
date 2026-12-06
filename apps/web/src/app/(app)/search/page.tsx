@@ -22,17 +22,18 @@ import {
 import { FLAG_INFO, fmtDate, humanize, noun } from "@/lib/labels";
 import { YEAR_MAX, YEAR_MIN, yearRange, yearRangeText } from "@/lib/searchFilters";
 import { db, requestContext } from "@/lib/server";
+import { pageParam, readParams, type RawParams } from "@/lib/params";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Search files" };
 
-type SP = Promise<Record<string, string | undefined>>;
+type SP = Promise<RawParams>;
 const PAGE = 50;
 
 export default async function SearchPage({ searchParams }: { searchParams: SP }) {
-  const sp = await searchParams;
+  const sp = readParams(await searchParams);
   const { user, log } = await requestContext();
-  const page = Math.max(1, Number(sp.page ?? 1) || 1);
+  const page = pageParam(sp.page);
   const params = {
     q: sp.q,
     category: sp.category || undefined,

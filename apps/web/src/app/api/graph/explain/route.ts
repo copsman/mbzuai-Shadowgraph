@@ -23,7 +23,7 @@ export const POST = withErrors(async (req: Request) => {
   const { log, user } = await requestContext();
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "invalid graph" }, { status: 400 });
-  if (!rateLimit(`explain:${user ?? "anon"}`, 15))
+  if (!rateLimit(`graph-explain:${user ?? "anon"}`, 15))
     return NextResponse.json({ error: "rate limited" }, { status: 429 });
   const t0 = Date.now();
   const g = await subgraph(db(), parsed.data.nodes, { includeGeneric: true });

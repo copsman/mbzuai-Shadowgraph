@@ -15,7 +15,7 @@ import {
 } from "@sg/db";
 
 /**
- * Resolves identities: blocking -> per-pair decision -> union-find over "same" (ADR-004). Model calls run first;
+ * Resolves identities: blocking -> per-pair decision -> clustering of "same" pairs with cannot-link (ADR-004). Model calls run first;
  * the decisions and identities are then written in one transaction.
  */
 export async function resolveIdentities(sql: Sql, model: DecisionModel, concurrency = 8) {
