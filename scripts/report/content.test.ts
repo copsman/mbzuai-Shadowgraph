@@ -585,7 +585,12 @@ describe("third blind review: clarity", () => {
   it("says what the edge count is compared with and counts eleven ADRs", () => {
     const t = text(base());
     expect(t).toMatch(/edges instead of the [\d,]+ file pairs that share a value/);
-    expect(t).toContain("eleven architecture decision records");
+    expect(t).toContain("eleven decision records in docs/adr/");
+  });
+
+  it("scopes the direct time links to one device or software, as the link rule does", () => {
+    // "files created within ten minutes link directly" read as any two files ten minutes apart
+    expect(text(base())).toContain("files made within ten minutes on one device or software link directly");
   });
 
   it("names Ask once with its other names and lists the four investigations", () => {

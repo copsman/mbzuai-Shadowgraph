@@ -7,9 +7,13 @@ const db = {
   saveIdentityFeedback: vi.fn(),
 };
 vi.mock("@sg/db", () => db);
+const rateKeys = vi.hoisted(() => [] as string[]);
 vi.mock("@/lib/server", () => ({
   db: () => "sql",
-  rateLimit: () => true,
+  rateLimit: (key: string) => {
+    rateKeys.push(key);
+    return true;
+  },
   requestContext: async () => ({
     user: "e2e",
     log: { info: vi.fn(), warn: vi.fn(), error: vi.fn() },
@@ -107,6 +111,14 @@ describe("graph API routes", () => {
     expect(body.source).toBe("template");
     expect(body.facts.counts.links).toBe(1);
     expect((await explainRoute.POST(post({ nodes: ["identity:1"] }))).status).toBe(400);
+  });
+  it("explain has its own rate-limit counter, apart from edge explanations", async () => {
+    // both used `explain:<user>`, so 15 edge explanations in a minute blocked "Explain this graph"
+    db.subgraph.mockResolvedValue({ nodes: [], edges: [] });
+    rateKeys.length = 0;
+    await explainRoute.POST(post({ nodes: ["file:1"], edges: [], communities: {} }));
+    expect(rateKeys).toContain("graph-explain:e2e");
+    expect(rateKeys.some((k) => k.startsWith("explain:"))).toBe(false);
   });
   it("leads rank people by links and evidence when Jev is not configured", async () => {
     db.subgraph.mockResolvedValue({

@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { flagLabel, fmtDate } from "@/lib/labels";
 import { db } from "@/lib/server";
+import { readParams, type RawParams } from "@/lib/params";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Person footprint" };
@@ -69,9 +70,9 @@ function CountList({
 export default async function FootprintPage({
   searchParams,
 }: {
-  searchParams: Promise<Record<string, string | undefined>>;
+  searchParams: Promise<RawParams>;
 }) {
-  const id = Number((await searchParams).identity);
+  const id = Number(readParams(await searchParams).identity);
   const header = (
     <PageHeader
       eyebrow="Investigation"

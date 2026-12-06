@@ -1,14 +1,11 @@
 import { AskPanel } from "@/components/AskPanel";
 import { PageHeader } from "@/components/PageHeader";
+import { readParams, type RawParams } from "@/lib/params";
 
 export const metadata = { title: "Ask a question" };
 
-export default async function AskPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | undefined>>;
-}) {
-  const q = (await searchParams).q ?? "";
+export default async function AskPage({ searchParams }: { searchParams: Promise<RawParams> }) {
+  const q = readParams(await searchParams).q ?? "";
   return (
     <>
       <PageHeader

@@ -20,18 +20,15 @@ import {
 } from "@/components/ui/table";
 import { db } from "@/lib/server";
 import { noun } from "@/lib/labels";
+import { pageParam, readParams, type RawParams } from "@/lib/params";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "People" };
 const PAGE = 50;
 
-export default async function PeoplePage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | undefined>>;
-}) {
-  const sp = await searchParams;
-  const page = Math.max(1, Number(sp.page ?? 1) || 1);
+export default async function PeoplePage({ searchParams }: { searchParams: Promise<RawParams> }) {
+  const sp = readParams(await searchParams);
+  const page = pageParam(sp.page);
   const includeGeneric = sp.generic === "1";
   const r = await listIdentities(db(), {
     q: sp.q,

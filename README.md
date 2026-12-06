@@ -112,6 +112,7 @@ All settings are environment variables (template: [`.env.example`](.env.example)
 |---|---|
 | `DATABASE_URL` | application database (local default provided) |
 | `DATABASE_URL_READONLY`, `SG_READONLY_PASSWORD` | role `sg_readonly` used only for model-generated SQL; set its password with `pnpm sg db:readonly-password` |
+| `DB_POOL_MAX` | optional: connections per database pool (default 5) |
 | `AI_CACHE_MODE` | `replay` (no API calls; cache only), `auto` (cache, else call and record), `live` |
 | `JEV_API_KEY`, `JEV_MODEL` | TypeSafe Jev (`jev-1.14.0`) — optional |
 | `OPENAI_API_KEY`, `OPENAI_MODEL` | OpenAI (`gpt-5.4-mini-2026-03-17`) — optional; not needed to reproduce any result. The web app calls the models live, so **Ask needs this key** (`JEV_API_KEY` adds its question screen), unless `AI_WEB_CACHE_DIR` points it at recorded calls. Without keys, every other page works: explanations and summaries use their templates, and lead ranking uses the evidence score only |
@@ -231,8 +232,7 @@ change (`.github/workflows/ci.yml`).
 ```bash
 AI_CACHE_MODE=replay pnpm eval:all            # reproduces eval/results/* from eval/cache (no keys; ~3 min)
 AI_CACHE_MODE=replay pnpm eval:all --skip-perf && git diff --exit-code eval/results   # check: no diff = reproduced
-pnpm eval:targets                             # after running one eval script on its own: refresh targets.* (targets.test.ts checks them)
-pnpm eval:targets                             # attainment of the pre-registered thresholds → eval/results/targets.md
+pnpm eval:targets                             # attainment of the pre-registered thresholds → eval/results/targets.*; re-run after any single eval script (targets.test.ts checks it)
 pnpm eval:gate --base origin/main            # regression gate used in CI: no metric below the base commit's
 pnpm eval:simulated                           # simulated-user (AI persona) rounds → eval/results/simulated_users*.md
 python3 eval/scripts/agreement.py             # inter-annotator agreement (Cohen's κ) → eval/results/annotation_agreement.json
@@ -249,7 +249,7 @@ python3 eval/scripts/agreement.py             # inter-annotator agreement (Cohen
 | `eval-nl2sql-overlap` *(post-hoc)* | the NL-to-SQL result without the 8 test questions that closely match a prompt example, and with held-out examples that overlap no test question (all 30) |
 | `eval-explanations` | 30 edges: automatic grounding and blind ratings of LLM vs template sentences |
 | `eval-perf`, `eval-ablation` | neighbourhood latency (random sample and the 30 largest hubs), search latency; hub vs all-pairs edges; generic-filter share |
-| `eval-latency` | live latency and cost per model call (needs keys; not replayable by design) |
+| `eval-latency` | live latency and cost per model call (needs keys; not replayable by design): `pnpm tsx eval/scripts/eval-latency.ts` |
 | `eval-study` | real user-study sessions (time, correctness, SUS) |
 | `eval-attribution` *(v1.2, post-hoc)* | "Who wrote this?" with the author hidden: evidence scorer vs frequency baseline, top-1/top-5 (100 test files, 50 dev) |
 | `eval-leak` *(v1.2, post-hoc)* | synthetic leaked copies at three difficulty levels: source in top 5, author in top 3, vs a title-only baseline |

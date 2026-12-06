@@ -115,7 +115,9 @@ program
 
 program
   .command("profile")
-  .description("data profile: parse rate by file type and field population (first N files and all)")
+  .description(
+    "data profile: parse rate by file type and field population (first 1,000 files and all)",
+  )
   .option("--in <path>", "metadata directory or .jsonl(.gz)", "data/metadata")
   .option("--out <file>", "output JSON", "data/profile.json")
   .action(async (o) => {

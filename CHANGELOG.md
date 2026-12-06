@@ -4,6 +4,16 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
 
+### Fixed
+- **Server pages read a repeated query key as an array.** `/search?q=a&q=b` threw a `TypeError`, and `?page=1.3`
+  gave a fractional OFFSET. `readParams` keeps each key's first value and `pageParam` accepts only whole pages ≥ 1;
+  used on every page that reads `searchParams`, with tests.
+- **"Explain this graph" shared its rate-limit counter with edge explanations**, so 15 edge explanations in a minute
+  blocked it. It now has its own key (`graph-explain:<user>`), with a test.
+- **Report:** direct time links are scoped to one device or software, as the link rule does.
+- **Docs:** one `pnpm eval:targets` line in the README instead of two; the `eval-latency` command and `DB_POOL_MAX`
+  are documented; the `sg profile` help names its 1,000-file sample; a comment in `decide.ts` named union-find.
+
 ## [1.3.4] — 2026-12-06
 
 ### Added

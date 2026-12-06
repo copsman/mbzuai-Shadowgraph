@@ -11,6 +11,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { db } from "@/lib/server";
+import { readParams, type RawParams } from "@/lib/params";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Tampering and backdating check" };
@@ -26,9 +27,9 @@ const KIND: Record<string, string> = {
 export default async function TamperingPage({
   searchParams,
 }: {
-  searchParams: Promise<Record<string, string | undefined>>;
+  searchParams: Promise<RawParams>;
 }) {
-  const sp = await searchParams;
+  const sp = readParams(await searchParams);
   const company = sp.company?.trim().slice(0, 100) || undefined;
   const identity = Number(sp.identity) || undefined;
   const leads = tamperingLeads(await tamperingFiles(db(), { company, identity }), 100);
