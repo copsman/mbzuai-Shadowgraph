@@ -4,6 +4,20 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
 
+### Changed
+- **Report:** the §4 and Appendix G lists keep the 6 pt paragraph spacing after every item; Table A6 says its shares
+  are of non-generic edges; the level C leak sentence gives both rates ("ahead of the scorer", not "beats", at
+  p = 0.63).
+- **Docs:** ADRs 003, 004 and 006 list their rejected alternatives; ADR-004 gains a Context paragraph; README notes
+  the per-instance rate limits and `pnpm eval:targets` after a single eval script.
+
+### Fixed
+- **ADR-001** said the web app never writes edges; it updates their cached explanation columns (migration 007).
+- **HANDOVER** gave line coverage as 96.3%; the measured value is 96.4%.
+
+### Removed
+- Three unused UI components (`scroll-area`, `select`, `separator`).
+
 ## [1.3.3] — 2026-12-06
 
 ### Added

@@ -2,6 +2,9 @@
 
 **Status:** accepted (v2 supersedes v1 in production) · **Requirement:** US-6
 
+**Context.** The same person appears as "jsmith", "John Smith" and "Smith, J."; files must link to one
+identity, and a wrong merge joins two people's files.
+
 **Decision.**
 1. *Blocking*: only names sharing a normalized family-name key are compared (2,916 candidate pairs instead of
    ~22 million).
@@ -22,3 +25,12 @@ always answering "different" (9 of 100 pairs are the same person); on F1 for "sa
 for the rule baseline. A fresh post-hoc sample of 100 pairs, drawn and labelled afterwards (AI-consensus labels),
 gives v2 93.0% against 87.0% for the baseline (F1 0.74 against 0.48; McNemar p = 0.11; `docs/evaluation.md`). v1 remains reported as the
 pre-registered result.
+
+**Alternatives considered.**
+- *Plain union-find over "same" pairs* (rejected: chains merges; it joined `johnstond` with David, Jill and Bonnie
+  Johnston).
+- *Rules only* (kept as the baseline: it gives only 0 or 1, so no pair can go to the review queue, and its F1 for
+  "same" is lower: 0.57 against 0.67 on the test sample, 0.48 against 0.74 on the fresh sample).
+- *A generative model deciding merges* (GPT is evaluated through the same interface, ADR-005; its answers are text
+  without calibrated probabilities, so the code thresholds could not be applied the same way).
+- *Compare every pair* (rejected: about 22 million pairs instead of 2,916).

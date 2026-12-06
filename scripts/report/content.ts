@@ -340,7 +340,6 @@ export function accessAppendix(d: ReportData): Section | null {
       },
       {
         kind: "bullets",
-        tight: true,
         items: [
           ["Hosted app: ", { link: d.demoUrl, url: d.demoUrl }],
           ["Grader account: user ", { code: d.grader.user }, ", password ", { code: d.grader.password }],
@@ -606,7 +605,7 @@ export function buildReport(d: ReportData): ReportDoc {
         kind: "p",
         runs: [
           { b: "New features (post-hoc). " },
-          `Table 2 (details: Table A7) covers the v1.2 features; its criteria were set after the proposal but before the first run. Leak tracing uses synthetic copies: level A keeps the title, B perturbs it, and C also drops organization and times; a title-only baseline finds ${pct(d.leak.A.baseline_top5.p, 0)} at level A${d.leak.C.baseline_top5.p > d.leak.C.source_top5.p ? ` and beats the scorer at level C (p = ${d.leak.C.mcnemar_p.toFixed(2)})` : ""}. Fixing two grounding-checker defects found by the first run also raised Table 1's grounding rates to 100%. As that fix followed their test outputs, graph summaries are reported on a fresh sample. Failing text falls back to a template.`,
+          `Table 2 (details: Table A7) covers the v1.2 features; its criteria were set after the proposal but before the first run. Leak tracing uses synthetic copies: level A keeps the title, B perturbs it, and C also drops organization and times; a title-only baseline finds ${pct(d.leak.A.baseline_top5.p, 0)} at level A${d.leak.C.baseline_top5.p > d.leak.C.source_top5.p ? ` and is ahead of the scorer at level C (${pct(d.leak.C.baseline_top5.p, 0)} vs ${pct(d.leak.C.source_top5.p, 0)}, p = ${d.leak.C.mcnemar_p.toFixed(2)})` : ""}. Fixing two grounding-checker defects found by the first run also raised Table 1's grounding rates to 100%. As that fix followed their test outputs, graph summaries are reported on a fresh sample. Failing text falls back to a template.`,
         ],
       },
       {
@@ -640,7 +639,6 @@ export function buildReport(d: ReportData): ReportDoc {
       {
         // one line per item: long unbreakable URLs would stretch the spaces of a justified paragraph
         kind: "bullets",
-        tight: true,
         items: [
           ["Repository (code, tests, data, results): ", { link: d.repoUrl, url: d.repoUrl }],
           [
@@ -672,7 +670,7 @@ export function buildReport(d: ReportData): ReportDoc {
       {
         kind: "p",
         runs: [
-          "Main workflow: Ctrl/⌘+K → a file or person → link analysis or an investigation → a saved case (Appendix C).",
+          "Main workflow: Ctrl/⌘+K → a file or person → link analysis or an investigation → a case.",
         ],
       },
     ],
@@ -758,7 +756,7 @@ export function buildReport(d: ReportData): ReportDoc {
       {
         kind: "table",
         caption: `Table A6. Link validity by rule. Each rule got a quota with a floor of 8 before a random cut to 100 (so n can be below 8), from the ${int(d.links.populationTotal)} non-generic edges; the weighted estimate (post-hoc) weights each rule by its share.`,
-        header: ["Rule", "Share of edges", "Sampled", "Valid"],
+        header: ["Rule", "Share of non-generic edges", "Sampled", "Valid"],
         rows: [
           ...d.links.byRule.map((r) => [r.rule, pct(r.population / d.links.populationTotal), String(r.n), `${r.valid} (${pct(r.valid / r.n, 0)})`]),
           ["Unweighted / weighted", "", String(d.links.n), `${ci(d.links.overall)} / ${ci(d.links.weighted)}`],
