@@ -51,6 +51,6 @@
   "perf.largest_hubs_p95_ms": 13.3552,
   "perf.neighborhood_p95_ms": 3.6138,
   "perf.search_p95_ms": 122.7129,
-  "study.participants": 4,
+  "study.participants": 5,
   "tests.core_ai_line_coverage": 0.9636
 }

@@ -38,5 +38,15 @@
     "participant_code": "P4",
     "condition": "shadowgraph",
     "score": 97.5
+  },
+  {
+    "participant_code": "P5",
+    "condition": "shadowgraph",
+    "score": 92.5
+  },
+  {
+    "participant_code": "P5",
+    "condition": "spreadsheet",
+    "score": 20
   }
 ]

@@ -26,7 +26,7 @@ _Last updated: 6 Dec 2026, at release v1.3.4, the submission version._
     rows, ADR-011 records the investigation design, and stale values are regenerated and tested.
 
   v1.3.1, since v1.3.0:
-  - the author's verified labels and a user study with 4 real participants (#87);
+  - the author's verified labels and a user study with 4 real participants (#87), a fifth added in v1.3.4;
   - the third blind grading's fixes:
     - in the code (#89): login fails closed, JSON route errors, keyless Ask answers its suggested questions, edge
       explanations use the template by default, and the regression gate compares with the base commit;
@@ -67,7 +67,7 @@ _Last updated: 6 Dec 2026, at release v1.3.4, the submission version._
   - the link, name-pair and category labels were pre-annotated by two independent AI annotators and then verified
     item by item by the author (#45, closed); the explanation ratings and the fresh identity sample remain AI
     consensus;
-  - a user study with 4 real participants ran (#46, closed); simulated users (AI personas) are reported separately
+  - a user study with 5 real participants ran (#46, closed); simulated users (AI personas) are reported separately
     and always labelled simulated.
 - **Final report:** generated from the committed results (`pnpm report`, `pnpm report:check`; see §6.1). The main
   body fits in 4 pages.
@@ -170,8 +170,8 @@ Grader credentials are given in the final report (§4), not in the repository.
 - Open question for the author: the blind spot-check flagged M09's gold (`'microsoft word%'` misses "Microsoft
   Office Word"), but the full verification kept it. The system's answer is wrong under both readings, so no result
   depends on it.
-- **User study:** 4 real participants (P1–P4; `eval/data/study/`, `eval/results/study.md`). Shadowgraph 92% fully
-  correct and SUS 91.9, against 58% and 13.1 with the spreadsheet, where participants gave up on 4 of 12 tasks.
+- **User study:** 5 real participants (P1–P5; `eval/data/study/`, `eval/results/study.md`). Shadowgraph 93% fully
+  correct and SUS 92.0, against 53% and 14.5 with the spreadsheet, where participants gave up on 5 of 15 tasks.
   The sessions ran 5–10 min instead of the protocol's ~25, with no debrief notes, so the comparison likely favours
   Shadowgraph (`docs/evaluation.md`, "How the sessions ran"). A fair repeat would follow the written protocol.
 - **Simulated-user rounds** (agent personas, labelled simulated) are in `eval/results/simulated_users.md`.

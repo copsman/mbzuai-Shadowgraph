@@ -14,7 +14,7 @@ visible, read-only SQL query. It works on metadata only (no content indexing).
 
 | Member | Contributions |
 |---|---|
-| **Majed Khamis Almazrouei** (sole member) | Requirements, architecture and design decisions, implementation of all packages (with an AI coding assistant, disclosed below), evaluation design, deployment, report. Verification of every evaluation label ([#45](https://github.com/copsman/mbzuai-Shadowgraph/issues/45)) and the user study with 4 participants ([#46](https://github.com/copsman/mbzuai-Shadowgraph/issues/46)). |
+| **Majed Khamis Almazrouei** (sole member) | Requirements, architecture and design decisions, implementation of all packages (with an AI coding assistant, disclosed below), evaluation design, deployment, report. Verification of every evaluation label ([#45](https://github.com/copsman/mbzuai-Shadowgraph/issues/45)) and the user study with 5 participants ([#46](https://github.com/copsman/mbzuai-Shadowgraph/issues/46)). |
 
 **Use of AI assistance (disclosed).** Development used an AI coding assistant (Claude Code), as encouraged in the
 course; all generated code was reviewed and is covered by automated tests. Evaluation labels were **pre-annotated by
@@ -23,7 +23,7 @@ two independent AI annotators** (a different model family from the evaluated sys
 verified every label item by item** (#45): 5 of the 381 labels the annotators agreed on were changed and all 19
 disagreements decided (`eval/results/annotation_verification.json`). Before that, a blind spot-check with the AI
 labels hidden matched the AI consensus on 28 of 30 items (`eval/results/author_check.md`). The explanation ratings
-and the fresh identity sample remain AI consensus. **A user study with 4 real participants** (#46) compared
+and the fresh identity sample remain AI consensus. **A user study with 5 real participants** (#46) compared
 Shadowgraph with a spreadsheet of the same metadata (`eval/results/study.md`). Its sessions were shorter than the
 written protocol and spreadsheet give-ups came quickly, so the comparison likely favours Shadowgraph
 ([details](docs/evaluation.md#how-the-sessions-ran-deviations-from-the-protocol)). Simulated users (AI personas) are

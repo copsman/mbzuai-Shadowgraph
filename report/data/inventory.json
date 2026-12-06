@@ -1,6 +1,6 @@
 {
   "tests": {
-    "unit": 552,
+    "unit": 554,
     "web": 286,
     "integration": 91,
     "e2e": 47,
