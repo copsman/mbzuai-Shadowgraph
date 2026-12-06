@@ -75,7 +75,8 @@ packages/ai: DecisionModel (Jev | GPT | baseline), record/replay cache, call log
 eval/: pre-registered thresholds → samples → AI pre-annotation (disclosed) → human verification → metrics gate
 ```
 
-Decisions and their reasons: `docs/adr/001–010`. Diagram: `docs/diagrams/`. Details: `docs/architecture.md`.
+Decisions and their reasons: `docs/adr/001–011`. Diagram: `report/figures/architecture.png` (the report's Figure 1).
+Details: `docs/architecture.md`.
 
 ## 3. First 30 minutes
 
@@ -84,7 +85,7 @@ Decisions and their reasons: `docs/adr/001–010`. Diagram: `docs/diagrams/`. De
 2. Database:
    - `docker compose up -d && pnpm db:migrate`.
    - No Docker in your sandbox? Use a PostgreSQL 16 cluster on :54329 created with `initdb --locale=C.UTF-8`.
-3. Rebuild the graph with no API keys, about 2 minutes:
+3. Rebuild the graph with no API keys, in under a minute:
 
    ```bash
    pnpm sg load && pnpm sg link
@@ -137,7 +138,7 @@ Grader credentials are given in the final report (§4), not in the repository.
 | Adversarial prompts blocked / writes executed | 15/15 / 0 | 100% / 0 | ✅ |
 | Summary grounding / explanation grounding | 96.6% / 96.7% (100% / 100% with the v1.2 checker fix) | ≥ 95% | ✅ |
 | Neighbourhood p95 | 5 ms | < 500 ms | ✅ |
-| Line coverage core + ai | 94.9% | ≥ 80% | ✅ |
+| Line coverage core + ai | 96.3% | ≥ 80% | ✅ |
 | **v1.2, post-hoc:** attribution top 5 / beats baseline on top 1 | 53% / 40% vs 15% (p < 0.0001) | ≥ 50% / yes | ✅ / ✅ |
 | Leak trace (synthetic), source in top 5 at A / B / C | 100% / 100% / 82% | ≥ 90% / ≥ 70% / — | ✅ / ✅ |
 | Grounding: graph explanations (fresh sample) / case summaries (test sample) | 90.0% / 94.0% | ≥ 95% | ❌ / ❌ (first run exposed 2 checker defects, fixed) |

@@ -86,12 +86,18 @@ pnpm db:migrate
 `shadowgraph_test` (used by `pnpm test:integration`) is created on the first start of an empty volume. With an
 older volume, create it once: `docker compose exec db createdb -U shadowgraph shadowgraph_test`.
 
-**Without Docker** (PostgreSQL 16 installed locally; run as a database superuser, e.g. `sudo -u postgres`):
+**Without Docker** (PostgreSQL 16 installed locally). The server runs as the `postgres` system user, so the data
+directory is an absolute path that user can write. On macOS with Homebrew, the tools are already on `PATH` and
+there is no `postgres` user: drop `sudo -u postgres env PATH="$PATH"`.
 
 ```bash
-initdb --locale=C.UTF-8 --encoding=UTF8 -D ~/sg-pg && pg_ctl -D ~/sg-pg -o "-p 54329" -l ~/sg-pg/log start
-createuser -p 54329 --superuser shadowgraph && psql -p 54329 -c "alter role shadowgraph password 'shadowgraph'" postgres
-createdb -p 54329 -O shadowgraph shadowgraph && createdb -p 54329 -O shadowgraph shadowgraph_test
+export PATH=/usr/lib/postgresql/16/bin:$PATH    # Debian/Ubuntu keep initdb and pg_ctl here
+export PGDATA=/var/tmp/sg-pg
+sudo -u postgres env PATH="$PATH" initdb -U postgres --locale=C.UTF-8 --encoding=UTF8 -D "$PGDATA"
+sudo -u postgres env PATH="$PATH" pg_ctl -D "$PGDATA" -o "-p 54329 -k /tmp" -l "$PGDATA/log" start
+psql -h localhost -p 54329 -U postgres -c "create role shadowgraph login superuser password 'shadowgraph'"
+createdb -h localhost -p 54329 -U postgres -O shadowgraph shadowgraph
+createdb -h localhost -p 54329 -U postgres -O shadowgraph shadowgraph_test
 ```
 
 The cluster must use `C.UTF-8` (other collations change `ORDER BY` results and break byte-identical replay).
@@ -114,7 +120,7 @@ All settings are environment variables (template: [`.env.example`](.env.example)
 
 ## Usage
 
-### 1. Rebuild the graph from the committed extraction (≈2 minutes, no API keys)
+### 1. Rebuild the graph from the committed extraction (under a minute, no API keys)
 
 ```bash
 pnpm sg load                                  # data/metadata.jsonl.gz → files (19,726 rows)
@@ -217,7 +223,7 @@ change (`.github/workflows/ci.yml`).
 ## Evaluation
 
 ```bash
-AI_CACHE_MODE=replay pnpm eval:all            # reproduces eval/results/* from eval/cache (no keys)
+AI_CACHE_MODE=replay pnpm eval:all            # reproduces eval/results/* from eval/cache (no keys; ~3 min)
 pnpm eval:targets                             # attainment of the pre-registered thresholds → eval/results/targets.md
 pnpm eval:gate --base origin/main            # regression gate used in CI: no metric below the base commit's
 pnpm eval:simulated                           # simulated-user (AI persona) rounds → eval/results/simulated_users*.md

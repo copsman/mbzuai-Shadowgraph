@@ -2,7 +2,7 @@
 
 88/100 valid = 88.0% (95% CI 80.2%–93.0%), unweighted.
 
-The sample is stratified by rule (at least 8 links each) and excludes generic links (hidden by default). Weighted by each rule's share of the 13,194 non-generic edges (post-hoc): 84.9% (95% CI 75.6%–91.1%, effective n 81).
+The sample is stratified by rule (quotas with a floor of 8 before a random cut to 100, so the n column can be below 8) and excludes generic links (hidden by default). Weighted by each rule's share of the 13,194 non-generic edges (post-hoc): 84.9% (95% CI 75.6%–91.1%, effective n 81).
 
 | Rule | Edges (non-generic) | Share | n | Valid |
 |---|---|---|---|---|

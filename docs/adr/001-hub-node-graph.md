@@ -12,7 +12,7 @@ id) and for files created ≤10 minutes apart in the same context (same device; 
 generic software plus the same non-generic author), chained in time order so busy contexts stay linear.
 
 **Consequences.** 19,569 stored edges instead of 1,531,956 all-pairs links (78× fewer; `eval/results/ablation.json`).
-Neighbourhood queries stay small (p95 5 ms locally). The UI must traverse two hops to show co-authored files.
+Neighbourhood queries stay small (p95 4 ms locally; 13 ms for the largest hubs; `eval/results/perf.md`). The UI must traverse two hops to show co-authored files.
 
 **Alternatives.** All-pairs links (rejected: size, unreadable graphs); a graph database (rejected: PostgreSQL with
 two indexes suffices at this scale and keeps one stack).

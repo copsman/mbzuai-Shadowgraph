@@ -16,7 +16,7 @@
 | explanations.grounded_rate | 1 | >= 0.95 | feedback | yes |
 | explanations.rated_correct_rate | 1 | >= 0.8 | feedback | yes |
 | perf.neighborhood_p95_ms | 3.6138 | <= 500 | design | yes |
-| tests.core_ai_line_coverage | 0.9491 | >= 0.8 | engineering | yes |
+| tests.core_ai_line_coverage | 0.9632 | >= 0.8 | engineering | yes |
 | attribution.code.top5_rate | 0.53 | >= 0.5 | post-hoc v1.2 | yes |
 | attribution.code.beats_baseline_top1 | true | = true | post-hoc v1.2 | yes |
 | leak.A.source_top5_rate | 1 | >= 0.9 | post-hoc v1.2 | yes |
@@ -28,3 +28,5 @@
 | identity.confirm.jev_v2.beats_baseline | true | = true | post-hoc confirmation | yes |
 | nl2sql.heldout.execution_accuracy | 0.7333 | >= 0.7 | post-hoc held-out examples | yes |
 | nl2sql.heldout.valid_sql_rate | 0.9667 | >= 0.95 | post-hoc held-out examples | yes |
+
+`beats_baseline` means a higher accuracy (or top-1 rate) than the baseline on the same items (a point estimate); it is not a significance test. The exact McNemar p-values are in each result file (decisions.md, identity_confirm.md, attribution.md, leak.md).
