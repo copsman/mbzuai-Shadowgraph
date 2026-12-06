@@ -3,6 +3,26 @@
 All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
+### Fixed
+- **`sg extract --threads` is validated.** Only `N` or `N-M` with thread numbers 0–999 and M ≥ N are accepted;
+  `0-abc` and `5-2` used to give zero threads and a successful run with no files, and now stop the command before it
+  touches the database (`options.test.ts`).
+- `/api/health` and `/api/logout` are wrapped in `withErrors` like every other API route; a test checks that every
+  route handler is (`with-errors.test.ts`).
+- Removed the unused `fmtDate` from `apps/web/src/lib/server.ts` (the pages use the one in `lib/labels.ts`).
+### Security
+- **The web server's database role writes only what the web app writes.** Migration
+  `007_app_role_least_privilege.sql` replaces the SELECT/INSERT/UPDATE/DELETE that migration 006 gave `sg_app` on
+  every table: it keeps SELECT everywhere and grants INSERT on `ask_log`, `search_log`, `llm_calls`, `cases`,
+  `identity_feedback`, `study_events` and `sus_responses`, UPDATE only on the columns the app's upserts and updates
+  set (including `edges.explanation` and `explanation_source`), and no DELETE or TRUNCATE. Each table keeps one
+  `sg_app` policy, now `for select` where the app does not write. `rls.int.test.ts` checks every table's grants,
+  refuses graph writes as `sg_app`, and runs every web write function as `sg_app` (with a check that the list covers
+  every write function the web app imports). Apply 007 to the hosted database after 006 (`docs/deployment.md`).
+  ADR-009 no longer says the app "only reads".
+- **`/api/health` no longer returns database error text.** The public route answered a failed check with the
+  database error (host, role, reason); it now answers 503 `{ status: "error", error: "database unavailable",
+  request_id }` and logs the error with the request id (`api-study-health.test.ts`).
 
 ## [1.3.1] — 2026-12-06
 ### Added

@@ -2,9 +2,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const db = { recordStudyEvent: vi.fn(), healthCounts: vi.fn() };
 vi.mock("@sg/db", () => db);
+const log = { info: vi.fn(), error: vi.fn() };
 vi.mock("@/lib/server", () => ({
   db: () => "sql",
-  requestContext: async () => ({ log: { info: vi.fn(), error: vi.fn() } }),
+  requestContext: async () => ({ requestId: "req-1", log }),
 }));
 
 const study = await import("@/app/api/study/route");
@@ -15,9 +16,12 @@ const post = (body: unknown) =>
     body: typeof body === "string" ? body : JSON.stringify(body),
   });
 
+const healthCheck = () => new Request("http://x/api/health");
+
 beforeEach(() => {
   db.recordStudyEvent.mockReset().mockResolvedValue(undefined);
   db.healthCounts.mockReset();
+  Object.values(log).forEach((f) => f.mockReset());
 });
 
 describe("POST /api/study", () => {
@@ -60,16 +64,33 @@ describe("POST /api/study", () => {
 describe("GET /api/health", () => {
   it("reports the file and migration counts", async () => {
     db.healthCounts.mockResolvedValue({ files: 19726, migrations: 5 });
-    const res = await health.GET();
+    const res = await health.GET(healthCheck());
     expect(res.status).toBe(200);
     expect(await res.json()).toMatchObject({ status: "ok", files: 19726, migrations: 5 });
     expect(db.healthCounts).toHaveBeenCalledWith("sql");
   });
 
-  it("answers 503 when the database is unreachable", async () => {
-    db.healthCounts.mockRejectedValue(new Error("connect ECONNREFUSED"));
-    const res = await health.GET();
-    expect(res.status).toBe(503);
-    expect(await res.json()).toEqual({ status: "error", error: "connect ECONNREFUSED" });
-  });
+  // regression: the public route returned the database error text (host, role, reason) to anyone
+  it.each([
+    "connect ECONNREFUSED 10.0.0.5:6543",
+    'password authentication failed for user "sg_app"',
+    'relation "schema_migrations" does not exist',
+  ])(
+    "answers 503 without the database error %j, which is logged with the request id",
+    async (message) => {
+      const err = new Error(message);
+      db.healthCounts.mockRejectedValue(err);
+      const res = await health.GET(healthCheck());
+      expect(res.status).toBe(503);
+      const body = await res.text();
+      expect(JSON.parse(body)).toEqual({
+        status: "error",
+        error: "database unavailable",
+        request_id: "req-1",
+      });
+      expect(body).not.toContain(message);
+      expect(body).not.toMatch(/ECONNREFUSED|sg_app|6543|schema_migrations/);
+      expect(log.error).toHaveBeenCalledWith({ err }, "health check: database unavailable");
+    },
+  );
 });

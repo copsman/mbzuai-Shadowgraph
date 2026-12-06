@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // Every data route answers an unexpected error (here: the database call throws) with a logged JSON 500.
@@ -183,5 +185,35 @@ describe("data routes when the database call throws", () => {
       expect.objectContaining({ err: expect.objectContaining({ message: "db down" }) }),
       "request failed",
     );
+  });
+});
+
+describe("every API route", () => {
+  // docs/architecture.md: every API route handler is wrapped in withErrors (health and logout used not to be)
+  it("wraps each exported handler in withErrors", () => {
+    const dir = path.resolve(__dirname, "../src/app/api");
+    const routes = readdirSync(dir, { recursive: true, encoding: "utf8" })
+      .filter((f) => path.basename(f) === "route.ts")
+      .sort();
+    expect(routes).toEqual(expect.arrayContaining(["health/route.ts", "logout/route.ts"]));
+    const bare = routes.filter((f) => {
+      const text = readFileSync(path.join(dir, f), "utf8");
+      const handlers = [
+        ...text.matchAll(
+          /export\s+(?:async\s+function|const)\s+(?:GET|POST|PUT|PATCH|DELETE)\b(.*)/g,
+        ),
+      ];
+      return handlers.length === 0 || handlers.some((m) => !/^\s*=\s*withErrors\(/.test(m[1]!));
+    });
+    expect(bare).toEqual([]);
+  });
+
+  it("POST /api/logout still clears the session cookie and goes to the login page", async () => {
+    const { POST } = await import("@/app/api/logout/route");
+    const res = await POST(new Request("http://x/api/logout", { method: "POST" }));
+    expect(res.status).toBe(303);
+    expect(res.headers.get("location")).toBe("http://x/login");
+    expect(res.headers.get("set-cookie")).toMatch(/^sg_session=;.*Expires=Thu, 01 Jan 1970/);
+    expect(log.error).not.toHaveBeenCalled();
   });
 });
