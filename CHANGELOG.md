@@ -4,6 +4,13 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
 ### Added
+- **How the user-study sessions ran.** `sessionTiming` (`@sg/core`, unit and property tests) measures each logged
+  session's length, the pause between the two tool blocks and the time before each give-up. `eval-study.ts` writes
+  them to `eval/results/study.{json,md}`. The sessions ran 5.4–9.8 min instead of the protocol's ~25, with 30–149 s
+  between blocks and no debrief notes, and the spreadsheet give-ups came after 4–34 s. `docs/evaluation.md` lists
+  these deviations.
+- Table 1 shows two post-hoc rows under the headline numbers: the link validity weighted by each rule's share of
+  edges (84.9% [76%, 91%]) and the NL-to-SQL accuracy with held-out prompt examples (73.3% [56%, 86%]).
 - **ADR-011, investigation scenarios:** evidence scores in pure code (named weights, noisy-OR), cases as
   snapshots, dropped files read in the browser only; with the alternatives that were rejected.
   `docs/architecture.md` gains an "Investigations and cases" section and lists the label, link-sample and
@@ -11,6 +18,13 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 - `eval/scripts/targets.ts`: the pre-registered target table as a pure function, used by `pnpm eval:targets`.
 
 ### Changed
+- **The report no longer calls the user study "as planned".** §3 gives the session lengths, the missing debrief
+  notes and the median time before a give-up, and says the comparison likely favours Shadowgraph. §5 says "short
+  sessions", and Table F1 names the deviation. The README, HANDOVER and `docs/architecture.md` say the same. The
+  wording follows the data, so a study run to the protocol drops it.
+- `docs/evaluation.md` separates the pre-registered targets (informational) from the CI regression gate (base
+  commit). The `$comment` in `thresholds.json` still describes a threshold gate; the file stays unchanged because
+  it is the pre-registration.
 - **Report clarity (third blind review):** ECE is defined where it is first used; "Ask" names the plain-English
   question feature throughout; the four investigations are listed; the edge count says what it is compared with;
   the read-only-role test says the validator was bypassed; the level-C leak result says when the title-only

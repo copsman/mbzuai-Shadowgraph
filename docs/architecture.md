@@ -120,6 +120,6 @@ The report's Table F1 lists the same changes.
 | NL-to-SQL with a short description | five safety layers and their own evaluation | the proposal feedback asked for more detail and an evaluation |
 | Explanation for each edge | on click, cached; template by default, GPT only with `EDGE_EXPLANATIONS=llm` | AI raters preferred the template |
 | Standard file browser as study baseline | filterable metadata spreadsheet | a stronger, fairer baseline that exposes every field |
-| User study with 3–5 people | as planned: 4 real participants (indicative); earlier AI-persona rounds are reported separately and labelled simulated | — |
+| User study with 3–5 people | 4 real participants, in sessions shorter than the written protocol; earlier AI-persona rounds are reported separately and labelled simulated | sessions lasted 5–10 min, not about 25; the comparison likely favours Shadowgraph (`docs/evaluation.md`) |
 | Search, graph and Ask | also link analysis, four investigations, saved cases and a merge review queue | requested during development for analyst workflows; benchmarked post hoc |
 | 20,000 files | 19,726 files (20 complete threads) | Govdocs1 threads hold ~985 files each |

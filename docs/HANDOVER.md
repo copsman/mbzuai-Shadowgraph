@@ -156,6 +156,8 @@ Grader credentials are given in the final report (§4), not in the repository.
   depends on it.
 - **User study:** 4 real participants (P1–P4; `eval/data/study/`, `eval/results/study.md`). Shadowgraph 92% fully
   correct and SUS 91.9, against 58% and 13.1 with the spreadsheet, where participants gave up on 4 of 12 tasks.
+  The sessions ran 5–10 min instead of the protocol's ~25, with no debrief notes, so the comparison likely favours
+  Shadowgraph (`docs/evaluation.md`, "How the sessions ran"). A fair repeat would follow the written protocol.
 - **Simulated-user rounds** (agent personas, labelled simulated) are in `eval/results/simulated_users.md`.
 
 ### 6.1 The final report
@@ -164,7 +166,8 @@ Grader credentials are given in the final report (§4), not in the repository.
   `eval/thresholds.json` and `report/data/inventory.json`; `scripts/report/load.ts` reads them. Nothing is typed by
   hand.
 - Wording follows provenance: author-verified, author spot-checked or AI-consensus labels; the study in three
-  states (no participants: AI personas only, weaker evidence; 1–2: indicative; 3 or more: as planned), never
+  states (no participants: AI personas only, weaker evidence; 1–2: indicative; 3 or more: descriptive, plus the
+  deviations from the protocol when the logged sessions were shorter), never
   "pending"; simulated users always "not human data".
 - `report/build-report.ts` renders the brief's exact format with `docx`. `report/check.sh` converts to PDF with
   LibreOffice (Liberation Serif has Times New Roman's metrics) and fails if the page is not A4, if more than 4 pages

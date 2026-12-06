@@ -99,3 +99,58 @@ export function scoreAnswer(
   const f1 = precision + recall ? (2 * precision * recall) / (precision + recall) : 0;
   return { precision, recall, f1, correct: precision === 1 && recall === 1 };
 }
+
+/** A logged study task: when it started and ended, and what was answered. */
+export interface StudyEvent {
+  participant_code: string;
+  condition: string;
+  started_at: string;
+  finished_at: string | null;
+  answer: string | null;
+}
+
+/** An answer meaning the participant gave up ("I don't know", "I do not know"). */
+export const isGiveUp = (answer: string | null): boolean =>
+  /^\s*i\s*do(?:n'?t| not)\s*know\.?\s*$/i.test(answer ?? "");
+
+const range = (xs: number[]) => (xs.length ? { min: Math.min(...xs), max: Math.max(...xs) } : null);
+const median = (xs: number[]) => {
+  if (!xs.length) return null;
+  const s = [...xs].sort((a, b) => a - b);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
+};
+
+/**
+ * How the logged sessions actually ran, to compare with the written protocol: each participant's span from the
+ * first task's start to the last task's end (minutes), the pause between the two tool blocks (seconds), and how long
+ * participants worked on a task before giving up, per condition (seconds). Only finished tasks count.
+ */
+export function sessionTiming(events: StudyEvent[]): {
+  session_minutes: { min: number; max: number } | null;
+  block_gap_seconds: { min: number; max: number } | null;
+  give_up_seconds: Record<string, { n: number; median: number | null; values: number[] }>;
+} {
+  const t = (s: string) => Date.parse(s);
+  const done = events.filter((e) => e.finished_at);
+  const byP = new Map<string, StudyEvent[]>();
+  for (const e of done) byP.set(e.participant_code, [...(byP.get(e.participant_code) ?? []), e]);
+  const spans: number[] = [];
+  const gaps: number[] = [];
+  for (const es of byP.values()) {
+    const s = [...es].sort((a, b) => t(a.started_at) - t(b.started_at));
+    spans.push((Math.max(...s.map((e) => t(e.finished_at!))) - t(s[0]!.started_at)) / 60_000);
+    const i = s.findIndex((e) => e.condition !== s[0]!.condition);
+    if (i > 0) gaps.push((t(s[i]!.started_at) - t(s[i - 1]!.finished_at!)) / 1000);
+  }
+  const give_up_seconds: Record<string, { n: number; median: number | null; values: number[] }> =
+    {};
+  for (const c of [...new Set(done.map((e) => e.condition))].sort()) {
+    const values = done
+      .filter((e) => e.condition === c && isGiveUp(e.answer))
+      .map((e) => (t(e.finished_at!) - t(e.started_at)) / 1000)
+      .sort((a, b) => a - b);
+    give_up_seconds[c] = { n: values.length, median: median(values), values };
+  }
+  return { session_minutes: range(spans), block_gap_seconds: range(gaps), give_up_seconds };
+}
