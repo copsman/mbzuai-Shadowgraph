@@ -3,7 +3,37 @@
 All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
+### Added
+- **ADR-011, investigation scenarios:** evidence scores in pure code (named weights, noisy-OR), cases as
+  snapshots, dropped files read in the browser only; with the alternatives that were rejected.
+  `docs/architecture.md` gains an "Investigations and cases" section and lists the label, link-sample and
+  user-study data.
+- `eval/scripts/targets.ts`: the pre-registered target table as a pure function, used by `pnpm eval:targets`.
+
+### Changed
+- **Report clarity (third blind review):** ECE is defined where it is first used; "Ask" names the plain-English
+  question feature throughout; the four investigations are listed; the edge count says what it is compared with;
+  the read-only-role test says the validator was bypassed; the level-C leak result says when the title-only
+  baseline is ahead; Appendix D cites Tables D1 and D2. Main report still 4 pages.
+- **The link sample's floor of 8 per rule** is described as it works: a quota with a floor before a random cut to
+  100, so a rule can end with fewer than 8 (`docs/evaluation.md`, `eval-links.ts`, `links.md`, Table A6).
+- ADR-001 and ADR-004 quote the current measured values (p95 4 ms; identity v2 92.0% and F1 0.67 vs 0.57).
+- `eval/results/targets.md` explains that `beats_baseline` is a point estimate, not a significance test.
+- README "Without Docker" steps: the PostgreSQL 16 binaries' path on Debian/Ubuntu, an absolute data directory
+  the `postgres` user can write, and client commands over localhost (checked on a fresh cluster). Run times
+  corrected: the graph rebuild takes under a minute, `eval:all` about three.
+
+### Removed
+- `docs/diagrams/architecture.{mmd,png}`, an outdated duplicate of the report's Figure 1
+  (`report/figures/architecture.png`).
+
 ### Fixed
+- **`eval/results/targets.{json,md}` showed a stale coverage value** (94.9% instead of 96.3% from `metrics.json`),
+  and the HANDOVER quoted it. Regenerated; `targets.test.ts` now fails whenever the committed table disagrees with
+  the committed metrics and thresholds.
+- **Report §4:** the "Submitted version" bullet wrapped the commit hash onto a second line and stretched the spaces
+  of the first. It now reads "v1.3.1, commit <hash>" on one line, which also gives page 4 of the submitted copy a
+  line to spare (it had 1 pt). Regression test in `content.test.ts`.
 - **`sg extract --threads` is validated.** Only `N` or `N-M` with thread numbers 0–999 and M ≥ N are accepted;
   `0-abc` and `5-2` used to give zero threads and a successful run with no files, and now stop the command before it
   touches the database (`options.test.ts`).
@@ -17,6 +47,7 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 - CI also fails when the replayed `eval/results/targets.{json,md}` differ from the committed ones, not only
   `metrics.json`.
 - The `deploy` skill describes least-privilege grants for new tables (migration 007), not a blanket `for all` policy.
+
 ### Security
 - **The web server's database role writes only what the web app writes.** Migration
   `007_app_role_least_privilege.sql` replaces the SELECT/INSERT/UPDATE/DELETE that migration 006 gave `sg_app` on

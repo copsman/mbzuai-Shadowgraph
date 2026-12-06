@@ -13,8 +13,8 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { METRICS_FILE, ROOT, writeMarkdown, writeResult } from "./lib";
 import { baseRef, regressionGate, type MetricChanges, type Metrics } from "./regression";
+import { targetRows, targetsMarkdown, type Thresholds } from "./targets";
 
-type Rule = { min?: number; max?: number; equals?: unknown; source: string };
 const metrics = existsSync(METRICS_FILE)
   ? (JSON.parse(readFileSync(METRICS_FILE, "utf8")) as Metrics)
   : {};
@@ -22,38 +22,10 @@ const metrics = existsSync(METRICS_FILE)
 if (process.argv.includes("--targets")) {
   const thresholds = JSON.parse(
     readFileSync(path.join(ROOT, "eval/thresholds.json"), "utf8"),
-  ) as Record<string, Rule | string>;
-  const rows = Object.entries(thresholds)
-    .filter(([k, r]) => !k.startsWith("$") && typeof r !== "string")
-    .map(([key, r]) => {
-      const rule = r as Rule;
-      const v = metrics[key];
-      const met =
-        v === undefined
-          ? null
-          : rule.min !== undefined
-            ? Number(v) >= rule.min
-            : rule.max !== undefined
-              ? Number(v) <= rule.max
-              : v === rule.equals;
-      return {
-        metric: key,
-        value: v ?? null,
-        target:
-          rule.min !== undefined
-            ? `>= ${rule.min}`
-            : rule.max !== undefined
-              ? `<= ${rule.max}`
-              : `= ${String(rule.equals)}`,
-        source: rule.source,
-        met,
-      };
-    });
+  ) as Thresholds;
+  const rows = targetRows(thresholds, metrics);
   writeResult("targets", rows);
-  writeMarkdown(
-    "targets",
-    `# Pre-registered targets\n\n| Metric | Value | Target | Source | Met |\n|---|---|---|---|---|\n${rows.map((r) => `| ${r.metric} | ${r.value ?? "—"} | ${r.target} | ${r.source} | ${r.met === null ? "pending" : r.met ? "yes" : "**no**"} |`).join("\n")}\n`,
-  );
+  writeMarkdown("targets", targetsMarkdown(rows));
   for (const r of rows)
     console.log(
       `${String(r.met === null ? "pending" : r.met ? "met" : "NOT MET").padEnd(8)} ${r.metric.padEnd(36)} ${String(r.value)}  (${r.target})`,

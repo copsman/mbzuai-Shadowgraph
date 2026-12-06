@@ -79,7 +79,20 @@ Model-generated SQL may only read the views `v_files`, `v_people`, `v_file_peopl
 See [`adr/`](adr): hub-node graph (001), evidence on every edge (002), generic-value filter (003), identity
 resolution with constrained clustering and v2 (004), one DecisionModel interface (005), NL-to-SQL defense in depth
 (006), grounded generation (007), record/replay cache (008), worker outside serverless (009), link-analysis
-workspace on Sigma.js (010).
+workspace on Sigma.js (010), investigation scenarios (011).
+
+## Investigations and cases (ADR-011)
+
+- **Four playbooks:** leak trace, who wrote this, person footprint and tampering check, under `/investigations`.
+- **Scoring:** the database supplies candidates (`packages/db/src/scenarios.ts`), and pure code in
+  `packages/core/src/scenarios/` ranks them. Named weights, combined with a noisy-OR, so more evidence never lowers
+  a score. Every lead lists the evidence behind it.
+- **Dropped files:** a dropped file is parsed in the browser (hash, PDF, OOXML, EXIF). Only its metadata reaches the
+  server.
+- **AI:** GPT only writes the case summary. `groundingCheck` rejects unsupported names or numbers, and a template
+  replaces rejected text.
+- **Cases:** a saved case (`cases`, migration 005) is a snapshot of what the analyst saw, printable at
+  `/cases/[id]/report`.
 
 ## Why Jev stays the default decision model
 
@@ -100,13 +113,13 @@ The report's Table F1 lists the same changes.
 | Cytoscape.js for the graph | Sigma.js (WebGL) for the link-analysis workspace; Cytoscape.js kept for the small graph on each page | the workspace shows hundreds of items; the page graphs are small (ADR-010) |
 | Supabase Auth | signed-cookie login with configured accounts (`AUTH_USERS`); on unless `AUTH_MODE=none` | graders and study participants need accounts without email verification; no extra dependency |
 | GPT as a fallback | GPT as a second adapter, evaluated side by side | the evaluation needs the comparison; GPT also writes SQL and text |
-| Hand-labelled evaluation sets | two AI annotators; a blind author spot-check of a random sample and every disagreement is prepared | not enough time to label every item by hand; disclosed with κ wherever a label-based number appears |
-| 100 randomly sampled links | 100 links stratified by rule (at least 8 per rule), generic links left out; a weighted estimate is reported post hoc | small rules would otherwise get almost no links |
+| Hand-labelled evaluation sets | two AI annotators, then every label verified by the author (after a blind spot-check of 30 agreed items); the explanation ratings and the fresh identity sample stay AI consensus | pre-annotation saved time; a person still checked every item; κ and the author's changes are reported |
+| 100 randomly sampled links | 100 links stratified by rule (a floor of 8 per rule before a random cut to 100, which left 7–33 per rule), generic links left out; a weighted estimate is reported post hoc | small rules would otherwise get almost no links |
 | AI-detected inconsistency flags | deterministic rules (dates after collection, version mismatches) | exact comparisons need no model; cheaper and testable |
 | One identity design | v1 (pre-registered), then v2 after error analysis; v2 was developed on a separate development sample, scored on the same test sample as v1, and checked once on a fresh post-hoc sample (93.0% against 87.0% for the baseline) | v1 did not beat the rule baseline; the original test sample is no longer untouched for v2 |
 | NL-to-SQL with a short description | five safety layers and their own evaluation | the proposal feedback asked for more detail and an evaluation |
 | Explanation for each edge | on click, cached; template by default, GPT only with `EDGE_EXPLANATIONS=llm` | AI raters preferred the template |
 | Standard file browser as study baseline | filterable metadata spreadsheet | a stronger, fairer baseline that exposes every field |
-| User study with 3–5 people | AI personas only (labelled simulated), unless real sessions are added before submission | not enough participants before the deadline |
+| User study with 3–5 people | as planned: 4 real participants (indicative); earlier AI-persona rounds are reported separately and labelled simulated | — |
 | Search, graph and Ask | also link analysis, four investigations, saved cases and a merge review queue | requested during development for analyst workflows; benchmarked post hoc |
 | 20,000 files | 19,726 files (20 complete threads) | Govdocs1 threads hold ~985 files each |
