@@ -16,7 +16,7 @@
 | explanations.grounded_rate | 1 | >= 0.95 | feedback | yes |
 | explanations.rated_correct_rate | 1 | >= 0.8 | feedback | yes |
 | perf.neighborhood_p95_ms | 3.6138 | <= 500 | design | yes |
-| tests.core_ai_line_coverage | 0.9635 | >= 0.8 | engineering | yes |
+| tests.core_ai_line_coverage | 0.9636 | >= 0.8 | engineering | yes |
 | attribution.code.top5_rate | 0.53 | >= 0.5 | post-hoc v1.2 | yes |
 | attribution.code.beats_baseline_top1 | true | = true | post-hoc v1.2 | yes |
 | leak.A.source_top5_rate | 1 | >= 0.9 | post-hoc v1.2 | yes |

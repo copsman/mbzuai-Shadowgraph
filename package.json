@@ -1,6 +1,6 @@
 {
   "name": "shadowgraph",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "private": true,
   "description": "Shadowgraph: finding hidden connections between files from their metadata",
   "license": "MIT",

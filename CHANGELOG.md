@@ -4,6 +4,8 @@ All notable changes. Format: Keep a Changelog; versions follow SemVer.
 
 ## [Unreleased]
 
+## [1.3.3] — 2026-12-06
+
 ### Added
 - **Blind author check of the explanation ratings.** `eval/scripts/make_explanation_check.py` builds
   `eval/labeling/explanations.xlsx` from the blind A/B sample, with no AI rating and no hint which side is the

@@ -189,11 +189,11 @@ describe("user study", () => {
 
   it("reports the planned study descriptively", () => {
     const t = text(withStudy(base()));
-    expect(t).toContain("User study (n = 4 real participants, descriptive only).");
+    expect(t).toContain("User study (n = 4 real participants, descriptive).");
     expect(t).not.toContain("participants, as planned");
     expect(t).toContain("Each did three tasks per tool (counterbalanced).");
     expect(t).toContain("the median task time was 95 s vs 241 s.");
-    expect(t).toContain("They found defects such as an unlabelled search box (since fixed) and were faster with the spreadsheet (Tables D1–D2).");
+    expect(t).toContain("They found usability defects, since fixed, and were faster with the spreadsheet (Tables D1–D2).");
     expect(t).toContain("and a user study (n = 4)");
     expect(t).toContain("In the user study (n = 4), 75% of answers were fully correct with Shadowgraph against 50% with a spreadsheet.");
     expect(t).toContain("Next: a larger user study");
@@ -236,10 +236,10 @@ describe("user study", () => {
     });
     const short = text(timed(9.8, false));
     expect(short).toContain("spreadsheet users gave up on 4 of 12 tasks after a median of 7 s (0 with Shadowgraph).");
-    expect(short).toContain("Sessions were shorter than the protocol (5–10 min, not 25; no debrief notes), so the comparison likely favours Shadowgraph.");
+    expect(short).toContain("Sessions were shorter than the protocol (5–10 min, not 25; no debrief notes), which likely favours Shadowgraph.");
     expect(short).toContain("In the user study (n = 4, short sessions), ");
     expect(short).toContain("4 real participants, in sessions shorter than the written protocol");
-    expect(text(timed(9.8, true))).toContain("(5–10 min, not 25), so");
+    expect(text(timed(9.8, true))).toContain("(5–10 min, not 25), which");
     // sessions as long as the protocol plans: no deviation sentence
     const full = text(timed(PROTOCOL_MINUTES, true));
     expect(full).not.toContain("Sessions were shorter");
@@ -392,7 +392,7 @@ describe("evaluation framing (blind-grader findings)", () => {
   });
 
   it("reports the post-hoc checker fix and the template preference", () => {
-    expect(t()).toContain("Fixing two checker defects found by the first grounding run also raised Table 1's grounding rates to 100%");
+    expect(t()).toContain("Fixing two grounding-checker defects found by the first run also raised Table 1's grounding rates to 100%");
     expect(t()).toContain("AI raters preferred the template to GPT's edge explanations (24 to 0, 4 ties)");
   });
 
@@ -611,7 +611,7 @@ describe("third blind review: clarity", () => {
 
   it("explains the grounding samples and the link-sample floor without overstating it", () => {
     const t = text(base());
-    expect(t).toContain("Because that fix followed their test outputs, graph summaries are reported on a fresh sample.");
+    expect(t).toContain("As that fix followed their test outputs, graph summaries are reported on a fresh sample.");
     expect(t).not.toContain("at least 8");
     expect(t).toContain("a floor of 8");
   });
@@ -674,7 +674,7 @@ describe("figure legibility (second blind review)", () => {
 
   it("names the two kinds of grounded text consistently and spells out SUS", () => {
     const t = text(withStudy(base()));
-    expect(t).toContain("System Usability Scale (SUS)");
+    expect(t).toContain("System Usability Scale scores");
     expect(t).toContain("a checked AI graph summary");
     expect(t).not.toMatch(/graph explanations/);
     expect(t).toContain("The link-analysis workspace (Sigma.js)");

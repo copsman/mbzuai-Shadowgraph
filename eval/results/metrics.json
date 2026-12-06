@@ -52,5 +52,5 @@
   "perf.neighborhood_p95_ms": 3.6138,
   "perf.search_p95_ms": 122.7129,
   "study.participants": 4,
-  "tests.core_ai_line_coverage": 0.9635
+  "tests.core_ai_line_coverage": 0.9636
 }

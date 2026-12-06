@@ -288,9 +288,9 @@ export function studyText(d: ReportData): Inline[] {
   const short = shortSessions(d);
   return [
     {
-      b: `User study (n = ${n} real participant${n === 1 ? "" : "s"}, ${n < 3 ? "indicative only; the proposal planned 3–5" : "descriptive only"}). `,
+      b: `User study (n = ${n} real participant${n === 1 ? "" : "s"}, ${n < 3 ? "indicative only; the proposal planned 3–5" : "descriptive"}). `,
     },
-    `Each did three tasks per tool (counterbalanced). With Shadowgraph, ${pct(sg.fully_correct, 0)} vs ${pct(sp.fully_correct, 0)} of answers were fully correct (mean F1 ${sg.mean_f1.toFixed(2)} vs ${sp.mean_f1.toFixed(2)}) and System Usability Scale (SUS) scores ${sg.mean_sus.toFixed(1)} vs ${sp.mean_sus.toFixed(1)}; the median task time was ${int(Math.round(sg.median_seconds))} s vs ${int(Math.round(sp.median_seconds))} s${sp.gave_up !== undefined && sg.gave_up !== undefined && sp.gave_up + sg.gave_up > 0 ? `, and spreadsheet users gave up on ${sp.gave_up} of ${sp.tasks} tasks${quick ? ` after a median of ${Math.round(quick)} s` : ""} (${sg.gave_up} with Shadowgraph)` : ""}.${short ? ` Sessions were shorter than the protocol (${Math.round(short.min)}–${Math.round(short.max)} min, not ${PROTOCOL_MINUTES}${d.study!.debrief_notes === false ? "; no debrief notes" : ""}), so the comparison likely favours Shadowgraph.` : ""}${n < 3 ? " With so few participants these are descriptive results, not significance tests." : ""}`,
+    `Each did three tasks per tool (counterbalanced). With Shadowgraph, ${pct(sg.fully_correct, 0)} vs ${pct(sp.fully_correct, 0)} of answers were fully correct (mean F1 ${sg.mean_f1.toFixed(2)} vs ${sp.mean_f1.toFixed(2)}) and System Usability Scale scores ${sg.mean_sus.toFixed(1)} vs ${sp.mean_sus.toFixed(1)}; the median task time was ${int(Math.round(sg.median_seconds))} s vs ${int(Math.round(sp.median_seconds))} s${sp.gave_up !== undefined && sg.gave_up !== undefined && sp.gave_up + sg.gave_up > 0 ? `, and spreadsheet users gave up on ${sp.gave_up} of ${sp.tasks} tasks${quick ? ` after a median of ${Math.round(quick)} s` : ""} (${sg.gave_up} with Shadowgraph)` : ""}.${short ? ` Sessions were shorter than the protocol (${Math.round(short.min)}–${Math.round(short.max)} min, not ${PROTOCOL_MINUTES}${d.study!.debrief_notes === false ? "; no debrief notes" : ""}), which likely favours Shadowgraph.` : ""}${n < 3 ? " With so few participants these are descriptive results, not significance tests." : ""}`,
   ];
 }
 
@@ -606,7 +606,7 @@ export function buildReport(d: ReportData): ReportDoc {
         kind: "p",
         runs: [
           { b: "New features (post-hoc). " },
-          `Table 2 (details in Table A7) covers the v1.2 features; its criteria were set after the proposal but before the first run. Leak tracing uses synthetic copies: level A keeps the title, B perturbs it, and C also drops the organization and times; a title-only baseline already finds ${pct(d.leak.A.baseline_top5.p, 0)} at level A${d.leak.C.baseline_top5.p > d.leak.C.source_top5.p ? ` and beats the scorer at level C (p = ${d.leak.C.mcnemar_p.toFixed(2)})` : ""}. Fixing two checker defects found by the first grounding run also raised Table 1's grounding rates to 100%. Because that fix followed their test outputs, graph summaries are reported on a fresh sample. Text that fails the check is replaced by a template.`,
+          `Table 2 (details: Table A7) covers the v1.2 features; its criteria were set after the proposal but before the first run. Leak tracing uses synthetic copies: level A keeps the title, B perturbs it, and C also drops organization and times; a title-only baseline finds ${pct(d.leak.A.baseline_top5.p, 0)} at level A${d.leak.C.baseline_top5.p > d.leak.C.source_top5.p ? ` and beats the scorer at level C (p = ${d.leak.C.mcnemar_p.toFixed(2)})` : ""}. Fixing two grounding-checker defects found by the first run also raised Table 1's grounding rates to 100%. As that fix followed their test outputs, graph summaries are reported on a fresh sample. Failing text falls back to a template.`,
         ],
       },
       {
@@ -624,7 +624,7 @@ export function buildReport(d: ReportData): ReportDoc {
               ...studyText(d),
               " ",
               { b: "Simulated users (agent personas, not human data)." },
-              " They found defects such as an unlabelled search box (since fixed) and were faster with the spreadsheet (Tables D1–D2).",
+              " They found usability defects, since fixed, and were faster with the spreadsheet (Tables D1–D2).",
             ],
           }
         : { kind: "p", runs: studyText(d) },

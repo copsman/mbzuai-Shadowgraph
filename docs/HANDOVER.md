@@ -4,12 +4,18 @@ Read this, then [`AGENTS.md`](../AGENTS.md). Together they are everything you ne
 without the chat history of earlier sessions. Keep this file current: update it in the PR that changes
 something listed here.
 
-_Last updated: 6 Dec 2026, at release v1.3.2, the submission version._
+_Last updated: 6 Dec 2026, at release v1.3.3, the submission version._
 
 ## 1. State in one minute
 
-- **v1.3.2** is released and deployed at https://shadowgraph-blond.vercel.app (login required). It is the version
-  the final report describes. Since v1.3.1, the fourth blind grading's fixes:
+- **v1.3.3** is released and deployed at https://shadowgraph-blond.vercel.app (login required). It is the version
+  the final report describes. Since v1.3.2 (#96):
+  - the top bar has one search entry point, the "Search or jump to…" palette button; the file-only box is gone;
+  - the NL-to-SQL validator knows every table, and a test ties its list to the migrations;
+  - the fifth blind grading's clarity fixes in the report, README, ADRs and AGENTS.md;
+  - a blind sheet for the author to check the explanation ratings (`eval/labeling/explanations.xlsx`).
+
+  v1.3.2, since v1.3.1, the fourth blind grading's fixes:
   - in the code (#93): `sg_app` writes only what the web app writes (migration 007), `/api/health` hides database
     errors, `sg extract --threads` is validated, and each read-only layer for generated SQL is tested on its own;
   - in the report and docs (#92, #94): the user study is described as it ran, Table 1 shows the post-hoc headline
@@ -182,8 +188,10 @@ Grader credentials are given in the final report (§4), not in the repository.
 - Appendix C's screenshots (`docs/screenshots/report-*.png`) come from `pnpm tsx report/capture-screens.ts` against
   a local `next start -p 3200` with `AUTH_MODE=none`. It captures a 600 px window at 2x, which prints 16 cm wide
   with 14 px text at about 10 pt; `content.test.ts` fails if a screenshot would print smaller.
-- **If more labels or study sessions arrive after v1.3.2:**
-  1. labels: `python3 eval/scripts/import_author_check.py path/to/author_check.xlsx`;
+- **If more labels or study sessions arrive after v1.3.3:**
+  1. labels: `python3 eval/scripts/import_author_check.py path/to/author_check.xlsx`; explanation ratings:
+     `python3 eval/scripts/import_explanations.py path/to/explanations.xlsx`, then `AI_CACHE_MODE=replay pnpm
+     eval:explanations`;
   2. study: export `study_events` and `sus_responses` (codes P1…, never P90 or above) from Supabase to
      `eval/data/study/{events,sus}.json`, then `pnpm eval:study`;
   3. `AI_CACHE_MODE=replay pnpm eval:all --skip-perf && pnpm eval:gate --base origin/main`, declaring every drop in
